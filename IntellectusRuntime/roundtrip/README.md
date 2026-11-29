@@ -11,5 +11,5 @@ Results: run-01/results.json records 40,004 cases per implementation (all amount
 Generation uses serialized semantic IR, not original source, and separate language renderers with canonical parameter names. The first generated TypeScript uses unoptimized IR; Python is regenerated only from re-ingested TypeScript after transformation. This is a direct Node bridge experiment, not an OSGi service qualification. Renderer refuses everything except pure terminating integer decision trees; no general-purpose reconstruction, arbitrary source optimization, or proof beyond the declared domain is claimed. No changes to frozen Understanding or Complexity.
 
 Run from the Intellectus repo:
-  node IntellectusRuntime/roundtrip/roundtrip.mjs C:\workspace-Intellectus
+  node IntellectusRuntime/roundtrip/roundtrip.mjs
 A fresh output directory is generated. Python and Node 22 with TypeScript stripping must be available; Understanding and Complexity must already be built. Optional INTELLECTUS_PYTHON and INTELLECTUS_COMPLEXITY override their paths.

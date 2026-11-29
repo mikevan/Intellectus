@@ -16,7 +16,7 @@
 # failed verification, not a blank line in the output.
 
 $ErrorActionPreference = 'Stop'
-$root = 'C:\workspace\MikeVans_AI_Development_Toolkit'
+$root = $PSScriptRoot
 $packages = @('complexity','Witness','DeepTest','UntangleIt','MADTPackage')
 
 function Section($label) {

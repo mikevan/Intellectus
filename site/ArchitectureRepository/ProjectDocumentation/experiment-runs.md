@@ -1,5 +1,7 @@
 # Run an Intellectus experiment
 
+Start with the [fresh-machine installation and portability guide](portability.md) for the Windows bootstrap, Linux and macOS commands, and portable archive replay.
+
 Complete the [experiment environment setup](experiment-setup.md) once. Then open the experiment's own run instructions.
 
 - [RT-1](https://github.com/mikevan/Intellectus/blob/main/site/ArchitectureRepository/experiments/RT-1/Run.md)

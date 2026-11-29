@@ -3,7 +3,8 @@ import assert from 'node:assert/strict';
 import {structuralPort,colibriPort} from './specialist-ports.mjs';
 import {contract} from './knowledge.mjs';
 import {investigateFixture} from './committee.mjs';
-const root=process.env.INTELLECTUS_MONOREPO??'C:/workspace-Intellectus';
+import {fileURLToPath} from 'node:url';
+const root=process.env.INTELLECTUS_MONOREPO??fileURLToPath(new URL('../../../',import.meta.url));
 const c=contract([['0','4'],['-2','2']]);
 test('actual existing structural encoder returns partial evidence, not semantic equivalence',async()=>{
  const port=structuralPort(root),a=await port({language:'python'}),b=await port({language:'typescript'});

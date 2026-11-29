@@ -1,6 +1,8 @@
 # Experiment environment setup on macOS and Linux
 
-Open Terminal. Install Git, [Python 3.10 or newer](https://www.python.org/downloads/), [Node.js 22 and npm](https://nodejs.org/en/download), and a [JDK 17](https://adoptium.net/installation/). On macOS, the Git developer tools are available through xcode-select --install. On Debian or Ubuntu, install git, python3, python3-venv, and openjdk-17-jdk through apt. Use the Node.js downloads page to select the 22.x build for your architecture if your distro supplies a different major release. On other Linux distributions, use the equivalent packages.
+Start with the [fresh-machine installation and portability guide](portability.md) for the Windows bootstrap, Linux and macOS commands, and portable archive replay.
+
+Open Terminal. Install Git, [Python 3.14](https://www.python.org/downloads/), [Node.js 22 and npm](https://nodejs.org/en/download), and a [JDK 17](https://adoptium.net/installation/). On macOS, the Git developer tools are available through xcode-select --install. On Debian or Ubuntu, install git, python3, python3-venv, and openjdk-17-jdk through apt. Use the Node.js downloads page to select the 22.x build for your architecture if your distro supplies a different major release. On other Linux distributions, use the equivalent packages.
 
 ## 1. Check the tools and build the modules
 
@@ -43,7 +45,7 @@ test -n "$expected" && test "$actual" = "$expected" &&
     "$HOME/.local/opt/apache-karaf-4.4.13/bin/karaf"
 ~~~
 
-On Linux without shasum, use sha512sum in its place. In Karaf, run shell:info and confirm Karaf 4.4.13 and Java 17, then enter shutdown -f. The RT-2 through RT-4 historical launchers and archived verifiers use Windows-specific paths. Installing Karaf locally prepares the OSGi runtime, but does not port those experiment harnesses.
+On Linux without shasum, use sha512sum in its place. In Karaf, run shell:info and confirm Karaf 4.4.13 and Java 17, then enter shutdown -f. The portable archive verifier runs with Node and Python. A fresh historical OSGi lifecycle also requires the original experiment bundles and configuration. The portable lifecycle wrapper uses Windows PowerShell.
 
 ## 3. Install and check Colibri
 

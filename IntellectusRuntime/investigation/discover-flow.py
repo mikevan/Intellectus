@@ -80,7 +80,9 @@ class Investigation:
         self.limit = 110
 
     def trial(self, entry, steps, token, tag):
-        with tempfile.TemporaryDirectory(dir=ROOT / ".git/cu1-research", prefix="flow-") as scratch:
+        scratch_root = ROOT / ".intellectus-local" / "investigations"
+        scratch_root.mkdir(parents=True, exist_ok=True)
+        with tempfile.TemporaryDirectory(dir=scratch_root, prefix="flow-") as scratch:
             scratch = Path(scratch)
             work = scratch / "workspace"
             work.mkdir()
@@ -214,6 +216,3 @@ def main():
 
 if __name__ == "__main__":
     main()
-
-
-

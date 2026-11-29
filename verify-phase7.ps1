@@ -23,7 +23,7 @@
 # end because they are the ones the container could not make.
 
 $ErrorActionPreference = 'Stop'
-$root = 'C:\workspace\MikeVans_AI_Development_Toolkit'
+$root = $PSScriptRoot
 $packages = @('complexity','Witness','DeepTest','UntangleIt','MADTPackage')
 
 function Section($label) {

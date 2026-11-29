@@ -10,3 +10,4 @@ playwright-report/
 *.vsix
 *.whl
 *.tar.gz
+.intellectus-local/

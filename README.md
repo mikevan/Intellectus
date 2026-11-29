@@ -11,13 +11,13 @@
 ## Our mission
 
 The mission of Intellectus is to develop and maintain an open-source Semantic Software Engineering Platform that enables artificial intelligence systems to understand the purpose, behavior, and methods of software systems by applying a flow-based semantic model represented through a temporal ontology.
-git -C 'C:\workspace-Intellectus' commit --only -m 'Link to source code from the Intellectus homepage' -- site/ArchitectureRepository/ProjectDocumentation/index.md
-if ($LASTEXITCODE -eq 0) {
-    git -C 'C:\workspace-Intellectus' push origin main
-}
 Through independently operating specialist models, deterministic analysis, LoRA training, and Colibri-based inference, Intellectus seeks to acquire, verify, preserve, and apply that understanding independently of the original implementation.
 
 [Source code](https://github.com/mikevan/Intellectus/tree/main)
+
+## Install and verify
+
+On Windows, run `pwsh -NoProfile -File ./Bootstrap-Intellectus.ps1` from your checkout. See the [fresh-machine setup guide](site/ArchitectureRepository/ProjectDocumentation/portability.md) for prerequisites, Linux and macOS commands, and optional experiment dependencies.
 
 ## Why Intellectus?
 

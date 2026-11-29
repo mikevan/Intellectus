@@ -1,5 +1,5 @@
 $ErrorActionPreference = 'Stop'
-$root = 'C:\workspace\MikeVans_AI_Development_Toolkit'
+$root = $PSScriptRoot
 function Step($label, $dir, $cmd) {
   Write-Host ''
   Write-Host "===== $label =====" -ForegroundColor Cyan

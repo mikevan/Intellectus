@@ -5,7 +5,7 @@ import {fileURLToPath,pathToFileURL} from 'node:url';
 import {spawnSync} from 'node:child_process';
 import {createRequire} from 'node:module';
 const here=dirname(fileURLToPath(import.meta.url));
-const root=resolve(process.argv[2]??'C:/workspace-Intellectus');
+const root=resolve(process.argv[2]??resolve(here,'../..'));
 const out=resolve(process.argv[3]??resolve(here,'results-'+Date.now()));
 if(existsSync(out))throw Error('Output directory already exists');
 mkdirSync(out,{recursive:true});

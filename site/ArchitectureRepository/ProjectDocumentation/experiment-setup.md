@@ -1,5 +1,7 @@
 # Set up the Intellectus experiment environment
 
+Start with the [fresh-machine installation and portability guide](portability.md) for the Windows bootstrap, Linux and macOS commands, and portable archive replay.
+
 Install the shared tools once, then follow the run instructions for the experiment you want to reproduce.
 
 - [Windows 10/11 environment setup](experiment-setup-windows.md)

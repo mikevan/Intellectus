@@ -1,10 +1,12 @@
 # Experiment environment setup on Windows 10/11
 
-Use PowerShell on 64-bit Windows. Install [Git for Windows](https://git-scm.com/install/windows), [Python 3.10 or newer](https://www.python.org/downloads/windows/), [Node.js 22 and npm](https://nodejs.org/en/download), and a [JDK 17](https://adoptium.net/installation/). In the Python installer, enable the option to put Python on PATH. Use a JDK distribution that includes javac and jar. Open a new PowerShell window after installation.
+Start with the [fresh-machine installation and portability guide](portability.md) for the Windows bootstrap, Linux and macOS commands, and portable archive replay.
+
+Use PowerShell on 64-bit Windows. Install [Git for Windows](https://git-scm.com/install/windows), [Python 3.14](https://www.python.org/downloads/windows/), [Node.js 22 and npm](https://nodejs.org/en/download), and a [JDK 17](https://adoptium.net/installation/). In the Python installer, enable the option to put Python on PATH. Use a JDK distribution that includes javac and jar. Open a new PowerShell window after installation.
 
 ## 1. Check the tools and build the modules
 
-The historical RT-2 through RT-4 verifier expects the checkout at C:\workspace-Intellectus. Use the existing checkout if you have one. Otherwise clone into that path. Node 22 needs to accept the TypeScript stripping flag.
+Choose any writable checkout directory. Use the portable archive verifier for RT-2 through RT-4. Node 22 needs to accept the TypeScript stripping flag.
 
 ~~~powershell
 git --version
@@ -17,8 +19,8 @@ javac -version
 jar --version
 
 # Run the clone only if the checkout does not already exist.
-git clone https://github.com/mikevan/Intellectus.git C:\workspace-Intellectus
-Set-Location C:\workspace-Intellectus
+git clone https://github.com/mikevan/Intellectus.git Intellectus
+Set-Location Intellectus
 git rev-parse HEAD
 foreach ($module in @('Understanding','complexity')) {
     npm.cmd --prefix $module ci
