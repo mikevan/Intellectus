@@ -6,6 +6,10 @@ Decision date: 2026-11-26. Owner direction: concentrate on contemporary understa
 
 Build reliable, evidence-grounded, implementation-independent knowledge of existing computational behavior. Validate each specialist's contribution rather than presuming that an AI committee improves understanding.
 
+## November 29, 2026 update — Temporal Flow Ontology
+
+The [TFO-1–7 programme](Temporal-Flow-Ontology-Research-Plan.md) investigates evidence-qualified state transitions and cross-flow causality on Controlled Inventory before attempting cross-language reconstruction. The MacBook Pro is the primary development platform. Forecasting remains deferred.
+
 ## Future research horizon (deferred)
 
 Understanding may eventually integrate historical states, causal models, present observations, forecasts, counterfactual scenarios and strategic alternatives. Financial records across multiple years are a candidate future application: infer economic relationships, test forecasts against withheld periods and evaluate possible interventions. This is a research hypothesis, not an established capability. Historical, observed, inferred and hypothetical knowledge must remain distinct.

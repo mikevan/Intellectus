@@ -24,6 +24,20 @@ The research program seeks an evidence-grounded representation of computational 
 
 Start with the [experiment environment setup](ProjectDocumentation/experiment-setup.md), then choose the [run instructions for the experiment](ProjectDocumentation/experiment-runs.md).
 
+## Planned current research
+
+| Experiment | Research question | Proposed method / acceptance evidence | Status |
+|---|---|---|---|
+| TFO-1 | Representational adequacy | Map all six verified flows, including rejection precedence, state changes, and cross-flow dependencies; record any semantic loss. | Planned |
+| TFO-2 | Independent semantic acquisition | Acquire the ontology from application evidence without the reference ontology or oracle answers; measure flow and claim accuracy separately from serialization. | Planned |
+| TFO-3 | Temporal comprehension | Predict behavior without source code; compare no knowledge, prior representation, complete temporal ontology, and ontology with explicit inter-flow links removed. | Planned |
+| TFO-4 | Mission comprehension | Explain individual flows, their cooperation, invariants, failure outcomes and application mission using only the acquired ontology; check factual claims independently. | Planned |
+| TFO-5 | Evidence qualification | Measure strict P4 field-level verification against the unchanged rubric; separate supported, contradicted and unresolved claims. | Planned |
+| TFO-6 | Knowledge retention and transfer | Reuse qualified knowledge in a fresh independent model session without source or prior conversation; repeat prediction and mission checks. | Planned |
+| TFO-7 | Language-independent reconstruction | Encode the qualified ontology in Python and TypeScript and compare both against independent behavioral evidence; differing structural complexity is permitted. | Planned |
+
+[Temporal Flow Ontology research programme](research/Temporal-Flow-Ontology-Research-Plan.md)
+
 ## Experimental record
 
 | Stage | State | Reports |

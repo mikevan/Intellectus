@@ -4,6 +4,10 @@ Owner decisions: open research publication; preserve experimental failures and r
 
 The canonical documentation is ArchitectureRepository/ in the Intellectus monorepo, with a direct link from MikeVan's profile README. Canonical local hierarchy: C:\workspace-Intellectus\ArchitectureRepository. The former Intellectus-Cognition directory is temporary staging only. Cognition is reserved as a candidate software library name.
 
+## November 29, 2026 — Temporal Flow Ontology
+
+The next planned [TFO-1–7 research programme](../research/Temporal-Flow-Ontology-Research-Plan.md) tests the eight candidate primitives, state epochs, cross-flow causality, evidence qualification and mission comprehension. The optimized MacBook Pro is the primary development and experimental platform. This extends the prior direction without altering historical results.
+
 ## Application flow and contextual explanation
 
 Extract explicit application flows deterministically from the control constructs used by MBCC. Record the decisions evaluated on each path and the function-level MBCC score as separate measures. Verify paths and outcomes before passing them to Colibri.

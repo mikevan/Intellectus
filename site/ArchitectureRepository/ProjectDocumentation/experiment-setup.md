@@ -15,4 +15,5 @@ Install the shared tools once, then follow the run instructions for the experime
 | P1/P2 | Python and Node.js |
 | Phase I live trials | Python, Node.js, Understanding, and Colibri |
 | P3 and P4 | Python for preflight. Colibri for live requests. |
+| TFO-1–7 | Planned: optimized MacBook Pro, Colibri streaming inference where required, independent Controlled Inventory oracle; see [Temporal Flow Ontology research programme](ArchitectureRepository/research/Temporal-Flow-Ontology-Research-Plan.md). |
 | RT-5 | Draft. See its protocol for prerequisites and approval gates. |
