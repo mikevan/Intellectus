@@ -1,5 +1,7 @@
 # Intellectus
 
+[Experimental testing evidence](testing-evidence.md) — direct access to protocols, recorded checks, raw outputs and independent assessments.
+
 # What if computers could understand what they do?
 
 Imagine buying a birdhouse. One person builds it with a hammer and nails. Another uses screws and a drill. A third uses glue. The methods are different, but you recognize what they have in common: a place for birds to live.

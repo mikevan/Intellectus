@@ -1,0 +1,78 @@
+{
+  "schema_version": 1,
+  "base": "../Models.json",
+  "status": "qualified on the tested Windows fixture",
+  "relationships": [
+    {
+      "id": "CU3-R1",
+      "depends_on": [
+        "R2",
+        "R3"
+      ],
+      "subject": "both",
+      "conditions": "three distinct identifiers; default A then B selection; tested single-file states",
+      "outcome": "history remains listed even if a later selection fails",
+      "evidence": [
+        "Verification.json"
+      ],
+      "limit": "No claims about corrupted or missing recorded state."
+    },
+    {
+      "id": "CU3-R2",
+      "depends_on": [
+        "M",
+        "CU3-R1"
+      ],
+      "subject": "MVS",
+      "conditions": "after selecting A, tracked live state differs from latest C",
+      "outcome": "second selection rejected before writing",
+      "evidence": [
+        "Verification.json"
+      ],
+      "limit": "Default options and tested tracked file."
+    },
+    {
+      "id": "CU3-R3",
+      "depends_on": [
+        "M",
+        "CU3-R1"
+      ],
+      "subject": "MVS",
+      "conditions": "live tracked bytes match C even though A has a distinct identifier",
+      "outcome": "second selection reaches the write stage",
+      "evidence": [
+        "Verification.json",
+        "ReadOnly.json"
+      ],
+      "limit": "Passing the observed guard alone does not qualify successful application."
+    },
+    {
+      "id": "CU3-R4",
+      "depends_on": [
+        "CU3-R3"
+      ],
+      "subject": "MVS",
+      "conditions": "existing single-file destination is made writable after A; live bytes still match C",
+      "outcome": "second selection succeeds; B bytes are written and history is unchanged",
+      "evidence": [
+        "ReadOnly.json",
+        "Writable.json"
+      ],
+      "limit": "Permission intervention is separate from the default workflow; applies to the observed Windows case."
+    },
+    {
+      "id": "CU3-R5",
+      "depends_on": [
+        "K",
+        "CU3-R1"
+      ],
+      "subject": "KeepSafe",
+      "conditions": "tested single-file A/B/C sequence; A bytes match or differ from C",
+      "outcome": "second selection succeeds and restores B bytes",
+      "evidence": [
+        "Verification.json"
+      ],
+      "limit": "Writability was not varied for this profile."
+    }
+  ]
+}

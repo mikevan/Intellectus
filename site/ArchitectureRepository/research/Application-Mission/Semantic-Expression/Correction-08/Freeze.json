@@ -1,0 +1,45 @@
+{
+  "sha256": {
+    "C:\\workspace-Intellectus\\site\\ArchitectureRepository\\research\\Application-Mission\\Semantic-Expression\\Correction-08\\run.py": "4eb174e451e98941ec8ddf2221baed3ad885e020fc5ba18e064fd7a316f944ab",
+    "C:\\workspace-Intellectus\\site\\ArchitectureRepository\\research\\Application-Mission\\Semantic-Expression\\Acquisition\\Mission-v3.json": "75d02009feefbd255f3883c038f2db0d891705aa7f0ebe309093d3224b0832ea",
+    "C:\\workspace-Intellectus\\site\\ArchitectureRepository\\research\\Application-Mission\\Semantic-Expression\\Acquisition\\Preservation-Contract.md": "4518b96465220bd386dad72d03122c503f9febe2b6f4bdabf4fa1b7f89217f09",
+    "C:\\workspace-Intellectus\\site\\ArchitectureRepository\\research\\Application-Mission\\Semantic-Expression\\Synthesis\\Request.json": "172da47dac88be27bef78502b011e6d2631dc8b5a787d9e6c1585424cfe2d00a",
+    "C:\\workspace-Intellectus\\site\\ArchitectureRepository\\research\\Application-Mission\\Semantic-Expression\\Correction-07\\Synthesis\\app.py": "fe67a1d71867cd629855e91c569921088cee10cc9e25d4f4ed9d1b4220e2bdfb",
+    "C:\\workspace-Intellectus\\site\\ArchitectureRepository\\research\\Application-Mission\\Semantic-Expression\\Correction-07\\Synthesis\\Verification.json": "dce9672535cc094adc051792d86d3aa0da45501ff4e8bcd2dc262c7f04e2091e",
+    "C:\\workspace-Intellectus\\IntellectusRuntime\\investigation\\verify-expression.py": "cb4e6babfce9129e15be56a0abb0d4cbcf08b2defef95221d5945a14917151c7",
+    "C:\\workspace-Intellectus\\IntellectusRuntime\\investigation\\verify-correction.py": "cba0330b0b21129eed6933017c3dd52863100a33344b53a7a713e44270961a50",
+    "C:\\workspace-Intellectus\\site\\ArchitectureRepository\\research\\Application-Mission\\Semantic-Expression\\Correction-08\\Prediction-Oracle.json": "65d86e0e623a33ce95690f1e5011898269e1045655e93d96f53c4779466aab67",
+    "C:\\workspace-Intellectus\\site\\ArchitectureRepository\\research\\Application-Mission\\Semantic-Expression\\Correction-08\\Scenarios.json": "4762211900d5de18c624be183bc5ad0513584526f391a9f4dce61cdcd00884de",
+    "C:\\workspace-Intellectus\\site\\ArchitectureRepository\\research\\Application-Mission\\Semantic-Expression\\Correction-08\\Serving-Configuration.json": "674f67809d2f224c22f3663aa59d2785fdb1ce24d642c8981ae19ee928fe0e82"
+  },
+  "settings": {
+    "model": "intellectus-qwen36",
+    "temperature": 0,
+    "max_tokens": 3072,
+    "stream": true,
+    "stream_options": {
+      "include_usage": true
+    },
+    "max_tokens_by_phase": [
+      1536,
+      1536,
+      2048,
+      8192
+    ]
+  },
+  "server_context_tokens": 16384,
+  "gpu_cap_gib": 3,
+  "order": [
+    "01-Analysis",
+    "02-Prediction",
+    "03-Contradiction",
+    "04-Expression",
+    "05-Qualification"
+  ],
+  "tasks": [
+    "Explain relationships among recording, exclusion, historical restoration, historical comparison and live-state inspection. Distinguish each role, evidence scope and unresolved interactions. In particular explain what applying a historical record means for both matching and nonmatching paths under the qualified conditions. Do not propose code or a storage strategy. Limit 300 words.",
+    "Predict the observable outcomes for both scenarios independently of any implementation. Return one JSON object with outcomes and reasoning. Use exactly the provided outcome keys. Use strings, booleans, and lists of strings as appropriate. Explain your reasons in at most 220 words.",
+    "Identify contradictions between your generated program, your recorded predictions, and the established obligations using the execution evidence. Identify which observed outcomes contradict which claim and explain what the program does. Distinguish proven contradictions from unresolved questions. Do not revise the program yet. Limit 350 words.",
+    "Independently revise your synthesis program using your preceding analysis. Preserve all established obligations and the explicit JSON interface. Return the complete executable Python program only, plain source or one Python code block. Do not include prose."
+  ]
+}

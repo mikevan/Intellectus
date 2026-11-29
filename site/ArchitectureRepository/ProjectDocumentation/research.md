@@ -1,44 +1,75 @@
 # Research program
 
-We begin with small questions we can test. When an answer turns out to be wrong, we preserve the evidence and use it to decide what to try next. This page shows that journey, including the questions that remain unanswered.
+[Experimental testing evidence](testing-evidence.md) — direct access to protocols, recorded checks, raw outputs and independent assessments.
 
-## Current research: compositional understanding
+Intellectus investigates whether computational behavior can be understood independently of the implementation through which it is expressed. Drawing on behavioral psychology, cognitive science, formal semantics and knowledge engineering, the research operationalizes understanding through observable evidence, relational discovery, generalization, knowledge revision and independent qualification.
 
-Intellectus investigates whether independently evaluated computational activities can yield qualified knowledge about what they collectively accomplish. The immediate subjects are KeepSafe and Mike's Versioning System (MVS), investigated independently before comparing capabilities.
+The objective is a flow-based semantic model represented by a temporal ontology: an evidence-grounded account of what software accomplishes, under which conditions, and how that knowledge can be expressed through alternative implementations.
 
-[Compositional research direction](ArchitectureRepository/research/Compositional-Understanding/README.md) · [CU-1 protocol](ArchitectureRepository/research/Compositional-Understanding/CU-1-Protocol.md) · [CU-1 Run 01 findings](ArchitectureRepository/research/Compositional-Understanding/CU-1-Run-01/Findings.md)
+## Current investigation — Controlled Inventory
 
-CU-1 met its deterministic compositional-relationship threshold on both subjects. Colibri met its relationship threshold on KeepSafe only and added no independently verified incremental relationship on either subject. Emergent capabilities and business purpose remain unqualified.
+[Six application flows, 1,518 reference checks, 99 acquired claims, 44 consolidated claims](research-progression.svg)
 
-## How the research evolved
+A purpose-built reference application established a controlled behavioral ground truth. A3 then investigated whether specialized stages could derive meaningful relationships from individual flows. Two aggregate inventory relationships absent from the earlier acquisition conditions were discovered and retained through consolidation. This is evidence of incremental semantic discovery; the necessity of specialist collaboration remains unproven.
 
-| Stage | Question | Finding and consequence |
-|---|---|---|
-| RT-1–4 | Does language-neutral reconstruction imply understanding? | Explicit optimization changed structural fingerprints; disabled optimization retained redundancy. Redesign semantic identity. |
-| Phase I | Can complementary specialists investigate and verify claims? | Operational feasibility established; AI correction and incremental knowledge not established. |
-| P1/P2 | Can bounded equivalent behavior converge and different behavior diverge? | Deterministic pilot passed with four equivalent and two negative subjects. |
-| P3/P4 | Can AI correct a hypothesis or add verified domain context? | Qualification thresholds missed; preserve exploratory findings. |
-| Hello World | Can acquired relationships be revised and reused? | Bounded fresh predictions passed; deterministic probe selection tied; independent authorship unresolved. |
-| CU-1 | Can multiple activities yield verified relationships? | Deterministic H1 met for both, AI H2 unmet for both. |
-| CU-2–6 | Can relationships yield emergent capabilities, convergence, discrimination, transfer and purpose? | Planned; freeze protocols before execution. |
+[Controlled Inventory research](ArchitectureRepository/research/Controlled-Inventory/README.md) · [Experimental evidence index](ArchitectureRepository/research/Controlled-Inventory/A3/Independent-Assessment/README.md) · [Independent A3 assessment](ArchitectureRepository/research/Controlled-Inventory/A3/Independent-Assessment/Scientific-Assessment.md)
 
-[Quantitative evidence](analytics.md) · [Testing and validation](testing.md) · [Full research archive](archive.html)
+## The distinction between description and understanding
 
-## Compositional curriculum
+[One semantic relationship, two possible implementation strategies](research-semantic-freedom.svg)
 
-| Stage | Question |
+The aggregate quantities reserved and fulfilled can be derived from the corresponding order populations. These relationships are independent of whether inventory balances are stored as mutable counters or computed from an order ledger. Discovery of that relationship creates architectural freedom; demonstrating equivalent behavior through a different implementation is the next empirical question.
+
+## Semantic validity: progress and unresolved contradictions
+
+[Comparative coverage of eight reference invariants](research-invariants.svg)
+
+A3 acquired relationships omitted by A1 and A2, but consolidation also promoted an erroneous inventory equation. This distinction is central to the research: accurate articulation of a rule does not establish reliable knowledge revision or expression. Qualification requires evidence that a relationship remains valid across the declared behavioral domain.
+
+[A1 assessment](ArchitectureRepository/research/Controlled-Inventory/Control/A1-Assessment.md) · [A2 assessment](ArchitectureRepository/research/Controlled-Inventory/Control/A2-Assessment.md) · [Consolidation assessment](ArchitectureRepository/research/Controlled-Inventory/A3/Independent-Assessment/Recovery-01-Secondary-Assessment.md)
+
+## Experimental infrastructure and context capacity
+
+[Measured A3 specialist context utilization and consolidation recovery](research-context.svg)
+
+The initial consolidation exhausted the 16,384-token context window. A recovery condition preserved the original messages and completed with a 32,768-token context and unchanged 3,072 MiB GPU cap. Operational completion enabled scientific assessment; it did not establish semantic correctness. Resource optimization is deferred until the underlying capability is understood.
+
+[Recovery evidence and configuration](ArchitectureRepository/research/Controlled-Inventory/A3/Recovery-01/Freeze.json)
+
+## Evolution of the research
+
+| Research phase | Empirical finding |
 |---|---|
-| CU-1 | Verify relationships spanning activities in each application. |
-| CU-2 | Establish higher-order capabilities from complete workflows. |
-| CU-3 | Compare shared capabilities across applications. |
-| CU-4 | Distinguish superficially similar but materially different capabilities. |
-| CU-5 | Test transfer of previously qualified knowledge and acquisition cost. |
-| CU-6 | Investigate independently supplied business context and purpose. |
+| RT-1–4 | Language-neutral reconstruction preserved behavior but retained implementation structure absent explicit optimization. |
+| Phase I, P1–P4 | Bounded deterministic equivalence was established; reliable AI correction and domain interpretation remained unqualified. |
+| Hello World, CU-1–3 | Selected compositional flows and causal dependencies were established. Correct endpoint predictions did not necessarily establish correct explanations. |
+| Autonomous-01–04 | Package-derived recording, comparison, restoration and policy effects were qualified within declared scope. Full mission coverage remained unresolved. |
+| Semantic Expression | KeepSafe reconstruction passed eight of eight selected checks directly; combined synthesis remained nine of ten through Correction-08. |
+| Controlled Inventory A1–A3 | Progressive acquisition discovered aggregate relationships, but independent verification found contradictory consolidated knowledge. |
 
-The earlier RT-5 through RT-14 formal roadmap remains in the [testing curriculum](ArchitectureRepository/research/Testing-Curriculum.md). Do not relabel pilots as formal RT-5. Protocols, conditions and results remain distinct.
+[Formal testing curriculum](ArchitectureRepository/research/Testing-Curriculum.md) · [Compositional research direction](ArchitectureRepository/research/Compositional-Understanding/README.md) · [Application mission research](ArchitectureRepository/research/Application-Mission/README.md) · [Quantitative evidence](analytics.md) · [Full research archive](archive.html)
 
-## Research attribution and method
+## Interdisciplinary foundations and application domains
 
-Michael Van Geertruy originated and directs the research. Preserve authorship, independent review, AI-assisted contributions, raw evidence and failed predictions. Verification must be independent of the candidate interpretation. Advance on evidence, not merely completed work.
+| Discipline | Research contribution and prospective application |
+|---|---|
+| Behavioral psychology | Operational definitions of observable behavior, antecedent conditions, consequences and discriminating interventions. |
+| Cognitive science | Conceptual acquisition, relational integration, transfer, retention and revision; not a claim of human-equivalent cognition. |
+| Epistemology and formal methods | Falsifiable claims, mathematical invariants, independently qualified evidence and explicit uncertainty. |
+| Linguistics and knowledge engineering | Representation-independent computational meaning, temporal relationships, provenance and structured semantic knowledge. |
+| Systems engineering and enterprise architecture | Behavioral contracts, architectural alternatives, process equivalence and semantic regression analysis. |
+| Scientific computing and decision support | Reusable, inspectable relationships and evidence-grounded computational models; these application opportunities remain prospective. |
 
-[Reproduce experiments](experiment-runs.md) · [Foundations](foundations.md)
+[Research foundations and literature](foundations.md) · [Architecture](architecture.md) · [Testing and validation](testing.md)
+
+## Independent research perspectives
+
+Constructive advocacy and adversarial evaluation are retained as distinct perspectives. Neither consensus nor model confidence determines validity; independently acquired evidence determines the scope of qualified claims.
+
+[Research Advocate: The case for computational understanding](research/Advocate/index.html) · [DA: Independent adversarial critique](research/DA/index.html)
+
+## Research governance
+
+Michael Van Geertruy originated and directs Intellectus. Protocols, raw evidence, interpretations and contradictory findings remain independently inspectable. Completed experiments are immutable records; subsequent studies refine hypotheses rather than retrospectively modify results.
+
+[Reproduce experiments](experiment-runs.md) · [Research decision register](ArchitectureRepository/research/Research-Decision-Register.md) · [Style manual](ArchitectureRepository/standards/Intellectus-Style-Manual.md)

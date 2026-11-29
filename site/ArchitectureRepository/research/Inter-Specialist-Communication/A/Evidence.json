@@ -1,0 +1,62 @@
+{
+  "shared": [
+    {
+      "id": "R1",
+      "activity": "record distinct workspace states",
+      "conditions": "two successful recordings with different bytes",
+      "outcome": "two identifiable states",
+      "evidence": "CU-1 intact workflows"
+    },
+    {
+      "id": "R2",
+      "activity": "select earlier recorded state",
+      "conditions": "two recorded states; live state initially matches the latest; default options",
+      "outcome": "earlier note bytes restored; extra file recorded only in the later state removed",
+      "depends_on": [
+        "R1"
+      ],
+      "evidence": "CU-1 and CU-2"
+    },
+    {
+      "id": "R3",
+      "activity": "observe retained history after applying a state",
+      "conditions": "tested successful earlier selection and tested second-selection outcomes",
+      "outcome": "both identifiers remain listed in the same order",
+      "depends_on": [
+        "R1",
+        "R2"
+      ],
+      "evidence": "CU-2"
+    }
+  ],
+  "profiles": [
+    {
+      "id": "K",
+      "depends_on": [
+        "R2",
+        "R3"
+      ],
+      "conditions": "tested two-record workflow, immediate second selection under defaults",
+      "outcome": "second selection succeeds and recreates the later note and extra file",
+      "limit": "arbitrary sequences unverified; in the omission test a never-recorded extra file survived",
+      "evidence": "CU-1 omission; CU-2 round trip"
+    },
+    {
+      "id": "M",
+      "depends_on": [
+        "R2",
+        "R3"
+      ],
+      "conditions": "default options; after earlier selection, live files differ from latest recorded state",
+      "outcome": "subsequent selection refuses and preserves live bytes and retained identifiers",
+      "limit": "alternate options and matching live bytes under a different historical identifier remain outside CU-2",
+      "evidence": "CU-1 omission; CU-2 round trip; executable default guard"
+    }
+  ],
+  "open_question": "When the last recorded state matches the earlier selected state in file bytes but has a different identifier, does the next selection depend on that content match or the earlier identifier?",
+  "boundaries": [
+    "Qualification limited to synthetic workspaces and recorded files described by the evidence.",
+    "Retention and availability of a listed target are separate obligations.",
+    "No declared purpose or arbitrary-workflow equivalence is inferred."
+  ]
+}

@@ -1,0 +1,4 @@
+{
+  "history": "Set an exact exclusion for local.txt. The first recording A starts with draft.txt='bronze' and local.txt='local-alpha'. Both live files then change to 'silver' and 'local-omega'. Record B. Compare A to B. Compare A to itself. Apply A under the tested default conditions. Report changed paths for each comparison, both final live contents, whether local.txt remains present, and the identifiers observable afterward.",
+  "live": "In a fresh scenario record one included file draft.txt. Inspect once. Then add live-only.txt with content 'unrecorded' without making a new recording. Inspect again. Report whether live-only.txt appears in each inspection, its final content, and whether inspection created a record."
+}

@@ -1,0 +1,11 @@
+{
+  "done": true,
+  "text": "{\n  \"disposition\": \"extension\",\n  \"mission_delta\": {\n    \"shared_mission\": \"Preserve distinguishable workspace states across invocations, let users inspect differences between selected records, and allow restoration of those states to the live workspace.\",\n    \"added_capability\": \"State restoration: The system now supports modifying the live working tree to match a previously recorded state, while maintaining the integrity of the recorded history.\"\n  },\n  \"retained\": [\n    \"F1: Persistent identifiers allow later invocations to reference prior states.\",\n    \"F2: Inspection exposes changes between distinct states without altering the live workspace or recorded bytes.\"\n  ],\n  \"obligations\": {\n    \"F1\": \"A later invocation exposes a supplied marker after successful recording.\",\n    \"F2\": \"Inspection exposes the tested change between distinct recorded states and omits that change in the same-record control while preserving measured files.\",\n    \"F3\": \"Selecting a recorded identifier changes the live file to the selected earlier bytes or retains the selected later bytes. Both record labels remain observable after either selection.\"\n  },\n  \"scope\": \"trusted argparse CLI; default options; fresh one-file synthetic workspace; two recorded states; live workspace modification.\",\n  \"falsifiers\": {\n    \"F3_restoration\": \"Selecting a recorded identifier fails to update the live file content to match the recorded bytes for that identifier.\",\n    \"F3_history_integrity\": \"Selecting a recorded identifier causes the record labels or identifiers of other states to become unobservable or corrupted.\",\n    \"F3_persistence\": \"The live file retains the pre-selection content after the selection operation completes.\"\n  },\n  \"unresolved\": [\n    \"caching\",\n    \"live-state comparison\",\n    \"author intent\",\n    \"application-wide coverage\",\n    \"behavior with multiple files\",\n    \"behavior with non-synthetic (user-generated) files\",\n    \"concurrency safety of restoration vs. recording\"\n  ]\n}",
+  "usage": {
+    "prompt_tokens": 1165,
+    "completion_tokens": 432,
+    "total_tokens": 1597
+  },
+  "finish_reason": "stop",
+  "seconds": 108.45725149998907
+}

@@ -1,0 +1,227 @@
+{
+  "claims": [
+    {
+      "id": "C44",
+      "type": "dependency",
+      "content": "The 'reserve' flow (C09) is a prerequisite for the 'fulfill' (C11) and 'cancel' (C13) flows, as it creates the order entry with 'reserved' status required by their entry conditions.",
+      "evidence": "Reference/app.py: 'reserve' creates 'self.orders[order] = {..., 'status': 'reserved'}' (C10); 'fulfill' and 'cancel' check 'if entry['status'] != 'reserved'' (C11, C13).",
+      "status": "established",
+      "references": [
+        "C09",
+        "C10",
+        "C11",
+        "C13"
+      ]
+    },
+    {
+      "id": "C45",
+      "type": "dependency",
+      "content": "The 'register' flow (C05) is a prerequisite for the 'replenish' (C07) and 'reserve' (C09) flows, as these operations require the product to exist in 'self.products'.",
+      "evidence": "Reference/app.py: 'register' adds product to 'self.products' (C06); 'replenish' checks 'if product not in self.products' (C07); 'reserve' checks 'if product not in self.products' (C09).",
+      "status": "established",
+      "references": [
+        "C05",
+        "C06",
+        "C07",
+        "C09"
+      ]
+    },
+    {
+      "id": "C46",
+      "type": "mutual_exclusion",
+      "content": "The 'fulfill' (C11) and 'cancel' (C13) flows are mutually exclusive for a single order instance, as both require the order status to be 'reserved' and transition it to a terminal state ('fulfilled' or 'cancelled'), preventing subsequent execution on the same order.",
+      "evidence": "Reference/app.py: Both 'fulfill' and 'cancel' check 'if entry['status'] != 'reserved'' (C25) and update status to 'fulfilled' (C12) or 'cancelled' (C14). Once updated, the status is no longer 'reserved'.",
+      "status": "established",
+      "references": [
+        "C11",
+        "C12",
+        "C13",
+        "C14",
+        "C25"
+      ]
+    },
+    {
+      "id": "C47",
+      "type": "temporal_order",
+      "content": "The 'replenish' flow (C07) can occur at any time after 'register' (C05) and before or after 'reserve' (C09), affecting the 'available' stock (C30) used by 'reserve'.",
+      "evidence": "Reference/app.py: 'replenish' increases 'available' (C08); 'reserve' checks 'stock['available'] < quantity' (C09). The code allows 'replenish' to be called on an existing product regardless of order state.",
+      "status": "established",
+      "references": [
+        "C05",
+        "C07",
+        "C08",
+        "C09"
+      ]
+    },
+    {
+      "id": "C48",
+      "type": "state_dependency",
+      "content": "The 'reserve' flow (C09) depends on the 'available' attribute (C30) of the product, which is modified by 'register' (C06), 'replenish' (C08), 'cancel' (C14), and 'fulfill' (C12) flows.",
+      "evidence": "Reference/app.py: 'reserve' reads 'stock['available']' (C09); 'register' sets it (C06); 'replenish' adds to it (C08); 'cancel' adds to it (C14); 'fulfill' does not directly modify 'available' but modifies 'reserved' and 'fulfilled'. Note: 'fulfill' does not change 'available', but 'cancel' does. 'reserve' decreases 'available'.",
+      "status": "established",
+      "references": [
+        "C06",
+        "C08",
+        "C09",
+        "C12",
+        "C14",
+        "C30"
+      ]
+    },
+    {
+      "id": "C49",
+      "type": "state_dependency",
+      "content": "The 'fulfill' (C11) and 'cancel' (C13) flows depend on the 'reserved' attribute (C31) of the product, which is modified by 'reserve' (C10) and decreased by both 'fulfill' and 'cancel'.",
+      "evidence": "Reference/app.py: 'reserve' increases 'reserved' (C10); 'fulfill' decreases 'reserved' (C12); 'cancel' decreases 'reserved' (C14).",
+      "status": "established",
+      "references": [
+        "C10",
+        "C11",
+        "C12",
+        "C13",
+        "C14",
+        "C31"
+      ]
+    },
+    {
+      "id": "C50",
+      "type": "composition",
+      "content": "The 'inspect' flow (C03) is independent of the other flows in terms of entry conditions and side effects, as it only reads state and does not modify 'self.products' or 'self.orders'.",
+      "evidence": "Reference/app.py: 'inspect' returns a snapshot of 'self.products' and 'self.orders' without modifying them (C04). It does not depend on any specific state other than the existence of the maps.",
+      "status": "established",
+      "references": [
+        "C03",
+        "C04"
+      ]
+    },
+    {
+      "id": "C51",
+      "type": "ordering_constraint",
+      "content": "The 'reserve' flow (C09) must precede any 'fulfill' (C11) or 'cancel' (C13) flow for the same order ID, as 'reserve' creates the order entry.",
+      "evidence": "Reference/app.py: 'reserve' creates 'self.orders[order]' (C10); 'fulfill' and 'cancel' check 'if order not in self.orders' (C24).",
+      "status": "established",
+      "references": [
+        "C09",
+        "C10",
+        "C11",
+        "C13",
+        "C24"
+      ]
+    },
+    {
+      "id": "C52",
+      "type": "independence",
+      "content": "Operations on distinct product IDs are independent, as 'self.products' is a map keyed by product ID, and flows operate on specific product entries.",
+      "evidence": "Reference/app.py: 'self.products[product]' accesses specific entries. No cross-product logic is observed in 'register', 'replenish', 'reserve', 'fulfill', or 'cancel'.",
+      "status": "established",
+      "references": [
+        "C05",
+        "C07",
+        "C09",
+        "C11",
+        "C13"
+      ]
+    },
+    {
+      "id": "C53",
+      "type": "independence",
+      "content": "Operations on distinct order IDs are independent, as 'self.orders' is a map keyed by order ID, and flows operate on specific order entries.",
+      "evidence": "Reference/app.py: 'self.orders[order]' accesses specific entries. No cross-order logic is observed in 'reserve', 'fulfill', or 'cancel'.",
+      "status": "established",
+      "references": [
+        "C09",
+        "C11",
+        "C13"
+      ]
+    },
+    {
+      "id": "C54",
+      "type": "alternative_path",
+      "content": "After 'reserve' (C09), the order can follow one of two alternative paths: 'fulfill' (C11) or 'cancel' (C13), but not both.",
+      "evidence": "Reference/app.py: 'fulfill' and 'cancel' are the only operations that can be applied to an order in 'reserved' state (C11, C13). Both transition the order to a terminal state (C12, C14).",
+      "status": "established",
+      "references": [
+        "C09",
+        "C11",
+        "C12",
+        "C13",
+        "C14"
+      ]
+    },
+    {
+      "id": "C55",
+      "type": "temporal_dependency",
+      "content": "The 'fulfill' flow (C11) and 'cancel' flow (C13) are temporally dependent on the 'reserve' flow (C09) for the same order, as they require the order to exist and be in 'reserved' status.",
+      "evidence": "Reference/app.py: 'reserve' sets status to 'reserved' (C10); 'fulfill' and 'cancel' require status 'reserved' (C11, C13).",
+      "status": "established",
+      "references": [
+        "C09",
+        "C10",
+        "C11",
+        "C13"
+      ]
+    },
+    {
+      "id": "C56",
+      "type": "state_change_effect",
+      "content": "The 'reserve' flow (C09) creates a state dependency between the product's 'available' stock (C30) and the order's existence, as it consumes available stock to create the order.",
+      "evidence": "Reference/app.py: 'reserve' decreases 'available' (C10) and creates the order entry (C10).",
+      "status": "established",
+      "references": [
+        "C09",
+        "C10",
+        "C30"
+      ]
+    },
+    {
+      "id": "C57",
+      "type": "state_change_effect",
+      "content": "The 'cancel' flow (C13) reverses the stock consumption of the 'reserve' flow (C09) for the 'available' attribute (C30), while the 'fulfill' flow (C11) does not.",
+      "evidence": "Reference/app.py: 'cancel' increases 'available' (C14); 'fulfill' does not modify 'available' (C12).",
+      "status": "established",
+      "references": [
+        "C09",
+        "C11",
+        "C12",
+        "C13",
+        "C14",
+        "C30"
+      ]
+    },
+    {
+      "id": "C58",
+      "type": "state_change_effect",
+      "content": "The 'fulfill' flow (C11) creates a permanent state change in the product's 'fulfilled' attribute (C32), which is not reversed by any other flow.",
+      "evidence": "Reference/app.py: 'fulfill' increases 'fulfilled' (C12). No flow decreases 'fulfilled'.",
+      "status": "established",
+      "references": [
+        "C11",
+        "C12",
+        "C32"
+      ]
+    },
+    {
+      "id": "C59",
+      "type": "ordering_constraint",
+      "content": "The 'register' flow (C05) must precede any 'replenish' (C07) flow for the same product, as 'replenish' requires the product to exist.",
+      "evidence": "Reference/app.py: 'register' adds product to 'self.products' (C06); 'replenish' checks 'if product not in self.products' (C07).",
+      "status": "established",
+      "references": [
+        "C05",
+        "C06",
+        "C07"
+      ]
+    },
+    {
+      "id": "C60",
+      "type": "independence",
+      "content": "The 'inspect' flow (C03) is independent of the order of other flows, as it reflects the current state at the time of execution.",
+      "evidence": "Reference/app.py: 'inspect' returns 'self.products' and 'self.orders' (C04). It does not alter state.",
+      "status": "established",
+      "references": [
+        "C03",
+        "C04"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "sha256": {
+    "C:\\workspace-Intellectus\\site\\ArchitectureRepository\\research\\Compositional-Understanding\\CU-2\\run_cu2.py": "fdb6b98db11b233142e956198181f56da0d348bd715618861d6c00a35ab90e33",
+    "C:\\workspace-Intellectus\\site\\ArchitectureRepository\\research\\Compositional-Understanding\\CU-2\\Protocol.md": "cfd5cac2cc41e2943b9aabb0bf757af6ef993abf0e1bf54b659aa977352f9f2e",
+    "C:\\workspace-Intellectus\\site\\ArchitectureRepository\\research\\Application-Flow\\Qualification-01\\Frozen-Skill.md": "cba959e67692dc0c422f30059fe78d027c8f3f84a630f8685e4ff2e9683ee2b8",
+    "C:\\workspace-Intellectus\\site\\ArchitectureRepository\\research\\Compositional-Understanding\\CU-1-Run-01\\Freeze.json": "5bf52f3701fe8c63d0608820b4fef905a527d844617659f7c83241176c66d3c6",
+    "C:\\workspace-Intellectus\\site\\ArchitectureRepository\\research\\Compositional-Understanding\\CU-1-Run-01\\Scores.json": "dbd0e3a66c9ee8bae11f89e0f1726172666687fc490b17b0a0255551d5bec53d",
+    "C:\\workspace-Intellectus\\site\\ArchitectureRepository\\research\\Compositional-Understanding\\CU-1-Run-01\\KeepSafe\\1\\HeldoutChecks.json": "c9582253e1d0ef753d1d99ce33d457a5947eacd07e0b7da90ef2e60b65ce95c5",
+    "C:\\workspace-Intellectus\\site\\ArchitectureRepository\\research\\Compositional-Understanding\\CU-1-Run-01\\KeepSafe\\2\\HeldoutChecks.json": "c9582253e1d0ef753d1d99ce33d457a5947eacd07e0b7da90ef2e60b65ce95c5",
+    "C:\\workspace-Intellectus\\site\\ArchitectureRepository\\research\\Compositional-Understanding\\CU-1-Run-01\\KeepSafe\\3\\HeldoutChecks.json": "c9582253e1d0ef753d1d99ce33d457a5947eacd07e0b7da90ef2e60b65ce95c5",
+    "C:\\workspace-Intellectus\\site\\ArchitectureRepository\\research\\Compositional-Understanding\\CU-1-Run-01\\MVS\\1\\HeldoutChecks.json": "8a973d93cac5c26951b59fdf35151a8b392a1b09227bc6788e6430ee6328337a",
+    "C:\\workspace-Intellectus\\site\\ArchitectureRepository\\research\\Compositional-Understanding\\CU-1-Run-01\\MVS\\2\\HeldoutChecks.json": "8a973d93cac5c26951b59fdf35151a8b392a1b09227bc6788e6430ee6328337a",
+    "C:\\workspace-Intellectus\\site\\ArchitectureRepository\\research\\Compositional-Understanding\\CU-1-Run-01\\MVS\\3\\HeldoutChecks.json": "8a973d93cac5c26951b59fdf35151a8b392a1b09227bc6788e6430ee6328337a",
+    "C:\\workspace-Intellectus\\keepsafe\\src\\keepsafe\\__init__.py": "ec7c94fa20238535d9f190aeeaee73783421f284338332c07477598112f3e372",
+    "C:\\workspace-Intellectus\\keepsafe\\src\\keepsafe\\__main__.py": "e8ca2906f278529013ab93baba9a086ccf530a5249af475f3b5166264760e0c4",
+    "C:\\workspace-Intellectus\\keepsafe\\src\\keepsafe\\checkpointing.py": "392805fbcfa1a0a2b7e11e1094d5ac479a60fd6d5228400993b81b72f562bc71",
+    "C:\\workspace-Intellectus\\keepsafe\\src\\keepsafe\\cli.py": "f981b60c6b9d43d5739dedb1de07b23d1d16beda116ced6efa7fd271f3a0222f",
+    "C:\\workspace-Intellectus\\keepsafe\\src\\keepsafe\\core.py": "60451cdd40c75ee58e594e7fec341baaf6fd63cb225689e085e2082a69c7d5de",
+    "C:\\workspace\\MVS\\mvs\\src\\mvs\\__init__.py": "a7c54e8c2dd089018ea1bff7aa0084af826fd1c1145298d78e007058b1a5e840",
+    "C:\\workspace\\MVS\\mvs\\src\\mvs\\cli.py": "780da2d8993e9f6200a0aaaf1493d6b57c4eefe5188666f8b81ec6ef6039c5bd",
+    "C:\\workspace\\MVS\\mvs\\src\\mvs\\core.py": "d843db0115d90a691b754c6454c2d61418fdcf349e240dcc52cf3d7739141a02",
+    "C:\\workspace\\MVS\\mvs\\src\\mvs\\errors.py": "da608be448655ec3396ca6a1d32149b1c25d562f4f7bfec6582124d07d3327a0",
+    "C:\\workspace\\MVS\\mvs\\src\\mvs\\model.py": "0725cb5db341f79192978c7af72faf69740173c04a658de6aa8c366caae615a9"
+  },
+  "runtime": "3.14.2 (tags/v3.14.2:df79316, Dec  5 2025, 17:18:21) [MSC v.1944 64 bit (AMD64)]",
+  "gpu_memory_cap_gib": 3,
+  "inference": {
+    "model": "intellectus-qwen36",
+    "temperature": 0,
+    "max_tokens": 3072,
+    "stream": true,
+    "stream_options": {
+      "include_usage": true
+    }
+  },
+  "baseline_predictions": {
+    "KeepSafe": {
+      "exit": "success",
+      "note": "second",
+      "extra": "present",
+      "identifiers": 2
+    },
+    "MVS": {
+      "exit": "failure",
+      "note": "first",
+      "extra": "absent",
+      "identifiers": 2
+    }
+  },
+  "endpoint": "http://127.0.0.1:8000/v1/chat/completions"
+}

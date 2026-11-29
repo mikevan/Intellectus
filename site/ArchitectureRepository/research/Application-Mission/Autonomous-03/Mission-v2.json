@@ -1,0 +1,18 @@
+{
+  "version": 2,
+  "parent": "../Autonomous-02/Mission-v1.json",
+  "disposition": "extension",
+  "status": "qualified core mission under the tested conditions",
+  "shared_mission": "Preserve distinguishable local workspace states across invocations, expose differences between selected records, and apply selected recorded content while keeping record labels observable.",
+  "obligations": {
+    "F1": "A later invocation exposes a supplied marker after successful recording.",
+    "F2": "Inspection exposes the tested change between distinct recorded states and omits that change in the same-record control while preserving measured files.",
+    "F3": "In the tested two-record workflow, selecting the earlier identifier writes its exact bytes to the live file. Selecting the later identifier from its matching live state retains its bytes. Both labels remain observable."
+  },
+  "scope": "Default CLI options, fresh single-file disposable workspaces, two recorded states.",
+  "single_observations": {
+    "KeepSafe": "With the second recording omitted, selection restored earlier live bytes.",
+    "MVS": "With the second recording omitted, selection refused and preserved the pending edit."
+  },
+  "unqualified": ["history integrity after restoration", "arbitrary repeated restoration", "caching", "live-state comparison", "author intent", "completeness of application mission"]
+}

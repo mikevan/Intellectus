@@ -1,0 +1,27 @@
+{
+  "sha256": {
+    "C:\\workspace-Intellectus\\IntellectusRuntime\\investigation\\correction-07.py": "e071c01fb500cadec0713c4b0ef37d84dd8c9239feaa2034a15b2ec341f8bd80",
+    "C:\\workspace-Intellectus\\IntellectusRuntime\\investigation\\verify-correction-07.py": "155cc30a48485183c2ed37c1421130ab39902664dd94aa64f74bc35f33141db3",
+    "C:\\workspace-Intellectus\\IntellectusRuntime\\investigation\\verify-correction.py": "cba0330b0b21129eed6933017c3dd52863100a33344b53a7a713e44270961a50",
+    "C:\\workspace-Intellectus\\IntellectusRuntime\\investigation\\verify-expression.py": "cb4e6babfce9129e15be56a0abb0d4cbcf08b2defef95221d5945a14917151c7",
+    "C:\\workspace-Intellectus\\site\\ArchitectureRepository\\research\\Application-Mission\\Semantic-Expression\\Acquisition\\Mission-v3.json": "75d02009feefbd255f3883c038f2db0d891705aa7f0ebe309093d3224b0832ea",
+    "C:\\workspace-Intellectus\\site\\ArchitectureRepository\\research\\Application-Mission\\Semantic-Expression\\Acquisition\\Preservation-Contract.md": "4518b96465220bd386dad72d03122c503f9febe2b6f4bdabf4fa1b7f89217f09",
+    "C:\\workspace-Intellectus\\site\\ArchitectureRepository\\research\\Application-Mission\\Semantic-Expression\\Correction-07\\Serving-Configuration.json": "674f67809d2f224c22f3663aa59d2785fdb1ce24d642c8981ae19ee928fe0e82",
+    "C:\\workspace-Intellectus\\site\\ArchitectureRepository\\research\\Application-Mission\\Semantic-Expression\\Synthesis\\Request.json": "172da47dac88be27bef78502b011e6d2631dc8b5a787d9e6c1585424cfe2d00a",
+    "C:\\workspace-Intellectus\\site\\ArchitectureRepository\\research\\Application-Mission\\Semantic-Expression\\Correction-06-Context\\Synthesis\\app.py": "a3a254c514c3064df06b0c45be6a33a6fa40e7a9f26ccad76ec44f951ab71b6f",
+    "C:\\workspace-Intellectus\\site\\ArchitectureRepository\\research\\Application-Mission\\Semantic-Expression\\Correction-06-Context\\Synthesis\\Verification.json": "27e0d0af3da6247fb9d24b897df59063dc81785a2c836bf4af8589bb04662156",
+    "C:\\workspace-Intellectus\\site\\ArchitectureRepository\\research\\Application-Mission\\Semantic-Expression\\Correction-07\\Synthesis\\Request.json": "a06e5112e1e201714fb405733a68ba87d3ce12aae2e03e096abc9bb33046aa5c",
+    "C:\\workspace-Intellectus\\site\\ArchitectureRepository\\research\\Application-Mission\\Semantic-Expression\\Correction-05-Indented\\Reconstruction\\Verification-Operation-Diagnostic.json": "9544e9fdfd6907c7965706a36d152c89424f268aa332115227c804e6575105b6",
+    "C:\\workspace-Intellectus\\site\\ArchitectureRepository\\research\\Application-Mission\\Semantic-Expression\\Reconstruction\\Request.json": "005544cb46e466315c9b1001ad6b3e55b12d0e4e3a8aa26953fd933de6186ac5",
+    "C:\\workspace-Intellectus\\site\\ArchitectureRepository\\research\\Application-Mission\\Semantic-Expression\\Correction-05-Indented\\Reconstruction\\app.py": "d7e94ca050a1f9e674a0af13740326b4c979a9dfb0891d35a59d8b120db099b8",
+    "C:\\workspace-Intellectus\\site\\ArchitectureRepository\\research\\Application-Mission\\Semantic-Expression\\Correction-05-Indented\\Reconstruction\\Verification.json": "32a852194cc5138d0ff3d8549e88d630123a6c7cb630a6bad71b503c03a36bd4",
+    "C:\\workspace-Intellectus\\site\\ArchitectureRepository\\research\\Application-Mission\\Semantic-Expression\\Correction-07\\Reconstruction\\Request.json": "295ddefccf6a2a68f0d2467bc13f7b33c15f13cf5d24740746b239d555badb1d"
+  },
+  "gpu_memory_cap_gib": 3,
+  "server_context": 16384,
+  "order": [
+    "Synthesis",
+    "Reconstruction"
+  ],
+  "source_boundary": "Only prior generated implementation, unchanged obligations, explicit wire contract and independent outcome evidence enter expression."
+}

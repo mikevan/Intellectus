@@ -1,0 +1,130 @@
+{
+  "condition": "Synthesis",
+  "passed": 9,
+  "total": 10,
+  "checks": {
+    "durable_distinct_references": true,
+    "distinct_record_change": true,
+    "policy_changes_comparison_scope": true,
+    "same_record_control": true,
+    "comparison_preserves_measured_files_and_history": true,
+    "live_addition_contrast": true,
+    "live_inspection_preserves_state": true,
+    "apply_earlier_exact_bytes": true,
+    "policy_preserves_live_bytes_on_application": false,
+    "application_retains_history": true
+  },
+  "error": null,
+  "metrics": {
+    "sha256": "a3a254c514c3064df06b0c45be6a33a6fa40e7a9f26ccad76ec44f951ab71b6f",
+    "source_lines": 293,
+    "functions": 15,
+    "control_constructs": 50
+  },
+  "observations": [
+    {
+      "request": {
+        "op": "exclude",
+        "path": "local.txt"
+      },
+      "exit": 0,
+      "stdout": "{\"ok\": true}\n",
+      "stderr": ""
+    },
+    {
+      "request": {
+        "op": "record",
+        "label": "orchard"
+      },
+      "exit": 0,
+      "stdout": "{\"id\": \"fd76b6cf-df41-49dc-be3f-f404d4151629\", \"ok\": true}\n",
+      "stderr": ""
+    },
+    {
+      "request": {
+        "op": "record",
+        "label": "terrace"
+      },
+      "exit": 0,
+      "stdout": "{\"id\": \"e6505323-96b7-4ff9-91e2-0f2ff69d8abd\", \"ok\": true}\n",
+      "stderr": ""
+    },
+    {
+      "request": {
+        "op": "history"
+      },
+      "exit": 0,
+      "stdout": "{\"records\": [{\"id\": \"e6505323-96b7-4ff9-91e2-0f2ff69d8abd\", \"label\": \"terrace\"}, {\"id\": \"fd76b6cf-df41-49dc-be3f-f404d4151629\", \"label\": \"orchard\"}], \"ok\": true}\n",
+      "stderr": ""
+    },
+    {
+      "request": {
+        "op": "compare",
+        "first": "fd76b6cf-df41-49dc-be3f-f404d4151629",
+        "second": "e6505323-96b7-4ff9-91e2-0f2ff69d8abd"
+      },
+      "exit": 0,
+      "stdout": "{\"changes\": {\"draft.txt\": {\"before\": \"copper\\n\", \"after\": \"indigo\\n\"}}, \"ok\": true}\n",
+      "stderr": ""
+    },
+    {
+      "request": {
+        "op": "compare",
+        "first": "fd76b6cf-df41-49dc-be3f-f404d4151629",
+        "second": "fd76b6cf-df41-49dc-be3f-f404d4151629"
+      },
+      "exit": 0,
+      "stdout": "{\"changes\": {}, \"ok\": true}\n",
+      "stderr": ""
+    },
+    {
+      "request": {
+        "op": "history"
+      },
+      "exit": 0,
+      "stdout": "{\"records\": [{\"id\": \"e6505323-96b7-4ff9-91e2-0f2ff69d8abd\", \"label\": \"terrace\"}, {\"id\": \"fd76b6cf-df41-49dc-be3f-f404d4151629\", \"label\": \"orchard\"}], \"ok\": true}\n",
+      "stderr": ""
+    },
+    {
+      "request": {
+        "op": "inspect"
+      },
+      "exit": 0,
+      "stdout": "{\"added\": [\"local.txt\"], \"ok\": true}\n",
+      "stderr": ""
+    },
+    {
+      "request": {
+        "op": "inspect"
+      },
+      "exit": 0,
+      "stdout": "{\"added\": [\"local.txt\", \"transient.txt\"], \"ok\": true}\n",
+      "stderr": ""
+    },
+    {
+      "request": {
+        "op": "history"
+      },
+      "exit": 0,
+      "stdout": "{\"records\": [{\"id\": \"e6505323-96b7-4ff9-91e2-0f2ff69d8abd\", \"label\": \"terrace\"}, {\"id\": \"fd76b6cf-df41-49dc-be3f-f404d4151629\", \"label\": \"orchard\"}], \"ok\": true}\n",
+      "stderr": ""
+    },
+    {
+      "request": {
+        "op": "apply",
+        "id": "fd76b6cf-df41-49dc-be3f-f404d4151629"
+      },
+      "exit": 0,
+      "stdout": "{\"ok\": true}\n",
+      "stderr": ""
+    },
+    {
+      "request": {
+        "op": "history"
+      },
+      "exit": 0,
+      "stdout": "{\"records\": [{\"id\": \"e6505323-96b7-4ff9-91e2-0f2ff69d8abd\", \"label\": \"terrace\"}, {\"id\": \"fd76b6cf-df41-49dc-be3f-f404d4151629\", \"label\": \"orchard\"}], \"ok\": true}\n",
+      "stderr": ""
+    }
+  ]
+}

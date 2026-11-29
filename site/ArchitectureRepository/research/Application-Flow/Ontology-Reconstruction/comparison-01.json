@@ -1,0 +1,6002 @@
+{
+  "grid_cases": 1728,
+  "fixed_witnesses": 7,
+  "total_comparisons": 1735,
+  "differences": [
+    {
+      "input": [
+        "",
+        "O'NEILL"
+      ],
+      "python": "Hello, O'Neill!",
+      "typescript": "Hello, O'NEILL!"
+    },
+    {
+      "input": [
+        "",
+        "O'NEILL",
+        false
+      ],
+      "python": "Hello, O'Neill!",
+      "typescript": "Hello, O'NEILL!"
+    },
+    {
+      "input": [
+        "",
+        "o'neill"
+      ],
+      "python": "Hello, O'Neill!",
+      "typescript": "Hello, o'neill!"
+    },
+    {
+      "input": [
+        "",
+        "o'neill",
+        false
+      ],
+      "python": "Hello, O'Neill!",
+      "typescript": "Hello, o'neill!"
+    },
+    {
+      "input": [
+        "",
+        "MARY-JANE"
+      ],
+      "python": "Hello, Mary-Jane!",
+      "typescript": "Hello, MARY-JANE!"
+    },
+    {
+      "input": [
+        "",
+        "MARY-JANE",
+        false
+      ],
+      "python": "Hello, Mary-Jane!",
+      "typescript": "Hello, MARY-JANE!"
+    },
+    {
+      "input": [
+        "",
+        "mary-jane"
+      ],
+      "python": "Hello, Mary-Jane!",
+      "typescript": "Hello, mary-jane!"
+    },
+    {
+      "input": [
+        "",
+        "mary-jane",
+        false
+      ],
+      "python": "Hello, Mary-Jane!",
+      "typescript": "Hello, mary-jane!"
+    },
+    {
+      "input": [
+        "",
+        "abc123def"
+      ],
+      "python": "Hello, Abc123Def!",
+      "typescript": "Hello, abc123def!"
+    },
+    {
+      "input": [
+        "",
+        "abc123def",
+        false
+      ],
+      "python": "Hello, Abc123Def!",
+      "typescript": "Hello, abc123def!"
+    },
+    {
+      "input": [
+        "",
+        "a b"
+      ],
+      "python": "Hello, A B!",
+      "typescript": "Hello, a b!"
+    },
+    {
+      "input": [
+        "",
+        "a b",
+        false
+      ],
+      "python": "Hello, A B!",
+      "typescript": "Hello, a b!"
+    },
+    {
+      "input": [
+        "",
+        "a\tb"
+      ],
+      "python": "Hello, A\tB!",
+      "typescript": "Hello, a\tb!"
+    },
+    {
+      "input": [
+        "",
+        "a\tb",
+        false
+      ],
+      "python": "Hello, A\tB!",
+      "typescript": "Hello, a\tb!"
+    },
+    {
+      "input": [
+        "",
+        "a!!b"
+      ],
+      "python": "Hello, A!!B!",
+      "typescript": "Hello, a!!b!"
+    },
+    {
+      "input": [
+        "",
+        "a!!b",
+        false
+      ],
+      "python": "Hello, A!!B!",
+      "typescript": "Hello, a!!b!"
+    },
+    {
+      "input": [
+        "",
+        " a_b "
+      ],
+      "python": "Hello, A_B!",
+      "typescript": "Hello, a_b!"
+    },
+    {
+      "input": [
+        "",
+        " a_b ",
+        false
+      ],
+      "python": "Hello, A_B!",
+      "typescript": "Hello, a_b!"
+    },
+    {
+      "input": [
+        " ",
+        "O'NEILL"
+      ],
+      "python": "Hello, O'Neill!",
+      "typescript": "Hello, O'NEILL!"
+    },
+    {
+      "input": [
+        " ",
+        "O'NEILL",
+        false
+      ],
+      "python": "Hello, O'Neill!",
+      "typescript": "Hello, O'NEILL!"
+    },
+    {
+      "input": [
+        " ",
+        "o'neill"
+      ],
+      "python": "Hello, O'Neill!",
+      "typescript": "Hello, o'neill!"
+    },
+    {
+      "input": [
+        " ",
+        "o'neill",
+        false
+      ],
+      "python": "Hello, O'Neill!",
+      "typescript": "Hello, o'neill!"
+    },
+    {
+      "input": [
+        " ",
+        "MARY-JANE"
+      ],
+      "python": "Hello, Mary-Jane!",
+      "typescript": "Hello, MARY-JANE!"
+    },
+    {
+      "input": [
+        " ",
+        "MARY-JANE",
+        false
+      ],
+      "python": "Hello, Mary-Jane!",
+      "typescript": "Hello, MARY-JANE!"
+    },
+    {
+      "input": [
+        " ",
+        "mary-jane"
+      ],
+      "python": "Hello, Mary-Jane!",
+      "typescript": "Hello, mary-jane!"
+    },
+    {
+      "input": [
+        " ",
+        "mary-jane",
+        false
+      ],
+      "python": "Hello, Mary-Jane!",
+      "typescript": "Hello, mary-jane!"
+    },
+    {
+      "input": [
+        " ",
+        "abc123def"
+      ],
+      "python": "Hello, Abc123Def!",
+      "typescript": "Hello, abc123def!"
+    },
+    {
+      "input": [
+        " ",
+        "abc123def",
+        false
+      ],
+      "python": "Hello, Abc123Def!",
+      "typescript": "Hello, abc123def!"
+    },
+    {
+      "input": [
+        " ",
+        "a b"
+      ],
+      "python": "Hello, A B!",
+      "typescript": "Hello, a b!"
+    },
+    {
+      "input": [
+        " ",
+        "a b",
+        false
+      ],
+      "python": "Hello, A B!",
+      "typescript": "Hello, a b!"
+    },
+    {
+      "input": [
+        " ",
+        "a\tb"
+      ],
+      "python": "Hello, A\tB!",
+      "typescript": "Hello, a\tb!"
+    },
+    {
+      "input": [
+        " ",
+        "a\tb",
+        false
+      ],
+      "python": "Hello, A\tB!",
+      "typescript": "Hello, a\tb!"
+    },
+    {
+      "input": [
+        " ",
+        "a!!b"
+      ],
+      "python": "Hello, A!!B!",
+      "typescript": "Hello, a!!b!"
+    },
+    {
+      "input": [
+        " ",
+        "a!!b",
+        false
+      ],
+      "python": "Hello, A!!B!",
+      "typescript": "Hello, a!!b!"
+    },
+    {
+      "input": [
+        " ",
+        " a_b "
+      ],
+      "python": "Hello, A_B!",
+      "typescript": "Hello, a_b!"
+    },
+    {
+      "input": [
+        " ",
+        " a_b ",
+        false
+      ],
+      "python": "Hello, A_B!",
+      "typescript": "Hello, a_b!"
+    },
+    {
+      "input": [
+        "\t\r\n",
+        "O'NEILL"
+      ],
+      "python": "Hello, O'Neill!",
+      "typescript": "Hello, O'NEILL!"
+    },
+    {
+      "input": [
+        "\t\r\n",
+        "O'NEILL",
+        false
+      ],
+      "python": "Hello, O'Neill!",
+      "typescript": "Hello, O'NEILL!"
+    },
+    {
+      "input": [
+        "\t\r\n",
+        "o'neill"
+      ],
+      "python": "Hello, O'Neill!",
+      "typescript": "Hello, o'neill!"
+    },
+    {
+      "input": [
+        "\t\r\n",
+        "o'neill",
+        false
+      ],
+      "python": "Hello, O'Neill!",
+      "typescript": "Hello, o'neill!"
+    },
+    {
+      "input": [
+        "\t\r\n",
+        "MARY-JANE"
+      ],
+      "python": "Hello, Mary-Jane!",
+      "typescript": "Hello, MARY-JANE!"
+    },
+    {
+      "input": [
+        "\t\r\n",
+        "MARY-JANE",
+        false
+      ],
+      "python": "Hello, Mary-Jane!",
+      "typescript": "Hello, MARY-JANE!"
+    },
+    {
+      "input": [
+        "\t\r\n",
+        "mary-jane"
+      ],
+      "python": "Hello, Mary-Jane!",
+      "typescript": "Hello, mary-jane!"
+    },
+    {
+      "input": [
+        "\t\r\n",
+        "mary-jane",
+        false
+      ],
+      "python": "Hello, Mary-Jane!",
+      "typescript": "Hello, mary-jane!"
+    },
+    {
+      "input": [
+        "\t\r\n",
+        "abc123def"
+      ],
+      "python": "Hello, Abc123Def!",
+      "typescript": "Hello, abc123def!"
+    },
+    {
+      "input": [
+        "\t\r\n",
+        "abc123def",
+        false
+      ],
+      "python": "Hello, Abc123Def!",
+      "typescript": "Hello, abc123def!"
+    },
+    {
+      "input": [
+        "\t\r\n",
+        "a b"
+      ],
+      "python": "Hello, A B!",
+      "typescript": "Hello, a b!"
+    },
+    {
+      "input": [
+        "\t\r\n",
+        "a b",
+        false
+      ],
+      "python": "Hello, A B!",
+      "typescript": "Hello, a b!"
+    },
+    {
+      "input": [
+        "\t\r\n",
+        "a\tb"
+      ],
+      "python": "Hello, A\tB!",
+      "typescript": "Hello, a\tb!"
+    },
+    {
+      "input": [
+        "\t\r\n",
+        "a\tb",
+        false
+      ],
+      "python": "Hello, A\tB!",
+      "typescript": "Hello, a\tb!"
+    },
+    {
+      "input": [
+        "\t\r\n",
+        "a!!b"
+      ],
+      "python": "Hello, A!!B!",
+      "typescript": "Hello, a!!b!"
+    },
+    {
+      "input": [
+        "\t\r\n",
+        "a!!b",
+        false
+      ],
+      "python": "Hello, A!!B!",
+      "typescript": "Hello, a!!b!"
+    },
+    {
+      "input": [
+        "\t\r\n",
+        " a_b "
+      ],
+      "python": "Hello, A_B!",
+      "typescript": "Hello, a_b!"
+    },
+    {
+      "input": [
+        "\t\r\n",
+        " a_b ",
+        false
+      ],
+      "python": "Hello, A_B!",
+      "typescript": "Hello, a_b!"
+    },
+    {
+      "input": [
+        "\u000bAda\f",
+        "O'NEILL"
+      ],
+      "python": "Hello, Ada and O'Neill!",
+      "typescript": "Hello, Ada and O'NEILL!"
+    },
+    {
+      "input": [
+        "\u000bAda\f",
+        "O'NEILL",
+        false
+      ],
+      "python": "Hello, Ada and O'Neill!",
+      "typescript": "Hello, Ada and O'NEILL!"
+    },
+    {
+      "input": [
+        "\u000bAda\f",
+        "o'neill"
+      ],
+      "python": "Hello, Ada and O'Neill!",
+      "typescript": "Hello, Ada and o'neill!"
+    },
+    {
+      "input": [
+        "\u000bAda\f",
+        "o'neill",
+        false
+      ],
+      "python": "Hello, Ada and O'Neill!",
+      "typescript": "Hello, Ada and o'neill!"
+    },
+    {
+      "input": [
+        "\u000bAda\f",
+        "MARY-JANE"
+      ],
+      "python": "Hello, Ada and Mary-Jane!",
+      "typescript": "Hello, Ada and MARY-JANE!"
+    },
+    {
+      "input": [
+        "\u000bAda\f",
+        "MARY-JANE",
+        false
+      ],
+      "python": "Hello, Ada and Mary-Jane!",
+      "typescript": "Hello, Ada and MARY-JANE!"
+    },
+    {
+      "input": [
+        "\u000bAda\f",
+        "mary-jane"
+      ],
+      "python": "Hello, Ada and Mary-Jane!",
+      "typescript": "Hello, Ada and mary-jane!"
+    },
+    {
+      "input": [
+        "\u000bAda\f",
+        "mary-jane",
+        false
+      ],
+      "python": "Hello, Ada and Mary-Jane!",
+      "typescript": "Hello, Ada and mary-jane!"
+    },
+    {
+      "input": [
+        "\u000bAda\f",
+        "abc123def"
+      ],
+      "python": "Hello, Ada and Abc123Def!",
+      "typescript": "Hello, Ada and abc123def!"
+    },
+    {
+      "input": [
+        "\u000bAda\f",
+        "abc123def",
+        false
+      ],
+      "python": "Hello, Ada and Abc123Def!",
+      "typescript": "Hello, Ada and abc123def!"
+    },
+    {
+      "input": [
+        "\u000bAda\f",
+        "a b"
+      ],
+      "python": "Hello, Ada and A B!",
+      "typescript": "Hello, Ada and a b!"
+    },
+    {
+      "input": [
+        "\u000bAda\f",
+        "a b",
+        false
+      ],
+      "python": "Hello, Ada and A B!",
+      "typescript": "Hello, Ada and a b!"
+    },
+    {
+      "input": [
+        "\u000bAda\f",
+        "a\tb"
+      ],
+      "python": "Hello, Ada and A\tB!",
+      "typescript": "Hello, Ada and a\tb!"
+    },
+    {
+      "input": [
+        "\u000bAda\f",
+        "a\tb",
+        false
+      ],
+      "python": "Hello, Ada and A\tB!",
+      "typescript": "Hello, Ada and a\tb!"
+    },
+    {
+      "input": [
+        "\u000bAda\f",
+        "a!!b"
+      ],
+      "python": "Hello, Ada and A!!B!",
+      "typescript": "Hello, Ada and a!!b!"
+    },
+    {
+      "input": [
+        "\u000bAda\f",
+        "a!!b",
+        false
+      ],
+      "python": "Hello, Ada and A!!B!",
+      "typescript": "Hello, Ada and a!!b!"
+    },
+    {
+      "input": [
+        "\u000bAda\f",
+        " a_b "
+      ],
+      "python": "Hello, Ada and A_B!",
+      "typescript": "Hello, Ada and a_b!"
+    },
+    {
+      "input": [
+        "\u000bAda\f",
+        " a_b ",
+        false
+      ],
+      "python": "Hello, Ada and A_B!",
+      "typescript": "Hello, Ada and a_b!"
+    },
+    {
+      "input": [
+        "Jeff",
+        "O'NEILL"
+      ],
+      "python": "Hello, Jeff and O'Neill!",
+      "typescript": "Hello, Jeff and O'NEILL!"
+    },
+    {
+      "input": [
+        "Jeff",
+        "O'NEILL",
+        false
+      ],
+      "python": "Hello, Jeff and O'Neill!",
+      "typescript": "Hello, Jeff and O'NEILL!"
+    },
+    {
+      "input": [
+        "Jeff",
+        "o'neill"
+      ],
+      "python": "Hello, Jeff and O'Neill!",
+      "typescript": "Hello, Jeff and o'neill!"
+    },
+    {
+      "input": [
+        "Jeff",
+        "o'neill",
+        false
+      ],
+      "python": "Hello, Jeff and O'Neill!",
+      "typescript": "Hello, Jeff and o'neill!"
+    },
+    {
+      "input": [
+        "Jeff",
+        "MARY-JANE"
+      ],
+      "python": "Hello, Jeff and Mary-Jane!",
+      "typescript": "Hello, Jeff and MARY-JANE!"
+    },
+    {
+      "input": [
+        "Jeff",
+        "MARY-JANE",
+        false
+      ],
+      "python": "Hello, Jeff and Mary-Jane!",
+      "typescript": "Hello, Jeff and MARY-JANE!"
+    },
+    {
+      "input": [
+        "Jeff",
+        "mary-jane"
+      ],
+      "python": "Hello, Jeff and Mary-Jane!",
+      "typescript": "Hello, Jeff and mary-jane!"
+    },
+    {
+      "input": [
+        "Jeff",
+        "mary-jane",
+        false
+      ],
+      "python": "Hello, Jeff and Mary-Jane!",
+      "typescript": "Hello, Jeff and mary-jane!"
+    },
+    {
+      "input": [
+        "Jeff",
+        "abc123def"
+      ],
+      "python": "Hello, Jeff and Abc123Def!",
+      "typescript": "Hello, Jeff and abc123def!"
+    },
+    {
+      "input": [
+        "Jeff",
+        "abc123def",
+        false
+      ],
+      "python": "Hello, Jeff and Abc123Def!",
+      "typescript": "Hello, Jeff and abc123def!"
+    },
+    {
+      "input": [
+        "Jeff",
+        "a b"
+      ],
+      "python": "Hello, Jeff and A B!",
+      "typescript": "Hello, Jeff and a b!"
+    },
+    {
+      "input": [
+        "Jeff",
+        "a b",
+        false
+      ],
+      "python": "Hello, Jeff and A B!",
+      "typescript": "Hello, Jeff and a b!"
+    },
+    {
+      "input": [
+        "Jeff",
+        "a\tb"
+      ],
+      "python": "Hello, Jeff and A\tB!",
+      "typescript": "Hello, Jeff and a\tb!"
+    },
+    {
+      "input": [
+        "Jeff",
+        "a\tb",
+        false
+      ],
+      "python": "Hello, Jeff and A\tB!",
+      "typescript": "Hello, Jeff and a\tb!"
+    },
+    {
+      "input": [
+        "Jeff",
+        "a!!b"
+      ],
+      "python": "Hello, Jeff and A!!B!",
+      "typescript": "Hello, Jeff and a!!b!"
+    },
+    {
+      "input": [
+        "Jeff",
+        "a!!b",
+        false
+      ],
+      "python": "Hello, Jeff and A!!B!",
+      "typescript": "Hello, Jeff and a!!b!"
+    },
+    {
+      "input": [
+        "Jeff",
+        " a_b "
+      ],
+      "python": "Hello, Jeff and A_B!",
+      "typescript": "Hello, Jeff and a_b!"
+    },
+    {
+      "input": [
+        "Jeff",
+        " a_b ",
+        false
+      ],
+      "python": "Hello, Jeff and A_B!",
+      "typescript": "Hello, Jeff and a_b!"
+    },
+    {
+      "input": [
+        "  JEFF  ",
+        "O'NEILL"
+      ],
+      "python": "Hello, Jeff and O'Neill!",
+      "typescript": "Hello, Jeff and O'NEILL!"
+    },
+    {
+      "input": [
+        "  JEFF  ",
+        "O'NEILL",
+        false
+      ],
+      "python": "Hello, Jeff and O'Neill!",
+      "typescript": "Hello, Jeff and O'NEILL!"
+    },
+    {
+      "input": [
+        "  JEFF  ",
+        "o'neill"
+      ],
+      "python": "Hello, Jeff and O'Neill!",
+      "typescript": "Hello, Jeff and o'neill!"
+    },
+    {
+      "input": [
+        "  JEFF  ",
+        "o'neill",
+        false
+      ],
+      "python": "Hello, Jeff and O'Neill!",
+      "typescript": "Hello, Jeff and o'neill!"
+    },
+    {
+      "input": [
+        "  JEFF  ",
+        "MARY-JANE"
+      ],
+      "python": "Hello, Jeff and Mary-Jane!",
+      "typescript": "Hello, Jeff and MARY-JANE!"
+    },
+    {
+      "input": [
+        "  JEFF  ",
+        "MARY-JANE",
+        false
+      ],
+      "python": "Hello, Jeff and Mary-Jane!",
+      "typescript": "Hello, Jeff and MARY-JANE!"
+    },
+    {
+      "input": [
+        "  JEFF  ",
+        "mary-jane"
+      ],
+      "python": "Hello, Jeff and Mary-Jane!",
+      "typescript": "Hello, Jeff and mary-jane!"
+    },
+    {
+      "input": [
+        "  JEFF  ",
+        "mary-jane",
+        false
+      ],
+      "python": "Hello, Jeff and Mary-Jane!",
+      "typescript": "Hello, Jeff and mary-jane!"
+    },
+    {
+      "input": [
+        "  JEFF  ",
+        "abc123def"
+      ],
+      "python": "Hello, Jeff and Abc123Def!",
+      "typescript": "Hello, Jeff and abc123def!"
+    },
+    {
+      "input": [
+        "  JEFF  ",
+        "abc123def",
+        false
+      ],
+      "python": "Hello, Jeff and Abc123Def!",
+      "typescript": "Hello, Jeff and abc123def!"
+    },
+    {
+      "input": [
+        "  JEFF  ",
+        "a b"
+      ],
+      "python": "Hello, Jeff and A B!",
+      "typescript": "Hello, Jeff and a b!"
+    },
+    {
+      "input": [
+        "  JEFF  ",
+        "a b",
+        false
+      ],
+      "python": "Hello, Jeff and A B!",
+      "typescript": "Hello, Jeff and a b!"
+    },
+    {
+      "input": [
+        "  JEFF  ",
+        "a\tb"
+      ],
+      "python": "Hello, Jeff and A\tB!",
+      "typescript": "Hello, Jeff and a\tb!"
+    },
+    {
+      "input": [
+        "  JEFF  ",
+        "a\tb",
+        false
+      ],
+      "python": "Hello, Jeff and A\tB!",
+      "typescript": "Hello, Jeff and a\tb!"
+    },
+    {
+      "input": [
+        "  JEFF  ",
+        "a!!b"
+      ],
+      "python": "Hello, Jeff and A!!B!",
+      "typescript": "Hello, Jeff and a!!b!"
+    },
+    {
+      "input": [
+        "  JEFF  ",
+        "a!!b",
+        false
+      ],
+      "python": "Hello, Jeff and A!!B!",
+      "typescript": "Hello, Jeff and a!!b!"
+    },
+    {
+      "input": [
+        "  JEFF  ",
+        " a_b "
+      ],
+      "python": "Hello, Jeff and A_B!",
+      "typescript": "Hello, Jeff and a_b!"
+    },
+    {
+      "input": [
+        "  JEFF  ",
+        " a_b ",
+        false
+      ],
+      "python": "Hello, Jeff and A_B!",
+      "typescript": "Hello, Jeff and a_b!"
+    },
+    {
+      "input": [
+        "ann",
+        "O'NEILL"
+      ],
+      "python": "Hello, Ann and O'Neill!",
+      "typescript": "Hello, Ann and O'NEILL!"
+    },
+    {
+      "input": [
+        "ann",
+        "O'NEILL",
+        false
+      ],
+      "python": "Hello, Ann and O'Neill!",
+      "typescript": "Hello, Ann and O'NEILL!"
+    },
+    {
+      "input": [
+        "ann",
+        "o'neill"
+      ],
+      "python": "Hello, Ann and O'Neill!",
+      "typescript": "Hello, Ann and o'neill!"
+    },
+    {
+      "input": [
+        "ann",
+        "o'neill",
+        false
+      ],
+      "python": "Hello, Ann and O'Neill!",
+      "typescript": "Hello, Ann and o'neill!"
+    },
+    {
+      "input": [
+        "ann",
+        "MARY-JANE"
+      ],
+      "python": "Hello, Ann and Mary-Jane!",
+      "typescript": "Hello, Ann and MARY-JANE!"
+    },
+    {
+      "input": [
+        "ann",
+        "MARY-JANE",
+        false
+      ],
+      "python": "Hello, Ann and Mary-Jane!",
+      "typescript": "Hello, Ann and MARY-JANE!"
+    },
+    {
+      "input": [
+        "ann",
+        "mary-jane"
+      ],
+      "python": "Hello, Ann and Mary-Jane!",
+      "typescript": "Hello, Ann and mary-jane!"
+    },
+    {
+      "input": [
+        "ann",
+        "mary-jane",
+        false
+      ],
+      "python": "Hello, Ann and Mary-Jane!",
+      "typescript": "Hello, Ann and mary-jane!"
+    },
+    {
+      "input": [
+        "ann",
+        "abc123def"
+      ],
+      "python": "Hello, Ann and Abc123Def!",
+      "typescript": "Hello, Ann and abc123def!"
+    },
+    {
+      "input": [
+        "ann",
+        "abc123def",
+        false
+      ],
+      "python": "Hello, Ann and Abc123Def!",
+      "typescript": "Hello, Ann and abc123def!"
+    },
+    {
+      "input": [
+        "ann",
+        "a b"
+      ],
+      "python": "Hello, Ann and A B!",
+      "typescript": "Hello, Ann and a b!"
+    },
+    {
+      "input": [
+        "ann",
+        "a b",
+        false
+      ],
+      "python": "Hello, Ann and A B!",
+      "typescript": "Hello, Ann and a b!"
+    },
+    {
+      "input": [
+        "ann",
+        "a\tb"
+      ],
+      "python": "Hello, Ann and A\tB!",
+      "typescript": "Hello, Ann and a\tb!"
+    },
+    {
+      "input": [
+        "ann",
+        "a\tb",
+        false
+      ],
+      "python": "Hello, Ann and A\tB!",
+      "typescript": "Hello, Ann and a\tb!"
+    },
+    {
+      "input": [
+        "ann",
+        "a!!b"
+      ],
+      "python": "Hello, Ann and A!!B!",
+      "typescript": "Hello, Ann and a!!b!"
+    },
+    {
+      "input": [
+        "ann",
+        "a!!b",
+        false
+      ],
+      "python": "Hello, Ann and A!!B!",
+      "typescript": "Hello, Ann and a!!b!"
+    },
+    {
+      "input": [
+        "ann",
+        " a_b "
+      ],
+      "python": "Hello, Ann and A_B!",
+      "typescript": "Hello, Ann and a_b!"
+    },
+    {
+      "input": [
+        "ann",
+        " a_b ",
+        false
+      ],
+      "python": "Hello, Ann and A_B!",
+      "typescript": "Hello, Ann and a_b!"
+    },
+    {
+      "input": [
+        "aNN",
+        "O'NEILL"
+      ],
+      "python": "Hello, aNN and O'Neill!",
+      "typescript": "Hello, aNN and O'NEILL!"
+    },
+    {
+      "input": [
+        "aNN",
+        "O'NEILL",
+        false
+      ],
+      "python": "Hello, aNN and O'Neill!",
+      "typescript": "Hello, aNN and O'NEILL!"
+    },
+    {
+      "input": [
+        "aNN",
+        "o'neill"
+      ],
+      "python": "Hello, aNN and O'Neill!",
+      "typescript": "Hello, aNN and o'neill!"
+    },
+    {
+      "input": [
+        "aNN",
+        "o'neill",
+        false
+      ],
+      "python": "Hello, aNN and O'Neill!",
+      "typescript": "Hello, aNN and o'neill!"
+    },
+    {
+      "input": [
+        "aNN",
+        "MARY-JANE"
+      ],
+      "python": "Hello, aNN and Mary-Jane!",
+      "typescript": "Hello, aNN and MARY-JANE!"
+    },
+    {
+      "input": [
+        "aNN",
+        "MARY-JANE",
+        false
+      ],
+      "python": "Hello, aNN and Mary-Jane!",
+      "typescript": "Hello, aNN and MARY-JANE!"
+    },
+    {
+      "input": [
+        "aNN",
+        "mary-jane"
+      ],
+      "python": "Hello, aNN and Mary-Jane!",
+      "typescript": "Hello, aNN and mary-jane!"
+    },
+    {
+      "input": [
+        "aNN",
+        "mary-jane",
+        false
+      ],
+      "python": "Hello, aNN and Mary-Jane!",
+      "typescript": "Hello, aNN and mary-jane!"
+    },
+    {
+      "input": [
+        "aNN",
+        "abc123def"
+      ],
+      "python": "Hello, aNN and Abc123Def!",
+      "typescript": "Hello, aNN and abc123def!"
+    },
+    {
+      "input": [
+        "aNN",
+        "abc123def",
+        false
+      ],
+      "python": "Hello, aNN and Abc123Def!",
+      "typescript": "Hello, aNN and abc123def!"
+    },
+    {
+      "input": [
+        "aNN",
+        "a b"
+      ],
+      "python": "Hello, aNN and A B!",
+      "typescript": "Hello, aNN and a b!"
+    },
+    {
+      "input": [
+        "aNN",
+        "a b",
+        false
+      ],
+      "python": "Hello, aNN and A B!",
+      "typescript": "Hello, aNN and a b!"
+    },
+    {
+      "input": [
+        "aNN",
+        "a\tb"
+      ],
+      "python": "Hello, aNN and A\tB!",
+      "typescript": "Hello, aNN and a\tb!"
+    },
+    {
+      "input": [
+        "aNN",
+        "a\tb",
+        false
+      ],
+      "python": "Hello, aNN and A\tB!",
+      "typescript": "Hello, aNN and a\tb!"
+    },
+    {
+      "input": [
+        "aNN",
+        "a!!b"
+      ],
+      "python": "Hello, aNN and A!!B!",
+      "typescript": "Hello, aNN and a!!b!"
+    },
+    {
+      "input": [
+        "aNN",
+        "a!!b",
+        false
+      ],
+      "python": "Hello, aNN and A!!B!",
+      "typescript": "Hello, aNN and a!!b!"
+    },
+    {
+      "input": [
+        "aNN",
+        " a_b "
+      ],
+      "python": "Hello, aNN and A_B!",
+      "typescript": "Hello, aNN and a_b!"
+    },
+    {
+      "input": [
+        "aNN",
+        " a_b ",
+        false
+      ],
+      "python": "Hello, aNN and A_B!",
+      "typescript": "Hello, aNN and a_b!"
+    },
+    {
+      "input": [
+        "aDa Lovelace",
+        "O'NEILL"
+      ],
+      "python": "Hello, aDa Lovelace and O'Neill!",
+      "typescript": "Hello, aDa Lovelace and O'NEILL!"
+    },
+    {
+      "input": [
+        "aDa Lovelace",
+        "O'NEILL",
+        false
+      ],
+      "python": "Hello, aDa Lovelace and O'Neill!",
+      "typescript": "Hello, aDa Lovelace and O'NEILL!"
+    },
+    {
+      "input": [
+        "aDa Lovelace",
+        "o'neill"
+      ],
+      "python": "Hello, aDa Lovelace and O'Neill!",
+      "typescript": "Hello, aDa Lovelace and o'neill!"
+    },
+    {
+      "input": [
+        "aDa Lovelace",
+        "o'neill",
+        false
+      ],
+      "python": "Hello, aDa Lovelace and O'Neill!",
+      "typescript": "Hello, aDa Lovelace and o'neill!"
+    },
+    {
+      "input": [
+        "aDa Lovelace",
+        "MARY-JANE"
+      ],
+      "python": "Hello, aDa Lovelace and Mary-Jane!",
+      "typescript": "Hello, aDa Lovelace and MARY-JANE!"
+    },
+    {
+      "input": [
+        "aDa Lovelace",
+        "MARY-JANE",
+        false
+      ],
+      "python": "Hello, aDa Lovelace and Mary-Jane!",
+      "typescript": "Hello, aDa Lovelace and MARY-JANE!"
+    },
+    {
+      "input": [
+        "aDa Lovelace",
+        "mary-jane"
+      ],
+      "python": "Hello, aDa Lovelace and Mary-Jane!",
+      "typescript": "Hello, aDa Lovelace and mary-jane!"
+    },
+    {
+      "input": [
+        "aDa Lovelace",
+        "mary-jane",
+        false
+      ],
+      "python": "Hello, aDa Lovelace and Mary-Jane!",
+      "typescript": "Hello, aDa Lovelace and mary-jane!"
+    },
+    {
+      "input": [
+        "aDa Lovelace",
+        "abc123def"
+      ],
+      "python": "Hello, aDa Lovelace and Abc123Def!",
+      "typescript": "Hello, aDa Lovelace and abc123def!"
+    },
+    {
+      "input": [
+        "aDa Lovelace",
+        "abc123def",
+        false
+      ],
+      "python": "Hello, aDa Lovelace and Abc123Def!",
+      "typescript": "Hello, aDa Lovelace and abc123def!"
+    },
+    {
+      "input": [
+        "aDa Lovelace",
+        "a b"
+      ],
+      "python": "Hello, aDa Lovelace and A B!",
+      "typescript": "Hello, aDa Lovelace and a b!"
+    },
+    {
+      "input": [
+        "aDa Lovelace",
+        "a b",
+        false
+      ],
+      "python": "Hello, aDa Lovelace and A B!",
+      "typescript": "Hello, aDa Lovelace and a b!"
+    },
+    {
+      "input": [
+        "aDa Lovelace",
+        "a\tb"
+      ],
+      "python": "Hello, aDa Lovelace and A\tB!",
+      "typescript": "Hello, aDa Lovelace and a\tb!"
+    },
+    {
+      "input": [
+        "aDa Lovelace",
+        "a\tb",
+        false
+      ],
+      "python": "Hello, aDa Lovelace and A\tB!",
+      "typescript": "Hello, aDa Lovelace and a\tb!"
+    },
+    {
+      "input": [
+        "aDa Lovelace",
+        "a!!b"
+      ],
+      "python": "Hello, aDa Lovelace and A!!B!",
+      "typescript": "Hello, aDa Lovelace and a!!b!"
+    },
+    {
+      "input": [
+        "aDa Lovelace",
+        "a!!b",
+        false
+      ],
+      "python": "Hello, aDa Lovelace and A!!B!",
+      "typescript": "Hello, aDa Lovelace and a!!b!"
+    },
+    {
+      "input": [
+        "aDa Lovelace",
+        " a_b "
+      ],
+      "python": "Hello, aDa Lovelace and A_B!",
+      "typescript": "Hello, aDa Lovelace and a_b!"
+    },
+    {
+      "input": [
+        "aDa Lovelace",
+        " a_b ",
+        false
+      ],
+      "python": "Hello, aDa Lovelace and A_B!",
+      "typescript": "Hello, aDa Lovelace and a_b!"
+    },
+    {
+      "input": [
+        "O'NEILL",
+        ""
+      ],
+      "python": "Hello, O'Neill!",
+      "typescript": "Hello, O'NEILL!"
+    },
+    {
+      "input": [
+        "O'NEILL",
+        "",
+        false
+      ],
+      "python": "Hello, O'Neill!",
+      "typescript": "Hello, O'NEILL!"
+    },
+    {
+      "input": [
+        "O'NEILL",
+        " "
+      ],
+      "python": "Hello, O'Neill!",
+      "typescript": "Hello, O'NEILL!"
+    },
+    {
+      "input": [
+        "O'NEILL",
+        " ",
+        false
+      ],
+      "python": "Hello, O'Neill!",
+      "typescript": "Hello, O'NEILL!"
+    },
+    {
+      "input": [
+        "O'NEILL",
+        "\t\r\n"
+      ],
+      "python": "Hello, O'Neill!",
+      "typescript": "Hello, O'NEILL!"
+    },
+    {
+      "input": [
+        "O'NEILL",
+        "\t\r\n",
+        false
+      ],
+      "python": "Hello, O'Neill!",
+      "typescript": "Hello, O'NEILL!"
+    },
+    {
+      "input": [
+        "O'NEILL",
+        "\u000bAda\f"
+      ],
+      "python": "Hello, O'Neill and Ada!",
+      "typescript": "Hello, O'NEILL and Ada!"
+    },
+    {
+      "input": [
+        "O'NEILL",
+        "\u000bAda\f",
+        false
+      ],
+      "python": "Hello, O'Neill and Ada!",
+      "typescript": "Hello, O'NEILL and Ada!"
+    },
+    {
+      "input": [
+        "O'NEILL",
+        "Jeff"
+      ],
+      "python": "Hello, O'Neill and Jeff!",
+      "typescript": "Hello, O'NEILL and Jeff!"
+    },
+    {
+      "input": [
+        "O'NEILL",
+        "Jeff",
+        false
+      ],
+      "python": "Hello, O'Neill and Jeff!",
+      "typescript": "Hello, O'NEILL and Jeff!"
+    },
+    {
+      "input": [
+        "O'NEILL",
+        "  JEFF  "
+      ],
+      "python": "Hello, O'Neill and Jeff!",
+      "typescript": "Hello, O'NEILL and Jeff!"
+    },
+    {
+      "input": [
+        "O'NEILL",
+        "  JEFF  ",
+        false
+      ],
+      "python": "Hello, O'Neill and Jeff!",
+      "typescript": "Hello, O'NEILL and Jeff!"
+    },
+    {
+      "input": [
+        "O'NEILL",
+        "ann"
+      ],
+      "python": "Hello, O'Neill and Ann!",
+      "typescript": "Hello, O'NEILL and Ann!"
+    },
+    {
+      "input": [
+        "O'NEILL",
+        "ann",
+        false
+      ],
+      "python": "Hello, O'Neill and Ann!",
+      "typescript": "Hello, O'NEILL and Ann!"
+    },
+    {
+      "input": [
+        "O'NEILL",
+        "aNN"
+      ],
+      "python": "Hello, O'Neill and aNN!",
+      "typescript": "Hello, O'NEILL and aNN!"
+    },
+    {
+      "input": [
+        "O'NEILL",
+        "aNN",
+        false
+      ],
+      "python": "Hello, O'Neill and aNN!",
+      "typescript": "Hello, O'NEILL and aNN!"
+    },
+    {
+      "input": [
+        "O'NEILL",
+        "aDa Lovelace"
+      ],
+      "python": "Hello, O'Neill and aDa Lovelace!",
+      "typescript": "Hello, O'NEILL and aDa Lovelace!"
+    },
+    {
+      "input": [
+        "O'NEILL",
+        "aDa Lovelace",
+        false
+      ],
+      "python": "Hello, O'Neill and aDa Lovelace!",
+      "typescript": "Hello, O'NEILL and aDa Lovelace!"
+    },
+    {
+      "input": [
+        "O'NEILL",
+        "O'NEILL"
+      ],
+      "python": "Hello, O'Neill and O'Neill!",
+      "typescript": "Hello, O'NEILL and O'NEILL!"
+    },
+    {
+      "input": [
+        "O'NEILL",
+        "O'NEILL",
+        false
+      ],
+      "python": "Hello, O'Neill and O'Neill!",
+      "typescript": "Hello, O'NEILL and O'NEILL!"
+    },
+    {
+      "input": [
+        "O'NEILL",
+        "o'neill"
+      ],
+      "python": "Hello, O'Neill and O'Neill!",
+      "typescript": "Hello, O'NEILL and o'neill!"
+    },
+    {
+      "input": [
+        "O'NEILL",
+        "o'neill",
+        false
+      ],
+      "python": "Hello, O'Neill and O'Neill!",
+      "typescript": "Hello, O'NEILL and o'neill!"
+    },
+    {
+      "input": [
+        "O'NEILL",
+        "MARY-JANE"
+      ],
+      "python": "Hello, O'Neill and Mary-Jane!",
+      "typescript": "Hello, O'NEILL and MARY-JANE!"
+    },
+    {
+      "input": [
+        "O'NEILL",
+        "MARY-JANE",
+        false
+      ],
+      "python": "Hello, O'Neill and Mary-Jane!",
+      "typescript": "Hello, O'NEILL and MARY-JANE!"
+    },
+    {
+      "input": [
+        "O'NEILL",
+        "mary-jane"
+      ],
+      "python": "Hello, O'Neill and Mary-Jane!",
+      "typescript": "Hello, O'NEILL and mary-jane!"
+    },
+    {
+      "input": [
+        "O'NEILL",
+        "mary-jane",
+        false
+      ],
+      "python": "Hello, O'Neill and Mary-Jane!",
+      "typescript": "Hello, O'NEILL and mary-jane!"
+    },
+    {
+      "input": [
+        "O'NEILL",
+        "R2D2"
+      ],
+      "python": "Hello, O'Neill and R2D2!",
+      "typescript": "Hello, O'NEILL and R2D2!"
+    },
+    {
+      "input": [
+        "O'NEILL",
+        "R2D2",
+        false
+      ],
+      "python": "Hello, O'Neill and R2D2!",
+      "typescript": "Hello, O'NEILL and R2D2!"
+    },
+    {
+      "input": [
+        "O'NEILL",
+        "abc123def"
+      ],
+      "python": "Hello, O'Neill and Abc123Def!",
+      "typescript": "Hello, O'NEILL and abc123def!"
+    },
+    {
+      "input": [
+        "O'NEILL",
+        "abc123def",
+        false
+      ],
+      "python": "Hello, O'Neill and Abc123Def!",
+      "typescript": "Hello, O'NEILL and abc123def!"
+    },
+    {
+      "input": [
+        "O'NEILL",
+        "a b"
+      ],
+      "python": "Hello, O'Neill and A B!",
+      "typescript": "Hello, O'NEILL and a b!"
+    },
+    {
+      "input": [
+        "O'NEILL",
+        "a b",
+        false
+      ],
+      "python": "Hello, O'Neill and A B!",
+      "typescript": "Hello, O'NEILL and a b!"
+    },
+    {
+      "input": [
+        "O'NEILL",
+        "a\tb"
+      ],
+      "python": "Hello, O'Neill and A\tB!",
+      "typescript": "Hello, O'NEILL and a\tb!"
+    },
+    {
+      "input": [
+        "O'NEILL",
+        "a\tb",
+        false
+      ],
+      "python": "Hello, O'Neill and A\tB!",
+      "typescript": "Hello, O'NEILL and a\tb!"
+    },
+    {
+      "input": [
+        "O'NEILL",
+        "A\r\nB"
+      ],
+      "python": "Hello, O'Neill and A\r\nB!",
+      "typescript": "Hello, O'NEILL and A\r\nB!"
+    },
+    {
+      "input": [
+        "O'NEILL",
+        "A\r\nB",
+        false
+      ],
+      "python": "Hello, O'Neill and A\r\nB!",
+      "typescript": "Hello, O'NEILL and A\r\nB!"
+    },
+    {
+      "input": [
+        "O'NEILL",
+        "42"
+      ],
+      "python": "Hello, O'Neill and 42!",
+      "typescript": "Hello, O'NEILL and 42!"
+    },
+    {
+      "input": [
+        "O'NEILL",
+        "42",
+        false
+      ],
+      "python": "Hello, O'Neill and 42!",
+      "typescript": "Hello, O'NEILL and 42!"
+    },
+    {
+      "input": [
+        "O'NEILL",
+        "!!!"
+      ],
+      "python": "Hello, O'Neill and !!!!",
+      "typescript": "Hello, O'NEILL and !!!!"
+    },
+    {
+      "input": [
+        "O'NEILL",
+        "!!!",
+        false
+      ],
+      "python": "Hello, O'Neill and !!!!",
+      "typescript": "Hello, O'NEILL and !!!!"
+    },
+    {
+      "input": [
+        "O'NEILL",
+        "jeff!"
+      ],
+      "python": "Hello, O'Neill and Jeff!!",
+      "typescript": "Hello, O'NEILL and Jeff!!"
+    },
+    {
+      "input": [
+        "O'NEILL",
+        "jeff!",
+        false
+      ],
+      "python": "Hello, O'Neill and Jeff!!",
+      "typescript": "Hello, O'NEILL and Jeff!!"
+    },
+    {
+      "input": [
+        "O'NEILL",
+        "a!!b"
+      ],
+      "python": "Hello, O'Neill and A!!B!",
+      "typescript": "Hello, O'NEILL and a!!b!"
+    },
+    {
+      "input": [
+        "O'NEILL",
+        "a!!b",
+        false
+      ],
+      "python": "Hello, O'Neill and A!!B!",
+      "typescript": "Hello, O'NEILL and a!!b!"
+    },
+    {
+      "input": [
+        "O'NEILL",
+        " a_b "
+      ],
+      "python": "Hello, O'Neill and A_B!",
+      "typescript": "Hello, O'NEILL and a_b!"
+    },
+    {
+      "input": [
+        "O'NEILL",
+        " a_b ",
+        false
+      ],
+      "python": "Hello, O'Neill and A_B!",
+      "typescript": "Hello, O'NEILL and a_b!"
+    },
+    {
+      "input": [
+        "O'NEILL",
+        "Z."
+      ],
+      "python": "Hello, O'Neill and Z.!",
+      "typescript": "Hello, O'NEILL and Z.!"
+    },
+    {
+      "input": [
+        "O'NEILL",
+        "Z.",
+        false
+      ],
+      "python": "Hello, O'Neill and Z.!",
+      "typescript": "Hello, O'NEILL and Z.!"
+    },
+    {
+      "input": [
+        "o'neill",
+        ""
+      ],
+      "python": "Hello, O'Neill!",
+      "typescript": "Hello, o'neill!"
+    },
+    {
+      "input": [
+        "o'neill",
+        "",
+        false
+      ],
+      "python": "Hello, O'Neill!",
+      "typescript": "Hello, o'neill!"
+    },
+    {
+      "input": [
+        "o'neill",
+        " "
+      ],
+      "python": "Hello, O'Neill!",
+      "typescript": "Hello, o'neill!"
+    },
+    {
+      "input": [
+        "o'neill",
+        " ",
+        false
+      ],
+      "python": "Hello, O'Neill!",
+      "typescript": "Hello, o'neill!"
+    },
+    {
+      "input": [
+        "o'neill",
+        "\t\r\n"
+      ],
+      "python": "Hello, O'Neill!",
+      "typescript": "Hello, o'neill!"
+    },
+    {
+      "input": [
+        "o'neill",
+        "\t\r\n",
+        false
+      ],
+      "python": "Hello, O'Neill!",
+      "typescript": "Hello, o'neill!"
+    },
+    {
+      "input": [
+        "o'neill",
+        "\u000bAda\f"
+      ],
+      "python": "Hello, O'Neill and Ada!",
+      "typescript": "Hello, o'neill and Ada!"
+    },
+    {
+      "input": [
+        "o'neill",
+        "\u000bAda\f",
+        false
+      ],
+      "python": "Hello, O'Neill and Ada!",
+      "typescript": "Hello, o'neill and Ada!"
+    },
+    {
+      "input": [
+        "o'neill",
+        "Jeff"
+      ],
+      "python": "Hello, O'Neill and Jeff!",
+      "typescript": "Hello, o'neill and Jeff!"
+    },
+    {
+      "input": [
+        "o'neill",
+        "Jeff",
+        false
+      ],
+      "python": "Hello, O'Neill and Jeff!",
+      "typescript": "Hello, o'neill and Jeff!"
+    },
+    {
+      "input": [
+        "o'neill",
+        "  JEFF  "
+      ],
+      "python": "Hello, O'Neill and Jeff!",
+      "typescript": "Hello, o'neill and Jeff!"
+    },
+    {
+      "input": [
+        "o'neill",
+        "  JEFF  ",
+        false
+      ],
+      "python": "Hello, O'Neill and Jeff!",
+      "typescript": "Hello, o'neill and Jeff!"
+    },
+    {
+      "input": [
+        "o'neill",
+        "ann"
+      ],
+      "python": "Hello, O'Neill and Ann!",
+      "typescript": "Hello, o'neill and Ann!"
+    },
+    {
+      "input": [
+        "o'neill",
+        "ann",
+        false
+      ],
+      "python": "Hello, O'Neill and Ann!",
+      "typescript": "Hello, o'neill and Ann!"
+    },
+    {
+      "input": [
+        "o'neill",
+        "aNN"
+      ],
+      "python": "Hello, O'Neill and aNN!",
+      "typescript": "Hello, o'neill and aNN!"
+    },
+    {
+      "input": [
+        "o'neill",
+        "aNN",
+        false
+      ],
+      "python": "Hello, O'Neill and aNN!",
+      "typescript": "Hello, o'neill and aNN!"
+    },
+    {
+      "input": [
+        "o'neill",
+        "aDa Lovelace"
+      ],
+      "python": "Hello, O'Neill and aDa Lovelace!",
+      "typescript": "Hello, o'neill and aDa Lovelace!"
+    },
+    {
+      "input": [
+        "o'neill",
+        "aDa Lovelace",
+        false
+      ],
+      "python": "Hello, O'Neill and aDa Lovelace!",
+      "typescript": "Hello, o'neill and aDa Lovelace!"
+    },
+    {
+      "input": [
+        "o'neill",
+        "O'NEILL"
+      ],
+      "python": "Hello, O'Neill and O'Neill!",
+      "typescript": "Hello, o'neill and O'NEILL!"
+    },
+    {
+      "input": [
+        "o'neill",
+        "O'NEILL",
+        false
+      ],
+      "python": "Hello, O'Neill and O'Neill!",
+      "typescript": "Hello, o'neill and O'NEILL!"
+    },
+    {
+      "input": [
+        "o'neill",
+        "o'neill"
+      ],
+      "python": "Hello, O'Neill and O'Neill!",
+      "typescript": "Hello, o'neill and o'neill!"
+    },
+    {
+      "input": [
+        "o'neill",
+        "o'neill",
+        false
+      ],
+      "python": "Hello, O'Neill and O'Neill!",
+      "typescript": "Hello, o'neill and o'neill!"
+    },
+    {
+      "input": [
+        "o'neill",
+        "MARY-JANE"
+      ],
+      "python": "Hello, O'Neill and Mary-Jane!",
+      "typescript": "Hello, o'neill and MARY-JANE!"
+    },
+    {
+      "input": [
+        "o'neill",
+        "MARY-JANE",
+        false
+      ],
+      "python": "Hello, O'Neill and Mary-Jane!",
+      "typescript": "Hello, o'neill and MARY-JANE!"
+    },
+    {
+      "input": [
+        "o'neill",
+        "mary-jane"
+      ],
+      "python": "Hello, O'Neill and Mary-Jane!",
+      "typescript": "Hello, o'neill and mary-jane!"
+    },
+    {
+      "input": [
+        "o'neill",
+        "mary-jane",
+        false
+      ],
+      "python": "Hello, O'Neill and Mary-Jane!",
+      "typescript": "Hello, o'neill and mary-jane!"
+    },
+    {
+      "input": [
+        "o'neill",
+        "R2D2"
+      ],
+      "python": "Hello, O'Neill and R2D2!",
+      "typescript": "Hello, o'neill and R2D2!"
+    },
+    {
+      "input": [
+        "o'neill",
+        "R2D2",
+        false
+      ],
+      "python": "Hello, O'Neill and R2D2!",
+      "typescript": "Hello, o'neill and R2D2!"
+    },
+    {
+      "input": [
+        "o'neill",
+        "abc123def"
+      ],
+      "python": "Hello, O'Neill and Abc123Def!",
+      "typescript": "Hello, o'neill and abc123def!"
+    },
+    {
+      "input": [
+        "o'neill",
+        "abc123def",
+        false
+      ],
+      "python": "Hello, O'Neill and Abc123Def!",
+      "typescript": "Hello, o'neill and abc123def!"
+    },
+    {
+      "input": [
+        "o'neill",
+        "a b"
+      ],
+      "python": "Hello, O'Neill and A B!",
+      "typescript": "Hello, o'neill and a b!"
+    },
+    {
+      "input": [
+        "o'neill",
+        "a b",
+        false
+      ],
+      "python": "Hello, O'Neill and A B!",
+      "typescript": "Hello, o'neill and a b!"
+    },
+    {
+      "input": [
+        "o'neill",
+        "a\tb"
+      ],
+      "python": "Hello, O'Neill and A\tB!",
+      "typescript": "Hello, o'neill and a\tb!"
+    },
+    {
+      "input": [
+        "o'neill",
+        "a\tb",
+        false
+      ],
+      "python": "Hello, O'Neill and A\tB!",
+      "typescript": "Hello, o'neill and a\tb!"
+    },
+    {
+      "input": [
+        "o'neill",
+        "A\r\nB"
+      ],
+      "python": "Hello, O'Neill and A\r\nB!",
+      "typescript": "Hello, o'neill and A\r\nB!"
+    },
+    {
+      "input": [
+        "o'neill",
+        "A\r\nB",
+        false
+      ],
+      "python": "Hello, O'Neill and A\r\nB!",
+      "typescript": "Hello, o'neill and A\r\nB!"
+    },
+    {
+      "input": [
+        "o'neill",
+        "42"
+      ],
+      "python": "Hello, O'Neill and 42!",
+      "typescript": "Hello, o'neill and 42!"
+    },
+    {
+      "input": [
+        "o'neill",
+        "42",
+        false
+      ],
+      "python": "Hello, O'Neill and 42!",
+      "typescript": "Hello, o'neill and 42!"
+    },
+    {
+      "input": [
+        "o'neill",
+        "!!!"
+      ],
+      "python": "Hello, O'Neill and !!!!",
+      "typescript": "Hello, o'neill and !!!!"
+    },
+    {
+      "input": [
+        "o'neill",
+        "!!!",
+        false
+      ],
+      "python": "Hello, O'Neill and !!!!",
+      "typescript": "Hello, o'neill and !!!!"
+    },
+    {
+      "input": [
+        "o'neill",
+        "jeff!"
+      ],
+      "python": "Hello, O'Neill and Jeff!!",
+      "typescript": "Hello, o'neill and Jeff!!"
+    },
+    {
+      "input": [
+        "o'neill",
+        "jeff!",
+        false
+      ],
+      "python": "Hello, O'Neill and Jeff!!",
+      "typescript": "Hello, o'neill and Jeff!!"
+    },
+    {
+      "input": [
+        "o'neill",
+        "a!!b"
+      ],
+      "python": "Hello, O'Neill and A!!B!",
+      "typescript": "Hello, o'neill and a!!b!"
+    },
+    {
+      "input": [
+        "o'neill",
+        "a!!b",
+        false
+      ],
+      "python": "Hello, O'Neill and A!!B!",
+      "typescript": "Hello, o'neill and a!!b!"
+    },
+    {
+      "input": [
+        "o'neill",
+        " a_b "
+      ],
+      "python": "Hello, O'Neill and A_B!",
+      "typescript": "Hello, o'neill and a_b!"
+    },
+    {
+      "input": [
+        "o'neill",
+        " a_b ",
+        false
+      ],
+      "python": "Hello, O'Neill and A_B!",
+      "typescript": "Hello, o'neill and a_b!"
+    },
+    {
+      "input": [
+        "o'neill",
+        "Z."
+      ],
+      "python": "Hello, O'Neill and Z.!",
+      "typescript": "Hello, o'neill and Z.!"
+    },
+    {
+      "input": [
+        "o'neill",
+        "Z.",
+        false
+      ],
+      "python": "Hello, O'Neill and Z.!",
+      "typescript": "Hello, o'neill and Z.!"
+    },
+    {
+      "input": [
+        "MARY-JANE",
+        ""
+      ],
+      "python": "Hello, Mary-Jane!",
+      "typescript": "Hello, MARY-JANE!"
+    },
+    {
+      "input": [
+        "MARY-JANE",
+        "",
+        false
+      ],
+      "python": "Hello, Mary-Jane!",
+      "typescript": "Hello, MARY-JANE!"
+    },
+    {
+      "input": [
+        "MARY-JANE",
+        " "
+      ],
+      "python": "Hello, Mary-Jane!",
+      "typescript": "Hello, MARY-JANE!"
+    },
+    {
+      "input": [
+        "MARY-JANE",
+        " ",
+        false
+      ],
+      "python": "Hello, Mary-Jane!",
+      "typescript": "Hello, MARY-JANE!"
+    },
+    {
+      "input": [
+        "MARY-JANE",
+        "\t\r\n"
+      ],
+      "python": "Hello, Mary-Jane!",
+      "typescript": "Hello, MARY-JANE!"
+    },
+    {
+      "input": [
+        "MARY-JANE",
+        "\t\r\n",
+        false
+      ],
+      "python": "Hello, Mary-Jane!",
+      "typescript": "Hello, MARY-JANE!"
+    },
+    {
+      "input": [
+        "MARY-JANE",
+        "\u000bAda\f"
+      ],
+      "python": "Hello, Mary-Jane and Ada!",
+      "typescript": "Hello, MARY-JANE and Ada!"
+    },
+    {
+      "input": [
+        "MARY-JANE",
+        "\u000bAda\f",
+        false
+      ],
+      "python": "Hello, Mary-Jane and Ada!",
+      "typescript": "Hello, MARY-JANE and Ada!"
+    },
+    {
+      "input": [
+        "MARY-JANE",
+        "Jeff"
+      ],
+      "python": "Hello, Mary-Jane and Jeff!",
+      "typescript": "Hello, MARY-JANE and Jeff!"
+    },
+    {
+      "input": [
+        "MARY-JANE",
+        "Jeff",
+        false
+      ],
+      "python": "Hello, Mary-Jane and Jeff!",
+      "typescript": "Hello, MARY-JANE and Jeff!"
+    },
+    {
+      "input": [
+        "MARY-JANE",
+        "  JEFF  "
+      ],
+      "python": "Hello, Mary-Jane and Jeff!",
+      "typescript": "Hello, MARY-JANE and Jeff!"
+    },
+    {
+      "input": [
+        "MARY-JANE",
+        "  JEFF  ",
+        false
+      ],
+      "python": "Hello, Mary-Jane and Jeff!",
+      "typescript": "Hello, MARY-JANE and Jeff!"
+    },
+    {
+      "input": [
+        "MARY-JANE",
+        "ann"
+      ],
+      "python": "Hello, Mary-Jane and Ann!",
+      "typescript": "Hello, MARY-JANE and Ann!"
+    },
+    {
+      "input": [
+        "MARY-JANE",
+        "ann",
+        false
+      ],
+      "python": "Hello, Mary-Jane and Ann!",
+      "typescript": "Hello, MARY-JANE and Ann!"
+    },
+    {
+      "input": [
+        "MARY-JANE",
+        "aNN"
+      ],
+      "python": "Hello, Mary-Jane and aNN!",
+      "typescript": "Hello, MARY-JANE and aNN!"
+    },
+    {
+      "input": [
+        "MARY-JANE",
+        "aNN",
+        false
+      ],
+      "python": "Hello, Mary-Jane and aNN!",
+      "typescript": "Hello, MARY-JANE and aNN!"
+    },
+    {
+      "input": [
+        "MARY-JANE",
+        "aDa Lovelace"
+      ],
+      "python": "Hello, Mary-Jane and aDa Lovelace!",
+      "typescript": "Hello, MARY-JANE and aDa Lovelace!"
+    },
+    {
+      "input": [
+        "MARY-JANE",
+        "aDa Lovelace",
+        false
+      ],
+      "python": "Hello, Mary-Jane and aDa Lovelace!",
+      "typescript": "Hello, MARY-JANE and aDa Lovelace!"
+    },
+    {
+      "input": [
+        "MARY-JANE",
+        "O'NEILL"
+      ],
+      "python": "Hello, Mary-Jane and O'Neill!",
+      "typescript": "Hello, MARY-JANE and O'NEILL!"
+    },
+    {
+      "input": [
+        "MARY-JANE",
+        "O'NEILL",
+        false
+      ],
+      "python": "Hello, Mary-Jane and O'Neill!",
+      "typescript": "Hello, MARY-JANE and O'NEILL!"
+    },
+    {
+      "input": [
+        "MARY-JANE",
+        "o'neill"
+      ],
+      "python": "Hello, Mary-Jane and O'Neill!",
+      "typescript": "Hello, MARY-JANE and o'neill!"
+    },
+    {
+      "input": [
+        "MARY-JANE",
+        "o'neill",
+        false
+      ],
+      "python": "Hello, Mary-Jane and O'Neill!",
+      "typescript": "Hello, MARY-JANE and o'neill!"
+    },
+    {
+      "input": [
+        "MARY-JANE",
+        "MARY-JANE"
+      ],
+      "python": "Hello, Mary-Jane and Mary-Jane!",
+      "typescript": "Hello, MARY-JANE and MARY-JANE!"
+    },
+    {
+      "input": [
+        "MARY-JANE",
+        "MARY-JANE",
+        false
+      ],
+      "python": "Hello, Mary-Jane and Mary-Jane!",
+      "typescript": "Hello, MARY-JANE and MARY-JANE!"
+    },
+    {
+      "input": [
+        "MARY-JANE",
+        "mary-jane"
+      ],
+      "python": "Hello, Mary-Jane and Mary-Jane!",
+      "typescript": "Hello, MARY-JANE and mary-jane!"
+    },
+    {
+      "input": [
+        "MARY-JANE",
+        "mary-jane",
+        false
+      ],
+      "python": "Hello, Mary-Jane and Mary-Jane!",
+      "typescript": "Hello, MARY-JANE and mary-jane!"
+    },
+    {
+      "input": [
+        "MARY-JANE",
+        "R2D2"
+      ],
+      "python": "Hello, Mary-Jane and R2D2!",
+      "typescript": "Hello, MARY-JANE and R2D2!"
+    },
+    {
+      "input": [
+        "MARY-JANE",
+        "R2D2",
+        false
+      ],
+      "python": "Hello, Mary-Jane and R2D2!",
+      "typescript": "Hello, MARY-JANE and R2D2!"
+    },
+    {
+      "input": [
+        "MARY-JANE",
+        "abc123def"
+      ],
+      "python": "Hello, Mary-Jane and Abc123Def!",
+      "typescript": "Hello, MARY-JANE and abc123def!"
+    },
+    {
+      "input": [
+        "MARY-JANE",
+        "abc123def",
+        false
+      ],
+      "python": "Hello, Mary-Jane and Abc123Def!",
+      "typescript": "Hello, MARY-JANE and abc123def!"
+    },
+    {
+      "input": [
+        "MARY-JANE",
+        "a b"
+      ],
+      "python": "Hello, Mary-Jane and A B!",
+      "typescript": "Hello, MARY-JANE and a b!"
+    },
+    {
+      "input": [
+        "MARY-JANE",
+        "a b",
+        false
+      ],
+      "python": "Hello, Mary-Jane and A B!",
+      "typescript": "Hello, MARY-JANE and a b!"
+    },
+    {
+      "input": [
+        "MARY-JANE",
+        "a\tb"
+      ],
+      "python": "Hello, Mary-Jane and A\tB!",
+      "typescript": "Hello, MARY-JANE and a\tb!"
+    },
+    {
+      "input": [
+        "MARY-JANE",
+        "a\tb",
+        false
+      ],
+      "python": "Hello, Mary-Jane and A\tB!",
+      "typescript": "Hello, MARY-JANE and a\tb!"
+    },
+    {
+      "input": [
+        "MARY-JANE",
+        "A\r\nB"
+      ],
+      "python": "Hello, Mary-Jane and A\r\nB!",
+      "typescript": "Hello, MARY-JANE and A\r\nB!"
+    },
+    {
+      "input": [
+        "MARY-JANE",
+        "A\r\nB",
+        false
+      ],
+      "python": "Hello, Mary-Jane and A\r\nB!",
+      "typescript": "Hello, MARY-JANE and A\r\nB!"
+    },
+    {
+      "input": [
+        "MARY-JANE",
+        "42"
+      ],
+      "python": "Hello, Mary-Jane and 42!",
+      "typescript": "Hello, MARY-JANE and 42!"
+    },
+    {
+      "input": [
+        "MARY-JANE",
+        "42",
+        false
+      ],
+      "python": "Hello, Mary-Jane and 42!",
+      "typescript": "Hello, MARY-JANE and 42!"
+    },
+    {
+      "input": [
+        "MARY-JANE",
+        "!!!"
+      ],
+      "python": "Hello, Mary-Jane and !!!!",
+      "typescript": "Hello, MARY-JANE and !!!!"
+    },
+    {
+      "input": [
+        "MARY-JANE",
+        "!!!",
+        false
+      ],
+      "python": "Hello, Mary-Jane and !!!!",
+      "typescript": "Hello, MARY-JANE and !!!!"
+    },
+    {
+      "input": [
+        "MARY-JANE",
+        "jeff!"
+      ],
+      "python": "Hello, Mary-Jane and Jeff!!",
+      "typescript": "Hello, MARY-JANE and Jeff!!"
+    },
+    {
+      "input": [
+        "MARY-JANE",
+        "jeff!",
+        false
+      ],
+      "python": "Hello, Mary-Jane and Jeff!!",
+      "typescript": "Hello, MARY-JANE and Jeff!!"
+    },
+    {
+      "input": [
+        "MARY-JANE",
+        "a!!b"
+      ],
+      "python": "Hello, Mary-Jane and A!!B!",
+      "typescript": "Hello, MARY-JANE and a!!b!"
+    },
+    {
+      "input": [
+        "MARY-JANE",
+        "a!!b",
+        false
+      ],
+      "python": "Hello, Mary-Jane and A!!B!",
+      "typescript": "Hello, MARY-JANE and a!!b!"
+    },
+    {
+      "input": [
+        "MARY-JANE",
+        " a_b "
+      ],
+      "python": "Hello, Mary-Jane and A_B!",
+      "typescript": "Hello, MARY-JANE and a_b!"
+    },
+    {
+      "input": [
+        "MARY-JANE",
+        " a_b ",
+        false
+      ],
+      "python": "Hello, Mary-Jane and A_B!",
+      "typescript": "Hello, MARY-JANE and a_b!"
+    },
+    {
+      "input": [
+        "MARY-JANE",
+        "Z."
+      ],
+      "python": "Hello, Mary-Jane and Z.!",
+      "typescript": "Hello, MARY-JANE and Z.!"
+    },
+    {
+      "input": [
+        "MARY-JANE",
+        "Z.",
+        false
+      ],
+      "python": "Hello, Mary-Jane and Z.!",
+      "typescript": "Hello, MARY-JANE and Z.!"
+    },
+    {
+      "input": [
+        "mary-jane",
+        ""
+      ],
+      "python": "Hello, Mary-Jane!",
+      "typescript": "Hello, mary-jane!"
+    },
+    {
+      "input": [
+        "mary-jane",
+        "",
+        false
+      ],
+      "python": "Hello, Mary-Jane!",
+      "typescript": "Hello, mary-jane!"
+    },
+    {
+      "input": [
+        "mary-jane",
+        " "
+      ],
+      "python": "Hello, Mary-Jane!",
+      "typescript": "Hello, mary-jane!"
+    },
+    {
+      "input": [
+        "mary-jane",
+        " ",
+        false
+      ],
+      "python": "Hello, Mary-Jane!",
+      "typescript": "Hello, mary-jane!"
+    },
+    {
+      "input": [
+        "mary-jane",
+        "\t\r\n"
+      ],
+      "python": "Hello, Mary-Jane!",
+      "typescript": "Hello, mary-jane!"
+    },
+    {
+      "input": [
+        "mary-jane",
+        "\t\r\n",
+        false
+      ],
+      "python": "Hello, Mary-Jane!",
+      "typescript": "Hello, mary-jane!"
+    },
+    {
+      "input": [
+        "mary-jane",
+        "\u000bAda\f"
+      ],
+      "python": "Hello, Mary-Jane and Ada!",
+      "typescript": "Hello, mary-jane and Ada!"
+    },
+    {
+      "input": [
+        "mary-jane",
+        "\u000bAda\f",
+        false
+      ],
+      "python": "Hello, Mary-Jane and Ada!",
+      "typescript": "Hello, mary-jane and Ada!"
+    },
+    {
+      "input": [
+        "mary-jane",
+        "Jeff"
+      ],
+      "python": "Hello, Mary-Jane and Jeff!",
+      "typescript": "Hello, mary-jane and Jeff!"
+    },
+    {
+      "input": [
+        "mary-jane",
+        "Jeff",
+        false
+      ],
+      "python": "Hello, Mary-Jane and Jeff!",
+      "typescript": "Hello, mary-jane and Jeff!"
+    },
+    {
+      "input": [
+        "mary-jane",
+        "  JEFF  "
+      ],
+      "python": "Hello, Mary-Jane and Jeff!",
+      "typescript": "Hello, mary-jane and Jeff!"
+    },
+    {
+      "input": [
+        "mary-jane",
+        "  JEFF  ",
+        false
+      ],
+      "python": "Hello, Mary-Jane and Jeff!",
+      "typescript": "Hello, mary-jane and Jeff!"
+    },
+    {
+      "input": [
+        "mary-jane",
+        "ann"
+      ],
+      "python": "Hello, Mary-Jane and Ann!",
+      "typescript": "Hello, mary-jane and Ann!"
+    },
+    {
+      "input": [
+        "mary-jane",
+        "ann",
+        false
+      ],
+      "python": "Hello, Mary-Jane and Ann!",
+      "typescript": "Hello, mary-jane and Ann!"
+    },
+    {
+      "input": [
+        "mary-jane",
+        "aNN"
+      ],
+      "python": "Hello, Mary-Jane and aNN!",
+      "typescript": "Hello, mary-jane and aNN!"
+    },
+    {
+      "input": [
+        "mary-jane",
+        "aNN",
+        false
+      ],
+      "python": "Hello, Mary-Jane and aNN!",
+      "typescript": "Hello, mary-jane and aNN!"
+    },
+    {
+      "input": [
+        "mary-jane",
+        "aDa Lovelace"
+      ],
+      "python": "Hello, Mary-Jane and aDa Lovelace!",
+      "typescript": "Hello, mary-jane and aDa Lovelace!"
+    },
+    {
+      "input": [
+        "mary-jane",
+        "aDa Lovelace",
+        false
+      ],
+      "python": "Hello, Mary-Jane and aDa Lovelace!",
+      "typescript": "Hello, mary-jane and aDa Lovelace!"
+    },
+    {
+      "input": [
+        "mary-jane",
+        "O'NEILL"
+      ],
+      "python": "Hello, Mary-Jane and O'Neill!",
+      "typescript": "Hello, mary-jane and O'NEILL!"
+    },
+    {
+      "input": [
+        "mary-jane",
+        "O'NEILL",
+        false
+      ],
+      "python": "Hello, Mary-Jane and O'Neill!",
+      "typescript": "Hello, mary-jane and O'NEILL!"
+    },
+    {
+      "input": [
+        "mary-jane",
+        "o'neill"
+      ],
+      "python": "Hello, Mary-Jane and O'Neill!",
+      "typescript": "Hello, mary-jane and o'neill!"
+    },
+    {
+      "input": [
+        "mary-jane",
+        "o'neill",
+        false
+      ],
+      "python": "Hello, Mary-Jane and O'Neill!",
+      "typescript": "Hello, mary-jane and o'neill!"
+    },
+    {
+      "input": [
+        "mary-jane",
+        "MARY-JANE"
+      ],
+      "python": "Hello, Mary-Jane and Mary-Jane!",
+      "typescript": "Hello, mary-jane and MARY-JANE!"
+    },
+    {
+      "input": [
+        "mary-jane",
+        "MARY-JANE",
+        false
+      ],
+      "python": "Hello, Mary-Jane and Mary-Jane!",
+      "typescript": "Hello, mary-jane and MARY-JANE!"
+    },
+    {
+      "input": [
+        "mary-jane",
+        "mary-jane"
+      ],
+      "python": "Hello, Mary-Jane and Mary-Jane!",
+      "typescript": "Hello, mary-jane and mary-jane!"
+    },
+    {
+      "input": [
+        "mary-jane",
+        "mary-jane",
+        false
+      ],
+      "python": "Hello, Mary-Jane and Mary-Jane!",
+      "typescript": "Hello, mary-jane and mary-jane!"
+    },
+    {
+      "input": [
+        "mary-jane",
+        "R2D2"
+      ],
+      "python": "Hello, Mary-Jane and R2D2!",
+      "typescript": "Hello, mary-jane and R2D2!"
+    },
+    {
+      "input": [
+        "mary-jane",
+        "R2D2",
+        false
+      ],
+      "python": "Hello, Mary-Jane and R2D2!",
+      "typescript": "Hello, mary-jane and R2D2!"
+    },
+    {
+      "input": [
+        "mary-jane",
+        "abc123def"
+      ],
+      "python": "Hello, Mary-Jane and Abc123Def!",
+      "typescript": "Hello, mary-jane and abc123def!"
+    },
+    {
+      "input": [
+        "mary-jane",
+        "abc123def",
+        false
+      ],
+      "python": "Hello, Mary-Jane and Abc123Def!",
+      "typescript": "Hello, mary-jane and abc123def!"
+    },
+    {
+      "input": [
+        "mary-jane",
+        "a b"
+      ],
+      "python": "Hello, Mary-Jane and A B!",
+      "typescript": "Hello, mary-jane and a b!"
+    },
+    {
+      "input": [
+        "mary-jane",
+        "a b",
+        false
+      ],
+      "python": "Hello, Mary-Jane and A B!",
+      "typescript": "Hello, mary-jane and a b!"
+    },
+    {
+      "input": [
+        "mary-jane",
+        "a\tb"
+      ],
+      "python": "Hello, Mary-Jane and A\tB!",
+      "typescript": "Hello, mary-jane and a\tb!"
+    },
+    {
+      "input": [
+        "mary-jane",
+        "a\tb",
+        false
+      ],
+      "python": "Hello, Mary-Jane and A\tB!",
+      "typescript": "Hello, mary-jane and a\tb!"
+    },
+    {
+      "input": [
+        "mary-jane",
+        "A\r\nB"
+      ],
+      "python": "Hello, Mary-Jane and A\r\nB!",
+      "typescript": "Hello, mary-jane and A\r\nB!"
+    },
+    {
+      "input": [
+        "mary-jane",
+        "A\r\nB",
+        false
+      ],
+      "python": "Hello, Mary-Jane and A\r\nB!",
+      "typescript": "Hello, mary-jane and A\r\nB!"
+    },
+    {
+      "input": [
+        "mary-jane",
+        "42"
+      ],
+      "python": "Hello, Mary-Jane and 42!",
+      "typescript": "Hello, mary-jane and 42!"
+    },
+    {
+      "input": [
+        "mary-jane",
+        "42",
+        false
+      ],
+      "python": "Hello, Mary-Jane and 42!",
+      "typescript": "Hello, mary-jane and 42!"
+    },
+    {
+      "input": [
+        "mary-jane",
+        "!!!"
+      ],
+      "python": "Hello, Mary-Jane and !!!!",
+      "typescript": "Hello, mary-jane and !!!!"
+    },
+    {
+      "input": [
+        "mary-jane",
+        "!!!",
+        false
+      ],
+      "python": "Hello, Mary-Jane and !!!!",
+      "typescript": "Hello, mary-jane and !!!!"
+    },
+    {
+      "input": [
+        "mary-jane",
+        "jeff!"
+      ],
+      "python": "Hello, Mary-Jane and Jeff!!",
+      "typescript": "Hello, mary-jane and Jeff!!"
+    },
+    {
+      "input": [
+        "mary-jane",
+        "jeff!",
+        false
+      ],
+      "python": "Hello, Mary-Jane and Jeff!!",
+      "typescript": "Hello, mary-jane and Jeff!!"
+    },
+    {
+      "input": [
+        "mary-jane",
+        "a!!b"
+      ],
+      "python": "Hello, Mary-Jane and A!!B!",
+      "typescript": "Hello, mary-jane and a!!b!"
+    },
+    {
+      "input": [
+        "mary-jane",
+        "a!!b",
+        false
+      ],
+      "python": "Hello, Mary-Jane and A!!B!",
+      "typescript": "Hello, mary-jane and a!!b!"
+    },
+    {
+      "input": [
+        "mary-jane",
+        " a_b "
+      ],
+      "python": "Hello, Mary-Jane and A_B!",
+      "typescript": "Hello, mary-jane and a_b!"
+    },
+    {
+      "input": [
+        "mary-jane",
+        " a_b ",
+        false
+      ],
+      "python": "Hello, Mary-Jane and A_B!",
+      "typescript": "Hello, mary-jane and a_b!"
+    },
+    {
+      "input": [
+        "mary-jane",
+        "Z."
+      ],
+      "python": "Hello, Mary-Jane and Z.!",
+      "typescript": "Hello, mary-jane and Z.!"
+    },
+    {
+      "input": [
+        "mary-jane",
+        "Z.",
+        false
+      ],
+      "python": "Hello, Mary-Jane and Z.!",
+      "typescript": "Hello, mary-jane and Z.!"
+    },
+    {
+      "input": [
+        "R2D2",
+        "O'NEILL"
+      ],
+      "python": "Hello, R2D2 and O'Neill!",
+      "typescript": "Hello, R2D2 and O'NEILL!"
+    },
+    {
+      "input": [
+        "R2D2",
+        "O'NEILL",
+        false
+      ],
+      "python": "Hello, R2D2 and O'Neill!",
+      "typescript": "Hello, R2D2 and O'NEILL!"
+    },
+    {
+      "input": [
+        "R2D2",
+        "o'neill"
+      ],
+      "python": "Hello, R2D2 and O'Neill!",
+      "typescript": "Hello, R2D2 and o'neill!"
+    },
+    {
+      "input": [
+        "R2D2",
+        "o'neill",
+        false
+      ],
+      "python": "Hello, R2D2 and O'Neill!",
+      "typescript": "Hello, R2D2 and o'neill!"
+    },
+    {
+      "input": [
+        "R2D2",
+        "MARY-JANE"
+      ],
+      "python": "Hello, R2D2 and Mary-Jane!",
+      "typescript": "Hello, R2D2 and MARY-JANE!"
+    },
+    {
+      "input": [
+        "R2D2",
+        "MARY-JANE",
+        false
+      ],
+      "python": "Hello, R2D2 and Mary-Jane!",
+      "typescript": "Hello, R2D2 and MARY-JANE!"
+    },
+    {
+      "input": [
+        "R2D2",
+        "mary-jane"
+      ],
+      "python": "Hello, R2D2 and Mary-Jane!",
+      "typescript": "Hello, R2D2 and mary-jane!"
+    },
+    {
+      "input": [
+        "R2D2",
+        "mary-jane",
+        false
+      ],
+      "python": "Hello, R2D2 and Mary-Jane!",
+      "typescript": "Hello, R2D2 and mary-jane!"
+    },
+    {
+      "input": [
+        "R2D2",
+        "abc123def"
+      ],
+      "python": "Hello, R2D2 and Abc123Def!",
+      "typescript": "Hello, R2D2 and abc123def!"
+    },
+    {
+      "input": [
+        "R2D2",
+        "abc123def",
+        false
+      ],
+      "python": "Hello, R2D2 and Abc123Def!",
+      "typescript": "Hello, R2D2 and abc123def!"
+    },
+    {
+      "input": [
+        "R2D2",
+        "a b"
+      ],
+      "python": "Hello, R2D2 and A B!",
+      "typescript": "Hello, R2D2 and a b!"
+    },
+    {
+      "input": [
+        "R2D2",
+        "a b",
+        false
+      ],
+      "python": "Hello, R2D2 and A B!",
+      "typescript": "Hello, R2D2 and a b!"
+    },
+    {
+      "input": [
+        "R2D2",
+        "a\tb"
+      ],
+      "python": "Hello, R2D2 and A\tB!",
+      "typescript": "Hello, R2D2 and a\tb!"
+    },
+    {
+      "input": [
+        "R2D2",
+        "a\tb",
+        false
+      ],
+      "python": "Hello, R2D2 and A\tB!",
+      "typescript": "Hello, R2D2 and a\tb!"
+    },
+    {
+      "input": [
+        "R2D2",
+        "a!!b"
+      ],
+      "python": "Hello, R2D2 and A!!B!",
+      "typescript": "Hello, R2D2 and a!!b!"
+    },
+    {
+      "input": [
+        "R2D2",
+        "a!!b",
+        false
+      ],
+      "python": "Hello, R2D2 and A!!B!",
+      "typescript": "Hello, R2D2 and a!!b!"
+    },
+    {
+      "input": [
+        "R2D2",
+        " a_b "
+      ],
+      "python": "Hello, R2D2 and A_B!",
+      "typescript": "Hello, R2D2 and a_b!"
+    },
+    {
+      "input": [
+        "R2D2",
+        " a_b ",
+        false
+      ],
+      "python": "Hello, R2D2 and A_B!",
+      "typescript": "Hello, R2D2 and a_b!"
+    },
+    {
+      "input": [
+        "abc123def",
+        ""
+      ],
+      "python": "Hello, Abc123Def!",
+      "typescript": "Hello, abc123def!"
+    },
+    {
+      "input": [
+        "abc123def",
+        "",
+        false
+      ],
+      "python": "Hello, Abc123Def!",
+      "typescript": "Hello, abc123def!"
+    },
+    {
+      "input": [
+        "abc123def",
+        " "
+      ],
+      "python": "Hello, Abc123Def!",
+      "typescript": "Hello, abc123def!"
+    },
+    {
+      "input": [
+        "abc123def",
+        " ",
+        false
+      ],
+      "python": "Hello, Abc123Def!",
+      "typescript": "Hello, abc123def!"
+    },
+    {
+      "input": [
+        "abc123def",
+        "\t\r\n"
+      ],
+      "python": "Hello, Abc123Def!",
+      "typescript": "Hello, abc123def!"
+    },
+    {
+      "input": [
+        "abc123def",
+        "\t\r\n",
+        false
+      ],
+      "python": "Hello, Abc123Def!",
+      "typescript": "Hello, abc123def!"
+    },
+    {
+      "input": [
+        "abc123def",
+        "\u000bAda\f"
+      ],
+      "python": "Hello, Abc123Def and Ada!",
+      "typescript": "Hello, abc123def and Ada!"
+    },
+    {
+      "input": [
+        "abc123def",
+        "\u000bAda\f",
+        false
+      ],
+      "python": "Hello, Abc123Def and Ada!",
+      "typescript": "Hello, abc123def and Ada!"
+    },
+    {
+      "input": [
+        "abc123def",
+        "Jeff"
+      ],
+      "python": "Hello, Abc123Def and Jeff!",
+      "typescript": "Hello, abc123def and Jeff!"
+    },
+    {
+      "input": [
+        "abc123def",
+        "Jeff",
+        false
+      ],
+      "python": "Hello, Abc123Def and Jeff!",
+      "typescript": "Hello, abc123def and Jeff!"
+    },
+    {
+      "input": [
+        "abc123def",
+        "  JEFF  "
+      ],
+      "python": "Hello, Abc123Def and Jeff!",
+      "typescript": "Hello, abc123def and Jeff!"
+    },
+    {
+      "input": [
+        "abc123def",
+        "  JEFF  ",
+        false
+      ],
+      "python": "Hello, Abc123Def and Jeff!",
+      "typescript": "Hello, abc123def and Jeff!"
+    },
+    {
+      "input": [
+        "abc123def",
+        "ann"
+      ],
+      "python": "Hello, Abc123Def and Ann!",
+      "typescript": "Hello, abc123def and Ann!"
+    },
+    {
+      "input": [
+        "abc123def",
+        "ann",
+        false
+      ],
+      "python": "Hello, Abc123Def and Ann!",
+      "typescript": "Hello, abc123def and Ann!"
+    },
+    {
+      "input": [
+        "abc123def",
+        "aNN"
+      ],
+      "python": "Hello, Abc123Def and aNN!",
+      "typescript": "Hello, abc123def and aNN!"
+    },
+    {
+      "input": [
+        "abc123def",
+        "aNN",
+        false
+      ],
+      "python": "Hello, Abc123Def and aNN!",
+      "typescript": "Hello, abc123def and aNN!"
+    },
+    {
+      "input": [
+        "abc123def",
+        "aDa Lovelace"
+      ],
+      "python": "Hello, Abc123Def and aDa Lovelace!",
+      "typescript": "Hello, abc123def and aDa Lovelace!"
+    },
+    {
+      "input": [
+        "abc123def",
+        "aDa Lovelace",
+        false
+      ],
+      "python": "Hello, Abc123Def and aDa Lovelace!",
+      "typescript": "Hello, abc123def and aDa Lovelace!"
+    },
+    {
+      "input": [
+        "abc123def",
+        "O'NEILL"
+      ],
+      "python": "Hello, Abc123Def and O'Neill!",
+      "typescript": "Hello, abc123def and O'NEILL!"
+    },
+    {
+      "input": [
+        "abc123def",
+        "O'NEILL",
+        false
+      ],
+      "python": "Hello, Abc123Def and O'Neill!",
+      "typescript": "Hello, abc123def and O'NEILL!"
+    },
+    {
+      "input": [
+        "abc123def",
+        "o'neill"
+      ],
+      "python": "Hello, Abc123Def and O'Neill!",
+      "typescript": "Hello, abc123def and o'neill!"
+    },
+    {
+      "input": [
+        "abc123def",
+        "o'neill",
+        false
+      ],
+      "python": "Hello, Abc123Def and O'Neill!",
+      "typescript": "Hello, abc123def and o'neill!"
+    },
+    {
+      "input": [
+        "abc123def",
+        "MARY-JANE"
+      ],
+      "python": "Hello, Abc123Def and Mary-Jane!",
+      "typescript": "Hello, abc123def and MARY-JANE!"
+    },
+    {
+      "input": [
+        "abc123def",
+        "MARY-JANE",
+        false
+      ],
+      "python": "Hello, Abc123Def and Mary-Jane!",
+      "typescript": "Hello, abc123def and MARY-JANE!"
+    },
+    {
+      "input": [
+        "abc123def",
+        "mary-jane"
+      ],
+      "python": "Hello, Abc123Def and Mary-Jane!",
+      "typescript": "Hello, abc123def and mary-jane!"
+    },
+    {
+      "input": [
+        "abc123def",
+        "mary-jane",
+        false
+      ],
+      "python": "Hello, Abc123Def and Mary-Jane!",
+      "typescript": "Hello, abc123def and mary-jane!"
+    },
+    {
+      "input": [
+        "abc123def",
+        "R2D2"
+      ],
+      "python": "Hello, Abc123Def and R2D2!",
+      "typescript": "Hello, abc123def and R2D2!"
+    },
+    {
+      "input": [
+        "abc123def",
+        "R2D2",
+        false
+      ],
+      "python": "Hello, Abc123Def and R2D2!",
+      "typescript": "Hello, abc123def and R2D2!"
+    },
+    {
+      "input": [
+        "abc123def",
+        "abc123def"
+      ],
+      "python": "Hello, Abc123Def and Abc123Def!",
+      "typescript": "Hello, abc123def and abc123def!"
+    },
+    {
+      "input": [
+        "abc123def",
+        "abc123def",
+        false
+      ],
+      "python": "Hello, Abc123Def and Abc123Def!",
+      "typescript": "Hello, abc123def and abc123def!"
+    },
+    {
+      "input": [
+        "abc123def",
+        "a b"
+      ],
+      "python": "Hello, Abc123Def and A B!",
+      "typescript": "Hello, abc123def and a b!"
+    },
+    {
+      "input": [
+        "abc123def",
+        "a b",
+        false
+      ],
+      "python": "Hello, Abc123Def and A B!",
+      "typescript": "Hello, abc123def and a b!"
+    },
+    {
+      "input": [
+        "abc123def",
+        "a\tb"
+      ],
+      "python": "Hello, Abc123Def and A\tB!",
+      "typescript": "Hello, abc123def and a\tb!"
+    },
+    {
+      "input": [
+        "abc123def",
+        "a\tb",
+        false
+      ],
+      "python": "Hello, Abc123Def and A\tB!",
+      "typescript": "Hello, abc123def and a\tb!"
+    },
+    {
+      "input": [
+        "abc123def",
+        "A\r\nB"
+      ],
+      "python": "Hello, Abc123Def and A\r\nB!",
+      "typescript": "Hello, abc123def and A\r\nB!"
+    },
+    {
+      "input": [
+        "abc123def",
+        "A\r\nB",
+        false
+      ],
+      "python": "Hello, Abc123Def and A\r\nB!",
+      "typescript": "Hello, abc123def and A\r\nB!"
+    },
+    {
+      "input": [
+        "abc123def",
+        "42"
+      ],
+      "python": "Hello, Abc123Def and 42!",
+      "typescript": "Hello, abc123def and 42!"
+    },
+    {
+      "input": [
+        "abc123def",
+        "42",
+        false
+      ],
+      "python": "Hello, Abc123Def and 42!",
+      "typescript": "Hello, abc123def and 42!"
+    },
+    {
+      "input": [
+        "abc123def",
+        "!!!"
+      ],
+      "python": "Hello, Abc123Def and !!!!",
+      "typescript": "Hello, abc123def and !!!!"
+    },
+    {
+      "input": [
+        "abc123def",
+        "!!!",
+        false
+      ],
+      "python": "Hello, Abc123Def and !!!!",
+      "typescript": "Hello, abc123def and !!!!"
+    },
+    {
+      "input": [
+        "abc123def",
+        "jeff!"
+      ],
+      "python": "Hello, Abc123Def and Jeff!!",
+      "typescript": "Hello, abc123def and Jeff!!"
+    },
+    {
+      "input": [
+        "abc123def",
+        "jeff!",
+        false
+      ],
+      "python": "Hello, Abc123Def and Jeff!!",
+      "typescript": "Hello, abc123def and Jeff!!"
+    },
+    {
+      "input": [
+        "abc123def",
+        "a!!b"
+      ],
+      "python": "Hello, Abc123Def and A!!B!",
+      "typescript": "Hello, abc123def and a!!b!"
+    },
+    {
+      "input": [
+        "abc123def",
+        "a!!b",
+        false
+      ],
+      "python": "Hello, Abc123Def and A!!B!",
+      "typescript": "Hello, abc123def and a!!b!"
+    },
+    {
+      "input": [
+        "abc123def",
+        " a_b "
+      ],
+      "python": "Hello, Abc123Def and A_B!",
+      "typescript": "Hello, abc123def and a_b!"
+    },
+    {
+      "input": [
+        "abc123def",
+        " a_b ",
+        false
+      ],
+      "python": "Hello, Abc123Def and A_B!",
+      "typescript": "Hello, abc123def and a_b!"
+    },
+    {
+      "input": [
+        "abc123def",
+        "Z."
+      ],
+      "python": "Hello, Abc123Def and Z.!",
+      "typescript": "Hello, abc123def and Z.!"
+    },
+    {
+      "input": [
+        "abc123def",
+        "Z.",
+        false
+      ],
+      "python": "Hello, Abc123Def and Z.!",
+      "typescript": "Hello, abc123def and Z.!"
+    },
+    {
+      "input": [
+        "a b",
+        ""
+      ],
+      "python": "Hello, A B!",
+      "typescript": "Hello, a b!"
+    },
+    {
+      "input": [
+        "a b",
+        "",
+        false
+      ],
+      "python": "Hello, A B!",
+      "typescript": "Hello, a b!"
+    },
+    {
+      "input": [
+        "a b",
+        " "
+      ],
+      "python": "Hello, A B!",
+      "typescript": "Hello, a b!"
+    },
+    {
+      "input": [
+        "a b",
+        " ",
+        false
+      ],
+      "python": "Hello, A B!",
+      "typescript": "Hello, a b!"
+    },
+    {
+      "input": [
+        "a b",
+        "\t\r\n"
+      ],
+      "python": "Hello, A B!",
+      "typescript": "Hello, a b!"
+    },
+    {
+      "input": [
+        "a b",
+        "\t\r\n",
+        false
+      ],
+      "python": "Hello, A B!",
+      "typescript": "Hello, a b!"
+    },
+    {
+      "input": [
+        "a b",
+        "\u000bAda\f"
+      ],
+      "python": "Hello, A B and Ada!",
+      "typescript": "Hello, a b and Ada!"
+    },
+    {
+      "input": [
+        "a b",
+        "\u000bAda\f",
+        false
+      ],
+      "python": "Hello, A B and Ada!",
+      "typescript": "Hello, a b and Ada!"
+    },
+    {
+      "input": [
+        "a b",
+        "Jeff"
+      ],
+      "python": "Hello, A B and Jeff!",
+      "typescript": "Hello, a b and Jeff!"
+    },
+    {
+      "input": [
+        "a b",
+        "Jeff",
+        false
+      ],
+      "python": "Hello, A B and Jeff!",
+      "typescript": "Hello, a b and Jeff!"
+    },
+    {
+      "input": [
+        "a b",
+        "  JEFF  "
+      ],
+      "python": "Hello, A B and Jeff!",
+      "typescript": "Hello, a b and Jeff!"
+    },
+    {
+      "input": [
+        "a b",
+        "  JEFF  ",
+        false
+      ],
+      "python": "Hello, A B and Jeff!",
+      "typescript": "Hello, a b and Jeff!"
+    },
+    {
+      "input": [
+        "a b",
+        "ann"
+      ],
+      "python": "Hello, A B and Ann!",
+      "typescript": "Hello, a b and Ann!"
+    },
+    {
+      "input": [
+        "a b",
+        "ann",
+        false
+      ],
+      "python": "Hello, A B and Ann!",
+      "typescript": "Hello, a b and Ann!"
+    },
+    {
+      "input": [
+        "a b",
+        "aNN"
+      ],
+      "python": "Hello, A B and aNN!",
+      "typescript": "Hello, a b and aNN!"
+    },
+    {
+      "input": [
+        "a b",
+        "aNN",
+        false
+      ],
+      "python": "Hello, A B and aNN!",
+      "typescript": "Hello, a b and aNN!"
+    },
+    {
+      "input": [
+        "a b",
+        "aDa Lovelace"
+      ],
+      "python": "Hello, A B and aDa Lovelace!",
+      "typescript": "Hello, a b and aDa Lovelace!"
+    },
+    {
+      "input": [
+        "a b",
+        "aDa Lovelace",
+        false
+      ],
+      "python": "Hello, A B and aDa Lovelace!",
+      "typescript": "Hello, a b and aDa Lovelace!"
+    },
+    {
+      "input": [
+        "a b",
+        "O'NEILL"
+      ],
+      "python": "Hello, A B and O'Neill!",
+      "typescript": "Hello, a b and O'NEILL!"
+    },
+    {
+      "input": [
+        "a b",
+        "O'NEILL",
+        false
+      ],
+      "python": "Hello, A B and O'Neill!",
+      "typescript": "Hello, a b and O'NEILL!"
+    },
+    {
+      "input": [
+        "a b",
+        "o'neill"
+      ],
+      "python": "Hello, A B and O'Neill!",
+      "typescript": "Hello, a b and o'neill!"
+    },
+    {
+      "input": [
+        "a b",
+        "o'neill",
+        false
+      ],
+      "python": "Hello, A B and O'Neill!",
+      "typescript": "Hello, a b and o'neill!"
+    },
+    {
+      "input": [
+        "a b",
+        "MARY-JANE"
+      ],
+      "python": "Hello, A B and Mary-Jane!",
+      "typescript": "Hello, a b and MARY-JANE!"
+    },
+    {
+      "input": [
+        "a b",
+        "MARY-JANE",
+        false
+      ],
+      "python": "Hello, A B and Mary-Jane!",
+      "typescript": "Hello, a b and MARY-JANE!"
+    },
+    {
+      "input": [
+        "a b",
+        "mary-jane"
+      ],
+      "python": "Hello, A B and Mary-Jane!",
+      "typescript": "Hello, a b and mary-jane!"
+    },
+    {
+      "input": [
+        "a b",
+        "mary-jane",
+        false
+      ],
+      "python": "Hello, A B and Mary-Jane!",
+      "typescript": "Hello, a b and mary-jane!"
+    },
+    {
+      "input": [
+        "a b",
+        "R2D2"
+      ],
+      "python": "Hello, A B and R2D2!",
+      "typescript": "Hello, a b and R2D2!"
+    },
+    {
+      "input": [
+        "a b",
+        "R2D2",
+        false
+      ],
+      "python": "Hello, A B and R2D2!",
+      "typescript": "Hello, a b and R2D2!"
+    },
+    {
+      "input": [
+        "a b",
+        "abc123def"
+      ],
+      "python": "Hello, A B and Abc123Def!",
+      "typescript": "Hello, a b and abc123def!"
+    },
+    {
+      "input": [
+        "a b",
+        "abc123def",
+        false
+      ],
+      "python": "Hello, A B and Abc123Def!",
+      "typescript": "Hello, a b and abc123def!"
+    },
+    {
+      "input": [
+        "a b",
+        "a b"
+      ],
+      "python": "Hello, A B and A B!",
+      "typescript": "Hello, a b and a b!"
+    },
+    {
+      "input": [
+        "a b",
+        "a b",
+        false
+      ],
+      "python": "Hello, A B and A B!",
+      "typescript": "Hello, a b and a b!"
+    },
+    {
+      "input": [
+        "a b",
+        "a\tb"
+      ],
+      "python": "Hello, A B and A\tB!",
+      "typescript": "Hello, a b and a\tb!"
+    },
+    {
+      "input": [
+        "a b",
+        "a\tb",
+        false
+      ],
+      "python": "Hello, A B and A\tB!",
+      "typescript": "Hello, a b and a\tb!"
+    },
+    {
+      "input": [
+        "a b",
+        "A\r\nB"
+      ],
+      "python": "Hello, A B and A\r\nB!",
+      "typescript": "Hello, a b and A\r\nB!"
+    },
+    {
+      "input": [
+        "a b",
+        "A\r\nB",
+        false
+      ],
+      "python": "Hello, A B and A\r\nB!",
+      "typescript": "Hello, a b and A\r\nB!"
+    },
+    {
+      "input": [
+        "a b",
+        "42"
+      ],
+      "python": "Hello, A B and 42!",
+      "typescript": "Hello, a b and 42!"
+    },
+    {
+      "input": [
+        "a b",
+        "42",
+        false
+      ],
+      "python": "Hello, A B and 42!",
+      "typescript": "Hello, a b and 42!"
+    },
+    {
+      "input": [
+        "a b",
+        "!!!"
+      ],
+      "python": "Hello, A B and !!!!",
+      "typescript": "Hello, a b and !!!!"
+    },
+    {
+      "input": [
+        "a b",
+        "!!!",
+        false
+      ],
+      "python": "Hello, A B and !!!!",
+      "typescript": "Hello, a b and !!!!"
+    },
+    {
+      "input": [
+        "a b",
+        "jeff!"
+      ],
+      "python": "Hello, A B and Jeff!!",
+      "typescript": "Hello, a b and Jeff!!"
+    },
+    {
+      "input": [
+        "a b",
+        "jeff!",
+        false
+      ],
+      "python": "Hello, A B and Jeff!!",
+      "typescript": "Hello, a b and Jeff!!"
+    },
+    {
+      "input": [
+        "a b",
+        "a!!b"
+      ],
+      "python": "Hello, A B and A!!B!",
+      "typescript": "Hello, a b and a!!b!"
+    },
+    {
+      "input": [
+        "a b",
+        "a!!b",
+        false
+      ],
+      "python": "Hello, A B and A!!B!",
+      "typescript": "Hello, a b and a!!b!"
+    },
+    {
+      "input": [
+        "a b",
+        " a_b "
+      ],
+      "python": "Hello, A B and A_B!",
+      "typescript": "Hello, a b and a_b!"
+    },
+    {
+      "input": [
+        "a b",
+        " a_b ",
+        false
+      ],
+      "python": "Hello, A B and A_B!",
+      "typescript": "Hello, a b and a_b!"
+    },
+    {
+      "input": [
+        "a b",
+        "Z."
+      ],
+      "python": "Hello, A B and Z.!",
+      "typescript": "Hello, a b and Z.!"
+    },
+    {
+      "input": [
+        "a b",
+        "Z.",
+        false
+      ],
+      "python": "Hello, A B and Z.!",
+      "typescript": "Hello, a b and Z.!"
+    },
+    {
+      "input": [
+        "a\tb",
+        ""
+      ],
+      "python": "Hello, A\tB!",
+      "typescript": "Hello, a\tb!"
+    },
+    {
+      "input": [
+        "a\tb",
+        "",
+        false
+      ],
+      "python": "Hello, A\tB!",
+      "typescript": "Hello, a\tb!"
+    },
+    {
+      "input": [
+        "a\tb",
+        " "
+      ],
+      "python": "Hello, A\tB!",
+      "typescript": "Hello, a\tb!"
+    },
+    {
+      "input": [
+        "a\tb",
+        " ",
+        false
+      ],
+      "python": "Hello, A\tB!",
+      "typescript": "Hello, a\tb!"
+    },
+    {
+      "input": [
+        "a\tb",
+        "\t\r\n"
+      ],
+      "python": "Hello, A\tB!",
+      "typescript": "Hello, a\tb!"
+    },
+    {
+      "input": [
+        "a\tb",
+        "\t\r\n",
+        false
+      ],
+      "python": "Hello, A\tB!",
+      "typescript": "Hello, a\tb!"
+    },
+    {
+      "input": [
+        "a\tb",
+        "\u000bAda\f"
+      ],
+      "python": "Hello, A\tB and Ada!",
+      "typescript": "Hello, a\tb and Ada!"
+    },
+    {
+      "input": [
+        "a\tb",
+        "\u000bAda\f",
+        false
+      ],
+      "python": "Hello, A\tB and Ada!",
+      "typescript": "Hello, a\tb and Ada!"
+    },
+    {
+      "input": [
+        "a\tb",
+        "Jeff"
+      ],
+      "python": "Hello, A\tB and Jeff!",
+      "typescript": "Hello, a\tb and Jeff!"
+    },
+    {
+      "input": [
+        "a\tb",
+        "Jeff",
+        false
+      ],
+      "python": "Hello, A\tB and Jeff!",
+      "typescript": "Hello, a\tb and Jeff!"
+    },
+    {
+      "input": [
+        "a\tb",
+        "  JEFF  "
+      ],
+      "python": "Hello, A\tB and Jeff!",
+      "typescript": "Hello, a\tb and Jeff!"
+    },
+    {
+      "input": [
+        "a\tb",
+        "  JEFF  ",
+        false
+      ],
+      "python": "Hello, A\tB and Jeff!",
+      "typescript": "Hello, a\tb and Jeff!"
+    },
+    {
+      "input": [
+        "a\tb",
+        "ann"
+      ],
+      "python": "Hello, A\tB and Ann!",
+      "typescript": "Hello, a\tb and Ann!"
+    },
+    {
+      "input": [
+        "a\tb",
+        "ann",
+        false
+      ],
+      "python": "Hello, A\tB and Ann!",
+      "typescript": "Hello, a\tb and Ann!"
+    },
+    {
+      "input": [
+        "a\tb",
+        "aNN"
+      ],
+      "python": "Hello, A\tB and aNN!",
+      "typescript": "Hello, a\tb and aNN!"
+    },
+    {
+      "input": [
+        "a\tb",
+        "aNN",
+        false
+      ],
+      "python": "Hello, A\tB and aNN!",
+      "typescript": "Hello, a\tb and aNN!"
+    },
+    {
+      "input": [
+        "a\tb",
+        "aDa Lovelace"
+      ],
+      "python": "Hello, A\tB and aDa Lovelace!",
+      "typescript": "Hello, a\tb and aDa Lovelace!"
+    },
+    {
+      "input": [
+        "a\tb",
+        "aDa Lovelace",
+        false
+      ],
+      "python": "Hello, A\tB and aDa Lovelace!",
+      "typescript": "Hello, a\tb and aDa Lovelace!"
+    },
+    {
+      "input": [
+        "a\tb",
+        "O'NEILL"
+      ],
+      "python": "Hello, A\tB and O'Neill!",
+      "typescript": "Hello, a\tb and O'NEILL!"
+    },
+    {
+      "input": [
+        "a\tb",
+        "O'NEILL",
+        false
+      ],
+      "python": "Hello, A\tB and O'Neill!",
+      "typescript": "Hello, a\tb and O'NEILL!"
+    },
+    {
+      "input": [
+        "a\tb",
+        "o'neill"
+      ],
+      "python": "Hello, A\tB and O'Neill!",
+      "typescript": "Hello, a\tb and o'neill!"
+    },
+    {
+      "input": [
+        "a\tb",
+        "o'neill",
+        false
+      ],
+      "python": "Hello, A\tB and O'Neill!",
+      "typescript": "Hello, a\tb and o'neill!"
+    },
+    {
+      "input": [
+        "a\tb",
+        "MARY-JANE"
+      ],
+      "python": "Hello, A\tB and Mary-Jane!",
+      "typescript": "Hello, a\tb and MARY-JANE!"
+    },
+    {
+      "input": [
+        "a\tb",
+        "MARY-JANE",
+        false
+      ],
+      "python": "Hello, A\tB and Mary-Jane!",
+      "typescript": "Hello, a\tb and MARY-JANE!"
+    },
+    {
+      "input": [
+        "a\tb",
+        "mary-jane"
+      ],
+      "python": "Hello, A\tB and Mary-Jane!",
+      "typescript": "Hello, a\tb and mary-jane!"
+    },
+    {
+      "input": [
+        "a\tb",
+        "mary-jane",
+        false
+      ],
+      "python": "Hello, A\tB and Mary-Jane!",
+      "typescript": "Hello, a\tb and mary-jane!"
+    },
+    {
+      "input": [
+        "a\tb",
+        "R2D2"
+      ],
+      "python": "Hello, A\tB and R2D2!",
+      "typescript": "Hello, a\tb and R2D2!"
+    },
+    {
+      "input": [
+        "a\tb",
+        "R2D2",
+        false
+      ],
+      "python": "Hello, A\tB and R2D2!",
+      "typescript": "Hello, a\tb and R2D2!"
+    },
+    {
+      "input": [
+        "a\tb",
+        "abc123def"
+      ],
+      "python": "Hello, A\tB and Abc123Def!",
+      "typescript": "Hello, a\tb and abc123def!"
+    },
+    {
+      "input": [
+        "a\tb",
+        "abc123def",
+        false
+      ],
+      "python": "Hello, A\tB and Abc123Def!",
+      "typescript": "Hello, a\tb and abc123def!"
+    },
+    {
+      "input": [
+        "a\tb",
+        "a b"
+      ],
+      "python": "Hello, A\tB and A B!",
+      "typescript": "Hello, a\tb and a b!"
+    },
+    {
+      "input": [
+        "a\tb",
+        "a b",
+        false
+      ],
+      "python": "Hello, A\tB and A B!",
+      "typescript": "Hello, a\tb and a b!"
+    },
+    {
+      "input": [
+        "a\tb",
+        "a\tb"
+      ],
+      "python": "Hello, A\tB and A\tB!",
+      "typescript": "Hello, a\tb and a\tb!"
+    },
+    {
+      "input": [
+        "a\tb",
+        "a\tb",
+        false
+      ],
+      "python": "Hello, A\tB and A\tB!",
+      "typescript": "Hello, a\tb and a\tb!"
+    },
+    {
+      "input": [
+        "a\tb",
+        "A\r\nB"
+      ],
+      "python": "Hello, A\tB and A\r\nB!",
+      "typescript": "Hello, a\tb and A\r\nB!"
+    },
+    {
+      "input": [
+        "a\tb",
+        "A\r\nB",
+        false
+      ],
+      "python": "Hello, A\tB and A\r\nB!",
+      "typescript": "Hello, a\tb and A\r\nB!"
+    },
+    {
+      "input": [
+        "a\tb",
+        "42"
+      ],
+      "python": "Hello, A\tB and 42!",
+      "typescript": "Hello, a\tb and 42!"
+    },
+    {
+      "input": [
+        "a\tb",
+        "42",
+        false
+      ],
+      "python": "Hello, A\tB and 42!",
+      "typescript": "Hello, a\tb and 42!"
+    },
+    {
+      "input": [
+        "a\tb",
+        "!!!"
+      ],
+      "python": "Hello, A\tB and !!!!",
+      "typescript": "Hello, a\tb and !!!!"
+    },
+    {
+      "input": [
+        "a\tb",
+        "!!!",
+        false
+      ],
+      "python": "Hello, A\tB and !!!!",
+      "typescript": "Hello, a\tb and !!!!"
+    },
+    {
+      "input": [
+        "a\tb",
+        "jeff!"
+      ],
+      "python": "Hello, A\tB and Jeff!!",
+      "typescript": "Hello, a\tb and Jeff!!"
+    },
+    {
+      "input": [
+        "a\tb",
+        "jeff!",
+        false
+      ],
+      "python": "Hello, A\tB and Jeff!!",
+      "typescript": "Hello, a\tb and Jeff!!"
+    },
+    {
+      "input": [
+        "a\tb",
+        "a!!b"
+      ],
+      "python": "Hello, A\tB and A!!B!",
+      "typescript": "Hello, a\tb and a!!b!"
+    },
+    {
+      "input": [
+        "a\tb",
+        "a!!b",
+        false
+      ],
+      "python": "Hello, A\tB and A!!B!",
+      "typescript": "Hello, a\tb and a!!b!"
+    },
+    {
+      "input": [
+        "a\tb",
+        " a_b "
+      ],
+      "python": "Hello, A\tB and A_B!",
+      "typescript": "Hello, a\tb and a_b!"
+    },
+    {
+      "input": [
+        "a\tb",
+        " a_b ",
+        false
+      ],
+      "python": "Hello, A\tB and A_B!",
+      "typescript": "Hello, a\tb and a_b!"
+    },
+    {
+      "input": [
+        "a\tb",
+        "Z."
+      ],
+      "python": "Hello, A\tB and Z.!",
+      "typescript": "Hello, a\tb and Z.!"
+    },
+    {
+      "input": [
+        "a\tb",
+        "Z.",
+        false
+      ],
+      "python": "Hello, A\tB and Z.!",
+      "typescript": "Hello, a\tb and Z.!"
+    },
+    {
+      "input": [
+        "A\r\nB",
+        "O'NEILL"
+      ],
+      "python": "Hello, A\r\nB and O'Neill!",
+      "typescript": "Hello, A\r\nB and O'NEILL!"
+    },
+    {
+      "input": [
+        "A\r\nB",
+        "O'NEILL",
+        false
+      ],
+      "python": "Hello, A\r\nB and O'Neill!",
+      "typescript": "Hello, A\r\nB and O'NEILL!"
+    },
+    {
+      "input": [
+        "A\r\nB",
+        "o'neill"
+      ],
+      "python": "Hello, A\r\nB and O'Neill!",
+      "typescript": "Hello, A\r\nB and o'neill!"
+    },
+    {
+      "input": [
+        "A\r\nB",
+        "o'neill",
+        false
+      ],
+      "python": "Hello, A\r\nB and O'Neill!",
+      "typescript": "Hello, A\r\nB and o'neill!"
+    },
+    {
+      "input": [
+        "A\r\nB",
+        "MARY-JANE"
+      ],
+      "python": "Hello, A\r\nB and Mary-Jane!",
+      "typescript": "Hello, A\r\nB and MARY-JANE!"
+    },
+    {
+      "input": [
+        "A\r\nB",
+        "MARY-JANE",
+        false
+      ],
+      "python": "Hello, A\r\nB and Mary-Jane!",
+      "typescript": "Hello, A\r\nB and MARY-JANE!"
+    },
+    {
+      "input": [
+        "A\r\nB",
+        "mary-jane"
+      ],
+      "python": "Hello, A\r\nB and Mary-Jane!",
+      "typescript": "Hello, A\r\nB and mary-jane!"
+    },
+    {
+      "input": [
+        "A\r\nB",
+        "mary-jane",
+        false
+      ],
+      "python": "Hello, A\r\nB and Mary-Jane!",
+      "typescript": "Hello, A\r\nB and mary-jane!"
+    },
+    {
+      "input": [
+        "A\r\nB",
+        "abc123def"
+      ],
+      "python": "Hello, A\r\nB and Abc123Def!",
+      "typescript": "Hello, A\r\nB and abc123def!"
+    },
+    {
+      "input": [
+        "A\r\nB",
+        "abc123def",
+        false
+      ],
+      "python": "Hello, A\r\nB and Abc123Def!",
+      "typescript": "Hello, A\r\nB and abc123def!"
+    },
+    {
+      "input": [
+        "A\r\nB",
+        "a b"
+      ],
+      "python": "Hello, A\r\nB and A B!",
+      "typescript": "Hello, A\r\nB and a b!"
+    },
+    {
+      "input": [
+        "A\r\nB",
+        "a b",
+        false
+      ],
+      "python": "Hello, A\r\nB and A B!",
+      "typescript": "Hello, A\r\nB and a b!"
+    },
+    {
+      "input": [
+        "A\r\nB",
+        "a\tb"
+      ],
+      "python": "Hello, A\r\nB and A\tB!",
+      "typescript": "Hello, A\r\nB and a\tb!"
+    },
+    {
+      "input": [
+        "A\r\nB",
+        "a\tb",
+        false
+      ],
+      "python": "Hello, A\r\nB and A\tB!",
+      "typescript": "Hello, A\r\nB and a\tb!"
+    },
+    {
+      "input": [
+        "A\r\nB",
+        "a!!b"
+      ],
+      "python": "Hello, A\r\nB and A!!B!",
+      "typescript": "Hello, A\r\nB and a!!b!"
+    },
+    {
+      "input": [
+        "A\r\nB",
+        "a!!b",
+        false
+      ],
+      "python": "Hello, A\r\nB and A!!B!",
+      "typescript": "Hello, A\r\nB and a!!b!"
+    },
+    {
+      "input": [
+        "A\r\nB",
+        " a_b "
+      ],
+      "python": "Hello, A\r\nB and A_B!",
+      "typescript": "Hello, A\r\nB and a_b!"
+    },
+    {
+      "input": [
+        "A\r\nB",
+        " a_b ",
+        false
+      ],
+      "python": "Hello, A\r\nB and A_B!",
+      "typescript": "Hello, A\r\nB and a_b!"
+    },
+    {
+      "input": [
+        "42",
+        "O'NEILL"
+      ],
+      "python": "Hello, 42 and O'Neill!",
+      "typescript": "Hello, 42 and O'NEILL!"
+    },
+    {
+      "input": [
+        "42",
+        "O'NEILL",
+        false
+      ],
+      "python": "Hello, 42 and O'Neill!",
+      "typescript": "Hello, 42 and O'NEILL!"
+    },
+    {
+      "input": [
+        "42",
+        "o'neill"
+      ],
+      "python": "Hello, 42 and O'Neill!",
+      "typescript": "Hello, 42 and o'neill!"
+    },
+    {
+      "input": [
+        "42",
+        "o'neill",
+        false
+      ],
+      "python": "Hello, 42 and O'Neill!",
+      "typescript": "Hello, 42 and o'neill!"
+    },
+    {
+      "input": [
+        "42",
+        "MARY-JANE"
+      ],
+      "python": "Hello, 42 and Mary-Jane!",
+      "typescript": "Hello, 42 and MARY-JANE!"
+    },
+    {
+      "input": [
+        "42",
+        "MARY-JANE",
+        false
+      ],
+      "python": "Hello, 42 and Mary-Jane!",
+      "typescript": "Hello, 42 and MARY-JANE!"
+    },
+    {
+      "input": [
+        "42",
+        "mary-jane"
+      ],
+      "python": "Hello, 42 and Mary-Jane!",
+      "typescript": "Hello, 42 and mary-jane!"
+    },
+    {
+      "input": [
+        "42",
+        "mary-jane",
+        false
+      ],
+      "python": "Hello, 42 and Mary-Jane!",
+      "typescript": "Hello, 42 and mary-jane!"
+    },
+    {
+      "input": [
+        "42",
+        "abc123def"
+      ],
+      "python": "Hello, 42 and Abc123Def!",
+      "typescript": "Hello, 42 and abc123def!"
+    },
+    {
+      "input": [
+        "42",
+        "abc123def",
+        false
+      ],
+      "python": "Hello, 42 and Abc123Def!",
+      "typescript": "Hello, 42 and abc123def!"
+    },
+    {
+      "input": [
+        "42",
+        "a b"
+      ],
+      "python": "Hello, 42 and A B!",
+      "typescript": "Hello, 42 and a b!"
+    },
+    {
+      "input": [
+        "42",
+        "a b",
+        false
+      ],
+      "python": "Hello, 42 and A B!",
+      "typescript": "Hello, 42 and a b!"
+    },
+    {
+      "input": [
+        "42",
+        "a\tb"
+      ],
+      "python": "Hello, 42 and A\tB!",
+      "typescript": "Hello, 42 and a\tb!"
+    },
+    {
+      "input": [
+        "42",
+        "a\tb",
+        false
+      ],
+      "python": "Hello, 42 and A\tB!",
+      "typescript": "Hello, 42 and a\tb!"
+    },
+    {
+      "input": [
+        "42",
+        "a!!b"
+      ],
+      "python": "Hello, 42 and A!!B!",
+      "typescript": "Hello, 42 and a!!b!"
+    },
+    {
+      "input": [
+        "42",
+        "a!!b",
+        false
+      ],
+      "python": "Hello, 42 and A!!B!",
+      "typescript": "Hello, 42 and a!!b!"
+    },
+    {
+      "input": [
+        "42",
+        " a_b "
+      ],
+      "python": "Hello, 42 and A_B!",
+      "typescript": "Hello, 42 and a_b!"
+    },
+    {
+      "input": [
+        "42",
+        " a_b ",
+        false
+      ],
+      "python": "Hello, 42 and A_B!",
+      "typescript": "Hello, 42 and a_b!"
+    },
+    {
+      "input": [
+        "!!!",
+        "O'NEILL"
+      ],
+      "python": "Hello, !!! and O'Neill!",
+      "typescript": "Hello, !!! and O'NEILL!"
+    },
+    {
+      "input": [
+        "!!!",
+        "O'NEILL",
+        false
+      ],
+      "python": "Hello, !!! and O'Neill!",
+      "typescript": "Hello, !!! and O'NEILL!"
+    },
+    {
+      "input": [
+        "!!!",
+        "o'neill"
+      ],
+      "python": "Hello, !!! and O'Neill!",
+      "typescript": "Hello, !!! and o'neill!"
+    },
+    {
+      "input": [
+        "!!!",
+        "o'neill",
+        false
+      ],
+      "python": "Hello, !!! and O'Neill!",
+      "typescript": "Hello, !!! and o'neill!"
+    },
+    {
+      "input": [
+        "!!!",
+        "MARY-JANE"
+      ],
+      "python": "Hello, !!! and Mary-Jane!",
+      "typescript": "Hello, !!! and MARY-JANE!"
+    },
+    {
+      "input": [
+        "!!!",
+        "MARY-JANE",
+        false
+      ],
+      "python": "Hello, !!! and Mary-Jane!",
+      "typescript": "Hello, !!! and MARY-JANE!"
+    },
+    {
+      "input": [
+        "!!!",
+        "mary-jane"
+      ],
+      "python": "Hello, !!! and Mary-Jane!",
+      "typescript": "Hello, !!! and mary-jane!"
+    },
+    {
+      "input": [
+        "!!!",
+        "mary-jane",
+        false
+      ],
+      "python": "Hello, !!! and Mary-Jane!",
+      "typescript": "Hello, !!! and mary-jane!"
+    },
+    {
+      "input": [
+        "!!!",
+        "abc123def"
+      ],
+      "python": "Hello, !!! and Abc123Def!",
+      "typescript": "Hello, !!! and abc123def!"
+    },
+    {
+      "input": [
+        "!!!",
+        "abc123def",
+        false
+      ],
+      "python": "Hello, !!! and Abc123Def!",
+      "typescript": "Hello, !!! and abc123def!"
+    },
+    {
+      "input": [
+        "!!!",
+        "a b"
+      ],
+      "python": "Hello, !!! and A B!",
+      "typescript": "Hello, !!! and a b!"
+    },
+    {
+      "input": [
+        "!!!",
+        "a b",
+        false
+      ],
+      "python": "Hello, !!! and A B!",
+      "typescript": "Hello, !!! and a b!"
+    },
+    {
+      "input": [
+        "!!!",
+        "a\tb"
+      ],
+      "python": "Hello, !!! and A\tB!",
+      "typescript": "Hello, !!! and a\tb!"
+    },
+    {
+      "input": [
+        "!!!",
+        "a\tb",
+        false
+      ],
+      "python": "Hello, !!! and A\tB!",
+      "typescript": "Hello, !!! and a\tb!"
+    },
+    {
+      "input": [
+        "!!!",
+        "a!!b"
+      ],
+      "python": "Hello, !!! and A!!B!",
+      "typescript": "Hello, !!! and a!!b!"
+    },
+    {
+      "input": [
+        "!!!",
+        "a!!b",
+        false
+      ],
+      "python": "Hello, !!! and A!!B!",
+      "typescript": "Hello, !!! and a!!b!"
+    },
+    {
+      "input": [
+        "!!!",
+        " a_b "
+      ],
+      "python": "Hello, !!! and A_B!",
+      "typescript": "Hello, !!! and a_b!"
+    },
+    {
+      "input": [
+        "!!!",
+        " a_b ",
+        false
+      ],
+      "python": "Hello, !!! and A_B!",
+      "typescript": "Hello, !!! and a_b!"
+    },
+    {
+      "input": [
+        "jeff!",
+        "O'NEILL"
+      ],
+      "python": "Hello, Jeff! and O'Neill!",
+      "typescript": "Hello, Jeff! and O'NEILL!"
+    },
+    {
+      "input": [
+        "jeff!",
+        "O'NEILL",
+        false
+      ],
+      "python": "Hello, Jeff! and O'Neill!",
+      "typescript": "Hello, Jeff! and O'NEILL!"
+    },
+    {
+      "input": [
+        "jeff!",
+        "o'neill"
+      ],
+      "python": "Hello, Jeff! and O'Neill!",
+      "typescript": "Hello, Jeff! and o'neill!"
+    },
+    {
+      "input": [
+        "jeff!",
+        "o'neill",
+        false
+      ],
+      "python": "Hello, Jeff! and O'Neill!",
+      "typescript": "Hello, Jeff! and o'neill!"
+    },
+    {
+      "input": [
+        "jeff!",
+        "MARY-JANE"
+      ],
+      "python": "Hello, Jeff! and Mary-Jane!",
+      "typescript": "Hello, Jeff! and MARY-JANE!"
+    },
+    {
+      "input": [
+        "jeff!",
+        "MARY-JANE",
+        false
+      ],
+      "python": "Hello, Jeff! and Mary-Jane!",
+      "typescript": "Hello, Jeff! and MARY-JANE!"
+    },
+    {
+      "input": [
+        "jeff!",
+        "mary-jane"
+      ],
+      "python": "Hello, Jeff! and Mary-Jane!",
+      "typescript": "Hello, Jeff! and mary-jane!"
+    },
+    {
+      "input": [
+        "jeff!",
+        "mary-jane",
+        false
+      ],
+      "python": "Hello, Jeff! and Mary-Jane!",
+      "typescript": "Hello, Jeff! and mary-jane!"
+    },
+    {
+      "input": [
+        "jeff!",
+        "abc123def"
+      ],
+      "python": "Hello, Jeff! and Abc123Def!",
+      "typescript": "Hello, Jeff! and abc123def!"
+    },
+    {
+      "input": [
+        "jeff!",
+        "abc123def",
+        false
+      ],
+      "python": "Hello, Jeff! and Abc123Def!",
+      "typescript": "Hello, Jeff! and abc123def!"
+    },
+    {
+      "input": [
+        "jeff!",
+        "a b"
+      ],
+      "python": "Hello, Jeff! and A B!",
+      "typescript": "Hello, Jeff! and a b!"
+    },
+    {
+      "input": [
+        "jeff!",
+        "a b",
+        false
+      ],
+      "python": "Hello, Jeff! and A B!",
+      "typescript": "Hello, Jeff! and a b!"
+    },
+    {
+      "input": [
+        "jeff!",
+        "a\tb"
+      ],
+      "python": "Hello, Jeff! and A\tB!",
+      "typescript": "Hello, Jeff! and a\tb!"
+    },
+    {
+      "input": [
+        "jeff!",
+        "a\tb",
+        false
+      ],
+      "python": "Hello, Jeff! and A\tB!",
+      "typescript": "Hello, Jeff! and a\tb!"
+    },
+    {
+      "input": [
+        "jeff!",
+        "a!!b"
+      ],
+      "python": "Hello, Jeff! and A!!B!",
+      "typescript": "Hello, Jeff! and a!!b!"
+    },
+    {
+      "input": [
+        "jeff!",
+        "a!!b",
+        false
+      ],
+      "python": "Hello, Jeff! and A!!B!",
+      "typescript": "Hello, Jeff! and a!!b!"
+    },
+    {
+      "input": [
+        "jeff!",
+        " a_b "
+      ],
+      "python": "Hello, Jeff! and A_B!",
+      "typescript": "Hello, Jeff! and a_b!"
+    },
+    {
+      "input": [
+        "jeff!",
+        " a_b ",
+        false
+      ],
+      "python": "Hello, Jeff! and A_B!",
+      "typescript": "Hello, Jeff! and a_b!"
+    },
+    {
+      "input": [
+        "a!!b",
+        ""
+      ],
+      "python": "Hello, A!!B!",
+      "typescript": "Hello, a!!b!"
+    },
+    {
+      "input": [
+        "a!!b",
+        "",
+        false
+      ],
+      "python": "Hello, A!!B!",
+      "typescript": "Hello, a!!b!"
+    },
+    {
+      "input": [
+        "a!!b",
+        " "
+      ],
+      "python": "Hello, A!!B!",
+      "typescript": "Hello, a!!b!"
+    },
+    {
+      "input": [
+        "a!!b",
+        " ",
+        false
+      ],
+      "python": "Hello, A!!B!",
+      "typescript": "Hello, a!!b!"
+    },
+    {
+      "input": [
+        "a!!b",
+        "\t\r\n"
+      ],
+      "python": "Hello, A!!B!",
+      "typescript": "Hello, a!!b!"
+    },
+    {
+      "input": [
+        "a!!b",
+        "\t\r\n",
+        false
+      ],
+      "python": "Hello, A!!B!",
+      "typescript": "Hello, a!!b!"
+    },
+    {
+      "input": [
+        "a!!b",
+        "\u000bAda\f"
+      ],
+      "python": "Hello, A!!B and Ada!",
+      "typescript": "Hello, a!!b and Ada!"
+    },
+    {
+      "input": [
+        "a!!b",
+        "\u000bAda\f",
+        false
+      ],
+      "python": "Hello, A!!B and Ada!",
+      "typescript": "Hello, a!!b and Ada!"
+    },
+    {
+      "input": [
+        "a!!b",
+        "Jeff"
+      ],
+      "python": "Hello, A!!B and Jeff!",
+      "typescript": "Hello, a!!b and Jeff!"
+    },
+    {
+      "input": [
+        "a!!b",
+        "Jeff",
+        false
+      ],
+      "python": "Hello, A!!B and Jeff!",
+      "typescript": "Hello, a!!b and Jeff!"
+    },
+    {
+      "input": [
+        "a!!b",
+        "  JEFF  "
+      ],
+      "python": "Hello, A!!B and Jeff!",
+      "typescript": "Hello, a!!b and Jeff!"
+    },
+    {
+      "input": [
+        "a!!b",
+        "  JEFF  ",
+        false
+      ],
+      "python": "Hello, A!!B and Jeff!",
+      "typescript": "Hello, a!!b and Jeff!"
+    },
+    {
+      "input": [
+        "a!!b",
+        "ann"
+      ],
+      "python": "Hello, A!!B and Ann!",
+      "typescript": "Hello, a!!b and Ann!"
+    },
+    {
+      "input": [
+        "a!!b",
+        "ann",
+        false
+      ],
+      "python": "Hello, A!!B and Ann!",
+      "typescript": "Hello, a!!b and Ann!"
+    },
+    {
+      "input": [
+        "a!!b",
+        "aNN"
+      ],
+      "python": "Hello, A!!B and aNN!",
+      "typescript": "Hello, a!!b and aNN!"
+    },
+    {
+      "input": [
+        "a!!b",
+        "aNN",
+        false
+      ],
+      "python": "Hello, A!!B and aNN!",
+      "typescript": "Hello, a!!b and aNN!"
+    },
+    {
+      "input": [
+        "a!!b",
+        "aDa Lovelace"
+      ],
+      "python": "Hello, A!!B and aDa Lovelace!",
+      "typescript": "Hello, a!!b and aDa Lovelace!"
+    },
+    {
+      "input": [
+        "a!!b",
+        "aDa Lovelace",
+        false
+      ],
+      "python": "Hello, A!!B and aDa Lovelace!",
+      "typescript": "Hello, a!!b and aDa Lovelace!"
+    },
+    {
+      "input": [
+        "a!!b",
+        "O'NEILL"
+      ],
+      "python": "Hello, A!!B and O'Neill!",
+      "typescript": "Hello, a!!b and O'NEILL!"
+    },
+    {
+      "input": [
+        "a!!b",
+        "O'NEILL",
+        false
+      ],
+      "python": "Hello, A!!B and O'Neill!",
+      "typescript": "Hello, a!!b and O'NEILL!"
+    },
+    {
+      "input": [
+        "a!!b",
+        "o'neill"
+      ],
+      "python": "Hello, A!!B and O'Neill!",
+      "typescript": "Hello, a!!b and o'neill!"
+    },
+    {
+      "input": [
+        "a!!b",
+        "o'neill",
+        false
+      ],
+      "python": "Hello, A!!B and O'Neill!",
+      "typescript": "Hello, a!!b and o'neill!"
+    },
+    {
+      "input": [
+        "a!!b",
+        "MARY-JANE"
+      ],
+      "python": "Hello, A!!B and Mary-Jane!",
+      "typescript": "Hello, a!!b and MARY-JANE!"
+    },
+    {
+      "input": [
+        "a!!b",
+        "MARY-JANE",
+        false
+      ],
+      "python": "Hello, A!!B and Mary-Jane!",
+      "typescript": "Hello, a!!b and MARY-JANE!"
+    },
+    {
+      "input": [
+        "a!!b",
+        "mary-jane"
+      ],
+      "python": "Hello, A!!B and Mary-Jane!",
+      "typescript": "Hello, a!!b and mary-jane!"
+    },
+    {
+      "input": [
+        "a!!b",
+        "mary-jane",
+        false
+      ],
+      "python": "Hello, A!!B and Mary-Jane!",
+      "typescript": "Hello, a!!b and mary-jane!"
+    },
+    {
+      "input": [
+        "a!!b",
+        "R2D2"
+      ],
+      "python": "Hello, A!!B and R2D2!",
+      "typescript": "Hello, a!!b and R2D2!"
+    },
+    {
+      "input": [
+        "a!!b",
+        "R2D2",
+        false
+      ],
+      "python": "Hello, A!!B and R2D2!",
+      "typescript": "Hello, a!!b and R2D2!"
+    },
+    {
+      "input": [
+        "a!!b",
+        "abc123def"
+      ],
+      "python": "Hello, A!!B and Abc123Def!",
+      "typescript": "Hello, a!!b and abc123def!"
+    },
+    {
+      "input": [
+        "a!!b",
+        "abc123def",
+        false
+      ],
+      "python": "Hello, A!!B and Abc123Def!",
+      "typescript": "Hello, a!!b and abc123def!"
+    },
+    {
+      "input": [
+        "a!!b",
+        "a b"
+      ],
+      "python": "Hello, A!!B and A B!",
+      "typescript": "Hello, a!!b and a b!"
+    },
+    {
+      "input": [
+        "a!!b",
+        "a b",
+        false
+      ],
+      "python": "Hello, A!!B and A B!",
+      "typescript": "Hello, a!!b and a b!"
+    },
+    {
+      "input": [
+        "a!!b",
+        "a\tb"
+      ],
+      "python": "Hello, A!!B and A\tB!",
+      "typescript": "Hello, a!!b and a\tb!"
+    },
+    {
+      "input": [
+        "a!!b",
+        "a\tb",
+        false
+      ],
+      "python": "Hello, A!!B and A\tB!",
+      "typescript": "Hello, a!!b and a\tb!"
+    },
+    {
+      "input": [
+        "a!!b",
+        "A\r\nB"
+      ],
+      "python": "Hello, A!!B and A\r\nB!",
+      "typescript": "Hello, a!!b and A\r\nB!"
+    },
+    {
+      "input": [
+        "a!!b",
+        "A\r\nB",
+        false
+      ],
+      "python": "Hello, A!!B and A\r\nB!",
+      "typescript": "Hello, a!!b and A\r\nB!"
+    },
+    {
+      "input": [
+        "a!!b",
+        "42"
+      ],
+      "python": "Hello, A!!B and 42!",
+      "typescript": "Hello, a!!b and 42!"
+    },
+    {
+      "input": [
+        "a!!b",
+        "42",
+        false
+      ],
+      "python": "Hello, A!!B and 42!",
+      "typescript": "Hello, a!!b and 42!"
+    },
+    {
+      "input": [
+        "a!!b",
+        "!!!"
+      ],
+      "python": "Hello, A!!B and !!!!",
+      "typescript": "Hello, a!!b and !!!!"
+    },
+    {
+      "input": [
+        "a!!b",
+        "!!!",
+        false
+      ],
+      "python": "Hello, A!!B and !!!!",
+      "typescript": "Hello, a!!b and !!!!"
+    },
+    {
+      "input": [
+        "a!!b",
+        "jeff!"
+      ],
+      "python": "Hello, A!!B and Jeff!!",
+      "typescript": "Hello, a!!b and Jeff!!"
+    },
+    {
+      "input": [
+        "a!!b",
+        "jeff!",
+        false
+      ],
+      "python": "Hello, A!!B and Jeff!!",
+      "typescript": "Hello, a!!b and Jeff!!"
+    },
+    {
+      "input": [
+        "a!!b",
+        "a!!b"
+      ],
+      "python": "Hello, A!!B and A!!B!",
+      "typescript": "Hello, a!!b and a!!b!"
+    },
+    {
+      "input": [
+        "a!!b",
+        "a!!b",
+        false
+      ],
+      "python": "Hello, A!!B and A!!B!",
+      "typescript": "Hello, a!!b and a!!b!"
+    },
+    {
+      "input": [
+        "a!!b",
+        " a_b "
+      ],
+      "python": "Hello, A!!B and A_B!",
+      "typescript": "Hello, a!!b and a_b!"
+    },
+    {
+      "input": [
+        "a!!b",
+        " a_b ",
+        false
+      ],
+      "python": "Hello, A!!B and A_B!",
+      "typescript": "Hello, a!!b and a_b!"
+    },
+    {
+      "input": [
+        "a!!b",
+        "Z."
+      ],
+      "python": "Hello, A!!B and Z.!",
+      "typescript": "Hello, a!!b and Z.!"
+    },
+    {
+      "input": [
+        "a!!b",
+        "Z.",
+        false
+      ],
+      "python": "Hello, A!!B and Z.!",
+      "typescript": "Hello, a!!b and Z.!"
+    },
+    {
+      "input": [
+        " a_b ",
+        ""
+      ],
+      "python": "Hello, A_B!",
+      "typescript": "Hello, a_b!"
+    },
+    {
+      "input": [
+        " a_b ",
+        "",
+        false
+      ],
+      "python": "Hello, A_B!",
+      "typescript": "Hello, a_b!"
+    },
+    {
+      "input": [
+        " a_b ",
+        " "
+      ],
+      "python": "Hello, A_B!",
+      "typescript": "Hello, a_b!"
+    },
+    {
+      "input": [
+        " a_b ",
+        " ",
+        false
+      ],
+      "python": "Hello, A_B!",
+      "typescript": "Hello, a_b!"
+    },
+    {
+      "input": [
+        " a_b ",
+        "\t\r\n"
+      ],
+      "python": "Hello, A_B!",
+      "typescript": "Hello, a_b!"
+    },
+    {
+      "input": [
+        " a_b ",
+        "\t\r\n",
+        false
+      ],
+      "python": "Hello, A_B!",
+      "typescript": "Hello, a_b!"
+    },
+    {
+      "input": [
+        " a_b ",
+        "\u000bAda\f"
+      ],
+      "python": "Hello, A_B and Ada!",
+      "typescript": "Hello, a_b and Ada!"
+    },
+    {
+      "input": [
+        " a_b ",
+        "\u000bAda\f",
+        false
+      ],
+      "python": "Hello, A_B and Ada!",
+      "typescript": "Hello, a_b and Ada!"
+    },
+    {
+      "input": [
+        " a_b ",
+        "Jeff"
+      ],
+      "python": "Hello, A_B and Jeff!",
+      "typescript": "Hello, a_b and Jeff!"
+    },
+    {
+      "input": [
+        " a_b ",
+        "Jeff",
+        false
+      ],
+      "python": "Hello, A_B and Jeff!",
+      "typescript": "Hello, a_b and Jeff!"
+    },
+    {
+      "input": [
+        " a_b ",
+        "  JEFF  "
+      ],
+      "python": "Hello, A_B and Jeff!",
+      "typescript": "Hello, a_b and Jeff!"
+    },
+    {
+      "input": [
+        " a_b ",
+        "  JEFF  ",
+        false
+      ],
+      "python": "Hello, A_B and Jeff!",
+      "typescript": "Hello, a_b and Jeff!"
+    },
+    {
+      "input": [
+        " a_b ",
+        "ann"
+      ],
+      "python": "Hello, A_B and Ann!",
+      "typescript": "Hello, a_b and Ann!"
+    },
+    {
+      "input": [
+        " a_b ",
+        "ann",
+        false
+      ],
+      "python": "Hello, A_B and Ann!",
+      "typescript": "Hello, a_b and Ann!"
+    },
+    {
+      "input": [
+        " a_b ",
+        "aNN"
+      ],
+      "python": "Hello, A_B and aNN!",
+      "typescript": "Hello, a_b and aNN!"
+    },
+    {
+      "input": [
+        " a_b ",
+        "aNN",
+        false
+      ],
+      "python": "Hello, A_B and aNN!",
+      "typescript": "Hello, a_b and aNN!"
+    },
+    {
+      "input": [
+        " a_b ",
+        "aDa Lovelace"
+      ],
+      "python": "Hello, A_B and aDa Lovelace!",
+      "typescript": "Hello, a_b and aDa Lovelace!"
+    },
+    {
+      "input": [
+        " a_b ",
+        "aDa Lovelace",
+        false
+      ],
+      "python": "Hello, A_B and aDa Lovelace!",
+      "typescript": "Hello, a_b and aDa Lovelace!"
+    },
+    {
+      "input": [
+        " a_b ",
+        "O'NEILL"
+      ],
+      "python": "Hello, A_B and O'Neill!",
+      "typescript": "Hello, a_b and O'NEILL!"
+    },
+    {
+      "input": [
+        " a_b ",
+        "O'NEILL",
+        false
+      ],
+      "python": "Hello, A_B and O'Neill!",
+      "typescript": "Hello, a_b and O'NEILL!"
+    },
+    {
+      "input": [
+        " a_b ",
+        "o'neill"
+      ],
+      "python": "Hello, A_B and O'Neill!",
+      "typescript": "Hello, a_b and o'neill!"
+    },
+    {
+      "input": [
+        " a_b ",
+        "o'neill",
+        false
+      ],
+      "python": "Hello, A_B and O'Neill!",
+      "typescript": "Hello, a_b and o'neill!"
+    },
+    {
+      "input": [
+        " a_b ",
+        "MARY-JANE"
+      ],
+      "python": "Hello, A_B and Mary-Jane!",
+      "typescript": "Hello, a_b and MARY-JANE!"
+    },
+    {
+      "input": [
+        " a_b ",
+        "MARY-JANE",
+        false
+      ],
+      "python": "Hello, A_B and Mary-Jane!",
+      "typescript": "Hello, a_b and MARY-JANE!"
+    },
+    {
+      "input": [
+        " a_b ",
+        "mary-jane"
+      ],
+      "python": "Hello, A_B and Mary-Jane!",
+      "typescript": "Hello, a_b and mary-jane!"
+    },
+    {
+      "input": [
+        " a_b ",
+        "mary-jane",
+        false
+      ],
+      "python": "Hello, A_B and Mary-Jane!",
+      "typescript": "Hello, a_b and mary-jane!"
+    },
+    {
+      "input": [
+        " a_b ",
+        "R2D2"
+      ],
+      "python": "Hello, A_B and R2D2!",
+      "typescript": "Hello, a_b and R2D2!"
+    },
+    {
+      "input": [
+        " a_b ",
+        "R2D2",
+        false
+      ],
+      "python": "Hello, A_B and R2D2!",
+      "typescript": "Hello, a_b and R2D2!"
+    },
+    {
+      "input": [
+        " a_b ",
+        "abc123def"
+      ],
+      "python": "Hello, A_B and Abc123Def!",
+      "typescript": "Hello, a_b and abc123def!"
+    },
+    {
+      "input": [
+        " a_b ",
+        "abc123def",
+        false
+      ],
+      "python": "Hello, A_B and Abc123Def!",
+      "typescript": "Hello, a_b and abc123def!"
+    },
+    {
+      "input": [
+        " a_b ",
+        "a b"
+      ],
+      "python": "Hello, A_B and A B!",
+      "typescript": "Hello, a_b and a b!"
+    },
+    {
+      "input": [
+        " a_b ",
+        "a b",
+        false
+      ],
+      "python": "Hello, A_B and A B!",
+      "typescript": "Hello, a_b and a b!"
+    },
+    {
+      "input": [
+        " a_b ",
+        "a\tb"
+      ],
+      "python": "Hello, A_B and A\tB!",
+      "typescript": "Hello, a_b and a\tb!"
+    },
+    {
+      "input": [
+        " a_b ",
+        "a\tb",
+        false
+      ],
+      "python": "Hello, A_B and A\tB!",
+      "typescript": "Hello, a_b and a\tb!"
+    },
+    {
+      "input": [
+        " a_b ",
+        "A\r\nB"
+      ],
+      "python": "Hello, A_B and A\r\nB!",
+      "typescript": "Hello, a_b and A\r\nB!"
+    },
+    {
+      "input": [
+        " a_b ",
+        "A\r\nB",
+        false
+      ],
+      "python": "Hello, A_B and A\r\nB!",
+      "typescript": "Hello, a_b and A\r\nB!"
+    },
+    {
+      "input": [
+        " a_b ",
+        "42"
+      ],
+      "python": "Hello, A_B and 42!",
+      "typescript": "Hello, a_b and 42!"
+    },
+    {
+      "input": [
+        " a_b ",
+        "42",
+        false
+      ],
+      "python": "Hello, A_B and 42!",
+      "typescript": "Hello, a_b and 42!"
+    },
+    {
+      "input": [
+        " a_b ",
+        "!!!"
+      ],
+      "python": "Hello, A_B and !!!!",
+      "typescript": "Hello, a_b and !!!!"
+    },
+    {
+      "input": [
+        " a_b ",
+        "!!!",
+        false
+      ],
+      "python": "Hello, A_B and !!!!",
+      "typescript": "Hello, a_b and !!!!"
+    },
+    {
+      "input": [
+        " a_b ",
+        "jeff!"
+      ],
+      "python": "Hello, A_B and Jeff!!",
+      "typescript": "Hello, a_b and Jeff!!"
+    },
+    {
+      "input": [
+        " a_b ",
+        "jeff!",
+        false
+      ],
+      "python": "Hello, A_B and Jeff!!",
+      "typescript": "Hello, a_b and Jeff!!"
+    },
+    {
+      "input": [
+        " a_b ",
+        "a!!b"
+      ],
+      "python": "Hello, A_B and A!!B!",
+      "typescript": "Hello, a_b and a!!b!"
+    },
+    {
+      "input": [
+        " a_b ",
+        "a!!b",
+        false
+      ],
+      "python": "Hello, A_B and A!!B!",
+      "typescript": "Hello, a_b and a!!b!"
+    },
+    {
+      "input": [
+        " a_b ",
+        " a_b "
+      ],
+      "python": "Hello, A_B and A_B!",
+      "typescript": "Hello, a_b and a_b!"
+    },
+    {
+      "input": [
+        " a_b ",
+        " a_b ",
+        false
+      ],
+      "python": "Hello, A_B and A_B!",
+      "typescript": "Hello, a_b and a_b!"
+    },
+    {
+      "input": [
+        " a_b ",
+        "Z."
+      ],
+      "python": "Hello, A_B and Z.!",
+      "typescript": "Hello, a_b and Z.!"
+    },
+    {
+      "input": [
+        " a_b ",
+        "Z.",
+        false
+      ],
+      "python": "Hello, A_B and Z.!",
+      "typescript": "Hello, a_b and Z.!"
+    },
+    {
+      "input": [
+        "Z.",
+        "O'NEILL"
+      ],
+      "python": "Hello, Z. and O'Neill!",
+      "typescript": "Hello, Z. and O'NEILL!"
+    },
+    {
+      "input": [
+        "Z.",
+        "O'NEILL",
+        false
+      ],
+      "python": "Hello, Z. and O'Neill!",
+      "typescript": "Hello, Z. and O'NEILL!"
+    },
+    {
+      "input": [
+        "Z.",
+        "o'neill"
+      ],
+      "python": "Hello, Z. and O'Neill!",
+      "typescript": "Hello, Z. and o'neill!"
+    },
+    {
+      "input": [
+        "Z.",
+        "o'neill",
+        false
+      ],
+      "python": "Hello, Z. and O'Neill!",
+      "typescript": "Hello, Z. and o'neill!"
+    },
+    {
+      "input": [
+        "Z.",
+        "MARY-JANE"
+      ],
+      "python": "Hello, Z. and Mary-Jane!",
+      "typescript": "Hello, Z. and MARY-JANE!"
+    },
+    {
+      "input": [
+        "Z.",
+        "MARY-JANE",
+        false
+      ],
+      "python": "Hello, Z. and Mary-Jane!",
+      "typescript": "Hello, Z. and MARY-JANE!"
+    },
+    {
+      "input": [
+        "Z.",
+        "mary-jane"
+      ],
+      "python": "Hello, Z. and Mary-Jane!",
+      "typescript": "Hello, Z. and mary-jane!"
+    },
+    {
+      "input": [
+        "Z.",
+        "mary-jane",
+        false
+      ],
+      "python": "Hello, Z. and Mary-Jane!",
+      "typescript": "Hello, Z. and mary-jane!"
+    },
+    {
+      "input": [
+        "Z.",
+        "abc123def"
+      ],
+      "python": "Hello, Z. and Abc123Def!",
+      "typescript": "Hello, Z. and abc123def!"
+    },
+    {
+      "input": [
+        "Z.",
+        "abc123def",
+        false
+      ],
+      "python": "Hello, Z. and Abc123Def!",
+      "typescript": "Hello, Z. and abc123def!"
+    },
+    {
+      "input": [
+        "Z.",
+        "a b"
+      ],
+      "python": "Hello, Z. and A B!",
+      "typescript": "Hello, Z. and a b!"
+    },
+    {
+      "input": [
+        "Z.",
+        "a b",
+        false
+      ],
+      "python": "Hello, Z. and A B!",
+      "typescript": "Hello, Z. and a b!"
+    },
+    {
+      "input": [
+        "Z.",
+        "a\tb"
+      ],
+      "python": "Hello, Z. and A\tB!",
+      "typescript": "Hello, Z. and a\tb!"
+    },
+    {
+      "input": [
+        "Z.",
+        "a\tb",
+        false
+      ],
+      "python": "Hello, Z. and A\tB!",
+      "typescript": "Hello, Z. and a\tb!"
+    },
+    {
+      "input": [
+        "Z.",
+        "a!!b"
+      ],
+      "python": "Hello, Z. and A!!B!",
+      "typescript": "Hello, Z. and a!!b!"
+    },
+    {
+      "input": [
+        "Z.",
+        "a!!b",
+        false
+      ],
+      "python": "Hello, Z. and A!!B!",
+      "typescript": "Hello, Z. and a!!b!"
+    },
+    {
+      "input": [
+        "Z.",
+        " a_b "
+      ],
+      "python": "Hello, Z. and A_B!",
+      "typescript": "Hello, Z. and a_b!"
+    },
+    {
+      "input": [
+        "Z.",
+        " a_b ",
+        false
+      ],
+      "python": "Hello, Z. and A_B!",
+      "typescript": "Hello, Z. and a_b!"
+    },
+    {
+      "input": [
+        "O'NEILL",
+        "o'neill"
+      ],
+      "python": "Hello, O'Neill and O'Neill!",
+      "typescript": "Hello, O'NEILL and o'neill!"
+    }
+  ],
+  "witness_failures": [
+    {
+      "input": [
+        "O'NEILL",
+        "o'neill"
+      ],
+      "expected": "Hello, O'Neill and O'Neill!",
+      "python": "Hello, O'Neill and O'Neill!",
+      "typescript": "Hello, O'NEILL and o'neill!"
+    }
+  ],
+  "elapsed_seconds": 0.2533930000499822,
+  "sha256": {
+    "greeting.ts": "0dcc2879b9c6dfb6f03d4ba92dc939e209a17fb9795f4e0c15208c0ebdd1bbc5",
+    "greeting-ontology.jsonld": "288e49c3d0970147e45a06f954a7bdd3db9fd271dabd08bc116121e8a12d32f9",
+    "compare.py": "79605e081e6e4ab5cc0cb00fc3c6876448439a3e757dce6431675f982143eca9",
+    "workflow.py": "a977e64bee70d3b2483e751979ee44f6fed7623b954c2a21eb5fafb6c048cd7d",
+    "greet.py": "a7f6e1ce6eff11780ea5722fe4e3be70670fddeae126870c9687ab1177667c6b",
+    "names.py": "a0847be9d9800dcc4c160331185954f34ee0251cfc6cc22eb1bbb0bf2e0c27f6"
+  }
+}

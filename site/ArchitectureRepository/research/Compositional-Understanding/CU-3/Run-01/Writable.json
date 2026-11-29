@@ -1,0 +1,94 @@
+{
+  "subject": "MVS",
+  "condition": "match",
+  "expected": "success",
+  "observed": "success",
+  "history_unchanged": true,
+  "matches": true,
+  "commands": [
+    {
+      "args": [
+        "init"
+      ],
+      "exit": 0,
+      "stdout": "Initialized MVS repository in C:\\workspace-Intellectus\\.git\\cu1-research\\cu3-_mwup5xw\\work\\.mvs\n",
+      "stderr": "",
+      "note_hex": null
+    },
+    {
+      "args": [
+        "create",
+        "checkpoint",
+        "A"
+      ],
+      "exit": 0,
+      "stdout": "Checkpoint created r1\n",
+      "stderr": "",
+      "note_hex": "616c6465720a"
+    },
+    {
+      "args": [
+        "create",
+        "checkpoint",
+        "B"
+      ],
+      "exit": 0,
+      "stdout": "Checkpoint created r2\n",
+      "stderr": "",
+      "note_hex": "62697263680a"
+    },
+    {
+      "args": [
+        "create",
+        "checkpoint",
+        "C"
+      ],
+      "exit": 0,
+      "stdout": "Checkpoint created r3\n",
+      "stderr": "",
+      "note_hex": "616c6465720a"
+    },
+    {
+      "args": [
+        "list"
+      ],
+      "exit": 0,
+      "stdout": "r1\t2026-11-27T22:01:54+00:00\tA\nr2\t2026-11-27T22:01:54+00:00\tB\nr3\t2026-11-27T22:01:55+00:00\tC\n",
+      "stderr": "",
+      "note_hex": "616c6465720a"
+    },
+    {
+      "args": [
+        "restore",
+        "r1"
+      ],
+      "exit": 0,
+      "stdout": "Restored r1\n",
+      "stderr": "",
+      "note_hex": "616c6465720a"
+    },
+    {
+      "intervention": "set writable",
+      "readonly_before": true
+    },
+    {
+      "args": [
+        "restore",
+        "r2"
+      ],
+      "exit": 0,
+      "stdout": "Restored r2\n",
+      "stderr": "",
+      "note_hex": "62697263680a"
+    },
+    {
+      "args": [
+        "list"
+      ],
+      "exit": 0,
+      "stdout": "r1\t2026-11-27T22:01:54+00:00\tA\nr2\t2026-11-27T22:01:54+00:00\tB\nr3\t2026-11-27T22:01:55+00:00\tC\n",
+      "stderr": "",
+      "note_hex": "62697263680a"
+    }
+  ]
+}

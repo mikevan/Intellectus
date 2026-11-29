@@ -1,0 +1,11 @@
+{
+  "done": true,
+  "text": "{\n  \"disposition\": \"extension\",\n  \"mission_delta\": {\n    \"shared_mission\": \"Preserve distinguishable workspace states across invocations, let users inspect differences between selected records, and allow restoration of those states to the live workspace.\",\n    \"added_capability\": \"State restoration: The system now supports modifying the live workspace content to match a previously recorded state, while maintaining the integrity of the record labels.\"\n  },\n  \"retained\": [\n    \"F1: Persistent identifier exposure\",\n    \"F2: Difference inspection without application\"\n  ],\n  \"obligations\": {\n    \"F1\": \"A later invocation exposes a supplied marker after successful recording.\",\n    \"F2\": \"Inspection exposes the tested change between distinct recorded states and omits that change in the same-record control while preserving measured files.\",\n    \"F3\": \"Selecting a recorded identifier changes the live file to the selected earlier bytes or retains the selected later bytes. Both record labels remain observable after either selection.\"\n  },\n  \"scope\": \"trusted argparse CLI; default options; fresh one-file synthetic workspace; two recorded states; live file modification capability.\",\n  \"falsifiers\": {\n    \"F3\": \"Selecting a recorded identifier fails to update the live file content to match the selected state's bytes, or the record labels become unobservable after selection.\"\n  },\n  \"unresolved\": [\n    \"caching\",\n    \"live-state comparison\",\n    \"author intent\",\n    \"application-wide coverage\",\n    \"behavior with more than two states\",\n    \"behavior with non-synthetic files\",\n    \"concurrency safety of restoration\"\n  ]\n}",
+  "usage": {
+    "prompt_tokens": 1143,
+    "completion_tokens": 364,
+    "total_tokens": 1507
+  },
+  "finish_reason": "stop",
+  "seconds": 105.45086119999178
+}

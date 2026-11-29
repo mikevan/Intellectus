@@ -1,0 +1,29 @@
+{
+  "applied": true,
+  "edits": [
+    [
+      66,
+      "with open(full_path, 'rb') as f:"
+    ],
+    [
+      67,
+      "content = f.read().decode('utf-8', errors='replace')"
+    ],
+    [
+      94,
+      "with open(file_bytes_path, 'wb') as f:"
+    ],
+    [
+      95,
+      "f.write(content.encode('utf-8'))"
+    ],
+    [
+      188,
+      "with open(file_path, 'wb') as f:"
+    ],
+    [
+      189,
+      "f.write(content.encode('utf-8'))"
+    ]
+  ]
+}

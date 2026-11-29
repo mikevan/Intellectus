@@ -1,0 +1,9 @@
+{
+  "python_asts_identical": true,
+  "corrected": [],
+  "persistent_failures": [
+    "policy_preserves_live_bytes_on_application"
+  ],
+  "regressions": [],
+  "frozen_input_digests_verified": true
+}

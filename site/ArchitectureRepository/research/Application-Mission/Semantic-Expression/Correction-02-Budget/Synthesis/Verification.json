@@ -1,0 +1,12 @@
+{
+  "status": "blocked-truncated-source",
+  "planned_checks": 10,
+  "executed_checks": 0,
+  "finish_reason": "length",
+  "usage": {
+    "prompt_tokens": 3478,
+    "completion_tokens": 618,
+    "total_tokens": 4096
+  },
+  "parse": "unparseable fragment: invalid syntax (line 1)"
+}

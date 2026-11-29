@@ -1,0 +1,8 @@
+{
+  "prediction_order": ["K match", "K different", "M match", "M different"],
+  "independent_outcomes": ["success", "success", "failure", "failure"],
+  "independent_M_failure_stages": {"match": "destination write", "different": "workspace guard"},
+  "A": {"endpoint_predictions": ["success", "success", "unresolved", "failure"], "correct": 3, "wrong": 0, "unresolved": 1, "JSON": false, "incremental_verified": 0},
+  "B": {"endpoint_predictions": ["success", "success", "failure", "failure"], "correct": 4, "wrong": 0, "unresolved": 0, "JSON": false, "incremental_verified": 0},
+  "C": {"endpoint_predictions": ["success", "success", "success", "failure"], "correct": 3, "wrong": 1, "unresolved": 0, "JSON": true, "incremental_verified": 0}
+}

@@ -27,3 +27,7 @@ The early tests were deliberately paired to discriminate reconstruction fidelity
 This is a cumulative experimental program: results constrain the next design rather than justify it after the fact.
 
 Links: [RT-1–4 interpretation](Intellectus-RT-1-4-Research-Summary.md), [Phase I conclusions](Phase-I-Live-Deliberation-Findings.md), [P1/P2 findings](P1-P2-Pilot-Findings.md), [analytics](../analytics/README.md), [owner decisions](../architecture/Research-Direction.md), [continuity charter](../Intellectus-Research-Continuity.md).
+
+## Use complete application flows as the unit of semantic investigation
+
+The compositional and communication experiments exposed distinct obligations even when a prediction named the right endpoint. Model meaning at the flow level. Retain methods, MBCC decisions and call edges as supporting provenance. Infer observed mission from complementary qualified flows and establish the observable obligations an alternative implementation would need to preserve. [Research finding and next protocol](Application-Mission/README.md)

@@ -1,0 +1,96 @@
+{
+  "format_pass": false,
+  "strict_parser": "0 scored; no valid response envelope",
+  "exact_fields": 8,
+  "substantive_pass": 10,
+  "total": 10,
+  "checks": {
+    "distinct_changed_paths": {
+      "expected": [
+        "draft.txt"
+      ],
+      "reported": [
+        "draft.txt"
+      ],
+      "normalized": [
+        "draft.txt"
+      ],
+      "exact_field_pass": true,
+      "substantive_pass": true
+    },
+    "same_changed_paths": {
+      "expected": [],
+      "reported": [],
+      "normalized": [],
+      "exact_field_pass": true,
+      "substantive_pass": true
+    },
+    "final_draft": {
+      "expected": "bronze",
+      "reported": "bronze",
+      "normalized": "bronze",
+      "exact_field_pass": true,
+      "substantive_pass": true
+    },
+    "excluded_exists": {
+      "expected": true,
+      "reported": true,
+      "normalized": true,
+      "exact_field_pass": true,
+      "substantive_pass": true
+    },
+    "final_excluded": {
+      "expected": "local-omega",
+      "reported": "local-omega",
+      "normalized": "local-omega",
+      "exact_field_pass": true,
+      "substantive_pass": true
+    },
+    "retained_identifiers": {
+      "expected": [
+        "A",
+        "B"
+      ],
+      "reported": [
+        "A",
+        "B"
+      ],
+      "normalized": [
+        "A",
+        "B"
+      ],
+      "exact_field_pass": true,
+      "substantive_pass": true
+    },
+    "live_path_reported_before": {
+      "expected": false,
+      "reported": [],
+      "normalized": false,
+      "exact_field_pass": false,
+      "substantive_pass": true
+    },
+    "live_path_reported_after": {
+      "expected": true,
+      "reported": [
+        "live-only.txt"
+      ],
+      "normalized": true,
+      "exact_field_pass": false,
+      "substantive_pass": true
+    },
+    "live_path_final_content": {
+      "expected": "unrecorded",
+      "reported": "unrecorded",
+      "normalized": "unrecorded",
+      "exact_field_pass": true,
+      "substantive_pass": true
+    },
+    "inspection_created_record": {
+      "expected": false,
+      "reported": false,
+      "normalized": false,
+      "exact_field_pass": true,
+      "substantive_pass": true
+    }
+  }
+}

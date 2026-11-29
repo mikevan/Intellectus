@@ -1,0 +1,68 @@
+{
+  "subject": "C:\\workspace-Intellectus\\site\\ArchitectureRepository\\research\\Controlled-Inventory\\Reference\\app.py",
+  "checks": 1518,
+  "passed": 1518,
+  "failures": [],
+  "scenarios": [
+    {
+      "name": "reference lifecycle and independent products",
+      "requests": 12
+    },
+    {
+      "name": "invalid requests and precedence",
+      "requests": 26
+    },
+    {
+      "name": "fresh process",
+      "requests": 1
+    },
+    {
+      "name": "held-out ledger sequence 0",
+      "requests": 122
+    },
+    {
+      "name": "held-out ledger sequence 1",
+      "requests": 122
+    },
+    {
+      "name": "held-out ledger sequence 2",
+      "requests": 122
+    },
+    {
+      "name": "held-out ledger sequence 3",
+      "requests": 122
+    },
+    {
+      "name": "held-out ledger sequence 4",
+      "requests": 122
+    },
+    {
+      "name": "held-out ledger sequence 5",
+      "requests": 122
+    },
+    {
+      "name": "held-out ledger sequence 6",
+      "requests": 122
+    },
+    {
+      "name": "held-out ledger sequence 7",
+      "requests": 122
+    },
+    {
+      "name": "held-out ledger sequence 8",
+      "requests": 122
+    },
+    {
+      "name": "held-out ledger sequence 9",
+      "requests": 122
+    },
+    {
+      "name": "held-out ledger sequence 10",
+      "requests": 122
+    },
+    {
+      "name": "held-out ledger sequence 11",
+      "requests": 122
+    }
+  ]
+}

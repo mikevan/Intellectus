@@ -1,0 +1,15 @@
+{
+  "sha256": {
+    "C:\\workspace-Intellectus\\IntellectusRuntime\\investigation\\correct-expression-sliced.py": "4510657fd2a4cbe436674ed61c73e7c6e0dc4cc98e3f18020fa8306e870a9b40",
+    "C:\\workspace-Intellectus\\IntellectusRuntime\\investigation\\verify-correction-sliced.py": "bd3a38ddf628a8d1447af2b3e9a2c96b1d9358f48a12069635d27785b22f9e8c",
+    "C:\\workspace-Intellectus\\IntellectusRuntime\\investigation\\verify-correction.py": "cba0330b0b21129eed6933017c3dd52863100a33344b53a7a713e44270961a50",
+    "C:\\workspace-Intellectus\\IntellectusRuntime\\investigation\\verify-expression.py": "cb4e6babfce9129e15be56a0abb0d4cbcf08b2defef95221d5945a14917151c7",
+    "C:\\workspace-Intellectus\\site\\ArchitectureRepository\\research\\Application-Mission\\Semantic-Expression\\Correction-01\\Reconstruction\\Request.json": "bbaea1ec8b68cc806a874c9631e96da4d9bbc6b721642af616c70a91fd5a411e",
+    "C:\\workspace-Intellectus\\site\\ArchitectureRepository\\research\\Application-Mission\\Semantic-Expression\\Reconstruction\\app.py": "bcbecc5e1fb406fc2316460d653682a76f4120dd42b3b8cadc57ad26b2790e1d",
+    "C:\\workspace-Intellectus\\site\\ArchitectureRepository\\research\\Application-Mission\\Semantic-Expression\\Correction-04-Sliced\\Reconstruction\\Request.json": "96977351ecef532ac7ba063325ab2989a63bc721c317f90ccd44e02659722b31",
+    "C:\\workspace-Intellectus\\site\\ArchitectureRepository\\research\\Application-Mission\\Semantic-Expression\\Correction-01\\Synthesis\\Request.json": "f078884a846b01f3520e3568f3b409b0a9752b54e7b6fe743854a6ab2153058a",
+    "C:\\workspace-Intellectus\\site\\ArchitectureRepository\\research\\Application-Mission\\Semantic-Expression\\Synthesis\\app.py": "b925fee9012711cb936800f216ca52606338542c870b0ade76c0b0a4f6200d39",
+    "C:\\workspace-Intellectus\\site\\ArchitectureRepository\\research\\Application-Mission\\Semantic-Expression\\Correction-04-Sliced\\Synthesis\\Request.json": "1ef59fb91b8ff175a63f253485a7aa4b5dd253045d0d27f5e673354289cf08c5"
+  },
+  "gpu_memory_cap_gib": 3
+}

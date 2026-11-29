@@ -1,0 +1,24 @@
+{
+  "condition": "Synthesis",
+  "passed": 0,
+  "total": 10,
+  "checks": {},
+  "error": "exclude returned {'error': 'Unknown operation: None'}",
+  "metrics": {
+    "sha256": "b925fee9012711cb936800f216ca52606338542c870b0ade76c0b0a4f6200d39",
+    "source_lines": 290,
+    "functions": 13,
+    "control_constructs": 46
+  },
+  "observations": [
+    {
+      "request": {
+        "op": "exclude",
+        "path": "local.txt"
+      },
+      "exit": 0,
+      "stdout": "{\"error\": \"Unknown operation: None\"}\n",
+      "stderr": ""
+    }
+  ]
+}

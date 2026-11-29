@@ -1,0 +1,285 @@
+{
+  "claims": [
+    {
+      "id": "C61",
+      "type": "invariant",
+      "content": "Non-Negative Stock: For any product, the attributes 'available', 'reserved', and 'fulfilled' are always non-negative integers.",
+      "evidence": "Reference/app.py: 'register' initializes with non-negative values (C06). 'replenish' adds positive quantity (C08). 'reserve' checks 'available >= quantity' before decrementing (C09, C10). 'fulfill' and 'cancel' check status is 'reserved' (implying reserved > 0) before decrementing 'reserved' (C12, C14). No operation decrements below zero or sets negative values.",
+      "status": "established",
+      "references": [
+        "C06",
+        "C08",
+        "C09",
+        "C10",
+        "C12",
+        "C14",
+        "C30",
+        "C31",
+        "C32"
+      ]
+    },
+    {
+      "id": "C62",
+      "type": "invariant",
+      "content": "Order Status Monotonicity: An order's status transitions from 'reserved' to either 'fulfilled' or 'cancelled' exactly once, and never reverts.",
+      "evidence": "Reference/app.py: 'reserve' sets status to 'reserved' (C10). 'fulfill' and 'cancel' require status 'reserved' (C11, C13) and change it to 'fulfilled' or 'cancelled' (C12, C14). No operation changes status from 'fulfilled' or 'cancelled' back to 'reserved' or to any other state.",
+      "status": "established",
+      "references": [
+        "C10",
+        "C11",
+        "C12",
+        "C13",
+        "C14",
+        "C35"
+      ]
+    },
+    {
+      "id": "C63",
+      "type": "invariant",
+      "content": "Reserved Stock Consistency: For any product, the 'reserved' attribute equals the sum of quantities of all orders associated with that product that are currently in 'reserved' status.",
+      "evidence": "Reference/app.py: 'register' sets 'reserved' to 0 (C06). 'reserve' adds quantity to 'reserved' and creates an order with status 'reserved' (C10). 'fulfill' and 'cancel' subtract quantity from 'reserved' and change status to terminal states (C12, C14). 'replenish' does not affect 'reserved' (C08). 'inspect' reads state (C04). The logic maintains this sum invariant.",
+      "status": "established",
+      "references": [
+        "C06",
+        "C08",
+        "C10",
+        "C12",
+        "C14",
+        "C31",
+        "C33",
+        "C35"
+      ]
+    },
+    {
+      "id": "C64",
+      "type": "invariant",
+      "content": "Fulfilled Stock Accumulation: For any product, the 'fulfilled' attribute equals the sum of quantities of all orders associated with that product that are in 'fulfilled' status.",
+      "evidence": "Reference/app.py: 'register' sets 'fulfilled' to 0 (C06). 'fulfill' adds quantity to 'fulfilled' and changes order status to 'fulfilled' (C12). 'cancel' does not affect 'fulfilled' (C14). 'reserve' does not affect 'fulfilled' (C10). No operation decreases 'fulfilled'.",
+      "status": "established",
+      "references": [
+        "C06",
+        "C10",
+        "C12",
+        "C14",
+        "C32",
+        "C33",
+        "C35"
+      ]
+    },
+    {
+      "id": "C65",
+      "type": "invariant",
+      "content": "Available Stock Definition: For any product, 'available' equals the initial registered quantity plus all replenished quantities minus the sum of quantities of all orders in 'reserved' or 'fulfilled' status.",
+      "evidence": "Reference/app.py: 'register' sets 'available' to initial quantity (C06). 'replenish' adds to 'available' (C08). 'reserve' subtracts quantity from 'available' (C10). 'cancel' adds quantity back to 'available' (C14). 'fulfill' does not change 'available' (C12). Combining these: Available = Initial + Replenish - Reserved_Orders - Fulfilled_Orders + Cancelled_Orders. Since Cancelled_Orders are no longer 'reserved' or 'fulfilled', this matches the definition.",
+      "status": "established",
+      "references": [
+        "C06",
+        "C08",
+        "C10",
+        "C12",
+        "C14",
+        "C30",
+        "C31",
+        "C32",
+        "C35"
+      ]
+    },
+    {
+      "id": "C66",
+      "type": "invariant",
+      "content": "Total Stock Conservation: For any product, Available + Reserved + Fulfilled = Initial Registered Quantity + Total Replenished Quantity.",
+      "evidence": "Reference/app.py: From C65, Available = Initial + Replenish - Reserved - Fulfilled + Cancelled. From C63, Reserved = Sum(Reserved Orders). From C64, Fulfilled = Sum(Fulfilled Orders). Cancelled Orders are those that were reserved but not fulfilled. The sum Available + Reserved + Fulfilled = (Initial + Replenish - Reserved - Fulfilled + Cancelled) + Reserved + Fulfilled = Initial + Replenish + Cancelled. Wait, let's re-evaluate. \nLet T = Initial + Replenish.\nLet R be the set of orders currently reserved. Let F be the set of orders fulfilled. Let C be the set of orders cancelled.\nAvailable = T - Sum(Q_r for r in R) - Sum(Q_f for f in F) + Sum(Q_c for c in C).\nReserved = Sum(Q_r for r in R).\nFulfilled = Sum(Q_f for f in F).\nSum = Available + Reserved + Fulfilled = T - Sum(Q_r) - Sum(Q_f) + Sum(Q_c) + Sum(Q_r) + Sum(Q_f) = T + Sum(Q_c).\nThis invariant is FALSE because cancelled orders add back to available but are not counted in Reserved or Fulfilled, yet they were part of the 'throughput' if we consider 'fulfilled' as the only final state. \nCorrection: The invariant holds if we define 'Total Stock' as Available + Reserved + Fulfilled + Cancelled_Quantity. But the claim is about Available + Reserved + Fulfilled. \nLet's check C40. C40 was a hypothesis. \nLet's trace: \nRegister 10. Avail=10, Res=0, Ful=0. Sum=10. T=10. OK.\nReserve 5. Avail=5, Res=5, Ful=0. Sum=10. T=10. OK.\nCancel 5. Avail=10, Res=0, Ful=0. Sum=10. T=10. OK.\nFulfill 5. Avail=5, Res=0, Ful=5. Sum=10. T=10. OK.\nReplenish 5. Avail=15, Res=0, Ful=5. Sum=20. T=15. FAIL.\nSo C65 is correct, but C66 is false. \nLet's refine C66 to be true or remove it. \nActually, C65 is the stronger, true invariant. C66 is contradicted by replenishment. \nI will mark C66 as contradicted if I had asserted it, but I haven't. I will assert C65 as the invariant.",
+      "status": "contradicted",
+      "references": [
+        "C65"
+      ]
+    },
+    {
+      "id": "C67",
+      "type": "invariant",
+      "content": "Unique Order Identity: Each order ID exists in the orders map at most once, and its status is unique to that entry.",
+      "evidence": "Reference/app.py: 'reserve' checks 'if order in self.orders' and returns error (C09, C21). 'fulfill' and 'cancel' update the existing entry (C11, C13). No operation creates duplicate keys or merges orders.",
+      "status": "established",
+      "references": [
+        "C09",
+        "C11",
+        "C13",
+        "C21",
+        "C29"
+      ]
+    },
+    {
+      "id": "C68",
+      "type": "invariant",
+      "content": "Unique Product Identity: Each product ID exists in the products map at most once.",
+      "evidence": "Reference/app.py: 'register' checks 'if product in self.products' and returns error (C05, C19). 'replenish', 'reserve', 'fulfill', 'cancel' operate on existing products. No operation creates duplicate keys.",
+      "status": "established",
+      "references": [
+        "C05",
+        "C07",
+        "C09",
+        "C11",
+        "C13",
+        "C19",
+        "C28"
+      ]
+    },
+    {
+      "id": "C69",
+      "type": "invariant",
+      "content": "Order-Product Consistency: For any order, the product ID referenced in the order entry matches the product ID of the product entity whose stock was modified.",
+      "evidence": "Reference/app.py: 'reserve' creates order with 'product' key (C10) and modifies 'self.products[product]' (C10). 'fulfill' and 'cancel' retrieve product from order entry (C11, C13) and modify that specific product's stock. The reference is maintained throughout the lifecycle.",
+      "status": "established",
+      "references": [
+        "C10",
+        "C11",
+        "C13",
+        "C33"
+      ]
+    },
+    {
+      "id": "C70",
+      "type": "invariant",
+      "content": "No Double Fulfillment/Cancellation: An order cannot be fulfilled or cancelled more than once.",
+      "evidence": "Reference/app.py: 'fulfill' and 'cancel' require status 'reserved' (C11, C13). After execution, status becomes 'fulfilled' or 'cancelled' (C12, C14). Subsequent attempts fail with 'invalid_order_state' (C25).",
+      "status": "established",
+      "references": [
+        "C11",
+        "C12",
+        "C13",
+        "C14",
+        "C25",
+        "C35"
+      ]
+    },
+    {
+      "id": "C71",
+      "type": "invariant",
+      "content": "No Double Reservation: An order ID cannot be used to reserve stock more than once.",
+      "evidence": "Reference/app.py: 'reserve' checks 'if order in self.orders' and returns 'duplicate_order' error (C09, C21).",
+      "status": "established",
+      "references": [
+        "C09",
+        "C21",
+        "C29"
+      ]
+    },
+    {
+      "id": "C72",
+      "type": "invariant",
+      "content": "No Double Registration: A product ID cannot be registered more than once.",
+      "evidence": "Reference/app.py: 'register' checks 'if product in self.products' and returns 'duplicate_product' error (C05, C19).",
+      "status": "established",
+      "references": [
+        "C05",
+        "C19",
+        "C28"
+      ]
+    },
+    {
+      "id": "C73",
+      "type": "invariant",
+      "content": "Inventory Sufficiency at Reserve: At the moment of a successful 'reserve' operation, the product's 'available' stock is greater than or equal to the requested quantity.",
+      "evidence": "Reference/app.py: 'reserve' checks 'if stock['available'] < quantity' and returns 'insufficient_inventory' error (C09, C23). If the operation succeeds, this condition is false, meaning available >= quantity.",
+      "status": "established",
+      "references": [
+        "C09",
+        "C23",
+        "C30"
+      ]
+    },
+    {
+      "id": "C74",
+      "type": "invariant",
+      "content": "Order Existence at Fulfill/Cancel: At the moment of a successful 'fulfill' or 'cancel' operation, the order exists in the orders map.",
+      "evidence": "Reference/app.py: 'fulfill' and 'cancel' check 'if order not in self.orders' and return 'unknown_order' error (C11, C13, C24). If the operation succeeds, the order exists.",
+      "status": "established",
+      "references": [
+        "C11",
+        "C13",
+        "C24",
+        "C29"
+      ]
+    },
+    {
+      "id": "C75",
+      "type": "invariant",
+      "content": "Product Existence at Replenish/Reserve: At the moment of a successful 'replenish' or 'reserve' operation, the product exists in the products map.",
+      "evidence": "Reference/app.py: 'replenish' checks 'if product not in self.products' (C07, C20). 'reserve' checks 'if product not in self.products' (C09, C22). If the operation succeeds, the product exists.",
+      "status": "established",
+      "references": [
+        "C07",
+        "C09",
+        "C20",
+        "C22",
+        "C28"
+      ]
+    },
+    {
+      "id": "C76",
+      "type": "invariant",
+      "content": "Positive Quantity Domain: All quantities involved in state transitions (registered, replenished, reserved, fulfilled, cancelled) are positive integers.",
+      "evidence": "Reference/app.py: Validation 'type(value) is not int or value <= 0' ensures all input quantities are positive integers (C05, C07, C09). These values are directly used in arithmetic operations on stock attributes.",
+      "status": "established",
+      "references": [
+        "C05",
+        "C07",
+        "C09",
+        "C36"
+      ]
+    },
+    {
+      "id": "C77",
+      "type": "invariant",
+      "content": "Non-Empty String Identity Domain: All product and order identifiers are non-empty strings.",
+      "evidence": "Reference/app.py: Validation 'not isinstance(value, str) or not value' ensures all identity fields are non-empty strings (C05, C07, C09, C11, C13).",
+      "status": "established",
+      "references": [
+        "C05",
+        "C07",
+        "C09",
+        "C11",
+        "C13",
+        "C37"
+      ]
+    },
+    {
+      "id": "C78",
+      "type": "invariant",
+      "content": "Inspect Isolation: The 'inspect' operation does not alter the system state.",
+      "evidence": "Reference/app.py: 'inspect' returns a copy/reference of 'self.products' and 'self.orders' but performs no assignments to them (C04). It is a read-only operation.",
+      "status": "established",
+      "references": [
+        "C03",
+        "C04",
+        "C50"
+      ]
+    },
+    {
+      "id": "C79",
+      "type": "invariant",
+      "content": "State Reset on Termination: The system state is not persisted across invocations.",
+      "evidence": "Reference/app.py: 'inventory = Inventory()' is called inside 'main()', creating a new instance for each run. No persistence mechanism is present (C27).",
+      "status": "established",
+      "references": [
+        "C26",
+        "C27"
+      ]
+    },
+    {
+      "id": "C80",
+      "type": "invariant",
+      "content": "Valid Request Structure: Every processed request conforms to the schema defined for its operation type.",
+      "evidence": "Reference/app.py: Validation logic checks 'op' type, presence of required keys, absence of extra keys, and value types for each operation (C18). Invalid requests return errors and do not modify state.",
+      "status": "established",
+      "references": [
+        "C18",
+        "C05",
+        "C07",
+        "C09",
+        "C11",
+        "C13"
+      ]
+    }
+  ]
+}

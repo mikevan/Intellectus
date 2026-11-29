@@ -1,0 +1,19 @@
+{
+  "model": "intellectus-qwen36",
+  "temperature": 0,
+  "max_tokens": 4096,
+  "stream": true,
+  "stream_options": {
+    "include_usage": true
+  },
+  "messages": [
+    {
+      "role": "system",
+      "content": "Revise your implementation from independently observed evidence."
+    },
+    {
+      "role": "user",
+      "content": "{\"unchanged_obligations\":[\"Accept two distinguishable live file states as separate records. Expose stable caller-visible references and recording labels in a later process.\",\"Given two recorded references, expose changed path content. Comparing an earlier reference with itself reports no change. Observation preserves live bytes and visible recorded identities.\",\"With two recorded states and the live file matching the later one, applying the earlier reference reproduces its exact bytes and keeps both records identifiable.\",\"Configure an exact path policy before recording. A matching path change must be absent from historical comparison and application of the earlier state must preserve its later live bytes. A nonmatching path's change must be visible and earlier application must restore its earlier bytes.\"],\"required_request_field\":\"op\",\"counterexamples\":{\"wire\":\"op was rejected; operation was accepted in a diagnostic\",\"actual\":[{\"restored_hex\":\"636f707065720d0a\",\"excluded_exists\":true}],\"expected_restored_hex\":\"636f707065720a\",\"expected_excluded_file\":\"present with unchanged live bytes\"},\"source_lines\":{\"32\":\"def get_record_path(record_id):\",\"33\":\"    \\\"\\\"\\\"Get the path to a specific record's data.\\\"\\\"\\\"\",\"34\":\"    return os.path.join(STATE_DIR, f\\\"{record_id}.json\\\")\",\"166\":\"def apply(record_id):\",\"167\":\"    \\\"\\\"\\\"\",\"168\":\"    Apply a recorded state to the workspace.\",\"169\":\"    \\\"\\\"\\\"\",\"170\":\"    record_path = get_record_path(record_id)\",\"171\":\"    if not os.path.exists(record_path):\",\"172\":\"        raise ValueError(f\\\"Record {record_id} not found\\\")\",\"174\":\"    with open(record_path, 'r', encoding='utf-8') as f:\",\"175\":\"        record_data = json.load(f)\",\"177\":\"    files = record_data.get(\\\"files\\\", {})\",\"178\":\"    workspace_path = os.path.join(os.getcwd(), WORKSPACE_DIR)\",\"180\":\"    # Ensure workspace exists\",\"181\":\"    if not os.path.exists(workspace_path):\",\"182\":\"        os.makedirs(workspace_path)\",\"184\":\"    # Apply files\",\"185\":\"    for rel_path, content in files.items():\",\"186\":\"        file_path = os.path.join(workspace_path, rel_path)\",\"187\":\"        os.makedirs(os.path.dirname(file_path), exist_ok=True)\",\"188\":\"        with open(file_path, 'w', encoding='utf-8') as f:\",\"189\":\"            f.write(content)\",\"191\":\"    # Note: The obligation says \\\"keeps both records identifiable\\\".\",\"192\":\"    # This implies we don't delete the record itself, just restore the workspace.\",\"193\":\"    # The \\\"exclude\\\" policy is applied *before* recording, so when applying,\",\"194\":\"    # we just restore the bytes that were recorded.\",\"196\":\"    return True\",\"218\":\"    operation = input_data.get(\\\"operation\\\")\"},\"task\":\"Correct these independently observed failures. Return only a compact JSON array of [line_number, replacement_line] edits. Keep indentation and preserve passing behavior. Use only shown line numbers. A replacement can contain multiple lines. Do not repeat source or explain. Choose your own corrections.\"}"
+    }
+  ]
+}

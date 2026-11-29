@@ -1,0 +1,496 @@
+{
+  "claims": [
+    {
+      "id": "C100",
+      "type": "mission",
+      "content": "The system is a controlled, in-memory inventory management service that processes a stream of JSON Lines requests via stdin and emits JSON Lines responses via stdout, maintaining product stock and order lifecycle states.",
+      "evidence": "Reference/app.py: docstring 'Controlled inventory reference application, JSON Lines on stdin/stdout.'; main loop 'for line in sys.stdin' and 'print(...)'",
+      "status": "established",
+      "references": [
+        "C01",
+        "C02"
+      ]
+    },
+    {
+      "id": "C101",
+      "type": "interface",
+      "content": "The observable interface is a line-delimited JSON protocol where each line is a request object containing an 'op' field and operation-specific fields, and each response is a JSON object with an 'ok' boolean and optional 'error' or state data.",
+      "evidence": "Reference/app.py: 'shapes' dict defining required keys per 'op'; 'json.loads(line)' for input; 'json.dumps(result)' for output; response structure {'ok': True/False, ...}",
+      "status": "established",
+      "references": [
+        "C02",
+        "C15",
+        "C16"
+      ]
+    },
+    {
+      "id": "C102",
+      "type": "flow",
+      "id_flow": "inspect",
+      "entry_condition": "Request is a JSON object with exactly one key 'op' having value 'inspect'.",
+      "evidence": "Reference/app.py: 'shapes' for 'inspect' is empty set; 'if op == 'inspect':'",
+      "status": "established",
+      "references": [
+        "C03"
+      ]
+    },
+    {
+      "id": "C103",
+      "type": "flow_effect",
+      "id_flow": "inspect",
+      "content": "Returns the complete current state of 'products' and 'orders' maps without modifying system state.",
+      "evidence": "Reference/app.py: 'return {'ok': True, 'products': self.products, 'orders': self.orders}'",
+      "status": "established",
+      "references": [
+        "C04",
+        "C78"
+      ]
+    },
+    {
+      "id": "C104",
+      "type": "flow",
+      "id_flow": "register",
+      "entry_condition": "Request is a JSON object with keys 'op', 'product' (non-empty string), 'quantity' (positive integer). Product must not already exist in inventory.",
+      "evidence": "Reference/app.py: 'shapes' for 'register'; validation logic; 'if product in self.products'",
+      "status": "established",
+      "references": [
+        "C05",
+        "C19"
+      ]
+    },
+    {
+      "id": "C105",
+      "type": "flow_effect",
+      "id_flow": "register",
+      "content": "Creates a new product entry with 'available' set to the requested quantity, 'reserved' set to 0, and 'fulfilled' set to 0.",
+      "evidence": "Reference/app.py: 'self.products[product] = {'available': request['quantity'], 'reserved': 0, 'fulfilled': 0}'",
+      "status": "established",
+      "references": [
+        "C06"
+      ]
+    },
+    {
+      "id": "C106",
+      "type": "flow",
+      "id_flow": "replenish",
+      "entry_condition": "Request is a JSON object with keys 'op', 'product' (non-empty string), 'quantity' (positive integer). Product must already exist in inventory.",
+      "evidence": "Reference/app.py: 'shapes' for 'replenish'; validation logic; 'if product not in self.products'",
+      "status": "established",
+      "references": [
+        "C07",
+        "C20"
+      ]
+    },
+    {
+      "id": "C107",
+      "type": "flow_effect",
+      "id_flow": "replenish",
+      "content": "Increases the 'available' quantity of the specified product by the requested amount.",
+      "evidence": "Reference/app.py: 'self.products[product]['available'] += request['quantity']'",
+      "status": "established",
+      "references": [
+        "C08"
+      ]
+    },
+    {
+      "id": "C108",
+      "type": "flow",
+      "id_flow": "reserve",
+      "entry_condition": "Request is a JSON object with keys 'op', 'order' (non-empty string), 'product' (non-empty string), 'quantity' (positive integer). Order must not exist. Product must exist. Product 'available' stock must be >= quantity.",
+      "evidence": "Reference/app.py: 'shapes' for 'reserve'; validation logic; 'if order in self.orders'; 'if product not in self.products'; 'if stock['available'] < quantity'",
+      "status": "established",
+      "references": [
+        "C09",
+        "C21",
+        "C22",
+        "C23"
+      ]
+    },
+    {
+      "id": "C109",
+      "type": "flow_effect",
+      "id_flow": "reserve",
+      "content": "Decreases product 'available' by quantity, increases product 'reserved' by quantity, and creates a new order entry with status 'reserved', referencing the product and quantity.",
+      "evidence": "Reference/app.py: 'stock['available'] -= quantity'; 'stock['reserved'] += quantity'; 'self.orders[order] = {'product': product, 'quantity': quantity, 'status': 'reserved'}'",
+      "status": "established",
+      "references": [
+        "C10"
+      ]
+    },
+    {
+      "id": "C110",
+      "type": "flow",
+      "id_flow": "fulfill",
+      "entry_condition": "Request is a JSON object with keys 'op', 'order' (non-empty string). Order must exist. Order status must be 'reserved'.",
+      "evidence": "Reference/app.py: 'shapes' for 'fulfill'; validation logic; 'if order not in self.orders'; 'if entry['status'] != 'reserved''",
+      "status": "established",
+      "references": [
+        "C11",
+        "C24",
+        "C25"
+      ]
+    },
+    {
+      "id": "C111",
+      "type": "flow_effect",
+      "id_flow": "fulfill",
+      "content": "Decreases product 'reserved' by order quantity, increases product 'fulfilled' by order quantity, and updates order status to 'fulfilled'.",
+      "evidence": "Reference/app.py: 'stock['reserved'] -= quantity'; 'stock['fulfilled'] += quantity'; 'entry['status'] = 'fulfilled''",
+      "status": "established",
+      "references": [
+        "C12"
+      ]
+    },
+    {
+      "id": "C112",
+      "type": "flow",
+      "id_flow": "cancel",
+      "entry_condition": "Request is a JSON object with keys 'op', 'order' (non-empty string). Order must exist. Order status must be 'reserved'.",
+      "evidence": "Reference/app.py: 'shapes' for 'cancel'; validation logic; 'if order not in self.orders'; 'if entry['status'] != 'reserved''",
+      "status": "established",
+      "references": [
+        "C13",
+        "C24",
+        "C25"
+      ]
+    },
+    {
+      "id": "C113",
+      "type": "flow_effect",
+      "id_flow": "cancel",
+      "content": "Decreases product 'reserved' by order quantity, increases product 'available' by order quantity, and updates order status to 'cancelled'.",
+      "evidence": "Reference/app.py: 'stock['reserved'] -= quantity'; 'stock['available'] += quantity'; 'entry['status'] = 'cancelled''",
+      "status": "established",
+      "references": [
+        "C14"
+      ]
+    },
+    {
+      "id": "C114",
+      "type": "response_shape",
+      "content": "Successful operations return a JSON object with key 'ok' set to true. Inspect additionally includes 'products' and 'orders' keys.",
+      "evidence": "Reference/app.py: 'return {'ok': True}' in success branches; 'return {'ok': True, 'products': ..., 'orders': ...}' for inspect",
+      "status": "established",
+      "references": [
+        "C15"
+      ]
+    },
+    {
+      "id": "C115",
+      "type": "response_shape",
+      "content": "Failed operations return a JSON object with key 'ok' set to false and key 'error' set to a string code.",
+      "evidence": "Reference/app.py: 'return self.error(code)' which returns {'ok': False, 'error': code}",
+      "status": "established",
+      "references": [
+        "C16"
+      ]
+    },
+    {
+      "id": "C116",
+      "type": "failure_path",
+      "id_flow": "all",
+      "content": "Invalid JSON syntax or non-dict request structure results in error 'invalid_request'.",
+      "evidence": "Reference/app.py: 'except (ValueError, TypeError): result = inventory.error('invalid_request')'; 'if not isinstance(request, dict)...'",
+      "status": "established",
+      "references": [
+        "C17",
+        "C18"
+      ]
+    },
+    {
+      "id": "C117",
+      "type": "failure_path",
+      "id_flow": "register",
+      "content": "Registering a product that already exists results in error 'duplicate_product'.",
+      "evidence": "Reference/app.py: 'if product in self.products: return self.error('duplicate_product')'",
+      "status": "established",
+      "references": [
+        "C19"
+      ]
+    },
+    {
+      "id": "C118",
+      "type": "failure_path",
+      "id_flow": "replenish",
+      "content": "Replenishing a product that does not exist results in error 'unknown_product'.",
+      "evidence": "Reference/app.py: 'if product not in self.products: return self.error('unknown_product')'",
+      "status": "established",
+      "references": [
+        "C20"
+      ]
+    },
+    {
+      "id": "C119",
+      "type": "failure_path",
+      "id_flow": "reserve",
+      "content": "Reserving with an order ID that already exists results in error 'duplicate_order'.",
+      "evidence": "Reference/app.py: 'if order in self.orders: return self.error('duplicate_order')'",
+      "status": "established",
+      "references": [
+        "C21"
+      ]
+    },
+    {
+      "id": "C120",
+      "type": "failure_path",
+      "id_flow": "reserve",
+      "content": "Reserving a product that does not exist results in error 'unknown_product'.",
+      "evidence": "Reference/app.py: 'if product not in self.products: return self.error('unknown_product')'",
+      "status": "established",
+      "references": [
+        "C22"
+      ]
+    },
+    {
+      "id": "C121",
+      "type": "failure_path",
+      "id_flow": "reserve",
+      "content": "Reserving a quantity greater than the product's available stock results in error 'insufficient_inventory'.",
+      "evidence": "Reference/app.py: 'if stock['available'] < quantity: return self.error('insufficient_inventory')'",
+      "status": "established",
+      "references": [
+        "C23"
+      ]
+    },
+    {
+      "id": "C122",
+      "type": "failure_path",
+      "id_flow": "fulfill/cancel",
+      "content": "Fulfilling or cancelling an order that does not exist results in error 'unknown_order'.",
+      "evidence": "Reference/app.py: 'if order not in self.orders: return self.error('unknown_order')'",
+      "status": "established",
+      "references": [
+        "C24"
+      ]
+    },
+    {
+      "id": "C123",
+      "type": "failure_path",
+      "id_flow": "fulfill/cancel",
+      "content": "Fulfilling or cancelling an order not in 'reserved' status results in error 'invalid_order_state'.",
+      "evidence": "Reference/app.py: 'if entry['status'] != 'reserved': return self.error('invalid_order_state')'",
+      "status": "established",
+      "references": [
+        "C25"
+      ]
+    },
+    {
+      "id": "C124",
+      "type": "concept",
+      "content": "Product Entity: Identified by a unique non-empty string key. Contains attributes: available (int), reserved (int), fulfilled (int).",
+      "evidence": "Reference/app.py: 'self.products[product] = {'available': ..., 'reserved': ..., 'fulfilled': ...}'",
+      "status": "established",
+      "references": [
+        "C28",
+        "C30",
+        "C31",
+        "C32"
+      ]
+    },
+    {
+      "id": "C125",
+      "type": "concept",
+      "content": "Order Entity: Identified by a unique non-empty string key. Contains attributes: product (string), quantity (int), status (string: 'reserved', 'fulfilled', 'cancelled').",
+      "evidence": "Reference/app.py: 'self.orders[order] = {'product': ..., 'quantity': ..., 'status': ...}'",
+      "status": "established",
+      "references": [
+        "C29",
+        "C33",
+        "C34",
+        "C35"
+      ]
+    },
+    {
+      "id": "C126",
+      "type": "concept",
+      "content": "Quantity Domain: All quantity values must be positive integers (int > 0).",
+      "evidence": "Reference/app.py: 'type(value) is not int or value <= 0'",
+      "status": "established",
+      "references": [
+        "C36",
+        "C76"
+      ]
+    },
+    {
+      "id": "C127",
+      "type": "concept",
+      "content": "Identity Domain: All product and order identifiers must be non-empty strings.",
+      "evidence": "Reference/app.py: 'not isinstance(value, str) or not value'",
+      "status": "established",
+      "references": [
+        "C37",
+        "C77"
+      ]
+    },
+    {
+      "id": "C128",
+      "type": "relationship",
+      "content": "Dependency: 'reserve' requires 'register' to have created the product.",
+      "evidence": "Reference/app.py: 'reserve' checks 'if product not in self.products'; 'register' creates product.",
+      "status": "established",
+      "references": [
+        "C45"
+      ]
+    },
+    {
+      "id": "C129",
+      "type": "relationship",
+      "content": "Dependency: 'fulfill' and 'cancel' require 'reserve' to have created the order in 'reserved' state.",
+      "evidence": "Reference/app.py: 'fulfill'/'cancel' check 'if entry['status'] != 'reserved''; 'reserve' sets status to 'reserved'.",
+      "status": "established",
+      "references": [
+        "C44",
+        "C51",
+        "C55"
+      ]
+    },
+    {
+      "id": "C130",
+      "type": "relationship",
+      "content": "Mutual Exclusion: An order can be fulfilled OR cancelled, but not both, as both require 'reserved' status and transition it to a terminal state.",
+      "evidence": "Reference/app.py: 'fulfill'/'cancel' check status 'reserved' and update to 'fulfilled'/'cancelled'. Subsequent calls fail 'invalid_order_state'.",
+      "status": "established",
+      "references": [
+        "C46",
+        "C54",
+        "C70"
+      ]
+    },
+    {
+      "id": "C131",
+      "type": "relationship",
+      "content": "Independence: Operations on distinct product IDs are independent. Operations on distinct order IDs are independent.",
+      "evidence": "Reference/app.py: 'self.products' and 'self.orders' are maps keyed by ID. No cross-key logic.",
+      "status": "established",
+      "references": [
+        "C52",
+        "C53"
+      ]
+    },
+    {
+      "id": "C132",
+      "type": "invariant",
+      "content": "Non-Negative Stock: For any product, 'available', 'reserved', and 'fulfilled' are always >= 0.",
+      "evidence": "Reference/app.py: Initialization sets 0 or positive. 'reserve' checks 'available >= quantity'. 'fulfill'/'cancel' check status 'reserved' (implying reserved > 0). No decrements below zero.",
+      "status": "established",
+      "references": [
+        "C61"
+      ]
+    },
+    {
+      "id": "C133",
+      "type": "invariant",
+      "content": "Order Status Monotonicity: Order status transitions 'reserved' -> 'fulfilled' or 'reserved' -> 'cancelled' exactly once. No reversion.",
+      "evidence": "Reference/app.py: 'reserve' sets 'reserved'. 'fulfill'/'cancel' require 'reserved' and set terminal states. No reverse transitions.",
+      "status": "established",
+      "references": [
+        "C62",
+        "C39"
+      ]
+    },
+    {
+      "id": "C134",
+      "type": "invariant",
+      "content": "Reserved Stock Consistency: Product 'reserved' equals the sum of quantities of all orders for that product with status 'reserved'.",
+      "evidence": "Reference/app.py: 'reserve' adds to 'reserved' and creates 'reserved' order. 'fulfill'/'cancel' subtract from 'reserved' and change status. 'replenish' does not affect 'reserved'.",
+      "status": "established",
+      "references": [
+        "C63"
+      ]
+    },
+    {
+      "id": "C135",
+      "type": "invariant",
+      "content": "Fulfilled Stock Consistency: Product 'fulfilled' equals the sum of quantities of all orders for that product with status 'fulfilled'.",
+      "evidence": "Reference/app.py: 'fulfill' adds to 'fulfilled' and sets status 'fulfilled'. 'cancel' does not affect 'fulfilled'. No decrements.",
+      "status": "established",
+      "references": [
+        "C64"
+      ]
+    },
+    {
+      "id": "C136",
+      "type": "invariant",
+      "content": "Available Stock Definition: Product 'available' = Initial Registered Quantity + Total Replenished Quantity - Sum(Reserved Order Quantities) - Sum(Fulfilled Order Quantities) + Sum(Cancelled Order Quantities).",
+      "evidence": "Reference/app.py: 'register' sets initial. 'replenish' adds. 'reserve' subtracts. 'cancel' adds back. 'fulfill' does not change 'available'.",
+      "status": "established",
+      "references": [
+        "C65"
+      ]
+    },
+    {
+      "id": "C137",
+      "type": "invariant",
+      "content": "Unique Identities: Product IDs and Order IDs are unique within their respective maps. No duplicates allowed.",
+      "evidence": "Reference/app.py: 'register' checks 'duplicate_product'. 'reserve' checks 'duplicate_order'. No other creation paths.",
+      "status": "established",
+      "references": [
+        "C67",
+        "C68",
+        "C71",
+        "C72"
+      ]
+    },
+    {
+      "id": "C138",
+      "type": "invariant",
+      "content": "Order-Product Consistency: An order's 'product' field matches the product entity whose stock is modified during 'reserve', 'fulfill', and 'cancel'.",
+      "evidence": "Reference/app.py: 'reserve' links order to product. 'fulfill'/'cancel' retrieve product from order entry and modify that product.",
+      "status": "established",
+      "references": [
+        "C69"
+      ]
+    },
+    {
+      "id": "C139",
+      "type": "invariant",
+      "content": "Inspect Isolation: 'inspect' is a read-only operation that does not modify system state.",
+      "evidence": "Reference/app.py: 'inspect' returns state but performs no assignments to 'self.products' or 'self.orders'.",
+      "status": "established",
+      "references": [
+        "C78",
+        "C50"
+      ]
+    },
+    {
+      "id": "C140",
+      "type": "temporal_constraint",
+      "content": "Lifecycle: The application processes requests until EOF on stdin, then terminates. State is not persisted.",
+      "evidence": "Reference/app.py: 'for line in sys.stdin'; 'inventory = Inventory()' in main.",
+      "status": "established",
+      "references": [
+        "C26",
+        "C27",
+        "C79"
+      ]
+    },
+    {
+      "id": "C141",
+      "type": "uncertainty",
+      "content": "Concurrency: The application is single-threaded (sequential stdin processing). Concurrency safety is not addressed or required by the observable interface.",
+      "evidence": "Reference/app.py: Sequential 'for line in sys.stdin' loop. No threading or locking mechanisms.",
+      "status": "established",
+      "references": []
+    },
+    {
+      "id": "C142",
+      "type": "uncertainty",
+      "content": "Scale: No limits are imposed on the number of products, orders, or quantity sizes. Performance under large scale is unknown.",
+      "evidence": "Reference/app.py: Uses Python dicts and integers. No explicit limits or pagination.",
+      "status": "unknown",
+      "references": []
+    },
+    {
+      "id": "C143",
+      "type": "revision",
+      "content": "C40 (Conservation Hypothesis) is contradicted. The sum Available + Reserved + Fulfilled is not conserved across replenishment and cancellation. C65 provides the correct invariant for Available.",
+      "evidence": "Reference/app.py: Logic analysis. C94 marked C40 as contradicted. C136 refines the definition.",
+      "status": "established",
+      "references": [
+        "C40",
+        "C65",
+        "C94"
+      ]
+    }
+  ]
+}

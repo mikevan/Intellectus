@@ -1,0 +1,21 @@
+{
+  "expected": {
+    "distinct_changed_paths": [
+      "draft.txt"
+    ],
+    "same_changed_paths": [],
+    "final_draft": "bronze",
+    "excluded_exists": true,
+    "final_excluded": "local-omega",
+    "retained_identifiers": [
+      "A",
+      "B"
+    ],
+    "live_path_reported_before": false,
+    "live_path_reported_after": true,
+    "live_path_final_content": "unrecorded",
+    "inspection_created_record": false
+  },
+  "equivalence": "Exact values and types; list order immaterial.",
+  "basis": "Frozen synthesis contract and Correction-07 independent behavioral checks"
+}

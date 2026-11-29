@@ -1,0 +1,9 @@
+{
+  "applied": true,
+  "edits": [
+    [
+      188,
+      "        with open(file_path, 'wb') as f:\n            f.write(bytes.fromhex(content))"
+    ]
+  ]
+}

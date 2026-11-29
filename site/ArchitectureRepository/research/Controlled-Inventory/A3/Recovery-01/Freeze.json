@@ -1,0 +1,32 @@
+{
+  "stage": "06-Consolidation",
+  "original_request": "../Run-01/06-Consolidation/Request.json",
+  "original_request_sha256": "aba5518c477e8e1cf5eee8fba84bcaa531839f55fcc9d39a84e6aa95b4fcd632",
+  "recovery_request_sha256": "867cf4f431ad4a4e6c87d02946ee465f72601ab260d38142e9b7410cb4a93505",
+  "request_differences": {
+    "max_tokens": {
+      "original": 16384,
+      "recovery": 32768
+    }
+  },
+  "messages_identical": true,
+  "original_context": 16384,
+  "recovery_context": 32768,
+  "model": "intellectus-qwen36",
+  "gpu_device_cap_mib": 3072,
+  "engine_cap_log": [
+    "[VK] COLI_VK_DEVICE_CAP_MB=3072: the device takes at most 3072.000 MiB of device memory"
+  ],
+  "engine_log": "Colibri-A3-Recovery-20261128-022437/stderr.log",
+  "launcher_sha256": "0f9c0739a72aff09debb80b100cf7cc6d450ad6c4a031d08670219a160f77e1e",
+  "frozen_runner_sha256": "19a54570b06178c1ca858f6f9d7c6de43a7d64a96625e9c502256e2b026e8280",
+  "recovery_runner_sha256": "754e54071afa106b68cd1e9d97b37a0de17680f00236edc795008400aea87db8",
+  "source_sha256": "c3510f7b92ceecccc1faa51a54fad2c19289fe7c2c1d0e1a411b7e52d761ce79",
+  "predecessor_sha256": {
+    "01-Flow": "af155525a1e9b41d0eab1c4cf5fe94cb2677a21951d65fa96cc7ef11406146b1",
+    "02-Concept": "fc5dafa6ce6d727f89f98d2077415bbae9cc7a8aabfaef5912c852e46d370d0d",
+    "03-Relation": "19948777e066c209fcfc824d1cde6a30afcc4a535ae408944b730cd8e567d236",
+    "04-Invariant": "1828cdf48f1beaa0a8ffb1db2ee4c50b4e591ea49601931a58937121153eb1b3",
+    "05-Verification": "c855550b42f2bc8839a16661a90b3c24d4481263cb31c98e691aeeb94ca7bd8f"
+  }
+}

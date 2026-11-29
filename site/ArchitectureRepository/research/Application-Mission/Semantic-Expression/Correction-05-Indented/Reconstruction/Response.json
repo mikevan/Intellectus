@@ -1,0 +1,11 @@
+{
+  "done": true,
+  "text": "[\n  [66, \"with open(full_path, 'rb') as f:\"],\n  [67, \"content = f.read().decode('utf-8', errors='replace')\"],\n  [94, \"with open(file_bytes_path, 'wb') as f:\"],\n  [95, \"f.write(content.encode('utf-8'))\"],\n  [188, \"with open(file_path, 'wb') as f:\"],\n  [189, \"f.write(content.encode('utf-8'))\"]\n]",
+  "usage": {
+    "prompt_tokens": 1413,
+    "completion_tokens": 120,
+    "total_tokens": 1533
+  },
+  "finish_reason": "stop",
+  "seconds": 79.44209929998033
+}

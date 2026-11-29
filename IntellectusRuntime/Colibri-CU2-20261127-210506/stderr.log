@@ -1,0 +1,170 @@
+  [PLAN] the plan's VRAM tier is not being applied
+  5.2 GB on 0:NVIDIA GeForce RTX 2070 stays unused: the engine binary has no GPU backend, so there is nothing to apply it with. Rebuild the engine with CUDA=1 to use it.
+== qwen36 Phase-2 engine | cache=63/layer bits=4 ctx=16384 pilot=0 wide=1 hot=0 smooth=0.30 conf=0.92 ==
+[tok] loaded 248044 pieces (max id 248069) from C:\workspace\colibri\models\qwen36-35b/tokenizer.json
+[meta] loaded: q_heads=16 kv_heads=2 head_dim=256 q_head_dim=512 k_head_dim=256 v_head_dim=256 o_in=4096 rotary_dim=64 n_experts=256 topk=8 inter=512 shared_inter=512 n_group=1 topk_group=1 attn_output_gate=1 n_active=10
+[meta] DeltaNet: vheads=32 kheads=16 kdim=128 vdim=128 convk=4 conv_dim=8192
+[dense-i8] 291 matrices quantized during load, 7.2 GB f32 freed
+[qwen36] group-scaled experts: gs=64
+resident weights loaded in 35.6s | RSS after load: 4.83 GB
+[VK] COLI_VK_DEVICE_CAP_MB=3072: the device takes at most 3072.000 MiB of device memory
+[VK] VRAM pressure-proofing: memory_priority on, memory_budget on
+[VK] staged uploads: copied straight from host memory where its pages import (4 KiB pages; COLI_VK_UP_IMPORT=0 stages every copy)
+[VK] memory: staged uploads, resident data in device-local memory (type 1, 8006 MiB heap) copied from host staging memory (type 3) on a transfer queue (214 of 8006 MiB of device-local memory is host-visible)
+[VK] ready: NVIDIA GeForce RTX 2070, compute qfam 0, memtype 5, fused gate+up, absorb attention, tiled GEMM from S=2 and S*O>=4096 (cooperative matrix), staged uploads
+[VK] qwen36: device ready, dense matrices on the device (default)
+[VK] qwen36: dense chain on (a discrete GPU, beside the expert tier)
+[qwen36] expert format on disk: int4 packed (tier fmt=4)
+[qwen36] expert kernel: planar int4 in RAM (expert_ffn.h), QWEN_EXPERT_KERNEL=0 restores int8 unpack
+[VK] qwen36 chain fit: free 3221225472 B, reserve 1073741824 B, fixed 90270976 B (the engine's 69299456 B, the pools' 20971520 B), tail 509552640 B, layers 40171776 40171776 40171776 31804672 40171776 40171776 40171776 31804672 40171776 40171776 40171776 31804672 40171776 40171776 40171776 31804672 40171776 40171776 40171776 31804672 40171776 40171776 40171776 31804672 40171776 40171776 40171776 31804672 40171776 40171776 40171776 31804672 40171776 40171776 40171776 31804672 40171776 40171776 40171776 31804672 B, matrices 37827592 37827592 37827592 30999556 37827592 37827592 37827592 30999556 37827592 37827592 37827592 30999556 37827592 37827592 37827592 30999556 37827592 37827592 37827592 30999556 37827592 37827592 37827592 30999556 37827592 37827592 37827592 30999556 37827592 37827592 37827592 30999556 37827592 37827592 37827592 30999556 37827592 37827592 37827592 30999556 B
+[VK] qwen36 chain: 40 of 40 layers on the device (1.42 GiB), 0 on the CPU (free 3.00 GiB, reserve 1.00 GiB)
+[VK] chain: chain_gemv2 stages x in 48 KiB of shared memory, the device's limit
+[VK] qwen36: dense weights on the device only (a discrete GPU with room for them: 1.81 of 2.00 GiB free; COLI_VK_DENSE_HOST=1 keeps the host copy)
+[VK] qwen36 chain: 40 of 40 layers placed: 1444823320 B of matrices on the device (the fit counted 1444823320 B for these layers), chain buffers 78891776 B, device memory held 1515761664 B
+[VK] qwen36 chain: 40 layers on the device (10 attention), 4.4 MiB of parameters
+[VK] chain: 20 pipelines made before the expert tier, in 0.1 s (COLI_VK_CHAIN_PREWARM=0: at first use)
+[VK] qwen36: 291 dense matrices on the device only, 1.81 GiB of host RAM given back; kept on the host: the embedding (its rows are gathered on the CPU), the DeltaNet's a/b rows and the shared expert's gate vector, norms, the vision tower, any imported pages
+[USAGE] expert history: 25291520 selections (C:\workspace\colibri\models\qwen36-35b/.coli_usage)
+[VK] tier qwen36: the budget (113.8 MiB) holds fewer experts than streaming needs; 6.8 MiB for two residents and two staging slots, every other expert streamed
+[VK] tier qwen36: on, NVIDIA GeForce RTX 2070, budget 6.8 MiB = 2 experts of 1.7 MiB (fmt 4 gs 64, down fmt 4 gs 64), device memory, own queue, up to 16 promotions per token, balanced against the CPU, streaming cold experts of prompt steps through 2 slots
+[VK] tier qwen36: host pool on, 2416 experts in 4.00 GiB of system RAM the device reads over PCIe (the 10238 its memory leaves, not all of them; COLI_VK_TIER_HOST=0 off, COLI_VK_TIER_HOST_GB sets it)
+[qwen36] int4 packed weights detected — kept int4, rows interleaved by 16 for expert_ffn.h (Q36_ILV16=0 keeps the rows)
+[qwen36] int4 packed weights detected — kept int4, rows interleaved by 16 for expert_ffn.h (Q36_ILV16=0 keeps the rows)
+[qwen36] int4 packed weights detected — kept int4, rows interleaved by 16 for expert_ffn.h (Q36_ILV16=0 keeps the rows)
+[qwen36] int4 packed weights detected — kept int4, rows interleaved by 16 for expert_ffn.h (Q36_ILV16=0 keeps the rows)
+[VK] host pool: its blocks are the process's own pages, imported (cached for the CPU; COLI_VK_HOST_POOL_IMPORT=0 takes the driver's)
+[VK] tier qwen36: warm start, 2418 experts in 9.9s (2418 from the history, 0 more to fill the device)
+[gateway] input modalities: text (the engine loaded no vision tower; a picture gets a 400)
+OpenAI-compatible API listening on http://127.0.0.1:8000/v1
+[api] 127.0.0.1 - "GET /v1/models HTTP/1.1" 200 -
+[api] 127.0.0.1 - "GET /v1/models HTTP/1.1" 200 -
+[api] 127.0.0.1 - "GET /v1/models HTTP/1.1" 200 -
+[api] 127.0.0.1 - "GET /v1/models HTTP/1.1" 200 -
+[api] 127.0.0.1 - "GET /v1/models HTTP/1.1" 200 -
+[api] 127.0.0.1 - "GET /v1/models HTTP/1.1" 200 -
+[api] 127.0.0.1 - "GET /v1/models HTTP/1.1" 200 -
+[api] 127.0.0.1 - "GET /v1/models HTTP/1.1" 200 -
+[api] 127.0.0.1 - "GET /v1/models HTTP/1.1" 200 -
+[api] 127.0.0.1 - "GET /v1/models HTTP/1.1" 200 -
+[api] 127.0.0.1 - "GET /v1/models HTTP/1.1" 200 -
+[api] 127.0.0.1 - "GET /v1/models HTTP/1.1" 200 -
+[api] 127.0.0.1 - "GET /v1/models HTTP/1.1" 200 -
+[qwen36] KV cac[api] 127.0.0.1 - "POST /v1/chat/completions HTTP/1.1" 200 -
+he: float16, 0.22 GiB at 11776 positions (half of float32; Q36_KV=f32 keeps float32)
+[VK] qwen36 chain: prompt chunks of up to 1280 rows (389 KiB a row; 1.01 GiB free on the device or in RAM, half of it at most; COLI_VK_CHAIN_ROWS sets it, COLI_VK_CHAIN_ROWS_MAX caps it at 8192)
+[VK] tier qwen36: no device memory for the streaming slots, cold experts stay on the CPU
+[api] 127.0.0.1 - Request timed out: TimeoutError('timed out')
+[VK] qwen36 chain: the KV mirror grows from 5120 to 7168 positions (40.0 MiB more, 0.0 MiB of them from the expert tier)
+[qwen36 spec gate] turn 1: T(1) 383.2 ms, rows 2:1.33 3:2.05 4:2.55 5:3.14 6:4.29, rho 0.53, acceptance by position 0.33 0.71 0.76 0.60 0.50
+[qwen36 lookup] turn 1: 1.31 tokens/forward (1912 forwards per 2496 tokens) | acceptance 63.1% (584/926 drafts in 696 verifies) | gate on, 886 declined, 106 probes
+[VK] qwen36: 0 matmuls on the GPU (362 matrices resident, 1863.9 MiB; placed int8 291, int4 0, f32 0)
+[VK] qwen36 chain: 1913 forwards, 155550 frames (1396506 ops, 691313 matmuls, 960 tiled GEMM), 158969.1 ms waiting for the device, 778129.9 ms of routed experts on the host, 0 layer steps with the routed experts in the frame (0 of them a prompt chunk's, 0 in the integer form), 979.0 MiB on the device
+[VK] tier qwen36 turn: device 730069 of 2021120 routed experts (36.1%; this turn 730069 of 2021120) | CPU RAM hits 501434, disk loads 186363 | resident 2 (budget 2, 5.1 MiB of 6.8 MiB, 7 blocks, frag 0.41) | uploads 4237 (6.21 GiB, 2418 warm), evictions 1819, skipped 159 queue + 1262 rate, failed 0 | device 59436.7 ms, CPU share 765043.5 ms, waited 1620.4 ms (97% of device time hidden) | balance: device share 0.14, 980 rows handed to the CPU | hybrid: 76162 steps, 603254 host pool pairs computed by the CPU in place (83812.4 ms, 139 us a pair) | exclusive: 1683 RAM copies of device experts given up first | host pool: resident 2416 (budget 2416, 3.98 GiB of 4.00 GiB)
+[api] 127.0.0.1 - "GET /v1/models HTTP/1.1" 200 -
+[api] 127.0.0.1 - "GET /v1/models HTTP/1.1" 200 -
+[api] 127.0.0.1 - "POST /v1/chat/completions HTTP/1.1" 200 -
+[qwen36 spec gate] turn 2: T(1) 317.2 ms, rows 2:1.45 3:2.48 4:3.28 5:3.77 6:3.31, rho 0.72, acceptance by position 0.50 0.71 0.79 0.50 0.50
+[qwen36 lookup] turn 2: 1.19 tokens/forward (2443 forwards per 2899 tokens) | acceptance 62.5% (456/730 drafts in 577 verifies) | gate on, 1273 declined, 121 probes
+[VK] qwen36: 0 matmuls on the GPU (362 matrices resident, 1863.9 MiB; placed int8 291, int4 0, f32 0)
+[VK] qwen36 chain: 4357 forwards, 353676 frames (3171754 ops, 1574317 matmuls, 1920 tiled GEMM), 301104.1 ms waiting for the device, 1540980.0 ms of routed experts on the host, 0 layer steps with the routed experts in the frame (0 of them a prompt chunk's, 0 in the integer form), 994.0 MiB on the device
+[VK] tier qwen36 turn: device 1404470 of 4104960 routed experts (34.2%; this turn 674401 of 2083840) | CPU RAM hits 1087455, disk loads 383292 | resident 2 (budget 2, 5.1 MiB of 6.8 MiB, 6 blocks, frag 0.36) | uploads 6180 (9.05 GiB, 2418 warm), evictions 3762, skipped 159 queue + 3062 rate, failed 0 | device 121016.7 ms, CPU share 1512443.8 ms, waited 2323.0 ms (98% of device time hidden) | balance: device share 0.88, 1628 rows handed to the CPU | hybrid: 173016 steps, 1229743 host pool pairs computed by the CPU in place (177359.7 ms, 144 us a pair) | exclusive: 3508 RAM copies of device experts given up first | host pool: resident 2416 (budget 2416, 3.98 GiB of 4.00 GiB)
+[api] 127.0.0.1 - "POST /v1/chat/completions HTTP/1.1" 200 -
+[qwen36 spec gate] turn 3: T(1) 266.2 ms, rows 2:1.43 3:2.79 4:3.53 5:3.85 6:4.09, rho 0.69, acceptance by position 0.47 0.78 0.78 0.50 0.80
+[qwen36 lookup] turn 3: 1.27 tokens/forward (1498 forwards per 1904 tokens) | acceptance 56.5% (406/719 drafts in 414 verifies) | gate on, 803 declined, 84 probes
+[VK] qwen36: 0 matmuls on the GPU (362 matrices resident, 1863.9 MiB; placed int8 291, int4 0, f32 0)
+[VK] qwen36 chain: 5856 forwards, 475257 frames (4273832 ops, 2116176 matmuls, 2880 tiled GEMM), 402416.1 ms waiting for the device, 2128906.4 ms of routed experts on the host, 0 layer steps with the routed experts in the frame (0 of them a prompt chunk's, 0 in the integer form), 1024.0 MiB on the device
+[VK] tier qwen36 turn: device 1926632 of 5696000 routed experts (33.8%; this turn 522162 of 1591040) | CPU RAM hits 1540349, disk loads 542610 | resident 2 (budget 2, 5.1 MiB of 6.8 MiB, 6 blocks, frag 0.36) | uploads 7405 (10.85 GiB, 2418 warm), evictions 4987, skipped 159 queue + 3818 rate, failed 0 | device 169059.0 ms, CPU share 2090767.4 ms, waited 2641.6 ms (98% of device time hidden) | balance: device share 1.00, 1743 rows handed to the CPU | hybrid: 232642 steps, 1686409 host pool pairs computed by the CPU in place (239227.4 ms, 142 us a pair) | exclusive: 4563 RAM copies of device experts given up first | host pool: resident 2416 (budget 2416, 3.98 GiB of 4.00 GiB)
+[api] 127.0.0.1 - "GET /v1/models HTTP/1.1" 200 -
+[api] 127.0.0.1 - "GET /v1/models HTTP/1.1" 200 -
+[api] 127.0.0.1 - "POST /v1/chat/completions HTTP/1.1" 200 -
+[qwen36 spec gate] turn 4: T(1) 120.0 ms, rows 2:2.21 3:5.80, rho 0.53, acceptance by position 0.23 0.33 0.50 0.50 0.50
+[qwen36 lookup] turn 4: 1.01 tokens/forward (394 forwards per 397 tokens) | acceptance 18.8% (3/16 drafts in 15 verifies) | gate on, 109 declined, 10 probes
+[VK] qwen36: 0 matmuls on the GPU (362 matrices resident, 1863.9 MiB; placed int8 291, int4 0, f32 0)
+[VK] qwen36 chain: 6251 forwards, 507312 frames (4559102 ops, 2258771 matmuls, 3200 tiled GEMM), 415756.5 ms waiting for the device, 2243877.5 ms of routed experts on the host, 0 layer steps with the routed experts in the frame (0 of them a prompt chunk's, 0 in the integer form), 1031.0 MiB on the device
+[VK] tier qwen36 turn: device 2034621 of 6094720 routed experts (33.4%; this turn 107989 of 398720) | CPU RAM hits 1723569, disk loads 575300 | resident 2 (budget 2, 5.1 MiB of 6.8 MiB, 6 blocks, frag 0.36) | uploads 8325 (12.19 GiB, 2418 warm), evictions 5907, skipped 159 queue + 6077 rate, failed 0 | device 179914.7 ms, CPU share 2202101.9 ms, waited 2659.5 ms (99% of device time hidden) | balance: device share 1.00, 1743 rows handed to the CPU | hybrid: 248102 steps, 1761230 host pool pairs computed by the CPU in place (251113.2 ms, 143 us a pair) | exclusive: 5432 RAM copies of device experts given up first | host pool: resident 2416 (budget 2416, 3.98 GiB of 4.00 GiB)
+[api] 127.0.0.1 - "POST /v1/chat/completions HTTP/1.1" 200 -
+[qwen36 spec gate] turn 5: T(1) 273.0 ms, rows 2:1.77 3:2.95, rho 1.00, acceptance by position 0.51 0.50 0.50 0.50 0.50
+[qwen36 lookup] turn 5: 1.04 tokens/forward (395 forwards per 410 tokens) | acceptance 45.5% (15/33 drafts in 30 verifies) | gate on, 171 declined, 17 probes
+[VK] qwen36: 0 matmuls on the GPU (362 matrices resident, 1863.9 MiB; placed int8 291, int4 0, f32 0)
+[VK] qwen36 chain: 6647 forwards, 539469 frames (4845954 ops, 2402087 matmuls, 3840 tiled GEMM), 435000.8 ms waiting for the device, 2398208.9 ms of routed experts on the host, 0 layer steps with the routed experts in the frame (0 of them a prompt chunk's, 0 in the integer form), 1031.0 MiB on the device
+[VK] tier qwen36 turn: device 2340798 of 6696320 routed experts (35.0%; this turn 306177 of 601600) | CPU RAM hits 1901580, disk loads 618703 | resident 2 (budget 2, 5.1 MiB of 6.8 MiB, 6 blocks, frag 0.36) | uploads 8979 (13.15 GiB, 2418 warm), evictions 6561, skipped 159 queue + 6938 rate, failed 0 | device 207048.2 ms, CPU share 2349768.5 ms, waited 2759.0 ms (99% of device time hidden) | balance: device share 1.00, 1743 rows handed to the CPU | hybrid: 263067 steps, 1835239 host pool pairs computed by the CPU in place (263414.9 ms, 144 us a pair) | exclusive: 5993 RAM copies of device experts given up first | host pool: resident 2416 (budget 2416, 3.98 GiB of 4.00 GiB)
+[api] 127.0.0.1 - "POST /v1/chat/completions HTTP/1.1" 200 -
+[qwen36 spec gate] turn 6: T(1) 108.2 ms, rows 2:2.52, rho 0.69, acceptance by position 0.47 0.50 0.50 0.50 0.50
+[qwen36 lookup] turn 6: 1.01 tokens/forward (472 forwards per 478 tokens) | acceptance 46.2% (6/13 drafts in 13 verifies) | gate on, 150 declined, 12 probes
+[VK] qwen36: 0 matmuls on the GPU (362 matrices resident, 1863.9 MiB; placed int8 291, int4 0, f32 0)
+[VK] qwen36 chain: 7120 forwards, 578025 frames (5189700 ops, 2573920 matmuls, 5120 tiled GEMM), 455480.4 ms waiting for the device, 2757705.4 ms of routed experts on the host, 0 layer steps with the routed experts in the frame (0 of them a prompt chunk's, 0 in the integer form), 1031.0 MiB on the device
+[VK] tier qwen36 turn: device 3233178 of 8319040 routed experts (38.9%; this turn 892380 of 1622720) | CPU RAM hits 2393486, disk loads 760022 | resident 2 (budget 2, 5.1 MiB of 6.8 MiB, 7 blocks, frag 0.44) | uploads 10071 (14.75 GiB, 2418 warm), evictions 7653, skipped 159 queue + 7381 rate, failed 0 | device 289894.4 ms, CPU share 2703305.2 ms, waited 3574.4 ms (99% of device time hidden) | balance: device share 0.62, 2031 rows handed to the CPU | hybrid: 281766 steps, 1932354 host pool pairs computed by the CPU in place (278092.7 ms, 144 us a pair) | exclusive: 6876 RAM copies of device experts given up first | host pool: resident 2416 (budget 2416, 3.98 GiB of 4.00 GiB)
+[api] 127.0.0.1 - "POST /v1/chat/completions HTTP/1.1" 200 -
+[VK] qwen36 chain: the KV mirror grows from 7168 to 9216 positions (40.0 MiB more, 0.0 MiB of them from the expert tier)
+[qwen36 spec gate] turn 7: T(1) 272.5 ms, rows 2:2.34 3:2.92 4:3.88 6:3.30, rho 1.13, acceptance by position 0.54 0.58 0.50 0.50 0.50
+[qwen36 lookup] turn 7: 1.18 tokens/forward (2074 forwards per 2455 tokens) | acceptance 63.7% (381/598 drafts in 543 verifies) | gate on, 1285 declined, 123 probes
+[VK] qwen36: 0 matmuls on the GPU (362 matrices resident, 1863.9 MiB; placed int8 291, int4 0, f32 0)
+[VK] qwen36 chain: 9195 forwards, 746363 frames (6693390 ops, 3324075 matmuls, 6400 tiled GEMM), 587135.3 ms waiting for the device, 3569616.3 ms of routed experts on the host, 0 layer steps with the routed experts in the frame (0 of them a prompt chunk's, 0 in the integer form), 1213.0 MiB on the device
+[VK] tier qwen36 turn: device 4272748 of 10800000 routed experts (39.6%; this turn 1039570 of 2480960) | CPU RAM hits 3086315, disk loads 992148 | resident 2 (budget 2, 5.1 MiB of 6.8 MiB, 7 blocks, frag 0.44) | uploads 11665 (17.09 GiB, 2418 warm), evictions 9247, skipped 159 queue + 7970 rate, failed 0 | device 382016.1 ms, CPU share 3496930.6 ms, waited 5526.1 ms (99% of device time hidden) | balance: device share 0.17, 2736 rows handed to the CPU | hybrid: 363826 steps, 2448789 host pool pairs computed by the CPU in place (358364.3 ms, 146 us a pair) | exclusive: 8305 RAM copies of device experts given up first | host pool: resident 2416 (budget 2416, 3.98 GiB of 4.00 GiB)
+[api] 127.0.0.1 - "GET /v1/models HTTP/1.1" 200 -
+[api] 127.0.0.1 - "POST /v1/chat/completions HTTP/1.1" 200 -
+[qwen36 spec gate] turn 8: T(1) 292.1 ms, rows 2:1.19 3:2.27 4:3.25 5:3.89 6:4.36, rho 0.96, acceptance by position 0.56 0.86 0.96 0.85 0.67
+[qwen36 lookup] turn 8: 1.20 tokens/forward (2190 forwards per 2623 tokens) | acceptance 68.3% (433/634 drafts in 361 verifies) | gate on, 932 declined, 88 probes
+[VK] qwen36: 0 matmuls on the GPU (362 matrices resident, 1863.9 MiB; placed int8 291, int4 0, f32 0)
+[VK] qwen36 chain: 11386 forwards, 923894 frames (8291692 ops, 4115026 matmuls, 6720 tiled GEMM), 688743.5 ms waiting for the device, 4038582.1 ms of routed experts on the host, 0 layer steps with the routed experts in the frame (0 of them a prompt chunk's, 0 in the integer form), 1220.0 MiB on the device
+[VK] tier qwen36 turn: device 4439523 of 12007360 routed experts (37.0%; this turn 166775 of 1207360) | CPU RAM hits 3454871, disk loads 1095531 | resident 2 (budget 2, 5.1 MiB of 6.8 MiB, 7 blocks, frag 0.41) | uploads 13318 (19.51 GiB, 2418 warm), evictions 10900, skipped 159 queue + 8270 rate, failed 0 | device 396249.3 ms, CPU share 3954217.1 ms, waited 5566.3 ms (99% of device time hidden) | balance: device share 0.92, 3082 rows handed to the CPU | hybrid: 450638 steps, 3017435 host pool pairs computed by the CPU in place (438278.3 ms, 145 us a pair) | exclusive: 9901 RAM copies of device experts given up first | host pool: resident 2416 (budget 2416, 3.98 GiB of 4.00 GiB)
+[api] 127.0.0.1 - "GET /v1/models HTTP/1.1" 200 -
+[api] 127.0.0.1 - "GET /v1/models HTTP/1.1" 200 -
+[serve] max_tokens 16384 clamped to 15353 (context 16384 - prompt 1031); raise Q36_MAXT for longer answers
+[api] 127.0.0.1 - "POST /v1/chat/completions HTTP/1.1" 200 -
+[qwen36 spec gate] turn 9: T(1) 240.5 ms, rows 2:1.29 3:1.65 4:2.90 5:3.31 6:3.68, rho 0.77, acceptance by position 0.50 0.61 0.62 0.80 0.75
+[qwen36 lookup] turn 9: 1.16 tokens/forward (2775 forwards per 3225 tokens) | acceptance 71.8% (450/627 drafts in 560 verifies) | gate on, 1140 declined, 113 probes
+[VK] qwen36: 0 matmuls on the GPU (362 matrices resident, 1863.9 MiB; placed int8 291, int4 0, f32 0)
+[VK] qwen36 chain: 14162 forwards, 1148750 frames (10300004 ops, 5117162 matmuls, 7040 tiled GEMM), 793547.8 ms waiting for the device, 4548455.3 ms of routed experts on the host, 0 layer steps with the routed experts in the frame (0 of them a prompt chunk's, 0 in the integer form), 1235.0 MiB on the device
+[VK] tier qwen36 turn: device 4640597 of 13425920 routed experts (34.6%; this turn 201074 of 1418560) | CPU RAM hits 3809143, disk loads 1212997 | resident 2 (budget 2, 5.1 MiB of 6.8 MiB, 7 blocks, frag 0.41) | uploads 14396 (21.09 GiB, 2418 warm), evictions 11978, skipped 159 queue + 8397 rate, failed 0 | device 412517.3 ms, CPU share 4451071.1 ms, waited 5604.6 ms (99% of device time hidden) | balance: device share 1.00, 3082 rows handed to the CPU | hybrid: 560967 steps, 3763183 host pool pairs computed by the CPU in place (543268.4 ms, 144 us a pair) | exclusive: 10926 RAM copies of device experts given up first | host pool: resident 2416 (budget 2416, 3.98 GiB of 4.00 GiB)
+[api] 127.0.0.1 - "GET /v1/models HTTP/1.1" 200 -
+[serve] max_tokens 16384 clamped to 15348 (context 16384 - prompt 1036); raise Q36_MAXT for longer answers
+[api] 127.0.0.1 - "POST /v1/chat/completions HTTP/1.1" 200 -
+[qwen36 spec gate] turn 10: T(1) 420.0 ms, rows 2:1.60 3:2.24 4:2.82 5:3.17 6:4.07, rho 0.80, acceptance by position 0.78 0.88 0.69 0.89 0.67
+[qwen36 lookup] turn 10: 1.69 tokens/forward (1580 forwards per 2665 tokens) | acceptance 70.5% (1085/1540 drafts in 642 verifies) | gate on, 445 declined, 76 probes
+[VK] qwen36: 0 matmuls on the GPU (362 matrices resident, 1863.9 MiB; placed int8 291, int4 0, f32 0)
+[VK] qwen36 chain: 15743 forwards, 1276811 frames (11495386 ops, 5687903 matmuls, 7360 tiled GEMM), 935274.0 ms waiting for the device, 5291698.7 ms of routed experts on the host, 0 layer steps with the routed experts in the frame (0 of them a prompt chunk's, 0 in the integer form), 1235.0 MiB on the device
+[VK] tier qwen36 turn: device 4831114 of 14755840 routed experts (32.7%; this turn 190517 of 1329920) | CPU RAM hits 4161886, disk loads 1347424 | resident 2 (budget 2, 5.1 MiB of 6.8 MiB, 7 blocks, frag 0.41) | uploads 15552 (22.78 GiB, 2418 warm), evictions 13134, skipped 159 queue + 8647 rate, failed 0 | device 429470.7 ms, CPU share 5183112.2 ms, waited 6233.1 ms (99% of device time hidden) | balance: device share 1.00, 3082 rows handed to the CPU | hybrid: 623746 steps, 4415416 host pool pairs computed by the CPU in place (623964.6 ms, 141 us a pair) | exclusive: 12028 RAM copies of device experts given up first | host pool: resident 2416 (budget 2416, 3.98 GiB of 4.00 GiB)
+[serve] max_tokens 16384 clamped to 13147 (context 16384 - prompt 3237); raise Q36_MAXT for longer answers
+[api] 127.0.0.1 - "POST /v1/chat/completions HTTP/1.1" 200 -
+[qwen36 spec gate] turn 11: T(1) 352.4 ms, rows 2:1.41 3:2.23 4:2.73 5:3.47 6:4.15, rho 0.49, acceptance by position 0.46 0.86 0.76 0.90 0.86
+[qwen36 lookup] turn 11: 1.75 tokens/forward (1028 forwards per 1801 tokens) | acceptance 66.6% (773/1161 drafts in 598 verifies) | gate on, 111 declined, 50 probes
+[VK] qwen36: 0 matmuls on the GPU (362 matrices resident, 1863.9 MiB; placed int8 291, int4 0, f32 0)
+[VK] qwen36 chain: 16772 forwards, 1360322 frames (12273604 ops, 6060092 matmuls, 8320 tiled GEMM), 1073722.8 ms waiting for the device, 6004921.2 ms of routed experts on the host, 0 layer steps with the routed experts in the frame (0 of them a prompt chunk's, 0 in the integer form), 1235.0 MiB on the device
+[VK] tier qwen36 turn: device 5462316 of 16492160 routed experts (33.1%; this turn 631202 of 1736320) | CPU RAM hits 4627653, disk loads 1521699 | resident 2 (budget 2, 5.1 MiB of 6.8 MiB, 7 blocks, frag 0.41) | uploads 16699 (24.46 GiB, 2418 warm), evictions 14281, skipped 159 queue + 9092 rate, failed 0 | device 498156.1 ms, CPU share 5886549.5 ms, waited 7274.7 ms (99% of device time hidden) | balance: device share 0.57, 3207 rows handed to the CPU | hybrid: 664718 steps, 4880492 host pool pairs computed by the CPU in place (680631.1 ms, 139 us a pair) | exclusive: 13006 RAM copies of device experts given up first | host pool: resident 2416 (budget 2416, 3.98 GiB of 4.00 GiB)
+[serve] max_tokens 16384 clamped to 11773 (context 16384 - prompt 4611); raise Q36_MAXT for longer answers
+[api] 127.0.0.1 - "POST /v1/chat/completions HTTP/1.1" 200 -
+[qwen36 spec gate] turn 12: T(1) 354.9 ms, rows 2:1.73 3:2.24 4:2.79 5:2.94 6:3.57, rho 0.54, acceptance by position 0.71 0.69 0.93 0.89 0.75
+[qwen36 lookup] turn 12: 1.64 tokens/forward (1861 forwards per 3043 tokens) | acceptance 59.2% (1182/1998 drafts in 1083 verifies) | gate on, 321 declined, 91 probes
+[VK] qwen36: 0 matmuls on the GPU (362 matrices resident, 1863.9 MiB; placed int8 291, int4 0, f32 0)
+[VK] qwen36 chain: 18634 forwards, 1511387 frames (13675108 ops, 6733354 matmuls, 9600 tiled GEMM), 1311713.1 ms waiting for the device, 7056504.4 ms of routed experts on the host, 0 layer steps with the routed experts in the frame (0 of them a prompt chunk's, 0 in the integer form), 1273.0 MiB on the device
+[VK] tier qwen36 turn: device 6390689 of 19202560 routed experts (33.3%; this turn 928373 of 2710400) | CPU RAM hits 5317453, disk loads 1786770 | resident 2 (budget 2, 5.1 MiB of 6.8 MiB, 7 blocks, frag 0.41) | uploads 17990 (26.35 GiB, 2418 warm), evictions 15572, skipped 159 queue + 9216 rate, failed 0 | device 595581.0 ms, CPU share 6921801.4 ms, waited 8343.2 ms (99% of device time hidden) | balance: device share 1.00, 3444 rows handed to the CPU | hybrid: 738817 steps, 5707648 host pool pairs computed by the CPU in place (784257.3 ms, 137 us a pair) | exclusive: 14075 RAM copies of device experts given up first | host pool: resident 2416 (budget 2416, 3.98 GiB of 4.00 GiB)
+[serve] max_tokens 16384 clamped to 9205 (context 16384 - prompt 7179); raise Q36_MAXT for longer answers
+[api] 127.0.0.1 - "POST /v1/chat/completions HTTP/1.1" 200 -
+[VK] qwen36 chain: the KV mirror grows from 9216 to 11264 positions (40.0 MiB more, 0.0 MiB of them from the expert tier)
+[VK] qwen36 chain: the KV mirror grows from 11264 to 13312 positions (40.0 MiB more, 0.0 MiB of them from the expert tier)
+[qwen36 spec gate] turn 13: T(1) 334.1 ms, rows 2:1.77 3:2.20 4:2.01 5:2.89 6:3.76, rho 0.33, acceptance by position 0.62 0.80 0.75 0.79 0.95
+[qwen36 lookup] turn 13: 1.63 tokens/forward (2526 forwards per 4122 tokens) | acceptance 51.4% (1596/3103 drafts in 1258 verifies) | gate on, 439 declined, 107 probes
+[VK] qwen36: 0 matmuls on the GPU (362 matrices resident, 1863.9 MiB; placed int8 291, int4 0, f32 0)
+[VK] qwen36 chain: 21161 forwards, 1716519 frames (15614022 ops, 7647401 matmuls, 11520 tiled GEMM), 1685129.4 ms waiting for the device, 8492484.8 ms of routed experts on the host, 0 layer steps with the routed experts in the frame (0 of them a prompt chunk's, 0 in the integer form), 1577.0 MiB on the device
+[VK] tier qwen36 turn: device 7740231 of 23301120 routed experts (33.2%; this turn 1349542 of 4098560) | CPU RAM hits 6467060, disk loads 2182606 | resident 2 (budget 2, 5.1 MiB of 6.8 MiB, 6 blocks, frag 0.36) | uploads 20045 (29.36 GiB, 2418 warm), evictions 17627, skipped 159 queue + 9639 rate, failed 0 | device 748290.7 ms, CPU share 8333532.6 ms, waited 13076.8 ms (98% of device time hidden) | balance: device share 0.33, 4794 rows handed to the CPU | hybrid: 839385 steps, 6911223 host pool pairs computed by the CPU in place (925100.1 ms, 134 us a pair) | exclusive: 15874 RAM copies of device experts given up first | host pool: resident 2416 (budget 2416, 3.98 GiB of 4.00 GiB)
+[serve] max_tokens 16384 clamped to 5699 (context 16384 - prompt 10685); raise Q36_MAXT for longer answers
+[api] 127.0.0.1 - "POST /v1/chat/completions HTTP/1.1" 200 -
+[VK] tier qwen36: 1.8 MiB of device memory back for the dense chain (0 experts to the host pool, 2 out of the tier; the tier's pool now 4.0 MiB in 4 blocks)
+[VK] qwen36 chain: the KV mirror grows from 13312 to 15360 positions (40.0 MiB more, 1.8 MiB of them from the expert tier)
+[qwen36 spec gate] turn 14: T(1) 255.8 ms, rows 2:1.77 3:2.88 4:3.98 5:4.64 6:5.06, rho 0.49, acceptance by position 0.56 0.71 0.81 0.90 0.75
+[qwen36 lookup] turn 14: 1.45 tokens/forward (2680 forwards per 3884 tokens) | acceptance 56.6% (1204/2126 drafts in 1280 verifies) | gate on, 673 declined, 132 probes
+[VK] qwen36: 0 matmuls on the GPU (362 matrices resident, 1863.9 MiB; placed int8 291, int4 0, f32 0)
+[VK] qwen36 chain: 23842 forwards, 1934348 frames (17606404 ops, 8618122 matmuls, 14400 tiled GEMM), 2094488.9 ms waiting for the device, 10153980.7 ms of routed experts on the host, 0 layer steps with the routed experts in the frame (0 of them a prompt chunk's, 0 in the integer form), 1880.0 MiB on the device
+[VK] tier qwen36 turn: device 9747711 of 28258240 routed experts (34.5%; this turn 2007480 of 4957120) | CPU RAM hits 7967919, disk loads 2678130 | resident 0 (budget 0, 1.7 MiB of 5.0 MiB, 4 blocks, frag 0.59) | uploads 22712 (33.27 GiB, 2418 warm), evictions 20296, skipped 159 queue + 9844 rate, failed 0 | device 972021.3 ms, CPU share 9962105.6 ms, waited 23088.5 ms (98% of device time hidden) | balance: device share 0.47, 9456 rows handed to the CPU | hybrid: 945928 steps, 7864480 host pool pairs computed by the CPU in place (1054152.9 ms, 134 us a pair) | exclusive: 18258 RAM copies of device experts given up first | host pool: resident 2416 (budget 2416, 3.98 GiB of 4.00 GiB)
+[serve] max_tokens 16384 clamped to 3062 (context 16384 - prompt 13322); raise Q36_MAXT for longer answers
+[api] 127.0.0.1 - "POST /v1/chat/completions HTTP/1.1" 200 -
+[VK] tier qwen36: 0.0 KiB of device memory back for the dense chain (0 experts to the host pool, 0 out of the tier; the tier's pool now 4.0 MiB in 4 blocks)
+[VK] qwen36 chain: the KV mirror grows from 15360 to 16384 positions (20.0 MiB more, 0.0 MiB of them from the expert tier)
+[qwen36 spec gate] turn 15: T(1) 169.0 ms, rows 2:2.33 3:3.55 4:4.20 5:4.87 6:5.03, rho 0.93, acceptance by position 0.76 0.86 0.77 0.60 0.50
+[qwen36 lookup] turn 15: 1.30 tokens/forward (2363 forwards per 3061 tokens) | acceptance 70.1% (698/996 drafts in 826 verifies) | gate on, 1363 declined, 141 probes
+[VK] qwen36: 0 matmuls on the GPU (362 matrices resident, 1863.9 MiB; placed int8 291, int4 0, f32 0)
+[VK] qwen36 chain: 26206 forwards, 2126662 frames (19330832 ops, 9475126 matmuls, 17920 tiled GEMM), 2253195.0 ms waiting for the device, 11563357.1 ms of routed experts on the host, 0 layer steps with the routed experts in the frame (0 of them a prompt chunk's, 0 in the integer form), 2156.0 MiB on the device
+[VK] tier qwen36 turn: device 12127101 of 33596160 routed experts (36.1%; this turn 2379390 of 5337920) | CPU RAM hits 9678901, disk loads 3259187 | resident 0 (budget 0, 1.7 MiB of 5.0 MiB, 4 blocks, frag 0.59) | uploads 24859 (36.41 GiB, 2418 warm), evictions 22443, skipped 159 queue + 10666 rate, failed 0 | device 1228704.7 ms, CPU share 11340483.5 ms, waited 37275.6 ms (97% of device time hidden) | balance: device share 0.68, 14714 rows handed to the CPU | hybrid: 1039883 steps, 8530971 host pool pairs computed by the CPU in place (1136404.7 ms, 133 us a pair) | exclusive: 20104 RAM copies of device experts given up first | host pool: resident 2416 (budget 2416, 3.98 GiB of 4.00 GiB)
+[api] 127.0.0.1 - "GET /v1/models HTTP/1.1" 200 -
+[api] 127.0.0.1 - "GET /v1/models HTTP/1.1" 200 -

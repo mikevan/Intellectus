@@ -1,0 +1,24 @@
+{
+  "sha256": {
+    "C:\\workspace-Intellectus\\IntellectusRuntime\\investigation\\express-mission.py": "db442dd228f472b4954369b8ecb3315efa13d1b8e030e627ed4ba0585ed9985e",
+    "C:\\workspace-Intellectus\\IntellectusRuntime\\investigation\\verify-expression.py": "cb4e6babfce9129e15be56a0abb0d4cbcf08b2defef95221d5945a14917151c7",
+    "C:\\workspace-Intellectus\\site\\ArchitectureRepository\\research\\Application-Mission\\Semantic-Expression\\Acquisition\\Mission-v3.json": "75d02009feefbd255f3883c038f2db0d891705aa7f0ebe309093d3224b0832ea",
+    "C:\\workspace-Intellectus\\site\\ArchitectureRepository\\research\\Application-Mission\\Semantic-Expression\\Acquisition\\Preservation-Contract.md": "4518b96465220bd386dad72d03122c503f9febe2b6f4bdabf4fa1b7f89217f09",
+    "C:\\workspace-Intellectus\\site\\ArchitectureRepository\\research\\Application-Mission\\Semantic-Expression\\Reconstruction\\Request.json": "005544cb46e466315c9b1001ad6b3e55b12d0e4e3a8aa26953fd933de6186ac5",
+    "C:\\workspace-Intellectus\\site\\ArchitectureRepository\\research\\Application-Mission\\Semantic-Expression\\Synthesis\\Request.json": "172da47dac88be27bef78502b011e6d2631dc8b5a787d9e6c1585424cfe2d00a"
+  },
+  "generation": {
+    "model": "intellectus-qwen36",
+    "temperature": 0,
+    "max_tokens": 4096,
+    "stream": true,
+    "stream_options": {
+      "include_usage": true
+    }
+  },
+  "gpu_cap_gib": 3,
+  "order": [
+    "Reconstruction",
+    "Synthesis"
+  ]
+}

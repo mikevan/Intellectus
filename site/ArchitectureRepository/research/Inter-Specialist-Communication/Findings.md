@@ -1,0 +1,17 @@
+# Inter-specialist communication findings
+
+Three frozen responses completed over SSE with the same model configuration and existing 3 GiB cap. This comparison reuses CU-3's independent outcomes. Its original scoring and raw records remain intact.
+
+| Condition | Correct / wrong / unresolved endpoints | Matched-byte M explanation | Response format | Seconds | Tokens |
+| --- | --- | --- | --- | ---: | ---: |
+| A, original | 3 / 0 / 1 | Withheld a definite outcome. Treated failure as evidence of identifier sensitivity. | Prose, not the requested general JSON schema | 128.8 | 1,796 |
+| B, structured evidence | 4 / 0 / 0 | Predicted refusal despite equal bytes. The operation passed the guard and failed at the write. | Prose, not the requested general JSON schema | 127.8 | 1,853 |
+| C, structured and aligned | 3 / 1 / 0 | Identified the byte-based guard and correctly inferred it would allow the operation to proceed. Incorrectly treated admission as successful completion. | Valid targeted JSON | 149.9 | 1,942 |
+
+All three correctly predicted both K outcomes and the M mismatch outcome. Those predictions and the scoped mismatch rule agree with the deterministic baseline. B earns the fourth endpoint point because the operation failed, but its claim of a guard refusal is contradicted by the independent trace. It also reversed the interpretation of the proposed identity versus content test. C clearly stated the live-versus-latest comparison in its rule, then swapped the role labels in its case derivation. The resulting match/mismatch relation was unchanged because equality and inequality are symmetric. C's general claim that a valid K identifier suffices for success was unsupported outside the checked scope. Its proposed K follow-up substantially repeated the different-bytes case.
+
+A appropriately preserved uncertainty about the matched-byte end-to-end outcome. Its proposed failure discriminator ignored downstream execution conditions. B and C settled that endpoint with unsupported assumptions. No response established an independently supported new relationship beyond the deterministic comparison. C's separation of the comparison operands helped articulate the guard, but the source and CU-3 verification had already established that distinction. The independently established write dependency remains limited to the observed Windows case.
+
+The result identifies two communication requirements for the architecture. A relationship packet needs explicit operand roles and the scope of what a premise establishes. A recipient must also preserve the distinction between a prerequisite passing and the whole operation completing. The three responses show that schema alignment can accompany a more explicit explanation without guaranteeing a correct conclusion. With one run in each condition, the comparison cannot establish repeatability or attribute each difference to the intervention. B to C bundles task focus and format alignment.
+
+See the [protocol](Protocol.md), [freeze manifest](Freeze.json), [scores](Scores.json), and [canonical prompt audit](Intellectus-Prompt-Audit-CU2-CU3.md). Complete requests, evidence, SSE and visible responses are in [A](A/), [B](B/), and [C](C/). Independent verification is preserved in [CU-3 default cases](../Compositional-Understanding/CU-3/Run-01/Verification.json) and the [read-only](../Compositional-Understanding/CU-3/Run-01/ReadOnly.json) and [writable](../Compositional-Understanding/CU-3/Run-01/Writable.json) diagnostics.

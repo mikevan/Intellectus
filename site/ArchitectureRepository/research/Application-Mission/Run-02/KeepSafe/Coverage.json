@@ -1,0 +1,27 @@
+{
+  "keepsafe/__init__.py": {
+    "static_candidates": 0,
+    "candidates_at_traced_lines": 0,
+    "executed_line_count": 3
+  },
+  "keepsafe/__main__.py": {
+    "static_candidates": 1,
+    "candidates_at_traced_lines": 0,
+    "executed_line_count": 0
+  },
+  "keepsafe/checkpointing.py": {
+    "static_candidates": 148,
+    "candidates_at_traced_lines": 107,
+    "executed_line_count": 502
+  },
+  "keepsafe/cli.py": {
+    "static_candidates": 24,
+    "candidates_at_traced_lines": 12,
+    "executed_line_count": 95
+  },
+  "keepsafe/core.py": {
+    "static_candidates": 52,
+    "candidates_at_traced_lines": 0,
+    "executed_line_count": 0
+  }
+}

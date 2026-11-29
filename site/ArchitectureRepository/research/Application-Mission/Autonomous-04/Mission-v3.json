@@ -1,0 +1,22 @@
+{
+  "version": 3,
+  "parent": "../Autonomous-03/Mission-v2.json",
+  "status": "qualified core with scoped profiles",
+  "disposition": "retain common core, extend MVS profile and refine KeepSafe scope",
+  "retained": ["durable identification", "historical comparison", "selected historical application"],
+  "profiles": {
+    "KeepSafe": {
+      "classification": "policy-setting capability with an operating constraint on comparison and application",
+      "scope": "explicit policy matching one synthetic path before the records are made",
+      "obligation": "Historical comparison does not expose that path's tested change. Applying the earlier state preserves the matching path's live bytes. Nonmatching controls remain observable and restorable.",
+      "evidence": ["KeepSafe-filter.json", "KeepSafe-policy-application.json"]
+    },
+    "MVS": {
+      "classification": "live-state inspection capability",
+      "scope": "initialized synthetic workspace, new path added after a successful recording, default observation",
+      "obligation": "The new path is reported without another recording or mutation of the measured files. The path is absent from the output when the addition is omitted.",
+      "evidence": ["MVS-inspect.json"]
+    }
+  },
+  "unresolved": ["equivalent behavior through untested routes", "general policy patterns", "history integrity and repair", "author intent", "complete mission"]
+}

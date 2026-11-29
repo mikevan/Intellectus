@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "status": "verified in bounded scope",
+  "shared_mission": "Preserve distinguishable workspace states across invocations and let users inspect differences between selected records.",
+  "obligations": {
+    "F1": "A later invocation exposes a supplied marker after successful recording.",
+    "F2": "Inspection exposes the tested change between distinct recorded states and omits that change in the same-record control while preserving measured files."
+  },
+  "evidence": ["KeepSafe-Contrast-V2.json", "MVS-Contrast-V2.json", "Findings.md"],
+  "unqualified": ["caching", "live-state comparison", "author intent", "application-wide coverage"]
+}

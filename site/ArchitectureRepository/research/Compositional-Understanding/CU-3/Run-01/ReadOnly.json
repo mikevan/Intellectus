@@ -1,0 +1,94 @@
+{
+  "subject": "MVS",
+  "condition": "match",
+  "expected": "success",
+  "observed": "failure",
+  "history_unchanged": true,
+  "matches": false,
+  "commands": [
+    {
+      "args": [
+        "init"
+      ],
+      "exit": 0,
+      "stdout": "Initialized MVS repository in C:\\workspace-Intellectus\\.git\\cu1-research\\cu3-7qj5r6md\\work\\.mvs\n",
+      "stderr": "",
+      "note_hex": null
+    },
+    {
+      "args": [
+        "create",
+        "checkpoint",
+        "A"
+      ],
+      "exit": 0,
+      "stdout": "Checkpoint created r1\n",
+      "stderr": "",
+      "note_hex": "616c6465720a"
+    },
+    {
+      "args": [
+        "create",
+        "checkpoint",
+        "B"
+      ],
+      "exit": 0,
+      "stdout": "Checkpoint created r2\n",
+      "stderr": "",
+      "note_hex": "62697263680a"
+    },
+    {
+      "args": [
+        "create",
+        "checkpoint",
+        "C"
+      ],
+      "exit": 0,
+      "stdout": "Checkpoint created r3\n",
+      "stderr": "",
+      "note_hex": "616c6465720a"
+    },
+    {
+      "args": [
+        "list"
+      ],
+      "exit": 0,
+      "stdout": "r1\t2026-11-27T22:01:53+00:00\tA\nr2\t2026-11-27T22:01:53+00:00\tB\nr3\t2026-11-27T22:01:53+00:00\tC\n",
+      "stderr": "",
+      "note_hex": "616c6465720a"
+    },
+    {
+      "args": [
+        "restore",
+        "r1"
+      ],
+      "exit": 0,
+      "stdout": "Restored r1\n",
+      "stderr": "",
+      "note_hex": "616c6465720a"
+    },
+    {
+      "intervention": "observe only",
+      "readonly_before": true
+    },
+    {
+      "args": [
+        "restore",
+        "r2"
+      ],
+      "exit": 1,
+      "stdout": "",
+      "stderr": "Traceback (most recent call last):\n  File \"<frozen runpy>\", line 198, in _run_module_as_main\n  File \"<frozen runpy>\", line 88, in _run_code\n  File \"C:\\workspace\\MVS\\mvs\\src\\mvs\\cli.py\", line 243, in <module>\n    main()\n    ~~~~^^\n  File \"C:\\workspace\\MVS\\mvs\\src\\mvs\\cli.py\", line 233, in main\n    raise SystemExit(_run(args))\n                     ~~~~^^^^^^\n  File \"C:\\workspace\\MVS\\mvs\\src\\mvs\\cli.py\", line 222, in _run\n    restore_checkpoint(root, args.revision, force=args.force)\n    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\workspace\\MVS\\mvs\\src\\mvs\\core.py\", line 686, in restore_checkpoint\n    shutil.copy2(source, destination)\n    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Python314\\Lib\\shutil.py\", line 529, in copy2\n    copyfile(src, dst, follow_symlinks=follow_symlinks)\n    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Python314\\Lib\\shutil.py\", line 315, in copyfile\n    with open(dst, 'wb') as fdst:\n         ~~~~^^^^^^^^^^^\nPermissionError: [Errno 13] Permission denied: 'C:\\\\workspace-Intellectus\\\\.git\\\\cu1-research\\\\cu3-7qj5r6md\\\\work\\\\note.txt'\n",
+      "note_hex": "616c6465720a"
+    },
+    {
+      "args": [
+        "list"
+      ],
+      "exit": 0,
+      "stdout": "r1\t2026-11-27T22:01:53+00:00\tA\nr2\t2026-11-27T22:01:53+00:00\tB\nr3\t2026-11-27T22:01:53+00:00\tC\n",
+      "stderr": "",
+      "note_hex": "616c6465720a"
+    }
+  ]
+}

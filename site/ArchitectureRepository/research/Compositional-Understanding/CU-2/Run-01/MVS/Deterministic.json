@@ -1,0 +1,108 @@
+{
+  "predicted": {
+    "exit": "failure",
+    "note": "first",
+    "extra": "absent",
+    "identifiers": 2
+  },
+  "observed": {
+    "exit": "failure",
+    "note": "first",
+    "extra": "absent",
+    "identifiers": 2
+  },
+  "baseline_match": true,
+  "history_unchanged": true,
+  "first_selection": {
+    "note": "71756172747a0a",
+    "extra": false
+  },
+  "raw": [
+    {
+      "args": [
+        "init"
+      ],
+      "exit": 0,
+      "stdout": "Initialized MVS repository in C:\\workspace-Intellectus\\.git\\cu1-research\\cu2-ls87dsch\\workspace\\.mvs\n",
+      "stderr": "",
+      "note_hex": null,
+      "extra_hex": null
+    },
+    {
+      "args": [
+        "create",
+        "checkpoint",
+        "first"
+      ],
+      "exit": 0,
+      "stdout": "Checkpoint created r1\n",
+      "stderr": "",
+      "note_hex": "71756172747a0a",
+      "extra_hex": null
+    },
+    {
+      "args": [
+        "list"
+      ],
+      "exit": 0,
+      "stdout": "r1\t2026-11-27T20:08:13+00:00\tfirst\n",
+      "stderr": "",
+      "note_hex": "71756172747a0a",
+      "extra_hex": null
+    },
+    {
+      "args": [
+        "create",
+        "checkpoint",
+        "second"
+      ],
+      "exit": 0,
+      "stdout": "Checkpoint created r2\n",
+      "stderr": "",
+      "note_hex": "636f62616c740a",
+      "extra_hex": "616d6265720a"
+    },
+    {
+      "args": [
+        "list"
+      ],
+      "exit": 0,
+      "stdout": "r1\t2026-11-27T20:08:13+00:00\tfirst\nr2\t2026-11-27T20:08:13+00:00\tsecond\n",
+      "stderr": "",
+      "note_hex": "636f62616c740a",
+      "extra_hex": "616d6265720a"
+    },
+    {
+      "args": [
+        "restore",
+        "r1"
+      ],
+      "exit": 0,
+      "stdout": "Restored r1\n",
+      "stderr": "",
+      "note_hex": "71756172747a0a",
+      "extra_hex": null
+    },
+    {
+      "args": [
+        "restore",
+        "r2"
+      ],
+      "exit": 1,
+      "stdout": "",
+      "stderr": "mvs: Working tree has changes. Create a checkpoint first, or use --force.\n",
+      "note_hex": "71756172747a0a",
+      "extra_hex": null
+    },
+    {
+      "args": [
+        "list"
+      ],
+      "exit": 0,
+      "stdout": "r1\t2026-11-27T20:08:13+00:00\tfirst\nr2\t2026-11-27T20:08:13+00:00\tsecond\n",
+      "stderr": "",
+      "note_hex": "71756172747a0a",
+      "extra_hex": null
+    }
+  ]
+}

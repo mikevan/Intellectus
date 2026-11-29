@@ -1,0 +1,35 @@
+{
+  "sha256": {
+    "C:\\workspace-Intellectus\\site\\ArchitectureRepository\\research\\Inter-Specialist-Communication\\run.py": "17fad39d2cce3b1436c145cb3f1594b72286cb43a7f4ec364ff4911f3d6865b3",
+    "C:\\workspace-Intellectus\\site\\ArchitectureRepository\\research\\Inter-Specialist-Communication\\Protocol.md": "4a3bc65099999db15dabe8f9609bd8dd34a25b3f216368d5d54c7941e18ccd64",
+    "C:\\workspace-Intellectus\\site\\ArchitectureRepository\\research\\Inter-Specialist-Communication\\Frozen-Skill.md": "cba959e67692dc0c422f30059fe78d027c8f3f84a630f8685e4ff2e9683ee2b8",
+    "C:\\workspace-Intellectus\\site\\ArchitectureRepository\\research\\Inter-Specialist-Communication\\Intellectus-Prompt-Audit-CU2-CU3.md": "2292d55a1e68a9973870668ba1eacf5a617d38c25c94c59d6f5ce9d150b229a7",
+    "C:\\workspace-Intellectus\\site\\ArchitectureRepository\\research\\Compositional-Understanding\\CU-3\\Run-01\\Conceptual\\Request.json": "e859dfa4118946bfd7fcfb138c694e68e13af13d1030d36e7a485210ed413eba",
+    "C:\\workspace-Intellectus\\site\\ArchitectureRepository\\research\\Compositional-Understanding\\CU-3\\Run-01\\Verification.json": "2d1b48ba54d05003caa92994eb539b174077fa184e069a2d2ad5190287e5034e",
+    "C:\\workspace-Intellectus\\site\\ArchitectureRepository\\research\\Compositional-Understanding\\CU-3\\Run-01\\ReadOnly.json": "070c6a8fd309817dd5102bda0ba2e4172c138aae8107996a0de75681e7bd4b67",
+    "C:\\workspace-Intellectus\\site\\ArchitectureRepository\\research\\Compositional-Understanding\\CU-3\\Run-01\\Writable.json": "599e015ab27e702c951fc25dc7f8d56f5f3107751c19dafd8ac67ab727830c23",
+    "C:\\workspace-Intellectus\\site\\ArchitectureRepository\\research\\Compositional-Understanding\\CU-2\\run_cu2.py": "fdb6b98db11b233142e956198181f56da0d348bd715618861d6c00a35ab90e33",
+    "C:\\workspace-Intellectus\\site\\ArchitectureRepository\\research\\Inter-Specialist-Communication\\A\\Request.json": "e859dfa4118946bfd7fcfb138c694e68e13af13d1030d36e7a485210ed413eba",
+    "C:\\workspace-Intellectus\\site\\ArchitectureRepository\\research\\Inter-Specialist-Communication\\A\\Evidence.json": "fde0cdd7cb47aefabd2d7201ce1317829ad6b0cbf2b8c428094305ceb76e6734",
+    "C:\\workspace-Intellectus\\site\\ArchitectureRepository\\research\\Inter-Specialist-Communication\\B\\Request.json": "b68bdfbb206aaf62c8889429e6654064f1bc622095cf94425dc5c415883c288b",
+    "C:\\workspace-Intellectus\\site\\ArchitectureRepository\\research\\Inter-Specialist-Communication\\B\\Evidence.json": "f9c8c66eaf59af423c75d0dfcf9d8aeb32103e5b079efe7414c66ee4916eeccc",
+    "C:\\workspace-Intellectus\\site\\ArchitectureRepository\\research\\Inter-Specialist-Communication\\C\\Request.json": "043a6ae4c6104ce7e6c801c54b8a3301ef12f96bd5ed9735ad5241cd5b375b92",
+    "C:\\workspace-Intellectus\\site\\ArchitectureRepository\\research\\Inter-Specialist-Communication\\C\\Evidence.json": "f9c8c66eaf59af423c75d0dfcf9d8aeb32103e5b079efe7414c66ee4916eeccc"
+  },
+  "gpu_cap_gib": 3,
+  "settings": {
+    "model": "intellectus-qwen36",
+    "temperature": 0,
+    "max_tokens": 3072,
+    "stream": true,
+    "stream_options": {
+      "include_usage": true
+    }
+  },
+  "endpoint": "http://127.0.0.1:8000/v1/chat/completions",
+  "order": [
+    "A",
+    "B",
+    "C"
+  ]
+}

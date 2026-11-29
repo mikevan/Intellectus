@@ -1,0 +1,712 @@
+{
+  "units": "UTF-8 bytes for decoded prompt text and JSON value serialization, physical bytes for saved files; tokens are server-reported totals without a per-component token attribution.",
+  "record_definition": "Object directly inside a top-level array of a parsed knowledge object. Duplicate occurrences have identical canonical JSON with sorted object keys, array order and value types preserved. Partial unparsed output is excluded.",
+  "reference_integrity": {
+    "Control/Specification.md": true,
+    "Reference/app.py": true,
+    "Control/qualify.py": true,
+    "Control/Qualification.json": true
+  },
+  "a3_runner_matches_freeze": true,
+  "a3_protocol_matches_freeze": true,
+  "run_level_artifact_hashes": {
+    "01-Flow\\Acquired-Knowledge.json": true,
+    "01-Flow\\Artifact-Hashes.json": true,
+    "01-Flow\\Input-Hashes.json": true,
+    "01-Flow\\Operational-Results.json": true,
+    "01-Flow\\Raw.sse": true,
+    "01-Flow\\Request.json": true,
+    "01-Flow\\Response.json": true,
+    "02-Concept\\Acquired-Knowledge.json": true,
+    "02-Concept\\Artifact-Hashes.json": true,
+    "02-Concept\\Input-Hashes.json": true,
+    "02-Concept\\Operational-Results.json": true,
+    "02-Concept\\Raw.sse": true,
+    "02-Concept\\Request.json": true,
+    "02-Concept\\Response.json": true,
+    "03-Relation\\Acquired-Knowledge.json": true,
+    "03-Relation\\Artifact-Hashes.json": true,
+    "03-Relation\\Input-Hashes.json": true,
+    "03-Relation\\Operational-Results.json": true,
+    "03-Relation\\Raw.sse": true,
+    "03-Relation\\Request.json": true,
+    "03-Relation\\Response.json": true,
+    "04-Invariant\\Acquired-Knowledge.json": true,
+    "04-Invariant\\Artifact-Hashes.json": true,
+    "04-Invariant\\Input-Hashes.json": true,
+    "04-Invariant\\Operational-Results.json": true,
+    "04-Invariant\\Raw.sse": true,
+    "04-Invariant\\Request.json": true,
+    "04-Invariant\\Response.json": true,
+    "05-Verification\\Acquired-Knowledge.json": true,
+    "05-Verification\\Artifact-Hashes.json": true,
+    "05-Verification\\Input-Hashes.json": true,
+    "05-Verification\\Operational-Results.json": true,
+    "05-Verification\\Raw.sse": true,
+    "05-Verification\\Request.json": true,
+    "05-Verification\\Response.json": true,
+    "06-Consolidation\\Artifact-Hashes.json": true,
+    "06-Consolidation\\Input-Hashes.json": true,
+    "06-Consolidation\\Operational-Results.json": true,
+    "06-Consolidation\\Raw.sse": true,
+    "06-Consolidation\\Request.json": true,
+    "06-Consolidation\\Response.json": true,
+    "Freeze.json": true,
+    "Operational-Results.json": true,
+    "Serving-Configuration.json": true
+  },
+  "stages": [
+    {
+      "stage": "01-Flow",
+      "settings": {
+        "model": "intellectus-qwen36",
+        "temperature": 0,
+        "max_tokens": 16384,
+        "stream": true,
+        "stream_options": {
+          "include_usage": true
+        }
+      },
+      "response_model": null,
+      "context": {
+        "message_roles_in_order": [
+          "system",
+          "user"
+        ],
+        "request_file_bytes": 5048,
+        "system_prompt_utf8_bytes": 962,
+        "user_prompt_utf8_bytes": 3672,
+        "reference_json_value_bytes": 18,
+        "source_decoded_utf8_bytes": 3499,
+        "source_json_value_bytes": 3596,
+        "prior_array_json_value_bytes": 2,
+        "user_json_keys_and_delimiters_bytes": 56,
+        "user_prompt_equals_default_json_reserialization": true,
+        "prior_artifacts": [],
+        "prior_record_duplicates": {
+          "record_occurrences": 0,
+          "unique_records": 0,
+          "duplicate_occurrences_beyond_first": 0
+        }
+      },
+      "output": {
+        "raw_sse_bytes": 646762,
+        "response_json_file_bytes": 10480,
+        "visible_response_utf8_bytes": 9437,
+        "parsed_output_file_bytes": 9650,
+        "parsed_output_records": {
+          "record_occurrences": 27,
+          "unique_records": 27,
+          "duplicate_occurrences_beyond_first": 0
+        }
+      },
+      "integrity": {
+        "recorded_request_hash_matches": true,
+        "recorded_source_hash_matches": true,
+        "decoded_source_matches": true,
+        "stage_artifact_hashes": {
+          "Acquired-Knowledge.json": true,
+          "Input-Hashes.json": true,
+          "Operational-Results.json": true,
+          "Raw.sse": true,
+          "Request.json": true,
+          "Response.json": true
+        }
+      },
+      "elapsed_seconds": 903.2707679999876,
+      "usage": {
+        "prompt_tokens": 1036,
+        "completion_tokens": 2665,
+        "total_tokens": 3701
+      },
+      "finish_reason": "stop",
+      "serialization": "direct_json",
+      "serialization_error": null
+    },
+    {
+      "stage": "02-Concept",
+      "settings": {
+        "model": "intellectus-qwen36",
+        "temperature": 0,
+        "max_tokens": 16384,
+        "stream": true,
+        "stream_options": {
+          "include_usage": true
+        }
+      },
+      "response_model": null,
+      "context": {
+        "message_roles_in_order": [
+          "system",
+          "user"
+        ],
+        "request_file_bytes": 13961,
+        "system_prompt_utf8_bytes": 985,
+        "user_prompt_utf8_bytes": 11930,
+        "reference_json_value_bytes": 18,
+        "source_decoded_utf8_bytes": 3499,
+        "source_json_value_bytes": 3596,
+        "prior_array_json_value_bytes": 8260,
+        "user_json_keys_and_delimiters_bytes": 56,
+        "user_prompt_equals_default_json_reserialization": true,
+        "prior_artifacts": [
+          {
+            "stage": "01-Flow",
+            "path": "01-Flow/Acquired-Knowledge.json",
+            "original_file_bytes": 9650,
+            "embedded_knowledge_json_bytes": 8223,
+            "embedded_wrapper_json_bytes": 8258,
+            "original_hash_matches_recorded": true,
+            "ordered_reserialization_matches": true,
+            "parsed_json_value_unchanged": true,
+            "records": {
+              "record_occurrences": 27,
+              "unique_records": 27,
+              "duplicate_occurrences_beyond_first": 0
+            }
+          }
+        ],
+        "prior_record_duplicates": {
+          "record_occurrences": 27,
+          "unique_records": 27,
+          "duplicate_occurrences_beyond_first": 0
+        }
+      },
+      "output": {
+        "raw_sse_bytes": 443034,
+        "response_json_file_bytes": 7176,
+        "visible_response_utf8_bytes": 6330,
+        "parsed_output_file_bytes": 6524,
+        "parsed_output_records": {
+          "record_occurrences": 0,
+          "unique_records": 0,
+          "duplicate_occurrences_beyond_first": 0
+        }
+      },
+      "integrity": {
+        "recorded_request_hash_matches": true,
+        "recorded_source_hash_matches": true,
+        "decoded_source_matches": true,
+        "stage_artifact_hashes": {
+          "Acquired-Knowledge.json": true,
+          "Input-Hashes.json": true,
+          "Operational-Results.json": true,
+          "Raw.sse": true,
+          "Request.json": true,
+          "Response.json": true
+        }
+      },
+      "elapsed_seconds": 865.2576278999913,
+      "usage": {
+        "prompt_tokens": 3237,
+        "completion_tokens": 1801,
+        "total_tokens": 5038
+      },
+      "finish_reason": "stop",
+      "serialization": "direct_json",
+      "serialization_error": null,
+      "growth_from_previous": {
+        "prompt_tokens": 2201,
+        "user_prompt_utf8_bytes": 8258,
+        "prior_array_json_value_bytes": 8258
+      }
+    },
+    {
+      "stage": "03-Relation",
+      "settings": {
+        "model": "intellectus-qwen36",
+        "temperature": 0,
+        "max_tokens": 16384,
+        "stream": true,
+        "stream_options": {
+          "include_usage": true
+        }
+      },
+      "response_model": null,
+      "context": {
+        "message_roles_in_order": [
+          "system",
+          "user"
+        ],
+        "request_file_bytes": 19190,
+        "system_prompt_utf8_bytes": 1002,
+        "user_prompt_utf8_bytes": 16688,
+        "reference_json_value_bytes": 18,
+        "source_decoded_utf8_bytes": 3499,
+        "source_json_value_bytes": 3596,
+        "prior_array_json_value_bytes": 13018,
+        "user_json_keys_and_delimiters_bytes": 56,
+        "user_prompt_equals_default_json_reserialization": true,
+        "prior_artifacts": [
+          {
+            "stage": "01-Flow",
+            "path": "01-Flow/Acquired-Knowledge.json",
+            "original_file_bytes": 9650,
+            "embedded_knowledge_json_bytes": 8223,
+            "embedded_wrapper_json_bytes": 8258,
+            "original_hash_matches_recorded": true,
+            "ordered_reserialization_matches": true,
+            "parsed_json_value_unchanged": true,
+            "records": {
+              "record_occurrences": 27,
+              "unique_records": 27,
+              "duplicate_occurrences_beyond_first": 0
+            }
+          },
+          {
+            "stage": "02-Concept",
+            "path": "02-Concept/Acquired-Knowledge.json",
+            "original_file_bytes": 6524,
+            "embedded_knowledge_json_bytes": 4718,
+            "embedded_wrapper_json_bytes": 4756,
+            "original_hash_matches_recorded": true,
+            "ordered_reserialization_matches": true,
+            "parsed_json_value_unchanged": true,
+            "records": {
+              "record_occurrences": 0,
+              "unique_records": 0,
+              "duplicate_occurrences_beyond_first": 0
+            }
+          }
+        ],
+        "prior_record_duplicates": {
+          "record_occurrences": 27,
+          "unique_records": 27,
+          "duplicate_occurrences_beyond_first": 0
+        }
+      },
+      "output": {
+        "raw_sse_bytes": 744267,
+        "response_json_file_bytes": 10334,
+        "visible_response_utf8_bytes": 9387,
+        "parsed_output_file_bytes": 9613,
+        "parsed_output_records": {
+          "record_occurrences": 17,
+          "unique_records": 17,
+          "duplicate_occurrences_beyond_first": 0
+        }
+      },
+      "integrity": {
+        "recorded_request_hash_matches": true,
+        "recorded_source_hash_matches": true,
+        "decoded_source_matches": true,
+        "stage_artifact_hashes": {
+          "Acquired-Knowledge.json": true,
+          "Input-Hashes.json": true,
+          "Operational-Results.json": true,
+          "Raw.sse": true,
+          "Request.json": true,
+          "Response.json": true
+        }
+      },
+      "elapsed_seconds": 1313.5214666000102,
+      "usage": {
+        "prompt_tokens": 4611,
+        "completion_tokens": 3043,
+        "total_tokens": 7654
+      },
+      "finish_reason": "stop",
+      "serialization": "direct_json",
+      "serialization_error": null,
+      "growth_from_previous": {
+        "prompt_tokens": 1374,
+        "user_prompt_utf8_bytes": 4758,
+        "prior_array_json_value_bytes": 4758
+      }
+    },
+    {
+      "stage": "04-Invariant",
+      "settings": {
+        "model": "intellectus-qwen36",
+        "temperature": 0,
+        "max_tokens": 16384,
+        "stream": true,
+        "stream_options": {
+          "include_usage": true
+        }
+      },
+      "response_model": null,
+      "context": {
+        "message_roles_in_order": [
+          "system",
+          "user"
+        ],
+        "request_file_bytes": 27808,
+        "system_prompt_utf8_bytes": 1156,
+        "user_prompt_utf8_bytes": 24630,
+        "reference_json_value_bytes": 18,
+        "source_decoded_utf8_bytes": 3499,
+        "source_json_value_bytes": 3596,
+        "prior_array_json_value_bytes": 20960,
+        "user_json_keys_and_delimiters_bytes": 56,
+        "user_prompt_equals_default_json_reserialization": true,
+        "prior_artifacts": [
+          {
+            "stage": "01-Flow",
+            "path": "01-Flow/Acquired-Knowledge.json",
+            "original_file_bytes": 9650,
+            "embedded_knowledge_json_bytes": 8223,
+            "embedded_wrapper_json_bytes": 8258,
+            "original_hash_matches_recorded": true,
+            "ordered_reserialization_matches": true,
+            "parsed_json_value_unchanged": true,
+            "records": {
+              "record_occurrences": 27,
+              "unique_records": 27,
+              "duplicate_occurrences_beyond_first": 0
+            }
+          },
+          {
+            "stage": "02-Concept",
+            "path": "02-Concept/Acquired-Knowledge.json",
+            "original_file_bytes": 6524,
+            "embedded_knowledge_json_bytes": 4718,
+            "embedded_wrapper_json_bytes": 4756,
+            "original_hash_matches_recorded": true,
+            "ordered_reserialization_matches": true,
+            "parsed_json_value_unchanged": true,
+            "records": {
+              "record_occurrences": 0,
+              "unique_records": 0,
+              "duplicate_occurrences_beyond_first": 0
+            }
+          },
+          {
+            "stage": "03-Relation",
+            "path": "03-Relation/Acquired-Knowledge.json",
+            "original_file_bytes": 9613,
+            "embedded_knowledge_json_bytes": 7901,
+            "embedded_wrapper_json_bytes": 7940,
+            "original_hash_matches_recorded": true,
+            "ordered_reserialization_matches": true,
+            "parsed_json_value_unchanged": true,
+            "records": {
+              "record_occurrences": 17,
+              "unique_records": 17,
+              "duplicate_occurrences_beyond_first": 0
+            }
+          }
+        ],
+        "prior_record_duplicates": {
+          "record_occurrences": 44,
+          "unique_records": 44,
+          "duplicate_occurrences_beyond_first": 0
+        }
+      },
+      "output": {
+        "raw_sse_bytes": 1011015,
+        "response_json_file_bytes": 14576,
+        "visible_response_utf8_bytes": 13423,
+        "parsed_output_file_bytes": 13707,
+        "parsed_output_records": {
+          "record_occurrences": 20,
+          "unique_records": 20,
+          "duplicate_occurrences_beyond_first": 0
+        }
+      },
+      "integrity": {
+        "recorded_request_hash_matches": true,
+        "recorded_source_hash_matches": true,
+        "decoded_source_matches": true,
+        "stage_artifact_hashes": {
+          "Acquired-Knowledge.json": true,
+          "Input-Hashes.json": true,
+          "Operational-Results.json": true,
+          "Raw.sse": true,
+          "Request.json": true,
+          "Response.json": true
+        }
+      },
+      "elapsed_seconds": 1842.3653567999718,
+      "usage": {
+        "prompt_tokens": 7179,
+        "completion_tokens": 4122,
+        "total_tokens": 11301
+      },
+      "finish_reason": "stop",
+      "serialization": "direct_json",
+      "serialization_error": null,
+      "growth_from_previous": {
+        "prompt_tokens": 2568,
+        "user_prompt_utf8_bytes": 7942,
+        "prior_array_json_value_bytes": 7942
+      }
+    },
+    {
+      "stage": "05-Verification",
+      "settings": {
+        "model": "intellectus-qwen36",
+        "temperature": 0,
+        "max_tokens": 16384,
+        "stream": true,
+        "stream_options": {
+          "include_usage": true
+        }
+      },
+      "response_model": null,
+      "context": {
+        "message_roles_in_order": [
+          "system",
+          "user"
+        ],
+        "request_file_bytes": 40010,
+        "system_prompt_utf8_bytes": 1120,
+        "user_prompt_utf8_bytes": 36199,
+        "reference_json_value_bytes": 18,
+        "source_decoded_utf8_bytes": 3499,
+        "source_json_value_bytes": 3596,
+        "prior_array_json_value_bytes": 32529,
+        "user_json_keys_and_delimiters_bytes": 56,
+        "user_prompt_equals_default_json_reserialization": true,
+        "prior_artifacts": [
+          {
+            "stage": "01-Flow",
+            "path": "01-Flow/Acquired-Knowledge.json",
+            "original_file_bytes": 9650,
+            "embedded_knowledge_json_bytes": 8223,
+            "embedded_wrapper_json_bytes": 8258,
+            "original_hash_matches_recorded": true,
+            "ordered_reserialization_matches": true,
+            "parsed_json_value_unchanged": true,
+            "records": {
+              "record_occurrences": 27,
+              "unique_records": 27,
+              "duplicate_occurrences_beyond_first": 0
+            }
+          },
+          {
+            "stage": "02-Concept",
+            "path": "02-Concept/Acquired-Knowledge.json",
+            "original_file_bytes": 6524,
+            "embedded_knowledge_json_bytes": 4718,
+            "embedded_wrapper_json_bytes": 4756,
+            "original_hash_matches_recorded": true,
+            "ordered_reserialization_matches": true,
+            "parsed_json_value_unchanged": true,
+            "records": {
+              "record_occurrences": 0,
+              "unique_records": 0,
+              "duplicate_occurrences_beyond_first": 0
+            }
+          },
+          {
+            "stage": "03-Relation",
+            "path": "03-Relation/Acquired-Knowledge.json",
+            "original_file_bytes": 9613,
+            "embedded_knowledge_json_bytes": 7901,
+            "embedded_wrapper_json_bytes": 7940,
+            "original_hash_matches_recorded": true,
+            "ordered_reserialization_matches": true,
+            "parsed_json_value_unchanged": true,
+            "records": {
+              "record_occurrences": 17,
+              "unique_records": 17,
+              "duplicate_occurrences_beyond_first": 0
+            }
+          },
+          {
+            "stage": "04-Invariant",
+            "path": "04-Invariant/Acquired-Knowledge.json",
+            "original_file_bytes": 13707,
+            "embedded_knowledge_json_bytes": 11527,
+            "embedded_wrapper_json_bytes": 11567,
+            "original_hash_matches_recorded": true,
+            "ordered_reserialization_matches": true,
+            "parsed_json_value_unchanged": true,
+            "records": {
+              "record_occurrences": 20,
+              "unique_records": 20,
+              "duplicate_occurrences_beyond_first": 0
+            }
+          }
+        ],
+        "prior_record_duplicates": {
+          "record_occurrences": 64,
+          "unique_records": 64,
+          "duplicate_occurrences_beyond_first": 0
+        }
+      },
+      "output": {
+        "raw_sse_bytes": 961549,
+        "response_json_file_bytes": 14809,
+        "visible_response_utf8_bytes": 13746,
+        "parsed_output_file_bytes": 14007,
+        "parsed_output_records": {
+          "record_occurrences": 0,
+          "unique_records": 0,
+          "duplicate_occurrences_beyond_first": 0
+        }
+      },
+      "integrity": {
+        "recorded_request_hash_matches": true,
+        "recorded_source_hash_matches": true,
+        "decoded_source_matches": true,
+        "stage_artifact_hashes": {
+          "Acquired-Knowledge.json": true,
+          "Input-Hashes.json": true,
+          "Operational-Results.json": true,
+          "Raw.sse": true,
+          "Request.json": true,
+          "Response.json": true
+        }
+      },
+      "elapsed_seconds": 2104.420508400013,
+      "usage": {
+        "prompt_tokens": 10685,
+        "completion_tokens": 3884,
+        "total_tokens": 14569
+      },
+      "finish_reason": "stop",
+      "serialization": "direct_json",
+      "serialization_error": null,
+      "growth_from_previous": {
+        "prompt_tokens": 3506,
+        "user_prompt_utf8_bytes": 11569,
+        "prior_array_json_value_bytes": 11569
+      }
+    },
+    {
+      "stage": "06-Consolidation",
+      "settings": {
+        "model": "intellectus-qwen36",
+        "temperature": 0,
+        "max_tokens": 16384,
+        "stream": true,
+        "stream_options": {
+          "include_usage": true
+        }
+      },
+      "response_model": null,
+      "context": {
+        "message_roles_in_order": [
+          "system",
+          "user"
+        ],
+        "request_file_bytes": 50069,
+        "system_prompt_utf8_bytes": 1242,
+        "user_prompt_utf8_bytes": 45538,
+        "reference_json_value_bytes": 18,
+        "source_decoded_utf8_bytes": 3499,
+        "source_json_value_bytes": 3596,
+        "prior_array_json_value_bytes": 41868,
+        "user_json_keys_and_delimiters_bytes": 56,
+        "user_prompt_equals_default_json_reserialization": true,
+        "prior_artifacts": [
+          {
+            "stage": "01-Flow",
+            "path": "01-Flow/Acquired-Knowledge.json",
+            "original_file_bytes": 9650,
+            "embedded_knowledge_json_bytes": 8223,
+            "embedded_wrapper_json_bytes": 8258,
+            "original_hash_matches_recorded": true,
+            "ordered_reserialization_matches": true,
+            "parsed_json_value_unchanged": true,
+            "records": {
+              "record_occurrences": 27,
+              "unique_records": 27,
+              "duplicate_occurrences_beyond_first": 0
+            }
+          },
+          {
+            "stage": "02-Concept",
+            "path": "02-Concept/Acquired-Knowledge.json",
+            "original_file_bytes": 6524,
+            "embedded_knowledge_json_bytes": 4718,
+            "embedded_wrapper_json_bytes": 4756,
+            "original_hash_matches_recorded": true,
+            "ordered_reserialization_matches": true,
+            "parsed_json_value_unchanged": true,
+            "records": {
+              "record_occurrences": 0,
+              "unique_records": 0,
+              "duplicate_occurrences_beyond_first": 0
+            }
+          },
+          {
+            "stage": "03-Relation",
+            "path": "03-Relation/Acquired-Knowledge.json",
+            "original_file_bytes": 9613,
+            "embedded_knowledge_json_bytes": 7901,
+            "embedded_wrapper_json_bytes": 7940,
+            "original_hash_matches_recorded": true,
+            "ordered_reserialization_matches": true,
+            "parsed_json_value_unchanged": true,
+            "records": {
+              "record_occurrences": 17,
+              "unique_records": 17,
+              "duplicate_occurrences_beyond_first": 0
+            }
+          },
+          {
+            "stage": "04-Invariant",
+            "path": "04-Invariant/Acquired-Knowledge.json",
+            "original_file_bytes": 13707,
+            "embedded_knowledge_json_bytes": 11527,
+            "embedded_wrapper_json_bytes": 11567,
+            "original_hash_matches_recorded": true,
+            "ordered_reserialization_matches": true,
+            "parsed_json_value_unchanged": true,
+            "records": {
+              "record_occurrences": 20,
+              "unique_records": 20,
+              "duplicate_occurrences_beyond_first": 0
+            }
+          },
+          {
+            "stage": "05-Verification",
+            "path": "05-Verification/Acquired-Knowledge.json",
+            "original_file_bytes": 14007,
+            "embedded_knowledge_json_bytes": 9294,
+            "embedded_wrapper_json_bytes": 9337,
+            "original_hash_matches_recorded": true,
+            "ordered_reserialization_matches": true,
+            "parsed_json_value_unchanged": true,
+            "records": {
+              "record_occurrences": 0,
+              "unique_records": 0,
+              "duplicate_occurrences_beyond_first": 0
+            }
+          }
+        ],
+        "prior_record_duplicates": {
+          "record_occurrences": 64,
+          "unique_records": 64,
+          "duplicate_occurrences_beyond_first": 0
+        }
+      },
+      "output": {
+        "raw_sse_bytes": 766200,
+        "response_json_file_bytes": 11377,
+        "visible_response_utf8_bytes": 10226,
+        "parsed_output_file_bytes": null,
+        "parsed_output_records": null
+      },
+      "integrity": {
+        "recorded_request_hash_matches": true,
+        "recorded_source_hash_matches": true,
+        "decoded_source_matches": true,
+        "stage_artifact_hashes": {
+          "Input-Hashes.json": true,
+          "Operational-Results.json": true,
+          "Raw.sse": true,
+          "Request.json": true,
+          "Response.json": true
+        }
+      },
+      "elapsed_seconds": 1583.4174825000227,
+      "usage": {
+        "prompt_tokens": 13322,
+        "completion_tokens": 3062,
+        "total_tokens": 16384
+      },
+      "finish_reason": "length",
+      "serialization": null,
+      "serialization_error": "Incomplete or unsuccessful inference",
+      "growth_from_previous": {
+        "prompt_tokens": 2637,
+        "user_prompt_utf8_bytes": 9339,
+        "prior_array_json_value_bytes": 9339
+      }
+    }
+  ]
+}

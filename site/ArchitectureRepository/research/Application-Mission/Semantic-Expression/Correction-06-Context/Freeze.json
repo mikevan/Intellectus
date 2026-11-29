@@ -1,0 +1,19 @@
+{
+  "sha256": {
+    "C:\\workspace-Intellectus\\IntellectusRuntime\\investigation\\retry-expression-context.py": "44a5c47d01da9a936f5649c9eda5a59da3d919f67d92b31a7db8843ab6a65237",
+    "C:\\workspace-Intellectus\\IntellectusRuntime\\investigation\\correct-expression.py": "8615983ce4ea565af54b9f470ba7b9a8c219c2a02402a2c1a85b53f16eacef24",
+    "C:\\workspace-Intellectus\\IntellectusRuntime\\investigation\\verify-expression.py": "cb4e6babfce9129e15be56a0abb0d4cbcf08b2defef95221d5945a14917151c7",
+    "C:\\workspace-Intellectus\\site\\ArchitectureRepository\\research\\Application-Mission\\Semantic-Expression\\Correction-02-Budget\\Freeze.json": "fe527e802cb2cd46f27f6f6920f52406052773e37dcca81fa68cee4492eb9b0c",
+    "C:\\workspace-Intellectus\\site\\ArchitectureRepository\\research\\Application-Mission\\Semantic-Expression\\Correction-02-Budget\\Synthesis\\Request.json": "c978aff77e1419089cc7be29bd5c9791f79138e2c440989cfbdcb49d236bcc8d",
+    "C:\\workspace-Intellectus\\site\\ArchitectureRepository\\research\\Application-Mission\\Semantic-Expression\\Correction-02-Budget\\Synthesis\\Response.json": "b0dca392119fcb99c1f549ff025895f1150db12e6aea6303f2a82b1c3df379fc",
+    "C:\\workspace-Intellectus\\site\\ArchitectureRepository\\research\\Application-Mission\\Semantic-Expression\\Correction-06-Context\\Synthesis\\Request.json": "c978aff77e1419089cc7be29bd5c9791f79138e2c440989cfbdcb49d236bcc8d"
+  },
+  "changed_variable": {
+    "server_context_tokens": [
+      4096,
+      16384
+    ]
+  },
+  "request_unchanged": true,
+  "gpu_memory_cap_gib": 3
+}

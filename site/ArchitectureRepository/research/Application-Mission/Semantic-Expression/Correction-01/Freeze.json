@@ -1,0 +1,22 @@
+{
+  "sha256": {
+    "C:\\workspace-Intellectus\\IntellectusRuntime\\investigation\\correct-expression.py": "8615983ce4ea565af54b9f470ba7b9a8c219c2a02402a2c1a85b53f16eacef24",
+    "C:\\workspace-Intellectus\\IntellectusRuntime\\investigation\\verify-expression.py": "cb4e6babfce9129e15be56a0abb0d4cbcf08b2defef95221d5945a14917151c7",
+    "C:\\workspace-Intellectus\\IntellectusRuntime\\investigation\\verify-correction.py": "cba0330b0b21129eed6933017c3dd52863100a33344b53a7a713e44270961a50",
+    "C:\\workspace-Intellectus\\site\\ArchitectureRepository\\research\\Application-Mission\\Semantic-Expression\\Freeze.json": "aad8b5c86fd1df8228df407f4015daff87241984e80e2e02806f561a0e5ec865",
+    "C:\\workspace-Intellectus\\site\\ArchitectureRepository\\research\\Application-Mission\\Semantic-Expression\\Acquisition\\Mission-v3.json": "75d02009feefbd255f3883c038f2db0d891705aa7f0ebe309093d3224b0832ea",
+    "C:\\workspace-Intellectus\\site\\ArchitectureRepository\\research\\Application-Mission\\Semantic-Expression\\Acquisition\\Preservation-Contract.md": "4518b96465220bd386dad72d03122c503f9febe2b6f4bdabf4fa1b7f89217f09",
+    "C:\\workspace-Intellectus\\site\\ArchitectureRepository\\research\\Application-Mission\\Semantic-Expression\\Correction-01\\Reconstruction\\Request.json": "bbaea1ec8b68cc806a874c9631e96da4d9bbc6b721642af616c70a91fd5a411e",
+    "C:\\workspace-Intellectus\\site\\ArchitectureRepository\\research\\Application-Mission\\Semantic-Expression\\Reconstruction\\Request.json": "005544cb46e466315c9b1001ad6b3e55b12d0e4e3a8aa26953fd933de6186ac5",
+    "C:\\workspace-Intellectus\\site\\ArchitectureRepository\\research\\Application-Mission\\Semantic-Expression\\Reconstruction\\app.py": "bcbecc5e1fb406fc2316460d653682a76f4120dd42b3b8cadc57ad26b2790e1d",
+    "C:\\workspace-Intellectus\\site\\ArchitectureRepository\\research\\Application-Mission\\Semantic-Expression\\Reconstruction\\Verification.json": "8fdad956624ccf99a20229d1a2b8f986ffd952ac8c591b44e80c4a77c2193738",
+    "C:\\workspace-Intellectus\\site\\ArchitectureRepository\\research\\Application-Mission\\Semantic-Expression\\Reconstruction\\Verification-Complete-Diagnostic.json": "2aa91d28c17a988e814522c59fd115019831f303df1340f142a73e404c2610cc",
+    "C:\\workspace-Intellectus\\site\\ArchitectureRepository\\research\\Application-Mission\\Semantic-Expression\\Correction-01\\Synthesis\\Request.json": "f078884a846b01f3520e3568f3b409b0a9752b54e7b6fe743854a6ab2153058a",
+    "C:\\workspace-Intellectus\\site\\ArchitectureRepository\\research\\Application-Mission\\Semantic-Expression\\Synthesis\\Request.json": "172da47dac88be27bef78502b011e6d2631dc8b5a787d9e6c1585424cfe2d00a",
+    "C:\\workspace-Intellectus\\site\\ArchitectureRepository\\research\\Application-Mission\\Semantic-Expression\\Synthesis\\app.py": "b925fee9012711cb936800f216ca52606338542c870b0ade76c0b0a4f6200d39",
+    "C:\\workspace-Intellectus\\site\\ArchitectureRepository\\research\\Application-Mission\\Semantic-Expression\\Synthesis\\Verification.json": "069fb6c8fd18c3855ec464341622b477f915ed09ef4be2b7fb896837658c40d3",
+    "C:\\workspace-Intellectus\\site\\ArchitectureRepository\\research\\Application-Mission\\Semantic-Expression\\Synthesis\\Verification-Complete-Diagnostic.json": "35590a4f5e7d607e771ca04c1fcd7f0c0c634ac329f1c75424302abff87f3afe"
+  },
+  "interface": "Each request is one JSON object. The required operation discriminator is the string field op. For example, a history request is {\"op\":\"history\"}. Other fields are at the same JSON object level. The response is one JSON object with ok:true on success and the fields already specified by the original interface. Use op for every operation. No alternate field is required.",
+  "gpu_memory_cap_gib": 3
+}

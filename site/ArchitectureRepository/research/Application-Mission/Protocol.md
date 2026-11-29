@@ -1,0 +1,21 @@
+# Mission investigation protocol
+
+**Question.** Can the independently verified flow portfolio support a mission statement and a set of observable obligations for each application, and can the conceptual specialist add a verified synthesis beyond the deterministic portfolio?
+
+## Discovery and coverage
+
+Pin the application revisions and runtime. Scope the first experiment to the shipped Python CLIs on the research host. Account for every advertised leaf command, applicable global option, and alias before claiming coverage. Treat wrappers and editor integrations as separate surfaces. The static inventory locates parser registrations. Resolve parent commands, aliases, interactive inputs, option combinations and omitted registrations from parser and dispatch evidence before freezing the executable case manifest.
+
+1. Start each subject separately. Trace observable entries through deterministic structural and behavioral evidence on disposable synthetic workspaces. Use the existing MBCC control-construct approach to locate reachable decisions, record their tested outcomes, and identify untested alternatives. Keep static candidates, actually executed constructs and flow counts separate.
+2. Partition flows by externally distinguishable obligations. Capture preconditions, state changes, output, exit status, preserved state and environmental limits. A failure with no writes and a failure after a partial write would be separate obligations when observed. Record equivalent observable outcomes across different paths and retain provenance for each path.
+3. Grow the inventory beyond the checkpoint comparison already studied. Include applicable initialization and inspection, creation routes, history, comparison, workspace checks, restoration, and maintenance or configuration. Keep these investigator-side coverage labels out of discovery instructions as a semantic taxonomy. Report per subject leaf-route coverage, tested decision-outcome coverage with denominators, and verified behavioral scenarios. Mark discovered but unexecuted, infeasible and unresolved cases explicitly. Current static registration data is inventory evidence only.
+4. Freeze a deterministic flow portfolio and its candidate mission synthesis before model inference. Give Colibri qualified flow records with stable identifiers, conditions, outcomes and unknowns. Ask for related and complementary flows, candidate mission clauses, preservation obligations, and witnesses that could disprove them. Use the original frozen skill with a separately versioned aligned task. Exclude readmes, declared intent, evaluation labels, and withheld outcomes. Use SSE and the existing 3 GiB cap.
+5. Verify each mission clause through its supporting complete flows and a withheld case or independent deterministic obligation check. Compare successful and failed variants and scope equivalence by observations. Confirm a shared mission clause only when checked independently in both subjects. Preserve distinct behavioral conditions as separate obligations. Keep declared intent separate if later investigated.
+
+## Evaluation
+
+Report distinct verified mission clauses, supported flow-to-flow relationships, contradicted or unsupported claims, and uncertainty. A mission clause must cite two or more qualified flows that contribute distinct observable effects and must survive its independent check. Score every claimed obligation by its observable preconditions and postconditions. Mark essential candidates separately from qualified essentials. An observed behavior can be qualified while its necessity to the mission remains unresolved. Count incremental conceptual contribution only when it survives verification and adds a distinct relationship or obligation absent from the frozen deterministic synthesis.
+
+Deliver one mission statement and preservation contract per subject, a scoped equivalence comparison, and a coverage and limitations register. A contract specifies behaviors another implementation could satisfy. Keep implementation design outside this experiment and distinguish observable functional mission from author intent.
+
+The static inventory starts preparation. Freeze exact cases, independent oracles, source and runtime digests, prompt and acceptance rules before formal mission discovery.

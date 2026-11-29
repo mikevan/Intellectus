@@ -1,5 +1,7 @@
 # Testing and validation curriculum
 
+[Experimental testing evidence](testing-evidence.md) — direct access to protocols, recorded checks, raw outputs and independent assessments.
+
 ## Engineering qualification
 | Gate | Objective | Required evidence |
 |---|---|---|

@@ -44,3 +44,7 @@ Colibri's repeated KeepSafe claim correctly predicted original note contents aft
 All 18 held-out workflows passed the oracle and all six SSE responses completed with valid structured output. The calls used 18,018 total tokens and 54.8 minutes of inference. Acquiring the 36 visible and held-out workflows took 131 seconds in aggregate. There were zero independently verified incremental contributions, so cost per contribution is undefined.
 
 The frozen scorer initially stopped on a missing comparison step. The [scoring amendment](Scoring-Amendment.md) records the narrow recovery applied to existing evidence. The original remains pinned in the freeze manifest.
+
+## Inference telemetry limitation
+
+Michael reported that a video game was running on the same workstation during CU-1 inference. The latency measurements therefore include possible CPU, GPU and memory contention and do not establish isolated Colibri performance. The amount of contention was not measured. Retain the original timing record and the existing 3 GiB GPU memory cap. CU-2 treats timing as telemetry and evaluates intellectual quality independently.

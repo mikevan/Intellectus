@@ -1,0 +1,118 @@
+{
+  "KeepSafe": [
+    {
+      "name": "checkpoint",
+      "aliases": [],
+      "line": 29
+    },
+    {
+      "name": "quick",
+      "aliases": [],
+      "line": 33
+    },
+    {
+      "name": "create",
+      "aliases": [],
+      "line": 36
+    },
+    {
+      "name": "list",
+      "aliases": [],
+      "line": 40
+    },
+    {
+      "name": "restore",
+      "aliases": [],
+      "line": 43
+    },
+    {
+      "name": "diff",
+      "aliases": [],
+      "line": 47
+    },
+    {
+      "name": "rebuild",
+      "aliases": [],
+      "line": 52
+    },
+    {
+      "name": "ignore",
+      "aliases": [],
+      "line": 55
+    },
+    {
+      "name": "add",
+      "aliases": [],
+      "line": 57
+    },
+    {
+      "name": "add",
+      "aliases": [],
+      "line": 66
+    },
+    {
+      "name": "ignore",
+      "aliases": [],
+      "line": 68
+    }
+  ],
+  "MVS": [
+    {
+      "name": "init",
+      "aliases": [],
+      "line": 46
+    },
+    {
+      "name": "info",
+      "aliases": [],
+      "line": 49
+    },
+    {
+      "name": "create",
+      "aliases": [],
+      "line": 52
+    },
+    {
+      "name": "checkpoint",
+      "aliases": [],
+      "line": 54
+    },
+    {
+      "name": "list",
+      "aliases": [
+        "history"
+      ],
+      "line": 58
+    },
+    {
+      "name": "status",
+      "aliases": [],
+      "line": 61
+    },
+    {
+      "name": "diff",
+      "aliases": [],
+      "line": 64
+    },
+    {
+      "name": "diff-workspace",
+      "aliases": [],
+      "line": 68
+    },
+    {
+      "name": "verify",
+      "aliases": [],
+      "line": 72
+    },
+    {
+      "name": "verify-workspace",
+      "aliases": [],
+      "line": 76
+    },
+    {
+      "name": "restore",
+      "aliases": [],
+      "line": 79
+    }
+  ]
+}

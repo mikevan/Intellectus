@@ -1,0 +1,214 @@
+{
+  "claims": [
+    {
+      "id": "C01",
+      "type": "mission",
+      "content": "The application serves as a controlled inventory management system processing JSON Lines requests via stdin/stdout.",
+      "evidence": "Reference/app.py: docstring 'Controlled inventory reference application, JSON Lines on stdin/stdout.'",
+      "status": "established"
+    },
+    {
+      "id": "C02",
+      "type": "interface",
+      "content": "The application communicates exclusively through standard input (stdin) for requests and standard output (stdout) for responses.",
+      "evidence": "Reference/app.py: 'import sys', 'for line in sys.stdin:', 'print(..., flush=True)'",
+      "status": "established"
+    },
+    {
+      "id": "C03",
+      "type": "flow",
+      "id_flow": "inspect",
+      "entry_condition": "Request is a JSON object with key 'op' equal to 'inspect' and no other keys.",
+      "evidence": "Reference/app.py: 'shapes' definition, 'if op == 'inspect':'",
+      "status": "established"
+    },
+    {
+      "id": "C04",
+      "type": "flow_effect",
+      "id_flow": "inspect",
+      "content": "Returns the current state of all products and orders.",
+      "evidence": "Reference/app.py: 'return {'ok': True, 'products': self.products, 'orders': self.orders}'",
+      "status": "established"
+    },
+    {
+      "id": "C05",
+      "type": "flow",
+      "id_flow": "register",
+      "entry_condition": "Request is a JSON object with keys 'op', 'product', 'quantity'. 'product' is a non-empty string. 'quantity' is a positive integer. Product does not already exist in inventory.",
+      "evidence": "Reference/app.py: 'shapes', validation logic, 'if product in self.products'",
+      "status": "established"
+    },
+    {
+      "id": "C06",
+      "type": "flow_effect",
+      "id_flow": "register",
+      "content": "Adds a new product to inventory with specified initial available quantity, zero reserved, and zero fulfilled.",
+      "evidence": "Reference/app.py: 'self.products[product] = {'available': request['quantity'], 'reserved': 0, 'fulfilled': 0}'",
+      "status": "established"
+    },
+    {
+      "id": "C07",
+      "type": "flow",
+      "id_flow": "replenish",
+      "entry_condition": "Request is a JSON object with keys 'op', 'product', 'quantity'. 'product' is a non-empty string. 'quantity' is a positive integer. Product already exists in inventory.",
+      "evidence": "Reference/app.py: 'shapes', validation logic, 'if product not in self.products'",
+      "status": "established"
+    },
+    {
+      "id": "C08",
+      "type": "flow_effect",
+      "id_flow": "replenish",
+      "content": "Increases the available quantity of the specified product by the given amount.",
+      "evidence": "Reference/app.py: 'self.products[product]['available'] += request['quantity']'",
+      "status": "established"
+    },
+    {
+      "id": "C09",
+      "type": "flow",
+      "id_flow": "reserve",
+      "entry_condition": "Request is a JSON object with keys 'op', 'order', 'product', 'quantity'. 'order' and 'product' are non-empty strings. 'quantity' is a positive integer. Order does not already exist. Product exists. Available stock >= quantity.",
+      "evidence": "Reference/app.py: 'shapes', validation logic, 'if order in self.orders', 'if product not in self.products', 'if stock['available'] < quantity'",
+      "status": "established"
+    },
+    {
+      "id": "C10",
+      "type": "flow_effect",
+      "id_flow": "reserve",
+      "content": "Decreases available stock, increases reserved stock for the product, and creates a new order entry with status 'reserved'.",
+      "evidence": "Reference/app.py: 'stock['available'] -= quantity', 'stock['reserved'] += quantity', 'self.orders[order] = {'product': product, 'quantity': quantity, 'status': 'reserved'}'",
+      "status": "established"
+    },
+    {
+      "id": "C11",
+      "type": "flow",
+      "id_flow": "fulfill",
+      "entry_condition": "Request is a JSON object with keys 'op', 'order'. 'order' is a non-empty string. Order exists. Order status is 'reserved'.",
+      "evidence": "Reference/app.py: 'shapes', validation logic, 'if order not in self.orders', 'if entry['status'] != 'reserved'",
+      "status": "established"
+    },
+    {
+      "id": "C12",
+      "type": "flow_effect",
+      "id_flow": "fulfill",
+      "content": "Decreases reserved stock, increases fulfilled stock for the product, and updates order status to 'fulfilled'.",
+      "evidence": "Reference/app.py: 'stock['reserved'] -= quantity', 'stock['fulfilled'] += quantity', 'entry['status'] = 'fulfilled''",
+      "status": "established"
+    },
+    {
+      "id": "C13",
+      "type": "flow",
+      "id_flow": "cancel",
+      "entry_condition": "Request is a JSON object with keys 'op', 'order'. 'order' is a non-empty string. Order exists. Order status is 'reserved'.",
+      "evidence": "Reference/app.py: 'shapes', validation logic, 'if order not in self.orders', 'if entry['status'] != 'reserved''",
+      "status": "established"
+    },
+    {
+      "id": "C14",
+      "type": "flow_effect",
+      "id_flow": "cancel",
+      "content": "Decreases reserved stock, increases available stock for the product, and updates order status to 'cancelled'.",
+      "evidence": "Reference/app.py: 'stock['reserved'] -= quantity', 'stock['available'] += quantity', 'entry['status'] = 'cancelled''",
+      "status": "established"
+    },
+    {
+      "id": "C15",
+      "type": "response_shape",
+      "content": "Successful operations return {'ok': True}.",
+      "evidence": "Reference/app.py: 'return {'ok': True}' in various branches",
+      "status": "established"
+    },
+    {
+      "id": "C16",
+      "type": "response_shape",
+      "content": "Failed operations return {'ok': False, 'error': <error_code>}.",
+      "evidence": "Reference/app.py: 'return self.error(code)' where error returns {'ok': False, 'error': code}",
+      "status": "established"
+    },
+    {
+      "id": "C17",
+      "type": "failure_path",
+      "id_flow": "all",
+      "content": "Invalid JSON input results in error 'invalid_request'.",
+      "evidence": "Reference/app.py: 'except (ValueError, TypeError): result = inventory.error('invalid_request')'",
+      "status": "established"
+    },
+    {
+      "id": "C18",
+      "type": "failure_path",
+      "id_flow": "all",
+      "content": "Malformed request structure (wrong type, missing/extra keys, wrong field types) results in error 'invalid_request'.",
+      "evidence": "Reference/app.py: 'if not isinstance(request, dict)...', 'if op not in shapes...', 'for field in shapes...'",
+      "status": "established"
+    },
+    {
+      "id": "C19",
+      "type": "failure_path",
+      "id_flow": "register",
+      "content": "Registering an existing product results in error 'duplicate_product'.",
+      "evidence": "Reference/app.py: 'if product in self.products: return self.error('duplicate_product')'",
+      "status": "established"
+    },
+    {
+      "id": "C20",
+      "type": "failure_path",
+      "id_flow": "replenish",
+      "content": "Replenishing a non-existent product results in error 'unknown_product'.",
+      "evidence": "Reference/app.py: 'if product not in self.products: return self.error('unknown_product')'",
+      "status": "established"
+    },
+    {
+      "id": "C21",
+      "type": "failure_path",
+      "id_flow": "reserve",
+      "content": "Reserving with an existing order ID results in error 'duplicate_order'.",
+      "evidence": "Reference/app.py: 'if order in self.orders: return self.error('duplicate_order')'",
+      "status": "established"
+    },
+    {
+      "id": "C22",
+      "type": "failure_path",
+      "id_flow": "reserve",
+      "content": "Reserving a non-existent product results in error 'unknown_product'.",
+      "evidence": "Reference/app.py: 'if product not in self.products: return self.error('unknown_product')'",
+      "status": "established"
+    },
+    {
+      "id": "C23",
+      "type": "failure_path",
+      "id_flow": "reserve",
+      "content": "Reserving more quantity than available results in error 'insufficient_inventory'.",
+      "evidence": "Reference/app.py: 'if stock['available'] < quantity: return self.error('insufficient_inventory')'",
+      "status": "established"
+    },
+    {
+      "id": "C24",
+      "type": "failure_path",
+      "id_flow": "fulfill/cancel",
+      "content": "Fulfilling or cancelling a non-existent order results in error 'unknown_order'.",
+      "evidence": "Reference/app.py: 'if order not in self.orders: return self.error('unknown_order')'",
+      "status": "established"
+    },
+    {
+      "id": "C25",
+      "type": "failure_path",
+      "id_flow": "fulfill/cancel",
+      "content": "Fulfilling or cancelling an order not in 'reserved' state results in error 'invalid_order_state'.",
+      "evidence": "Reference/app.py: 'if entry['status'] != 'reserved': return self.error('invalid_order_state')'",
+      "status": "established"
+    },
+    {
+      "id": "C26",
+      "type": "termination",
+      "content": "The application processes lines until EOF on stdin, then terminates.",
+      "evidence": "Reference/app.py: 'for line in sys.stdin:'",
+      "status": "established"
+    },
+    {
+      "id": "C27",
+      "type": "reset",
+      "content": "No reset mechanism exists; state is lost upon termination.",
+      "evidence": "Reference/app.py: 'inventory = Inventory()' inside main, no persistence or reset method",
+      "status": "established"
+    }
+  ]
+}

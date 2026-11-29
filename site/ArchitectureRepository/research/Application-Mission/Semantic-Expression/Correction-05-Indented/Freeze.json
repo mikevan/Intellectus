@@ -1,0 +1,15 @@
+{
+  "sha256": {
+    "C:\\workspace-Intellectus\\IntellectusRuntime\\investigation\\correct-expression-indented.py": "bf6c01ad7f219dc41cffad22c06485ac4c291b130293bdbafa3e0efdb805ad0b",
+    "C:\\workspace-Intellectus\\IntellectusRuntime\\investigation\\verify-correction-indented.py": "4c34319cea67aa698bf94aceed0ceb57e5f25c2ded3bc2cf1d995951b42bfc6b",
+    "C:\\workspace-Intellectus\\IntellectusRuntime\\investigation\\verify-correction.py": "cba0330b0b21129eed6933017c3dd52863100a33344b53a7a713e44270961a50",
+    "C:\\workspace-Intellectus\\IntellectusRuntime\\investigation\\verify-expression.py": "cb4e6babfce9129e15be56a0abb0d4cbcf08b2defef95221d5945a14917151c7",
+    "C:\\workspace-Intellectus\\site\\ArchitectureRepository\\research\\Application-Mission\\Semantic-Expression\\Correction-01\\Reconstruction\\Request.json": "bbaea1ec8b68cc806a874c9631e96da4d9bbc6b721642af616c70a91fd5a411e",
+    "C:\\workspace-Intellectus\\site\\ArchitectureRepository\\research\\Application-Mission\\Semantic-Expression\\Reconstruction\\app.py": "bcbecc5e1fb406fc2316460d653682a76f4120dd42b3b8cadc57ad26b2790e1d",
+    "C:\\workspace-Intellectus\\site\\ArchitectureRepository\\research\\Application-Mission\\Semantic-Expression\\Correction-05-Indented\\Reconstruction\\Request.json": "a295affe200f31b66435539d82fa5443ca9995c65dfb346f210cb4d9ace9c108",
+    "C:\\workspace-Intellectus\\site\\ArchitectureRepository\\research\\Application-Mission\\Semantic-Expression\\Correction-01\\Synthesis\\Request.json": "f078884a846b01f3520e3568f3b409b0a9752b54e7b6fe743854a6ab2153058a",
+    "C:\\workspace-Intellectus\\site\\ArchitectureRepository\\research\\Application-Mission\\Semantic-Expression\\Synthesis\\app.py": "b925fee9012711cb936800f216ca52606338542c870b0ade76c0b0a4f6200d39",
+    "C:\\workspace-Intellectus\\site\\ArchitectureRepository\\research\\Application-Mission\\Semantic-Expression\\Correction-05-Indented\\Synthesis\\Request.json": "941d842e6a437f2ef3f1fd941f57b9a20635b81666bb17cbbed439b49c8ce554"
+  },
+  "gpu_memory_cap_gib": 3
+}

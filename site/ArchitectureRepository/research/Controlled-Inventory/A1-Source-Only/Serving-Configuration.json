@@ -1,0 +1,27 @@
+{
+  "object": "list",
+  "data": [
+    {
+      "id": "intellectus-qwen36",
+      "object": "model",
+      "created": 1795835108,
+      "owned_by": "colibri",
+      "input_modalities": [
+        "text"
+      ],
+      "capabilities": [
+        "chat",
+        "systemone"
+      ],
+      "context_length": 16384,
+      "max_model_len": 16384
+    }
+  ],
+  "models": [
+    {
+      "name": "intellectus-qwen36",
+      "description": "Qwen3.6-35B-A3B, served by colibri; POST /v1/systemone answers typed questions.",
+      "release_date": "2026-11-28"
+    }
+  ]
+}

@@ -1,0 +1,85 @@
+{
+  "complete": false,
+  "source_unchanged": true,
+  "stages": [
+    {
+      "done": true,
+      "usage": {
+        "prompt_tokens": 1036,
+        "completion_tokens": 2665,
+        "total_tokens": 3701
+      },
+      "finish_reason": "stop",
+      "seconds": 903.2707679999876,
+      "stage": "01-Flow",
+      "knowledge_artifact": "Acquired-Knowledge.json",
+      "serialization": "direct_json"
+    },
+    {
+      "done": true,
+      "usage": {
+        "prompt_tokens": 3237,
+        "completion_tokens": 1801,
+        "total_tokens": 5038
+      },
+      "finish_reason": "stop",
+      "seconds": 865.2576278999913,
+      "stage": "02-Concept",
+      "knowledge_artifact": "Acquired-Knowledge.json",
+      "serialization": "direct_json"
+    },
+    {
+      "done": true,
+      "usage": {
+        "prompt_tokens": 4611,
+        "completion_tokens": 3043,
+        "total_tokens": 7654
+      },
+      "finish_reason": "stop",
+      "seconds": 1313.5214666000102,
+      "stage": "03-Relation",
+      "knowledge_artifact": "Acquired-Knowledge.json",
+      "serialization": "direct_json"
+    },
+    {
+      "done": true,
+      "usage": {
+        "prompt_tokens": 7179,
+        "completion_tokens": 4122,
+        "total_tokens": 11301
+      },
+      "finish_reason": "stop",
+      "seconds": 1842.3653567999718,
+      "stage": "04-Invariant",
+      "knowledge_artifact": "Acquired-Knowledge.json",
+      "serialization": "direct_json"
+    },
+    {
+      "done": true,
+      "usage": {
+        "prompt_tokens": 10685,
+        "completion_tokens": 3884,
+        "total_tokens": 14569
+      },
+      "finish_reason": "stop",
+      "seconds": 2104.420508400013,
+      "stage": "05-Verification",
+      "knowledge_artifact": "Acquired-Knowledge.json",
+      "serialization": "direct_json"
+    },
+    {
+      "done": true,
+      "usage": {
+        "prompt_tokens": 13322,
+        "completion_tokens": 3062,
+        "total_tokens": 16384
+      },
+      "finish_reason": "length",
+      "seconds": 1583.4174825000227,
+      "stage": "06-Consolidation",
+      "knowledge_artifact": null,
+      "serialization_error": "Incomplete or unsuccessful inference"
+    }
+  ],
+  "final": null
+}

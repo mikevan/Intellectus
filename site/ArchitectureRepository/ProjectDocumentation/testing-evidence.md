@@ -1,0 +1,44 @@
+# Experimental testing evidence
+
+Intellectus maintains an inspectable record of hypotheses, protocols, observed behavior, negative results and independent assessments. Select an experiment below to access its evidence directly. A completed inference request is not equivalent to scientific qualification; the recorded findings distinguish those outcomes.
+
+## Current research — Controlled Inventory
+
+| Evidence | Direct records |
+|---|---|
+| Reference baseline | [Frozen specification](ArchitectureRepository/research/Controlled-Inventory/Control/Specification.md) · [1,518 recorded checks](ArchitectureRepository/research/Controlled-Inventory/Control/Qualification.json) · [Reference freeze](ArchitectureRepository/research/Controlled-Inventory/Freeze.json) |
+| A1 | [Assessment](ArchitectureRepository/research/Controlled-Inventory/Control/A1-Assessment.md) · [Exact request](ArchitectureRepository/research/Controlled-Inventory/A1-Source-Only/Request.json) · [Response](ArchitectureRepository/research/Controlled-Inventory/A1-Source-Only/Response.json) |
+| A2 | [Assessment](ArchitectureRepository/research/Controlled-Inventory/Control/A2-Assessment.md) · [Acquired knowledge](ArchitectureRepository/research/Controlled-Inventory/A2/Acquired-Knowledge.json) · [Operational results](ArchitectureRepository/research/Controlled-Inventory/A2/Operational-Results.json) |
+| A3 Run-01 | [Complete evidence index](ArchitectureRepository/research/Controlled-Inventory/A3/Independent-Assessment/README.md) · [Scientific assessment](ArchitectureRepository/research/Controlled-Inventory/A3/Independent-Assessment/Scientific-Assessment.md) · [Operational results](ArchitectureRepository/research/Controlled-Inventory/A3/Run-01/Operational-Results.json) · [Deterministic measurements](ArchitectureRepository/research/Controlled-Inventory/A3/Independent-Assessment/Measurements.md) |
+| A3 Recovery-01 | [Consolidated knowledge](ArchitectureRepository/research/Controlled-Inventory/A3/Recovery-01/Acquired-Knowledge.json) · [Independent assessment](ArchitectureRepository/research/Controlled-Inventory/A3/Independent-Assessment/Recovery-01-Secondary-Assessment.md) · [Operational results](ArchitectureRepository/research/Controlled-Inventory/A3/Recovery-01/Operational-Results.json) · [Raw response stream](ArchitectureRepository/research/Controlled-Inventory/A3/Recovery-01/Raw.sse) |
+
+## A3 specialist evidence
+
+| Stage | Exact input | Raw response | Recorded output |
+|---|---|---|---|
+| Flow | [Request](ArchitectureRepository/research/Controlled-Inventory/A3/Run-01/01-Flow/Request.json) | [SSE](ArchitectureRepository/research/Controlled-Inventory/A3/Run-01/01-Flow/Raw.sse) | [Knowledge](ArchitectureRepository/research/Controlled-Inventory/A3/Run-01/01-Flow/Acquired-Knowledge.json) |
+| Concept | [Request](ArchitectureRepository/research/Controlled-Inventory/A3/Run-01/02-Concept/Request.json) | [SSE](ArchitectureRepository/research/Controlled-Inventory/A3/Run-01/02-Concept/Raw.sse) | [Knowledge](ArchitectureRepository/research/Controlled-Inventory/A3/Run-01/02-Concept/Acquired-Knowledge.json) |
+| Relation | [Request](ArchitectureRepository/research/Controlled-Inventory/A3/Run-01/03-Relation/Request.json) | [SSE](ArchitectureRepository/research/Controlled-Inventory/A3/Run-01/03-Relation/Raw.sse) | [Knowledge](ArchitectureRepository/research/Controlled-Inventory/A3/Run-01/03-Relation/Acquired-Knowledge.json) |
+| Invariant | [Request](ArchitectureRepository/research/Controlled-Inventory/A3/Run-01/04-Invariant/Request.json) | [SSE](ArchitectureRepository/research/Controlled-Inventory/A3/Run-01/04-Invariant/Raw.sse) | [Knowledge](ArchitectureRepository/research/Controlled-Inventory/A3/Run-01/04-Invariant/Acquired-Knowledge.json) |
+| Verification | [Request](ArchitectureRepository/research/Controlled-Inventory/A3/Run-01/05-Verification/Request.json) | [SSE](ArchitectureRepository/research/Controlled-Inventory/A3/Run-01/05-Verification/Raw.sse) | [Knowledge](ArchitectureRepository/research/Controlled-Inventory/A3/Run-01/05-Verification/Acquired-Knowledge.json) |
+| Original consolidation | [Request](ArchitectureRepository/research/Controlled-Inventory/A3/Run-01/06-Consolidation/Request.json) | [Partial SSE](ArchitectureRepository/research/Controlled-Inventory/A3/Run-01/06-Consolidation/Raw.sse) | [Incomplete response](ArchitectureRepository/research/Controlled-Inventory/A3/Run-01/06-Consolidation/Response.json) |
+| Consolidation recovery | [Request](ArchitectureRepository/research/Controlled-Inventory/A3/Recovery-01/Request.json) | [SSE](ArchitectureRepository/research/Controlled-Inventory/A3/Recovery-01/Raw.sse) | [Knowledge](ArchitectureRepository/research/Controlled-Inventory/A3/Recovery-01/Acquired-Knowledge.json) |
+
+## Earlier experimental evidence
+
+| Research series | Direct findings and evidence |
+|---|---|
+| RT-1–4 | [RT-1](ArchitectureRepository/experiments/RT-1/RT-1-Experiment-Report.md) · [RT-2](ArchitectureRepository/experiments/RT-2/RT-2-Experiment-Report.md) · [RT-3](ArchitectureRepository/experiments/RT-3/RT-3-Experiment-Report.md) · [RT-4](ArchitectureRepository/experiments/RT-4/RT-4-Experiment-Report.md) · [Comparative assessment](ArchitectureRepository/research/Intellectus-RT-1-4-Research-Summary.md) |
+| Phase I | [Live deliberation findings](ArchitectureRepository/research/Phase-I-Live-Deliberation-Findings.md) · [Understanding baseline tests](ArchitectureRepository/evidence/Phase1-Understanding-tests.log) |
+| P1/P2 | [Deterministic pilot findings](ArchitectureRepository/research/P1-P2-Pilot-Findings.md) |
+| P3 | [Run 01 findings](ArchitectureRepository/research/P3/Run-01-Findings.md) · [Raw run 01](ArchitectureRepository/research/P3/run-01.jsonl) · [Run 02 findings](ArchitectureRepository/research/P3/Run-02-Findings.md) · [Raw run 02](ArchitectureRepository/research/P3/run-02.jsonl) |
+| P4 | [Pilot 01 findings](ArchitectureRepository/research/P4/Pilot-01-Findings.md) · [Pilot 02 findings](ArchitectureRepository/research/P4/Pilot-02-Findings.md) · [Business record pilot](ArchitectureRepository/research/P4/Business-Record-Pilot-Findings.md) |
+| Application flow | [Run 01](ArchitectureRepository/research/Application-Flow/Run-01-Findings.md) · [Run 02](ArchitectureRepository/research/Application-Flow/Run-02-Findings.md) · [Runs 03–05](ArchitectureRepository/research/Application-Flow/Runs-03-05-Findings.md) · [Interprocedural findings](ArchitectureRepository/research/Application-Flow/Hello-Many-Run-02-Findings.md) · [Workflow findings](ArchitectureRepository/research/Application-Flow/Workflow-Findings.md) · [Qualification](ArchitectureRepository/research/Application-Flow/Qualification-01/Findings.md) · [Transfer](ArchitectureRepository/research/Application-Flow/Qualification-01/Transfer-01/Findings.md) |
+| CU-1–3 | [CU-1](ArchitectureRepository/research/Compositional-Understanding/CU-1-Run-01/Findings.md) · [CU-2](ArchitectureRepository/research/Compositional-Understanding/CU-2/Run-01/Findings.md) · [CU-3](ArchitectureRepository/research/Compositional-Understanding/CU-3/Run-01/Findings.md) |
+| Communication | [Inter-specialist findings](ArchitectureRepository/research/Inter-Specialist-Communication/Findings.md) |
+| Application mission | [Autonomous-01](ArchitectureRepository/research/Application-Mission/Autonomous-01/Findings.md) · [Autonomous-02](ArchitectureRepository/research/Application-Mission/Autonomous-02/Findings.md) · [Autonomous-03](ArchitectureRepository/research/Application-Mission/Autonomous-03/Findings.md) · [Autonomous-04](ArchitectureRepository/research/Application-Mission/Autonomous-04/Findings.md) |
+| Semantic expression | [Initial expression](ArchitectureRepository/research/Application-Mission/Semantic-Expression/Findings.md) · [Correction-05](ArchitectureRepository/research/Application-Mission/Semantic-Expression/Correction-05-Indented/Findings.md) · [Correction-07](ArchitectureRepository/research/Application-Mission/Semantic-Expression/Correction-07/Findings.md) · [Correction-08](ArchitectureRepository/research/Application-Mission/Semantic-Expression/Correction-08/Findings.md) |
+
+## Research controls and reproduction
+
+[Testing and validation curriculum](testing.md) · [Formal research curriculum](ArchitectureRepository/research/Testing-Curriculum.md) · [Experiment reproduction](experiment-runs.md) · [Complete research archive](archive.html)

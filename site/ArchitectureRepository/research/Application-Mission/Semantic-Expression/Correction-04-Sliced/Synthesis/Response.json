@@ -1,0 +1,11 @@
+{
+  "done": true,
+  "text": "[\n  [54, \"        with open(full_path, 'wb') as f:\"],\n  [55, \"            f.write(content.encode('utf-8') if isinstance(content, str) else content)\"],\n  [165, \"                    with open(full_path, 'rb') as f:\"],\n  [166, \"                        record_files[rel_path] = f.read()\"],\n  [169, \"        for rel_path, content in record_files.items():\"],\n  [170, \"            write_file_content(rel_path, content)\"],\n  [249, \"    operation = input_data.get(\\\"op\\\")]\"]\n]",
+  "usage": {
+    "prompt_tokens": 956,
+    "completion_tokens": 149,
+    "total_tokens": 1105
+  },
+  "finish_reason": "stop",
+  "seconds": 71.28993689996423
+}

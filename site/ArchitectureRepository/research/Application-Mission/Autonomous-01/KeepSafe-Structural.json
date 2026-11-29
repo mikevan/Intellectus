@@ -1,0 +1,1852 @@
+{
+  "scope": "static Python src layout",
+  "entryPoints": {
+    "keepsafe": "keepsafe.cli:main",
+    "ks": "keepsafe.cli:main"
+  },
+  "files": [
+    {
+      "path": "src/keepsafe/__init__.py",
+      "sha256": "ec7c94fa20238535d9f190aeeaee73783421f284338332c07477598112f3e372",
+      "functions": [],
+      "constructSites": [],
+      "parserRegistrationSites": []
+    },
+    {
+      "path": "src/keepsafe/__main__.py",
+      "sha256": "e8ca2906f278529013ab93baba9a086ccf530a5249af475f3b5166264760e0c4",
+      "functions": [],
+      "constructSites": [
+        {
+          "kind": "if_statement",
+          "line": 4,
+          "column": 1
+        }
+      ],
+      "parserRegistrationSites": []
+    },
+    {
+      "path": "src/keepsafe/checkpointing.py",
+      "sha256": "392805fbcfa1a0a2b7e11e1094d5ac479a60fd6d5228400993b81b72f562bc71",
+      "functions": [
+        {
+          "name": "create_checkpoint",
+          "line": 71,
+          "measures": {
+            "cyclomatic": 1,
+            "campbell": 0,
+            "mbcc": 0
+          }
+        },
+        {
+          "name": "list_checkpoints",
+          "line": 76,
+          "measures": {
+            "cyclomatic": 1,
+            "campbell": 0,
+            "mbcc": 0
+          }
+        },
+        {
+          "name": "restore_checkpoint",
+          "line": 81,
+          "measures": {
+            "cyclomatic": 1,
+            "campbell": 0,
+            "mbcc": 0
+          }
+        },
+        {
+          "name": "compare_checkpoints",
+          "line": 86,
+          "measures": {
+            "cyclomatic": 1,
+            "campbell": 0,
+            "mbcc": 0
+          }
+        },
+        {
+          "name": "add_gitignore_entry",
+          "line": 91,
+          "measures": {
+            "cyclomatic": 1,
+            "campbell": 0,
+            "mbcc": 0
+          }
+        },
+        {
+          "name": "rebuild_keepsafe",
+          "line": 96,
+          "measures": {
+            "cyclomatic": 1,
+            "campbell": 0,
+            "mbcc": 0
+          }
+        },
+        {
+          "name": "__init__",
+          "line": 102,
+          "measures": {
+            "cyclomatic": 1,
+            "campbell": 0,
+            "mbcc": 0
+          }
+        },
+        {
+          "name": "create_checkpoint",
+          "line": 114,
+          "measures": {
+            "cyclomatic": 18,
+            "campbell": 25,
+            "mbcc": 25
+          }
+        },
+        {
+          "name": "list_checkpoints",
+          "line": 266,
+          "measures": {
+            "cyclomatic": 2,
+            "campbell": 0,
+            "mbcc": 0
+          }
+        },
+        {
+          "name": "restore_checkpoint",
+          "line": 285,
+          "measures": {
+            "cyclomatic": 9,
+            "campbell": 8,
+            "mbcc": 10
+          }
+        },
+        {
+          "name": "compare_checkpoints",
+          "line": 303,
+          "measures": {
+            "cyclomatic": 9,
+            "campbell": 3,
+            "mbcc": 3
+          }
+        },
+        {
+          "name": "add_gitignore_entry",
+          "line": 345,
+          "measures": {
+            "cyclomatic": 9,
+            "campbell": 7,
+            "mbcc": 9
+          }
+        },
+        {
+          "name": "rebuild",
+          "line": 372,
+          "measures": {
+            "cyclomatic": 2,
+            "campbell": 1,
+            "mbcc": 1
+          }
+        },
+        {
+          "name": "_rebuild_from_legacy_index",
+          "line": 381,
+          "measures": {
+            "cyclomatic": 26,
+            "campbell": 47,
+            "mbcc": 51
+          }
+        },
+        {
+          "name": "_rebuild_from_current_logs",
+          "line": 547,
+          "measures": {
+            "cyclomatic": 12,
+            "campbell": 18,
+            "mbcc": 17
+          }
+        },
+        {
+          "name": "_reset_metadata_tables",
+          "line": 611,
+          "measures": {
+            "cyclomatic": 1,
+            "campbell": 0,
+            "mbcc": 0
+          }
+        },
+        {
+          "name": "_init_db",
+          "line": 617,
+          "measures": {
+            "cyclomatic": 1,
+            "campbell": 0,
+            "mbcc": 0
+          }
+        },
+        {
+          "name": "_connect",
+          "line": 643,
+          "measures": {
+            "cyclomatic": 1,
+            "campbell": 0,
+            "mbcc": 0
+          }
+        },
+        {
+          "name": "_latest_checkpoint",
+          "line": 650,
+          "measures": {
+            "cyclomatic": 1,
+            "campbell": 0,
+            "mbcc": 0
+          }
+        },
+        {
+          "name": "_tracked_file_rows",
+          "line": 655,
+          "measures": {
+            "cyclomatic": 1,
+            "campbell": 0,
+            "mbcc": 0
+          }
+        },
+        {
+          "name": "_materialize_checkpoint_rows",
+          "line": 659,
+          "measures": {
+            "cyclomatic": 9,
+            "campbell": 14,
+            "mbcc": 13
+          }
+        },
+        {
+          "name": "_blob_path",
+          "line": 703,
+          "measures": {
+            "cyclomatic": 1,
+            "campbell": 0,
+            "mbcc": 0
+          }
+        },
+        {
+          "name": "_store_file_blob",
+          "line": 706,
+          "measures": {
+            "cyclomatic": 9,
+            "campbell": 13,
+            "mbcc": 17
+          }
+        },
+        {
+          "name": "_store_text_blob",
+          "line": 743,
+          "measures": {
+            "cyclomatic": 2,
+            "campbell": 1,
+            "mbcc": 1
+          }
+        },
+        {
+          "name": "_write_manifest_entry",
+          "line": 753,
+          "measures": {
+            "cyclomatic": 6,
+            "campbell": 9,
+            "mbcc": 11
+          }
+        },
+        {
+          "name": "consume",
+          "line": 781,
+          "measures": {
+            "cyclomatic": 1,
+            "campbell": 0,
+            "mbcc": 0
+          }
+        },
+        {
+          "name": "scan_text_files",
+          "line": 785,
+          "measures": {
+            "cyclomatic": 1,
+            "campbell": 0,
+            "mbcc": 0
+          }
+        },
+        {
+          "name": "_walk_text_files",
+          "line": 789,
+          "measures": {
+            "cyclomatic": 9,
+            "campbell": 14,
+            "mbcc": 15
+          }
+        },
+        {
+          "name": "scan_file",
+          "line": 817,
+          "measures": {
+            "cyclomatic": 7,
+            "campbell": 8,
+            "mbcc": 8
+          }
+        },
+        {
+          "name": "should_ignore",
+          "line": 844,
+          "measures": {
+            "cyclomatic": 3,
+            "campbell": 3,
+            "mbcc": 3
+          }
+        },
+        {
+          "name": "rule_matches",
+          "line": 853,
+          "measures": {
+            "cyclomatic": 7,
+            "campbell": 5,
+            "mbcc": 5
+          }
+        },
+        {
+          "name": "load_gitignore_rules",
+          "line": 882,
+          "measures": {
+            "cyclomatic": 9,
+            "campbell": 13,
+            "mbcc": 14
+          }
+        },
+        {
+          "name": "read_text_text",
+          "line": 920,
+          "measures": {
+            "cyclomatic": 1,
+            "campbell": 0,
+            "mbcc": 0
+          }
+        },
+        {
+          "name": "sha256_file",
+          "line": 925,
+          "measures": {
+            "cyclomatic": 3,
+            "campbell": 3,
+            "mbcc": 3
+          }
+        },
+        {
+          "name": "read_blob_bytes",
+          "line": 936,
+          "measures": {
+            "cyclomatic": 1,
+            "campbell": 0,
+            "mbcc": 0
+          }
+        },
+        {
+          "name": "write_json_line",
+          "line": 941,
+          "measures": {
+            "cyclomatic": 1,
+            "campbell": 0,
+            "mbcc": 0
+          }
+        },
+        {
+          "name": "write_json_file",
+          "line": 946,
+          "measures": {
+            "cyclomatic": 1,
+            "campbell": 0,
+            "mbcc": 0
+          }
+        },
+        {
+          "name": "read_json_file",
+          "line": 952,
+          "measures": {
+            "cyclomatic": 1,
+            "campbell": 0,
+            "mbcc": 0
+          }
+        },
+        {
+          "name": "remove_path",
+          "line": 957,
+          "measures": {
+            "cyclomatic": 6,
+            "campbell": 8,
+            "mbcc": 9
+          }
+        },
+        {
+          "name": "slugify",
+          "line": 973,
+          "measures": {
+            "cyclomatic": 5,
+            "campbell": 3,
+            "mbcc": 3
+          }
+        },
+        {
+          "name": "normalize_ignore_pattern",
+          "line": 981,
+          "measures": {
+            "cyclomatic": 11,
+            "campbell": 11,
+            "mbcc": 12
+          }
+        },
+        {
+          "name": "normalize_legacy_text",
+          "line": 1016,
+          "measures": {
+            "cyclomatic": 3,
+            "campbell": 2,
+            "mbcc": 2
+          }
+        },
+        {
+          "name": "sha256_text",
+          "line": 1024,
+          "measures": {
+            "cyclomatic": 1,
+            "campbell": 0,
+            "mbcc": 0
+          }
+        }
+      ],
+      "constructSites": [
+        {
+          "kind": "conditional_expression",
+          "line": 118,
+          "column": 24
+        },
+        {
+          "kind": "boolean_operator",
+          "line": 136,
+          "column": 32
+        },
+        {
+          "kind": "conditional_expression",
+          "line": 145,
+          "column": 46
+        },
+        {
+          "kind": "if_statement",
+          "line": 146,
+          "column": 17
+        },
+        {
+          "kind": "for_statement",
+          "line": 150,
+          "column": 17
+        },
+        {
+          "kind": "if_statement",
+          "line": 157,
+          "column": 21
+        },
+        {
+          "kind": "if_statement",
+          "line": 167,
+          "column": 25
+        },
+        {
+          "kind": "if_statement",
+          "line": 177,
+          "column": 21
+        },
+        {
+          "kind": "if_statement",
+          "line": 187,
+          "column": 25
+        },
+        {
+          "kind": "if_statement",
+          "line": 197,
+          "column": 21
+        },
+        {
+          "kind": "if_statement",
+          "line": 218,
+          "column": 17
+        },
+        {
+          "kind": "for_statement",
+          "line": 219,
+          "column": 21
+        },
+        {
+          "kind": "if_statement",
+          "line": 225,
+          "column": 17
+        },
+        {
+          "kind": "conditional_expression",
+          "line": 230,
+          "column": 20
+        },
+        {
+          "kind": "conditional_expression",
+          "line": 242,
+          "column": 21
+        },
+        {
+          "kind": "conditional_expression",
+          "line": 255,
+          "column": 39
+        },
+        {
+          "kind": "conditional_expression",
+          "line": 261,
+          "column": 28
+        },
+        {
+          "kind": "for_statement",
+          "line": 290,
+          "column": 9
+        },
+        {
+          "kind": "if_statement",
+          "line": 292,
+          "column": 13
+        },
+        {
+          "kind": "boolean_operator",
+          "line": 292,
+          "column": 16
+        },
+        {
+          "kind": "for_statement",
+          "line": 295,
+          "column": 9
+        },
+        {
+          "kind": "if_statement",
+          "line": 297,
+          "column": 13
+        },
+        {
+          "kind": "boolean_operator",
+          "line": 297,
+          "column": 16
+        },
+        {
+          "kind": "for_statement",
+          "line": 324,
+          "column": 9
+        },
+        {
+          "kind": "for_statement",
+          "line": 326,
+          "column": 9
+        },
+        {
+          "kind": "for_statement",
+          "line": 328,
+          "column": 9
+        },
+        {
+          "kind": "if_statement",
+          "line": 347,
+          "column": 9
+        },
+        {
+          "kind": "if_statement",
+          "line": 351,
+          "column": 9
+        },
+        {
+          "kind": "boolean_operator",
+          "line": 351,
+          "column": 12
+        },
+        {
+          "kind": "if_statement",
+          "line": 356,
+          "column": 9
+        },
+        {
+          "kind": "if_statement",
+          "line": 359,
+          "column": 9
+        },
+        {
+          "kind": "if_statement",
+          "line": 362,
+          "column": 9
+        },
+        {
+          "kind": "boolean_operator",
+          "line": 362,
+          "column": 12
+        },
+        {
+          "kind": "if_statement",
+          "line": 374,
+          "column": 9
+        },
+        {
+          "kind": "if_statement",
+          "line": 384,
+          "column": 9
+        },
+        {
+          "kind": "for_statement",
+          "line": 395,
+          "column": 13
+        },
+        {
+          "kind": "boolean_operator",
+          "line": 396,
+          "column": 33
+        },
+        {
+          "kind": "if_statement",
+          "line": 399,
+          "column": 17
+        },
+        {
+          "kind": "if_statement",
+          "line": 404,
+          "column": 17
+        },
+        {
+          "kind": "boolean_operator",
+          "line": 407,
+          "column": 24
+        },
+        {
+          "kind": "boolean_operator",
+          "line": 407,
+          "column": 24
+        },
+        {
+          "kind": "boolean_operator",
+          "line": 408,
+          "column": 30
+        },
+        {
+          "kind": "boolean_operator",
+          "line": 408,
+          "column": 30
+        },
+        {
+          "kind": "conditional_expression",
+          "line": 409,
+          "column": 24
+        },
+        {
+          "kind": "boolean_operator",
+          "line": 409,
+          "column": 38
+        },
+        {
+          "kind": "if_statement",
+          "line": 429,
+          "column": 21
+        },
+        {
+          "kind": "if_statement",
+          "line": 433,
+          "column": 21
+        },
+        {
+          "kind": "for_statement",
+          "line": 434,
+          "column": 25
+        },
+        {
+          "kind": "if_statement",
+          "line": 445,
+          "column": 29
+        },
+        {
+          "kind": "boolean_operator",
+          "line": 445,
+          "column": 32
+        },
+        {
+          "kind": "for_statement",
+          "line": 455,
+          "column": 25
+        },
+        {
+          "kind": "if_statement",
+          "line": 466,
+          "column": 29
+        },
+        {
+          "kind": "boolean_operator",
+          "line": 466,
+          "column": 32
+        },
+        {
+          "kind": "for_statement",
+          "line": 473,
+          "column": 25
+        },
+        {
+          "kind": "for_statement",
+          "line": 479,
+          "column": 25
+        },
+        {
+          "kind": "if_statement",
+          "line": 482,
+          "column": 29
+        },
+        {
+          "kind": "conditional_expression",
+          "line": 498,
+          "column": 38
+        },
+        {
+          "kind": "for_statement",
+          "line": 527,
+          "column": 17
+        },
+        {
+          "kind": "for_statement",
+          "line": 556,
+          "column": 13
+        },
+        {
+          "kind": "if_statement",
+          "line": 561,
+          "column": 17
+        },
+        {
+          "kind": "conditional_expression",
+          "line": 564,
+          "column": 36
+        },
+        {
+          "kind": "conditional_expression",
+          "line": 567,
+          "column": 53
+        },
+        {
+          "kind": "conditional_expression",
+          "line": 568,
+          "column": 38
+        },
+        {
+          "kind": "for_statement",
+          "line": 572,
+          "column": 21
+        },
+        {
+          "kind": "if_statement",
+          "line": 574,
+          "column": 25
+        },
+        {
+          "kind": "if_statement",
+          "line": 580,
+          "column": 25
+        },
+        {
+          "kind": "elif_clause",
+          "line": 588,
+          "column": 25
+        },
+        {
+          "kind": "if_statement",
+          "line": 665,
+          "column": 13
+        },
+        {
+          "kind": "if_statement",
+          "line": 672,
+          "column": 13
+        },
+        {
+          "kind": "for_statement",
+          "line": 682,
+          "column": 13
+        },
+        {
+          "kind": "if_statement",
+          "line": 684,
+          "column": 17
+        },
+        {
+          "kind": "for_statement",
+          "line": 687,
+          "column": 21
+        },
+        {
+          "kind": "if_statement",
+          "line": 688,
+          "column": 25
+        },
+        {
+          "kind": "if_statement",
+          "line": 693,
+          "column": 25
+        },
+        {
+          "kind": "elif_clause",
+          "line": 698,
+          "column": 25
+        },
+        {
+          "kind": "if_statement",
+          "line": 716,
+          "column": 9
+        },
+        {
+          "kind": "while_statement",
+          "line": 722,
+          "column": 21
+        },
+        {
+          "kind": "if_statement",
+          "line": 724,
+          "column": 25
+        },
+        {
+          "kind": "if_statement",
+          "line": 728,
+          "column": 17
+        },
+        {
+          "kind": "except_clause",
+          "line": 732,
+          "column": 13
+        },
+        {
+          "kind": "if_statement",
+          "line": 737,
+          "column": 9
+        },
+        {
+          "kind": "boolean_operator",
+          "line": 737,
+          "column": 12
+        },
+        {
+          "kind": "boolean_operator",
+          "line": 737,
+          "column": 12
+        },
+        {
+          "kind": "if_statement",
+          "line": 748,
+          "column": 9
+        },
+        {
+          "kind": "if_statement",
+          "line": 756,
+          "column": 9
+        },
+        {
+          "kind": "if_statement",
+          "line": 759,
+          "column": 13
+        },
+        {
+          "kind": "if_statement",
+          "line": 762,
+          "column": 17
+        },
+        {
+          "kind": "if_statement",
+          "line": 769,
+          "column": 9
+        },
+        {
+          "kind": "if_statement",
+          "line": 773,
+          "column": 9
+        },
+        {
+          "kind": "except_clause",
+          "line": 793,
+          "column": 5
+        },
+        {
+          "kind": "for_statement",
+          "line": 796,
+          "column": 5
+        },
+        {
+          "kind": "if_statement",
+          "line": 797,
+          "column": 9
+        },
+        {
+          "kind": "boolean_operator",
+          "line": 797,
+          "column": 12
+        },
+        {
+          "kind": "if_statement",
+          "line": 801,
+          "column": 9
+        },
+        {
+          "kind": "if_statement",
+          "line": 804,
+          "column": 9
+        },
+        {
+          "kind": "if_statement",
+          "line": 808,
+          "column": 9
+        },
+        {
+          "kind": "if_statement",
+          "line": 812,
+          "column": 9
+        },
+        {
+          "kind": "except_clause",
+          "line": 820,
+          "column": 5
+        },
+        {
+          "kind": "while_statement",
+          "line": 827,
+          "column": 13
+        },
+        {
+          "kind": "if_statement",
+          "line": 829,
+          "column": 17
+        },
+        {
+          "kind": "if_statement",
+          "line": 831,
+          "column": 17
+        },
+        {
+          "kind": "except_clause",
+          "line": 836,
+          "column": 5
+        },
+        {
+          "kind": "except_clause",
+          "line": 838,
+          "column": 5
+        },
+        {
+          "kind": "for_statement",
+          "line": 847,
+          "column": 5
+        },
+        {
+          "kind": "if_statement",
+          "line": 848,
+          "column": 9
+        },
+        {
+          "kind": "except_clause",
+          "line": 856,
+          "column": 5
+        },
+        {
+          "kind": "if_statement",
+          "line": 861,
+          "column": 5
+        },
+        {
+          "kind": "boolean_operator",
+          "line": 861,
+          "column": 8
+        },
+        {
+          "kind": "if_statement",
+          "line": 864,
+          "column": 5
+        },
+        {
+          "kind": "boolean_operator",
+          "line": 864,
+          "column": 8
+        },
+        {
+          "kind": "if_statement",
+          "line": 884,
+          "column": 5
+        },
+        {
+          "kind": "for_statement",
+          "line": 888,
+          "column": 5
+        },
+        {
+          "kind": "if_statement",
+          "line": 890,
+          "column": 9
+        },
+        {
+          "kind": "boolean_operator",
+          "line": 890,
+          "column": 12
+        },
+        {
+          "kind": "if_statement",
+          "line": 894,
+          "column": 9
+        },
+        {
+          "kind": "if_statement",
+          "line": 898,
+          "column": 9
+        },
+        {
+          "kind": "if_statement",
+          "line": 902,
+          "column": 9
+        },
+        {
+          "kind": "if_statement",
+          "line": 905,
+          "column": 9
+        },
+        {
+          "kind": "while_statement",
+          "line": 928,
+          "column": 9
+        },
+        {
+          "kind": "if_statement",
+          "line": 930,
+          "column": 13
+        },
+        {
+          "kind": "if_statement",
+          "line": 958,
+          "column": 5
+        },
+        {
+          "kind": "boolean_operator",
+          "line": 958,
+          "column": 8
+        },
+        {
+          "kind": "for_statement",
+          "line": 959,
+          "column": 9
+        },
+        {
+          "kind": "except_clause",
+          "line": 963,
+          "column": 9
+        },
+        {
+          "kind": "except_clause",
+          "line": 969,
+          "column": 5
+        },
+        {
+          "kind": "conditional_expression",
+          "line": 974,
+          "column": 13
+        },
+        {
+          "kind": "while_statement",
+          "line": 976,
+          "column": 5
+        },
+        {
+          "kind": "boolean_operator",
+          "line": 978,
+          "column": 12
+        },
+        {
+          "kind": "if_statement",
+          "line": 983,
+          "column": 5
+        },
+        {
+          "kind": "if_statement",
+          "line": 987,
+          "column": 5
+        },
+        {
+          "kind": "if_statement",
+          "line": 992,
+          "column": 5
+        },
+        {
+          "kind": "except_clause",
+          "line": 998,
+          "column": 5
+        },
+        {
+          "kind": "except_clause",
+          "line": 1003,
+          "column": 5
+        },
+        {
+          "kind": "if_statement",
+          "line": 1006,
+          "column": 5
+        },
+        {
+          "kind": "if_statement",
+          "line": 1008,
+          "column": 9
+        },
+        {
+          "kind": "if_statement",
+          "line": 1010,
+          "column": 9
+        },
+        {
+          "kind": "boolean_operator",
+          "line": 1010,
+          "column": 12
+        },
+        {
+          "kind": "if_statement",
+          "line": 1017,
+          "column": 5
+        },
+        {
+          "kind": "if_statement",
+          "line": 1019,
+          "column": 5
+        }
+      ],
+      "parserRegistrationSites": []
+    },
+    {
+      "path": "src/keepsafe/cli.py",
+      "sha256": "f981b60c6b9d43d5739dedb1de07b23d1d16beda116ced6efa7fd271f3a0222f",
+      "functions": [
+        {
+          "name": "build_parser",
+          "line": 18,
+          "measures": {
+            "cyclomatic": 1,
+            "campbell": 0,
+            "mbcc": 0
+          }
+        },
+        {
+          "name": "main",
+          "line": 80,
+          "measures": {
+            "cyclomatic": 4,
+            "campbell": 3,
+            "mbcc": 4
+          }
+        },
+        {
+          "name": "handle_checkpoint",
+          "line": 95,
+          "measures": {
+            "cyclomatic": 1,
+            "campbell": 0,
+            "mbcc": 0
+          }
+        },
+        {
+          "name": "handle_quick",
+          "line": 101,
+          "measures": {
+            "cyclomatic": 1,
+            "campbell": 0,
+            "mbcc": 0
+          }
+        },
+        {
+          "name": "handle_create",
+          "line": 110,
+          "measures": {
+            "cyclomatic": 2,
+            "campbell": 1,
+            "mbcc": 2
+          }
+        },
+        {
+          "name": "handle_list",
+          "line": 117,
+          "measures": {
+            "cyclomatic": 3,
+            "campbell": 2,
+            "mbcc": 2
+          }
+        },
+        {
+          "name": "handle_restore",
+          "line": 128,
+          "measures": {
+            "cyclomatic": 4,
+            "campbell": 3,
+            "mbcc": 4
+          }
+        },
+        {
+          "name": "handle_diff",
+          "line": 144,
+          "measures": {
+            "cyclomatic": 4,
+            "campbell": 3,
+            "mbcc": 3
+          }
+        },
+        {
+          "name": "handle_rebuild",
+          "line": 166,
+          "measures": {
+            "cyclomatic": 1,
+            "campbell": 0,
+            "mbcc": 0
+          }
+        },
+        {
+          "name": "handle_ignore_add",
+          "line": 171,
+          "measures": {
+            "cyclomatic": 2,
+            "campbell": 1,
+            "mbcc": 2
+          }
+        },
+        {
+          "name": "prompt_for_value",
+          "line": 177,
+          "measures": {
+            "cyclomatic": 3,
+            "campbell": 2,
+            "mbcc": 2
+          }
+        },
+        {
+          "name": "prompt_for_checkpoint",
+          "line": 188,
+          "measures": {
+            "cyclomatic": 11,
+            "campbell": 14,
+            "mbcc": 15
+          }
+        }
+      ],
+      "constructSites": [
+        {
+          "kind": "boolean_operator",
+          "line": 81,
+          "column": 27
+        },
+        {
+          "kind": "if_statement",
+          "line": 86,
+          "column": 5
+        },
+        {
+          "kind": "except_clause",
+          "line": 91,
+          "column": 5
+        },
+        {
+          "kind": "boolean_operator",
+          "line": 111,
+          "column": 12
+        },
+        {
+          "kind": "if_statement",
+          "line": 120,
+          "column": 5
+        },
+        {
+          "kind": "for_statement",
+          "line": 124,
+          "column": 5
+        },
+        {
+          "kind": "if_statement",
+          "line": 130,
+          "column": 5
+        },
+        {
+          "kind": "if_statement",
+          "line": 135,
+          "column": 5
+        },
+        {
+          "kind": "elif_clause",
+          "line": 137,
+          "column": 5
+        },
+        {
+          "kind": "if_statement",
+          "line": 146,
+          "column": 5
+        },
+        {
+          "kind": "if_statement",
+          "line": 153,
+          "column": 5
+        },
+        {
+          "kind": "if_statement",
+          "line": 156,
+          "column": 5
+        },
+        {
+          "kind": "boolean_operator",
+          "line": 172,
+          "column": 15
+        },
+        {
+          "kind": "except_clause",
+          "line": 180,
+          "column": 5
+        },
+        {
+          "kind": "if_statement",
+          "line": 183,
+          "column": 5
+        },
+        {
+          "kind": "boolean_operator",
+          "line": 193,
+          "column": 20
+        },
+        {
+          "kind": "if_statement",
+          "line": 195,
+          "column": 5
+        },
+        {
+          "kind": "for_statement",
+          "line": 199,
+          "column": 5
+        },
+        {
+          "kind": "while_statement",
+          "line": 202,
+          "column": 5
+        },
+        {
+          "kind": "if_statement",
+          "line": 204,
+          "column": 9
+        },
+        {
+          "kind": "if_statement",
+          "line": 206,
+          "column": 13
+        },
+        {
+          "kind": "for_statement",
+          "line": 209,
+          "column": 9
+        },
+        {
+          "kind": "if_statement",
+          "line": 210,
+          "column": 13
+        }
+      ],
+      "parserRegistrationSites": [
+        {
+          "literal": "\"checkpoint\"",
+          "line": 29
+        },
+        {
+          "literal": "\"quick\"",
+          "line": 33
+        },
+        {
+          "literal": "\"create\"",
+          "line": 36
+        },
+        {
+          "literal": "\"list\"",
+          "line": 40
+        },
+        {
+          "literal": "\"restore\"",
+          "line": 43
+        },
+        {
+          "literal": "\"diff\"",
+          "line": 47
+        },
+        {
+          "literal": "\"rebuild\"",
+          "line": 52
+        },
+        {
+          "literal": "\"ignore\"",
+          "line": 55
+        },
+        {
+          "literal": "\"add\"",
+          "line": 57
+        },
+        {
+          "literal": "\"add\"",
+          "line": 66
+        },
+        {
+          "literal": "\"ignore\"",
+          "line": 68
+        }
+      ]
+    },
+    {
+      "path": "src/keepsafe/core.py",
+      "sha256": "60451cdd40c75ee58e594e7fec341baaf6fd63cb225689e085e2082a69c7d5de",
+      "functions": [
+        {
+          "name": "matches",
+          "line": 43,
+          "measures": {
+            "cyclomatic": 8,
+            "campbell": 7,
+            "mbcc": 9
+          }
+        },
+        {
+          "name": "create_checkpoint",
+          "line": 62,
+          "measures": {
+            "cyclomatic": 3,
+            "campbell": 3,
+            "mbcc": 2
+          }
+        },
+        {
+          "name": "list_checkpoints",
+          "line": 120,
+          "measures": {
+            "cyclomatic": 2,
+            "campbell": 1,
+            "mbcc": 1
+          }
+        },
+        {
+          "name": "restore_checkpoint",
+          "line": 139,
+          "measures": {
+            "cyclomatic": 7,
+            "campbell": 6,
+            "mbcc": 7
+          }
+        },
+        {
+          "name": "load_previous_state",
+          "line": 160,
+          "measures": {
+            "cyclomatic": 3,
+            "campbell": 2,
+            "mbcc": 2
+          }
+        },
+        {
+          "name": "ensure_KeepSafe_dir",
+          "line": 171,
+          "measures": {
+            "cyclomatic": 1,
+            "campbell": 0,
+            "mbcc": 0
+          }
+        },
+        {
+          "name": "load_index",
+          "line": 178,
+          "measures": {
+            "cyclomatic": 2,
+            "campbell": 1,
+            "mbcc": 1
+          }
+        },
+        {
+          "name": "build_checkpoint_id",
+          "line": 185,
+          "measures": {
+            "cyclomatic": 1,
+            "campbell": 0,
+            "mbcc": 0
+          }
+        },
+        {
+          "name": "slugify",
+          "line": 191,
+          "measures": {
+            "cyclomatic": 2,
+            "campbell": 1,
+            "mbcc": 1
+          }
+        },
+        {
+          "name": "render_snapshot_text",
+          "line": 196,
+          "measures": {
+            "cyclomatic": 3,
+            "campbell": 3,
+            "mbcc": 3
+          }
+        },
+        {
+          "name": "render_changes_text",
+          "line": 213,
+          "measures": {
+            "cyclomatic": 8,
+            "campbell": 5,
+            "mbcc": 5
+          }
+        },
+        {
+          "name": "collect_workspace_state",
+          "line": 263,
+          "measures": {
+            "cyclomatic": 2,
+            "campbell": 1,
+            "mbcc": 1
+          }
+        },
+        {
+          "name": "find_tracked_files",
+          "line": 272,
+          "measures": {
+            "cyclomatic": 1,
+            "campbell": 0,
+            "mbcc": 0
+          }
+        },
+        {
+          "name": "walk_files",
+          "line": 277,
+          "measures": {
+            "cyclomatic": 7,
+            "campbell": 11,
+            "mbcc": 11
+          }
+        },
+        {
+          "name": "load_root_rules",
+          "line": 298,
+          "measures": {
+            "cyclomatic": 1,
+            "campbell": 0,
+            "mbcc": 0
+          }
+        },
+        {
+          "name": "load_gitignore_rules",
+          "line": 303,
+          "measures": {
+            "cyclomatic": 11,
+            "campbell": 16,
+            "mbcc": 18
+          }
+        },
+        {
+          "name": "should_ignore",
+          "line": 344,
+          "measures": {
+            "cyclomatic": 5,
+            "campbell": 5,
+            "mbcc": 5
+          }
+        },
+        {
+          "name": "is_text_file",
+          "line": 355,
+          "measures": {
+            "cyclomatic": 4,
+            "campbell": 3,
+            "mbcc": 3
+          }
+        },
+        {
+          "name": "read_text_file",
+          "line": 369,
+          "measures": {
+            "cyclomatic": 1,
+            "campbell": 0,
+            "mbcc": 0
+          }
+        },
+        {
+          "name": "write_text_file",
+          "line": 374,
+          "measures": {
+            "cyclomatic": 1,
+            "campbell": 0,
+            "mbcc": 0
+          }
+        },
+        {
+          "name": "write_json_file",
+          "line": 380,
+          "measures": {
+            "cyclomatic": 1,
+            "campbell": 0,
+            "mbcc": 0
+          }
+        },
+        {
+          "name": "read_json_file",
+          "line": 384,
+          "measures": {
+            "cyclomatic": 1,
+            "campbell": 0,
+            "mbcc": 0
+          }
+        }
+      ],
+      "constructSites": [
+        {
+          "kind": "except_clause",
+          "line": 46,
+          "column": 9
+        },
+        {
+          "kind": "boolean_operator",
+          "line": 49,
+          "column": 26
+        },
+        {
+          "kind": "if_statement",
+          "line": 51,
+          "column": 9
+        },
+        {
+          "kind": "boolean_operator",
+          "line": 51,
+          "column": 12
+        },
+        {
+          "kind": "if_statement",
+          "line": 52,
+          "column": 13
+        },
+        {
+          "kind": "if_statement",
+          "line": 57,
+          "column": 9
+        },
+        {
+          "kind": "if_statement",
+          "line": 77,
+          "column": 5
+        },
+        {
+          "kind": "conditional_expression",
+          "line": 115,
+          "column": 13
+        },
+        {
+          "kind": "for_statement",
+          "line": 124,
+          "column": 5
+        },
+        {
+          "kind": "if_statement",
+          "line": 143,
+          "column": 5
+        },
+        {
+          "kind": "for_statement",
+          "line": 150,
+          "column": 5
+        },
+        {
+          "kind": "for_statement",
+          "line": 155,
+          "column": 5
+        },
+        {
+          "kind": "if_statement",
+          "line": 156,
+          "column": 9
+        },
+        {
+          "kind": "boolean_operator",
+          "line": 156,
+          "column": 12
+        },
+        {
+          "kind": "if_statement",
+          "line": 162,
+          "column": 5
+        },
+        {
+          "kind": "if_statement",
+          "line": 165,
+          "column": 5
+        },
+        {
+          "kind": "if_statement",
+          "line": 180,
+          "column": 5
+        },
+        {
+          "kind": "boolean_operator",
+          "line": 193,
+          "column": 12
+        },
+        {
+          "kind": "for_statement",
+          "line": 205,
+          "column": 5
+        },
+        {
+          "kind": "if_statement",
+          "line": 208,
+          "column": 9
+        },
+        {
+          "kind": "for_statement",
+          "line": 238,
+          "column": 5
+        },
+        {
+          "kind": "if_statement",
+          "line": 241,
+          "column": 9
+        },
+        {
+          "kind": "for_statement",
+          "line": 244,
+          "column": 5
+        },
+        {
+          "kind": "for_statement",
+          "line": 247,
+          "column": 5
+        },
+        {
+          "kind": "for_statement",
+          "line": 266,
+          "column": 5
+        },
+        {
+          "kind": "conditional_expression",
+          "line": 278,
+          "column": 19
+        },
+        {
+          "kind": "for_statement",
+          "line": 282,
+          "column": 5
+        },
+        {
+          "kind": "if_statement",
+          "line": 283,
+          "column": 9
+        },
+        {
+          "kind": "if_statement",
+          "line": 287,
+          "column": 9
+        },
+        {
+          "kind": "if_statement",
+          "line": 290,
+          "column": 9
+        },
+        {
+          "kind": "if_statement",
+          "line": 294,
+          "column": 9
+        },
+        {
+          "kind": "if_statement",
+          "line": 305,
+          "column": 5
+        },
+        {
+          "kind": "for_statement",
+          "line": 309,
+          "column": 5
+        },
+        {
+          "kind": "if_statement",
+          "line": 311,
+          "column": 9
+        },
+        {
+          "kind": "boolean_operator",
+          "line": 311,
+          "column": 12
+        },
+        {
+          "kind": "if_statement",
+          "line": 313,
+          "column": 9
+        },
+        {
+          "kind": "boolean_operator",
+          "line": 313,
+          "column": 12
+        },
+        {
+          "kind": "if_statement",
+          "line": 317,
+          "column": 9
+        },
+        {
+          "kind": "if_statement",
+          "line": 321,
+          "column": 9
+        },
+        {
+          "kind": "if_statement",
+          "line": 325,
+          "column": 9
+        },
+        {
+          "kind": "if_statement",
+          "line": 328,
+          "column": 9
+        },
+        {
+          "kind": "for_statement",
+          "line": 347,
+          "column": 5
+        },
+        {
+          "kind": "if_statement",
+          "line": 348,
+          "column": 9
+        },
+        {
+          "kind": "if_statement",
+          "line": 350,
+          "column": 5
+        },
+        {
+          "kind": "boolean_operator",
+          "line": 350,
+          "column": 8
+        },
+        {
+          "kind": "except_clause",
+          "line": 358,
+          "column": 5
+        },
+        {
+          "kind": "if_statement",
+          "line": 360,
+          "column": 5
+        },
+        {
+          "kind": "except_clause",
+          "line": 364,
+          "column": 5
+        }
+      ],
+      "parserRegistrationSites": []
+    }
+  ],
+  "unresolved": [],
+  "stages": {
+    "structural": "executed",
+    "paths": "unresolved",
+    "behavioralAcquisition": "unresolved",
+    "mission": "unresolved",
+    "verification": "unresolved"
+  }
+}

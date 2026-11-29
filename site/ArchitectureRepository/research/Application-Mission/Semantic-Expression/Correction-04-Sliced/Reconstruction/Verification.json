@@ -1,0 +1,24 @@
+{
+  "condition": "Reconstruction",
+  "passed": 0,
+  "total": 8,
+  "checks": {},
+  "error": "exclude returned {'ok': False, 'error': 'Unknown operation'}",
+  "metrics": {
+    "sha256": "50a77cbfd9085b0b9a133468c00a5594824be329cd4ec56c8dd7fa35a858d0a4",
+    "source_lines": 254,
+    "functions": 11,
+    "control_constructs": 30
+  },
+  "observations": [
+    {
+      "request": {
+        "op": "exclude",
+        "path": "local.txt"
+      },
+      "exit": 0,
+      "stdout": "{\"ok\": false, \"error\": \"Unknown operation\"}\n",
+      "stderr": ""
+    }
+  ]
+}

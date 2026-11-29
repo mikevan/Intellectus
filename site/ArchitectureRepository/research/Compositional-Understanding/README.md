@@ -37,8 +37,8 @@ Understanding retains qualified knowledge with provenance, scope, contradictions
 | Stage | Question |
 | --- | --- |
 | [CU-1 protocol](CU-1-Protocol.md) and [findings](CU-1-Run-01/Findings.md) | Can independent evidence establish relationships spanning activities in each application? |
-| CU-2 | Do the relationships support a capability that predicts complete workflows under independently defined obligations? |
-| CU-3 | Which capabilities converge across applications and under which conditions? |
+| [CU-2](CU-2/Protocol.md) | Do the relationships support a capability that predicts complete workflows under independently defined obligations? |
+| [CU-3 protocol](CU-3/README.md) and [findings](CU-3/Run-01/Findings.md) | Which capabilities converge across applications and under which conditions? |
 | CU-4 | Which similar activities serve materially different capabilities or obligations? |
 | CU-5 | Does frozen knowledge transfer increase coverage or accuracy or reduce cost versus unaided, deterministic, targeted-AI and full-AI investigations? Reverse direction where practical. |
 | CU-6 | What verifiable knowledge does independently supplied context add about purpose? |
@@ -50,5 +50,3 @@ Freeze each protocol before execution. Advance on evidence. Potential later subj
 [Qualification 01](../Application-Flow/Qualification-01/) retains its failed qualification and exploratory probe selection and evidence-driven correction. [Transfer 01](../Application-Flow/Qualification-01/Transfer-01/) verified bounded predictions for the original implementations. Its TypeScript comparison used a project port with unconfirmed independent authorship. The outstanding comparison requires an existing implementation with documented independent lineage, or a separately authored implementation based on a neutral interface brief without access to either prior implementation or the frozen hypothesis. Use the existing frozen hypothesis and probes and report any obligations the candidate does not share. Close after one qualifying comparator. Keep all historical acceptance criteria and records intact.
 
 Preparation evidence includes the [isolated runtime and baseline qualification](Environment-Qualification.md). The [evaluator preparation](Evaluator-Preparation.md) is for investigators and stays outside discovery packets. Runtime results, raw captures, comparative charts, failed hypotheses and architectural decisions belong in dated run records as evidence becomes available.
-
-

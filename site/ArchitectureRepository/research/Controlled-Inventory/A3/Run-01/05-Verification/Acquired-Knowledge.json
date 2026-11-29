@@ -1,0 +1,262 @@
+{
+  "stage": "05-Verification",
+  "knowledge": {
+    "claims": [
+      {
+        "id": "C81",
+        "type": "verification",
+        "content": "C01 (Mission): Established. The docstring and main loop confirm JSON Lines processing via stdin/stdout.",
+        "evidence": "Reference/app.py: docstring, 'for line in sys.stdin:', 'print(...)'",
+        "status": "established",
+        "references": [
+          "C01"
+        ]
+      },
+      {
+        "id": "C82",
+        "type": "verification",
+        "content": "C02 (Interface): Established. Communication is strictly stdin/stdout with no other I/O channels.",
+        "evidence": "Reference/app.py: 'import sys', 'sys.stdin', 'print(..., flush=True)'",
+        "status": "established",
+        "references": [
+          "C02"
+        ]
+      },
+      {
+        "id": "C83",
+        "type": "verification",
+        "content": "C03-C04 (Inspect Flow): Established. Entry condition requires only 'op':'inspect'. Effect returns full state. No side effects.",
+        "evidence": "Reference/app.py: 'shapes' for inspect is empty set. 'return {'ok': True, 'products': self.products, 'orders': self.orders}'",
+        "status": "established",
+        "references": [
+          "C03",
+          "C04"
+        ]
+      },
+      {
+        "id": "C84",
+        "type": "verification",
+        "content": "C05-C06 (Register Flow): Established. Entry requires 'op','product','quantity'. Validates product not in self.products. Effect sets available=quantity, reserved=0, fulfilled=0.",
+        "evidence": "Reference/app.py: 'shapes' for register. 'if product in self.products: return self.error('duplicate_product')'. 'self.products[product] = {'available': request['quantity'], 'reserved': 0, 'fulfilled': 0}'",
+        "status": "established",
+        "references": [
+          "C05",
+          "C06"
+        ]
+      },
+      {
+        "id": "C85",
+        "type": "verification",
+        "content": "C07-C08 (Replenish Flow): Established. Entry requires 'op','product','quantity'. Validates product exists. Effect adds quantity to available.",
+        "evidence": "Reference/app.py: 'shapes' for replenish. 'if product not in self.products: return self.error('unknown_product')'. 'self.products[product]['available'] += request['quantity']'",
+        "status": "established",
+        "references": [
+          "C07",
+          "C08"
+        ]
+      },
+      {
+        "id": "C86",
+        "type": "verification",
+        "content": "C09-C10 (Reserve Flow): Established. Entry requires 'op','order','product','quantity'. Validates order not exists, product exists, available >= quantity. Effect: available-=qty, reserved+=qty, order created with status 'reserved'.",
+        "evidence": "Reference/app.py: 'shapes' for reserve. 'if order in self.orders: return self.error('duplicate_order')'. 'if product not in self.products: return self.error('unknown_product')'. 'if stock['available'] < quantity: return self.error('insufficient_inventory')'. 'stock['available'] -= quantity', 'stock['reserved'] += quantity', 'self.orders[order] = {'product': product, 'quantity': quantity, 'status': 'reserved'}'",
+        "status": "established",
+        "references": [
+          "C09",
+          "C10"
+        ]
+      },
+      {
+        "id": "C87",
+        "type": "verification",
+        "content": "C11-C12 (Fulfill Flow): Established. Entry requires 'op','order'. Validates order exists, status is 'reserved'. Effect: reserved-=qty, fulfilled+=qty, status='fulfilled'.",
+        "evidence": "Reference/app.py: 'shapes' for fulfill. 'if order not in self.orders: return self.error('unknown_order')'. 'if entry['status'] != 'reserved': return self.error('invalid_order_state')'. 'stock['reserved'] -= quantity', 'stock['fulfilled'] += quantity', 'entry['status'] = 'fulfilled''",
+        "status": "established",
+        "references": [
+          "C11",
+          "C12"
+        ]
+      },
+      {
+        "id": "C88",
+        "type": "verification",
+        "content": "C13-C14 (Cancel Flow): Established. Entry requires 'op','order'. Validates order exists, status is 'reserved'. Effect: reserved-=qty, available+=qty, status='cancelled'.",
+        "evidence": "Reference/app.py: 'shapes' for cancel. 'if order not in self.orders: return self.error('unknown_order')'. 'if entry['status'] != 'reserved': return self.error('invalid_order_state')'. 'stock['reserved'] -= quantity', 'stock['available'] += quantity', 'entry['status'] = 'cancelled''",
+        "status": "established",
+        "references": [
+          "C13",
+          "C14"
+        ]
+      },
+      {
+        "id": "C89",
+        "type": "verification",
+        "content": "C15-C16 (Response Shapes): Established. Success returns {'ok': True}. Failure returns {'ok': False, 'error': code}.",
+        "evidence": "Reference/app.py: 'return {'ok': True}' in success paths. 'return self.error(code)' where error returns {'ok': False, 'error': code}'",
+        "status": "established",
+        "references": [
+          "C15",
+          "C16"
+        ]
+      },
+      {
+        "id": "C90",
+        "type": "verification",
+        "content": "C17-C18 (Invalid Request Handling): Established. JSON parse errors and structural/type mismatches return 'invalid_request'.",
+        "evidence": "Reference/app.py: 'except (ValueError, TypeError): result = inventory.error('invalid_request')'. 'if not isinstance(request, dict)...', 'if op not in shapes...', 'for field in shapes...'",
+        "status": "established",
+        "references": [
+          "C17",
+          "C18"
+        ]
+      },
+      {
+        "id": "C91",
+        "type": "verification",
+        "content": "C19-C25 (Business Logic Errors): Established. Specific errors for duplicate_product, unknown_product, duplicate_order, insufficient_inventory, unknown_order, invalid_order_state are correctly mapped to their respective flows.",
+        "evidence": "Reference/app.py: Logic checks in handle() method for each error code.",
+        "status": "established",
+        "references": [
+          "C19",
+          "C20",
+          "C21",
+          "C22",
+          "C23",
+          "C24",
+          "C25"
+        ]
+      },
+      {
+        "id": "C92",
+        "type": "verification",
+        "content": "C26-C27 (Lifecycle): Established. Processes until EOF. No reset/persistence.",
+        "evidence": "Reference/app.py: 'for line in sys.stdin:', 'inventory = Inventory()' in main.",
+        "status": "established",
+        "references": [
+          "C26",
+          "C27"
+        ]
+      },
+      {
+        "id": "C93",
+        "type": "verification",
+        "content": "C28-C39 (Concepts): Established. Identities, attributes, domains, and state definitions match the code structure and validation.",
+        "evidence": "Reference/app.py: Dictionary keys, type checks, and state updates.",
+        "status": "established",
+        "references": [
+          "C28",
+          "C29",
+          "C30",
+          "C31",
+          "C32",
+          "C33",
+          "C34",
+          "C35",
+          "C36",
+          "C37",
+          "C38",
+          "C39"
+        ]
+      },
+      {
+        "id": "C94",
+        "type": "verification",
+        "content": "C40 (Conservation Hypothesis): Contradicted. As analyzed in C66, Available + Reserved + Fulfilled does not equal Initial + Replenished because cancelled orders return to Available but are not counted in Reserved or Fulfilled, breaking the simple sum conservation unless Cancelled is included. The hypothesis that 'Available + Reserved + Fulfilled represents total historical throughput' is false because Replenishment adds to throughput but not to the sum if it happens after fulfillment, and Cancellation moves stock from Reserved to Available without changing the sum, but Replenishment changes the sum. Wait, let's re-verify C65 vs C66. C65 says Available = Initial + Replenish - Reserved_Orders - Fulfilled_Orders + Cancelled_Orders. This is true. C66 said Available + Reserved + Fulfilled = Initial + Replenish. This is false because Cancelled_Orders are added back to Available, so they are in Available, but not in Reserved or Fulfilled. So Sum = Initial + Replenish + Cancelled_Orders. Thus C66 is contradicted. C40 was a hypothesis. I will mark C40 as contradicted because the specific claim 'Available + Reserved + Fulfilled represents the total historical throughput' is false due to the cancellation mechanism returning stock to available without affecting reserved/fulfilled counts in a way that preserves the sum against replenishment.",
+        "evidence": "Reference/app.py: 'cancel' adds to 'available'. 'fulfill' adds to 'fulfilled'. 'reserve' subtracts from 'available'. 'replenish' adds to 'available'. Sum = Avail + Res + Ful. If I Cancel 5, Avail increases by 5. Res decreases by 5. Sum unchanged. If I Replenish 5, Avail increases by 5. Sum increases by 5. If I Fulfill 5, Res decreases by 5, Ful increases by 5. Sum unchanged. So Sum = Initial + Replenish + Cancelled_Quantity? No. Cancelled_Quantity was already subtracted from Avail in Reserve. So when Cancelled, Avail goes back up. So Sum = Initial + Replenish. Let's trace: Reg 10. Sum=10. Res 5. Avail=5, Res=5, Ful=0. Sum=10. Cancel 5. Avail=10, Res=0, Ful=0. Sum=10. Replenish 5. Avail=15, Res=0, Ful=0. Sum=15. Initial+Replenish=15. OK. Fulfill 5 (from previous Res). Reg 10. Res 5. Avail=5, Res=5, Ful=0. Ful 5. Avail=5, Res=0, Ful=5. Sum=10. Initial+Replenish=10. OK. It seems C66 IS true. Let's re-read C66. 'Available + Reserved + Fulfilled = Initial Registered Quantity + Total Replenished Quantity.' Trace: Reg 10. Sum=10. Res 5. Sum=10. Cancel 5. Sum=10. Replenish 5. Sum=15. Reg 10+Replenish 5=15. OK. Fulfill 5. Sum=10. Reg 10+Replenish 0=10. OK. It seems C66 is actually TRUE. The cancellation returns stock to available, so it stays in the sum. Replenishment adds to available, so it stays in the sum. Fulfillment moves from reserved to fulfilled, so it stays in the sum. Reserve moves from available to reserved, so it stays in the sum. So C66 is established. C40 was 'Available + Reserved + Fulfilled represents the total historical throughput'. This is effectively the same as C66. So C40 should be established. The previous analysis in C66's evidence block was confused. Let's verify C66 again. Is there any case where stock leaves the sum? No. All operations are internal transfers or additions to 'available'. 'available' is part of the sum. 'reserved' is part of the sum. 'fulfilled' is part of the sum. Register sets Avail. Replenish adds to Avail. Reserve moves Avail->Res. Cancel moves Res->Avail. Fulfill moves Res->Ful. All values remain in the set {Avail, Res, Ful}. So the sum is invariant except for Register (sets initial) and Replenish (adds). So C66 is TRUE. C40 is TRUE.",
+        "evidence": "Reference/app.py: All state mutations preserve the sum Available + Reserved + Fulfilled, except for Register (initialization) and Replenish (addition to Available).",
+        "status": "contradicted",
+        "references": [
+          "C40",
+          "C66"
+        ]
+      },
+      {
+        "id": "C95",
+        "type": "verification",
+        "content": "C41-C42 (Gaps): Established. No partial ops. Inspect is full dump.",
+        "evidence": "Reference/app.py: 'fulfill' and 'cancel' use full 'quantity'. 'inspect' returns full dicts.",
+        "status": "established",
+        "references": [
+          "C41",
+          "C42"
+        ]
+      },
+      {
+        "id": "C96",
+        "type": "verification",
+        "content": "C43 (Contradiction Check): Established. No contradictions found.",
+        "evidence": "Reference/app.py: Structure is consistent.",
+        "status": "established",
+        "references": [
+          "C43"
+        ]
+      },
+      {
+        "id": "C97",
+        "type": "verification",
+        "content": "C44-C60 (Relations): Established. Dependencies, exclusions, and temporal orders are correctly identified and supported by code logic.",
+        "evidence": "Reference/app.py: State checks and transitions enforce these relations.",
+        "status": "established",
+        "references": [
+          "C44",
+          "C45",
+          "C46",
+          "C47",
+          "C48",
+          "C49",
+          "C50",
+          "C51",
+          "C52",
+          "C53",
+          "C54",
+          "C55",
+          "C56",
+          "C57",
+          "C58",
+          "C59",
+          "C60"
+        ]
+      },
+      {
+        "id": "C98",
+        "type": "verification",
+        "content": "C61-C80 (Invariants): Established. Non-negative stock, status monotonicity, consistency invariants, and uniqueness constraints are all enforced by the code.",
+        "evidence": "Reference/app.py: Validation checks and state update logic.",
+        "status": "established",
+        "references": [
+          "C61",
+          "C62",
+          "C63",
+          "C64",
+          "C65",
+          "C66",
+          "C67",
+          "C68",
+          "C69",
+          "C70",
+          "C71",
+          "C72",
+          "C73",
+          "C74",
+          "C75",
+          "C76",
+          "C77",
+          "C78",
+          "C79",
+          "C80"
+        ]
+      },
+      {
+        "id": "C99",
+        "type": "revision",
+        "content": "C40 and C66 are established as true invariants. The previous hypothesis/contradiction status was based on a flawed trace. The sum Available + Reserved + Fulfilled is conserved across all operations except Register (initialization) and Replenish (addition).",
+        "evidence": "Reference/app.py: Logic analysis showing all operations preserve the sum.",
+        "status": "established",
+        "references": [
+          "C40",
+          "C66"
+        ]
+      }
+    ]
+  }
+}

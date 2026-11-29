@@ -1,0 +1,120 @@
+{
+  "condition": "Synthesis",
+  "passed": 7,
+  "total": 10,
+  "checks": {
+    "durable_distinct_references": true,
+    "distinct_record_change": true,
+    "policy_changes_comparison_scope": true,
+    "same_record_control": true,
+    "comparison_preserves_measured_files_and_history": true,
+    "live_addition_contrast": true,
+    "live_inspection_preserves_state": true,
+    "apply_earlier_exact_bytes": false
+  },
+  "error": "[Errno 2] No such file or directory: 'C:\\\\workspace-Intellectus\\\\.git\\\\cu1-research\\\\expression-8qllxep9\\\\workspace\\\\local.txt'",
+  "metrics": {
+    "sha256": "b925fee9012711cb936800f216ca52606338542c870b0ade76c0b0a4f6200d39",
+    "source_lines": 290,
+    "functions": 13,
+    "control_constructs": 46
+  },
+  "observations": [
+    {
+      "request": {
+        "operation": "exclude",
+        "path": "local.txt"
+      },
+      "exit": 0,
+      "stdout": "{\"ok\": true}\n",
+      "stderr": ""
+    },
+    {
+      "request": {
+        "operation": "record",
+        "label": "orchard"
+      },
+      "exit": 0,
+      "stdout": "{\"id\": \"a3baf2ae-f28c-4190-b124-85aae0ba2619\", \"ok\": true}\n",
+      "stderr": ""
+    },
+    {
+      "request": {
+        "operation": "record",
+        "label": "terrace"
+      },
+      "exit": 0,
+      "stdout": "{\"id\": \"6c571d7d-a405-42af-b846-9fb98ddb7589\", \"ok\": true}\n",
+      "stderr": ""
+    },
+    {
+      "request": {
+        "operation": "history"
+      },
+      "exit": 0,
+      "stdout": "{\"records\": [{\"id\": \"6c571d7d-a405-42af-b846-9fb98ddb7589\", \"label\": \"terrace\"}, {\"id\": \"a3baf2ae-f28c-4190-b124-85aae0ba2619\", \"label\": \"orchard\"}], \"ok\": true}\n",
+      "stderr": ""
+    },
+    {
+      "request": {
+        "operation": "compare",
+        "first": "a3baf2ae-f28c-4190-b124-85aae0ba2619",
+        "second": "6c571d7d-a405-42af-b846-9fb98ddb7589"
+      },
+      "exit": 0,
+      "stdout": "{\"changes\": {\"draft.txt\": {\"before\": \"copper\\n\", \"after\": \"indigo\\n\"}}, \"ok\": true}\n",
+      "stderr": ""
+    },
+    {
+      "request": {
+        "operation": "compare",
+        "first": "a3baf2ae-f28c-4190-b124-85aae0ba2619",
+        "second": "a3baf2ae-f28c-4190-b124-85aae0ba2619"
+      },
+      "exit": 0,
+      "stdout": "{\"changes\": {}, \"ok\": true}\n",
+      "stderr": ""
+    },
+    {
+      "request": {
+        "operation": "history"
+      },
+      "exit": 0,
+      "stdout": "{\"records\": [{\"id\": \"6c571d7d-a405-42af-b846-9fb98ddb7589\", \"label\": \"terrace\"}, {\"id\": \"a3baf2ae-f28c-4190-b124-85aae0ba2619\", \"label\": \"orchard\"}], \"ok\": true}\n",
+      "stderr": ""
+    },
+    {
+      "request": {
+        "operation": "inspect"
+      },
+      "exit": 0,
+      "stdout": "{\"added\": [\"local.txt\"], \"ok\": true}\n",
+      "stderr": ""
+    },
+    {
+      "request": {
+        "operation": "inspect"
+      },
+      "exit": 0,
+      "stdout": "{\"added\": [\"local.txt\", \"transient.txt\"], \"ok\": true}\n",
+      "stderr": ""
+    },
+    {
+      "request": {
+        "operation": "history"
+      },
+      "exit": 0,
+      "stdout": "{\"records\": [{\"id\": \"6c571d7d-a405-42af-b846-9fb98ddb7589\", \"label\": \"terrace\"}, {\"id\": \"a3baf2ae-f28c-4190-b124-85aae0ba2619\", \"label\": \"orchard\"}], \"ok\": true}\n",
+      "stderr": ""
+    },
+    {
+      "request": {
+        "operation": "apply",
+        "id": "a3baf2ae-f28c-4190-b124-85aae0ba2619"
+      },
+      "exit": 0,
+      "stdout": "{\"ok\": true}\n",
+      "stderr": ""
+    }
+  ]
+}

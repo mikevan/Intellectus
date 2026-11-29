@@ -9,6 +9,9 @@ The research program seeks an evidence-grounded representation of computational 
 | Read | Purpose |
 |---|---|
 | [Analytics and charts](analytics/README.md) | Quantitative results, complexity, local inference overhead, verified behavior |
+| [Compositional understanding](research/Compositional-Understanding/README.md) | KeepSafe and MVS source inventory, specialist architecture and CU-1 protocol draft |
+| [Inter-specialist communication](research/Inter-Specialist-Communication/Findings.md) | Controlled comparison of evidence representation and instruction alignment |
+| [Application flow and mission discovery](research/Application-Mission/README.md) | Flow-level evidence, mission and preservation obligations |
 | [Testing curriculum](research/Testing-Curriculum.md) | Research questions, controls, gates, sequence and status |
 | [Research decision register](research/Research-Decision-Register.md) | Evidence supporting each architectural direction |
 | [Research continuity charter](Intellectus-Research-Continuity.md) | Intellectual vision, authorship, roadmap and reproduction |

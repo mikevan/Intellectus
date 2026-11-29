@@ -1,0 +1,303 @@
+{
+  "source": [
+    {
+      "file": "site/ArchitectureRepository/research/Application-Flow/workflow.py",
+      "functions": [
+        "def greet_group(primary, secondary, loud=False):\n    first = clean_name(primary)\n    second = clean_name(secondary)\n    names = []\n    if first:\n        names.append(first)\n    if second:\n        names.append(second)\n    greeting = hello_many(names)\n    if loud:\n        return shout(greeting)\n    return greeting"
+      ],
+      "sha256": "a977e64bee70d3b2483e751979ee44f6fed7623b954c2a21eb5fafb6c048cd7d"
+    },
+    {
+      "file": "HelloWorlds/python/helloworld/names.py",
+      "functions": [
+        "def clean_name(raw: str) -> str:\n    \"\"\"Trim whitespace and fix capitalisation.\"\"\"\n    name = raw.strip()\n    if not name:\n        return \"\"\n    if name.isupper() or name.islower():\n        name = name.title()\n    return name"
+      ],
+      "sha256": "a0847be9d9800dcc4c160331185954f34ee0251cfc6cc22eb1bbb0bf2e0c27f6"
+    },
+    {
+      "file": "HelloWorlds/python/helloworld/greet.py",
+      "functions": [
+        "def hello(name: str = \"World\") -> str:\n    \"\"\"Return the classic greeting for one name.\"\"\"\n    if not name:\n        name = \"World\"\n    return f\"Hello, {name}!\"",
+        "def hello_many(names: list[str]) -> str:\n    \"\"\"Greet several people in one line.\"\"\"\n    if not names:\n        return hello()\n    if len(names) == 1:\n        return hello(names[0])\n    return f\"Hello, {', '.join(names[:-1])} and {names[-1]}!\"",
+        "def shout(text: str) -> str:\n    \"\"\"Make a greeting louder.\"\"\"\n    return text.upper().replace(\"!\", \"!!!\")"
+      ],
+      "sha256": "a7f6e1ce6eff11780ea5722fe4e3be70670fddeae126870c9687ab1177667c6b"
+    }
+  ],
+  "verified_executions": [
+    {
+      "id": "group-empty",
+      "trace": {
+        "method": "greet_group",
+        "bound_arguments": {
+          "primary": "",
+          "secondary": "  ",
+          "loud": false
+        },
+        "returned": "Hello, World!",
+        "decisions": [
+          [
+            "first",
+            false
+          ],
+          [
+            "second",
+            false
+          ],
+          [
+            "loud",
+            false
+          ]
+        ],
+        "calls": [
+          {
+            "method": "clean_name",
+            "bound_arguments": {
+              "raw": ""
+            },
+            "returned": "",
+            "decisions": [
+              [
+                "not name",
+                true
+              ]
+            ],
+            "calls": []
+          },
+          {
+            "method": "clean_name",
+            "bound_arguments": {
+              "raw": "  "
+            },
+            "returned": "",
+            "decisions": [
+              [
+                "not name",
+                true
+              ]
+            ],
+            "calls": []
+          },
+          {
+            "method": "hello_many",
+            "bound_arguments": {
+              "names": []
+            },
+            "returned": "Hello, World!",
+            "decisions": [
+              [
+                "not names",
+                true
+              ]
+            ],
+            "calls": [
+              {
+                "method": "hello",
+                "bound_arguments": {
+                  "name": "World"
+                },
+                "returned": "Hello, World!",
+                "decisions": [
+                  [
+                    "not name",
+                    false
+                  ]
+                ],
+                "calls": []
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "group-one-loud",
+      "trace": {
+        "method": "greet_group",
+        "bound_arguments": {
+          "primary": "  ",
+          "secondary": "  JEFF  ",
+          "loud": true
+        },
+        "returned": "HELLO, JEFF!!!",
+        "decisions": [
+          [
+            "first",
+            false
+          ],
+          [
+            "second",
+            true
+          ],
+          [
+            "loud",
+            true
+          ]
+        ],
+        "calls": [
+          {
+            "method": "clean_name",
+            "bound_arguments": {
+              "raw": "  "
+            },
+            "returned": "",
+            "decisions": [
+              [
+                "not name",
+                true
+              ]
+            ],
+            "calls": []
+          },
+          {
+            "method": "clean_name",
+            "bound_arguments": {
+              "raw": "  JEFF  "
+            },
+            "returned": "Jeff",
+            "decisions": [
+              [
+                "not name",
+                false
+              ],
+              [
+                "name.isupper() or name.islower()",
+                true
+              ]
+            ],
+            "calls": []
+          },
+          {
+            "method": "hello_many",
+            "bound_arguments": {
+              "names": [
+                "Jeff"
+              ]
+            },
+            "returned": "Hello, Jeff!",
+            "decisions": [
+              [
+                "not names",
+                false
+              ],
+              [
+                "len(names) == 1",
+                true
+              ]
+            ],
+            "calls": [
+              {
+                "method": "hello",
+                "bound_arguments": {
+                  "name": "Jeff"
+                },
+                "returned": "Hello, Jeff!",
+                "decisions": [
+                  [
+                    "not name",
+                    false
+                  ]
+                ],
+                "calls": []
+              }
+            ]
+          },
+          {
+            "method": "shout",
+            "bound_arguments": {
+              "text": "Hello, Jeff!"
+            },
+            "returned": "HELLO, JEFF!!!",
+            "decisions": [],
+            "calls": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "group-multiple",
+      "trace": {
+        "method": "greet_group",
+        "bound_arguments": {
+          "primary": "  Jeff  ",
+          "secondary": "ann",
+          "loud": false
+        },
+        "returned": "Hello, Jeff and Ann!",
+        "decisions": [
+          [
+            "first",
+            true
+          ],
+          [
+            "second",
+            true
+          ],
+          [
+            "loud",
+            false
+          ]
+        ],
+        "calls": [
+          {
+            "method": "clean_name",
+            "bound_arguments": {
+              "raw": "  Jeff  "
+            },
+            "returned": "Jeff",
+            "decisions": [
+              [
+                "not name",
+                false
+              ],
+              [
+                "name.isupper() or name.islower()",
+                false
+              ]
+            ],
+            "calls": []
+          },
+          {
+            "method": "clean_name",
+            "bound_arguments": {
+              "raw": "ann"
+            },
+            "returned": "Ann",
+            "decisions": [
+              [
+                "not name",
+                false
+              ],
+              [
+                "name.isupper() or name.islower()",
+                true
+              ]
+            ],
+            "calls": []
+          },
+          {
+            "method": "hello_many",
+            "bound_arguments": {
+              "names": [
+                "Jeff",
+                "Ann"
+              ]
+            },
+            "returned": "Hello, Jeff and Ann!",
+            "decisions": [
+              [
+                "not names",
+                false
+              ],
+              [
+                "len(names) == 1",
+                false
+              ]
+            ],
+            "calls": []
+          }
+        ]
+      }
+    }
+  ]
+}

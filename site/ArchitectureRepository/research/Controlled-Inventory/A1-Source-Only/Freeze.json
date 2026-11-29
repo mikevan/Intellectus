@@ -1,0 +1,9 @@
+{
+  "sha256": {
+    "Request.json": "e147c66922ce13ad0269b2aa4d85225ee79d7571c7a0570092fe51e1042588c4",
+    "Raw.sse": "e3af7f56f47707d29fa9844a45589331fb319f90da525aaca5f2f2643e5315e7",
+    "Response.json": "89a4572842bab767465eb2340e1cf1a9fc0eaa4dc352c84b8467dceac4850b56",
+    "Serving-Configuration.json": "8b0a0cff88e21c26b7edbd9333fa306062ea5082152c054fcd16ccd86ec21255"
+  },
+  "reference_freeze_sha256": "bce639218e7dbf5ede0b09c3a32d59b57d29235126af0a8e2ca0079c7b8d9d7a"
+}

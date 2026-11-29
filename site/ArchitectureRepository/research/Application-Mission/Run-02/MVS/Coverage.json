@@ -1,0 +1,27 @@
+{
+  "mvs/__init__.py": {
+    "static_candidates": 0,
+    "candidates_at_traced_lines": 0,
+    "executed_line_count": 2
+  },
+  "mvs/cli.py": {
+    "static_candidates": 52,
+    "candidates_at_traced_lines": 34,
+    "executed_line_count": 108
+  },
+  "mvs/core.py": {
+    "static_candidates": 134,
+    "candidates_at_traced_lines": 116,
+    "executed_line_count": 438
+  },
+  "mvs/errors.py": {
+    "static_candidates": 0,
+    "candidates_at_traced_lines": 0,
+    "executed_line_count": 2
+  },
+  "mvs/model.py": {
+    "static_candidates": 0,
+    "candidates_at_traced_lines": 0,
+    "executed_line_count": 26
+  }
+}

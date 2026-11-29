@@ -1,0 +1,13 @@
+{
+  "done": true,
+  "finish_reason": "stop",
+  "elapsed_seconds": 635.671231699991,
+  "usage": {
+    "prompt_tokens": 1031,
+    "completion_tokens": 3225,
+    "total_tokens": 4256
+  },
+  "error": null,
+  "knowledge_artifact": "Acquired-Knowledge.json",
+  "source_unchanged": true
+}

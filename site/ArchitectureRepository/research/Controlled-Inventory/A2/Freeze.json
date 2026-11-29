@@ -1,0 +1,8 @@
+{
+  "source": "Reference/app.py",
+  "source_sha256": "c3510f7b92ceecccc1faa51a54fad2c19289fe7c2c1d0e1a411b7e52d761ce79",
+  "request_sha256": "00b78961c2c55059cf2be75d5025501f7ff5ac4d3bed1585066ec997a99b94ae",
+  "context_tokens": 16384,
+  "gpu_cap": "existing cap retained without change",
+  "endpoint": "http://127.0.0.1:8000/v1/chat/completions"
+}

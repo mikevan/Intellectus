@@ -1,0 +1,15 @@
+{
+  "sha256": {
+    "C:\\workspace-Intellectus\\IntellectusRuntime\\investigation\\revise-mission.py": "e7b80c3b416a69a727acebe4567b70a018197b5366b304739e0841693d0ce23b",
+    "C:\\workspace-Intellectus\\IntellectusRuntime\\investigation\\discover-application.py": "0674a1f872b90c9e92aed95ccfdb658d6b829b65f6355fbdb0dbc43a4ac20212",
+    "C:\\workspace-Intellectus\\site\\ArchitectureRepository\\research\\Application-Mission\\Autonomous-02\\Mission-v1.json": "7781f72c062b265f294567c25fb319e25002ea91c91679c20203cfbc86c9c53c",
+    "C:\\workspace-Intellectus\\site\\ArchitectureRepository\\research\\Application-Flow\\Qualification-01\\Frozen-Skill.md": "cba959e67692dc0c422f30059fe78d027c8f3f84a630f8685e4ff2e9683ee2b8",
+    "C:\\workspace-Intellectus\\site\\ArchitectureRepository\\research\\Application-Mission\\Autonomous-03\\KeepSafe-Apply.json": "20f39426aff8643ec98ad2b3d1990cb6242adb73b9cc0f1ef135c124701711ac",
+    "C:\\workspace-Intellectus\\site\\ArchitectureRepository\\research\\Application-Mission\\Autonomous-02\\KeepSafe\\Request.json": "f428d41a6a55f1fd0fa04d75a30576900eb90af4173e61adb3c18a5d199377d6",
+    "C:\\workspace-Intellectus\\site\\ArchitectureRepository\\research\\Application-Mission\\Autonomous-03\\KeepSafe\\Request.json": "c1777930fff819b821b1f3fab1c02efec31f36017f9c88d643e63b8130bbf2c3",
+    "C:\\workspace-Intellectus\\site\\ArchitectureRepository\\research\\Application-Mission\\Autonomous-03\\MVS-Apply.json": "2997e471e094973967ef7fe0c46e63d7c36b5ecb0804ab16ef63bb35d2d90dfc",
+    "C:\\workspace-Intellectus\\site\\ArchitectureRepository\\research\\Application-Mission\\Autonomous-02\\MVS\\Request.json": "2420b9d463da13848ee28115a1d066baeda445f56013e8b8ee09c8bcd4765917",
+    "C:\\workspace-Intellectus\\site\\ArchitectureRepository\\research\\Application-Mission\\Autonomous-03\\MVS\\Request.json": "3511f4ff00de1699f954d7377609023407582066fc72a97f530dfdb77f0069fd"
+  },
+  "gpu_memory_cap_gib": 3
+}

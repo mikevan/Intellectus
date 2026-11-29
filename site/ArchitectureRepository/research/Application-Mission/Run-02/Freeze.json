@@ -1,0 +1,30 @@
+{
+  "sha256": {
+    "C:\\workspace-Intellectus\\site\\ArchitectureRepository\\research\\Application-Mission\\run_mission.py": "846b18ca99af9b80c54e56b3bcbb31da91bac91683caeb554367f46cd0feaa96",
+    "C:\\workspace-Intellectus\\site\\ArchitectureRepository\\research\\Application-Mission\\Protocol.md": "2ef7624f01992c1960dc2fada389dbb7e4c4f673baae8c2a0813f061d89afea2",
+    "C:\\workspace-Intellectus\\site\\ArchitectureRepository\\research\\Application-Mission\\Deterministic-Synthesis.md": "c05ec9820e55f92259322ca4d5598104ebd11143c5f0615b40c5153738c957b3",
+    "C:\\workspace-Intellectus\\site\\ArchitectureRepository\\research\\Application-Flow\\Qualification-01\\Frozen-Skill.md": "cba959e67692dc0c422f30059fe78d027c8f3f84a630f8685e4ff2e9683ee2b8",
+    "C:\\workspace-Intellectus\\site\\ArchitectureRepository\\research\\Compositional-Understanding\\CU-3\\Run-01\\Verification.json": "2d1b48ba54d05003caa92994eb539b174077fa184e069a2d2ad5190287e5034e",
+    "C:\\workspace-Intellectus\\site\\ArchitectureRepository\\research\\Compositional-Understanding\\CU-3\\Run-01\\Writable.json": "599e015ab27e702c951fc25dc7f8d56f5f3107751c19dafd8ac67ab727830c23",
+    "C:\\workspace-Intellectus\\keepsafe\\src\\keepsafe\\__init__.py": "ec7c94fa20238535d9f190aeeaee73783421f284338332c07477598112f3e372",
+    "C:\\workspace-Intellectus\\keepsafe\\src\\keepsafe\\__main__.py": "e8ca2906f278529013ab93baba9a086ccf530a5249af475f3b5166264760e0c4",
+    "C:\\workspace-Intellectus\\keepsafe\\src\\keepsafe\\checkpointing.py": "392805fbcfa1a0a2b7e11e1094d5ac479a60fd6d5228400993b81b72f562bc71",
+    "C:\\workspace-Intellectus\\keepsafe\\src\\keepsafe\\cli.py": "f981b60c6b9d43d5739dedb1de07b23d1d16beda116ced6efa7fd271f3a0222f",
+    "C:\\workspace-Intellectus\\keepsafe\\src\\keepsafe\\core.py": "60451cdd40c75ee58e594e7fec341baaf6fd63cb225689e085e2082a69c7d5de",
+    "C:\\workspace\\MVS\\mvs\\src\\mvs\\__init__.py": "a7c54e8c2dd089018ea1bff7aa0084af826fd1c1145298d78e007058b1a5e840",
+    "C:\\workspace\\MVS\\mvs\\src\\mvs\\cli.py": "780da2d8993e9f6200a0aaaf1493d6b57c4eefe5188666f8b81ec6ef6039c5bd",
+    "C:\\workspace\\MVS\\mvs\\src\\mvs\\core.py": "d843db0115d90a691b754c6454c2d61418fdcf349e240dcc52cf3d7739141a02",
+    "C:\\workspace\\MVS\\mvs\\src\\mvs\\errors.py": "da608be448655ec3396ca6a1d32149b1c25d562f4f7bfec6582124d07d3327a0",
+    "C:\\workspace\\MVS\\mvs\\src\\mvs\\model.py": "0725cb5db341f79192978c7af72faf69740173c04a658de6aa8c366caae615a9"
+  },
+  "settings": {
+    "model": "intellectus-qwen36",
+    "temperature": 0,
+    "max_tokens": 3072,
+    "stream": true,
+    "stream_options": {
+      "include_usage": true
+    }
+  },
+  "gpu_cap_gib": 3
+}

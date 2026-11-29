@@ -1,0 +1,195 @@
+{
+  "stage": "02-Concept",
+  "knowledge": {
+    "claims": [
+      {
+        "id": "C28",
+        "type": "identity",
+        "content": "Product Identity: A unique string identifier used as a key in the inventory state map.",
+        "evidence": "Reference/app.py: 'self.products[product] = ...', 'product in self.products'",
+        "status": "established",
+        "references": [
+          "C05",
+          "C07"
+        ]
+      },
+      {
+        "id": "C29",
+        "type": "identity",
+        "content": "Order Identity: A unique string identifier used as a key in the order state map.",
+        "evidence": "Reference/app.py: 'self.orders[order] = ...', 'order in self.orders'",
+        "status": "established",
+        "references": [
+          "C09",
+          "C11",
+          "C13"
+        ]
+      },
+      {
+        "id": "C30",
+        "type": "attribute",
+        "content": "Product Available Quantity: Integer representing stock available for new reservations.",
+        "evidence": "Reference/app.py: 'self.products[product]['available']'",
+        "status": "established",
+        "references": [
+          "C06",
+          "C08",
+          "C10",
+          "C14"
+        ]
+      },
+      {
+        "id": "C31",
+        "type": "attribute",
+        "content": "Product Reserved Quantity: Integer representing stock allocated to pending orders.",
+        "evidence": "Reference/app.py: 'self.products[product]['reserved']'",
+        "status": "established",
+        "references": [
+          "C06",
+          "C10",
+          "C12",
+          "C14"
+        ]
+      },
+      {
+        "id": "C32",
+        "type": "attribute",
+        "content": "Product Fulfilled Quantity: Integer representing stock successfully delivered.",
+        "evidence": "Reference/app.py: 'self.products[product]['fulfilled']'",
+        "status": "established",
+        "references": [
+          "C06",
+          "C12"
+        ]
+      },
+      {
+        "id": "C33",
+        "type": "attribute",
+        "content": "Order Product Reference: String linking an order to its associated Product Identity.",
+        "evidence": "Reference/app.py: 'self.orders[order] = {'product': product, ...}'",
+        "status": "established",
+        "references": [
+          "C10"
+        ]
+      },
+      {
+        "id": "C34",
+        "type": "attribute",
+        "content": "Order Quantity: Integer representing the amount of product requested in the order.",
+        "evidence": "Reference/app.py: 'self.orders[order] = {..., 'quantity': quantity, ...}'",
+        "status": "established",
+        "references": [
+          "C10"
+        ]
+      },
+      {
+        "id": "C35",
+        "type": "attribute",
+        "content": "Order Status: String representing the lifecycle state of an order ('reserved', 'fulfilled', 'cancelled').",
+        "evidence": "Reference/app.py: 'self.orders[order] = {..., 'status': 'reserved'}', 'entry['status'] = 'fulfilled'', 'entry['status'] = 'cancelled''",
+        "status": "established",
+        "references": [
+          "C10",
+          "C12",
+          "C14",
+          "C25"
+        ]
+      },
+      {
+        "id": "C36",
+        "type": "value_domain",
+        "content": "Quantity Domain: Positive integers (int > 0).",
+        "evidence": "Reference/app.py: 'type(value) is not int or value <= 0'",
+        "status": "established",
+        "references": [
+          "C05",
+          "C07",
+          "C09"
+        ]
+      },
+      {
+        "id": "C37",
+        "type": "value_domain",
+        "content": "String Identity Domain: Non-empty strings.",
+        "evidence": "Reference/app.py: 'not isinstance(value, str) or not value'",
+        "status": "established",
+        "references": [
+          "C05",
+          "C07",
+          "C09",
+          "C11",
+          "C13"
+        ]
+      },
+      {
+        "id": "C38",
+        "type": "state",
+        "content": "Inventory State: The aggregate of all Product and Order entities, including their attributes.",
+        "evidence": "Reference/app.py: 'self.products', 'self.orders'",
+        "status": "established",
+        "references": [
+          "C04"
+        ]
+      },
+      {
+        "id": "C39",
+        "type": "state",
+        "content": "Order Lifecycle State: The set of valid transitions for Order Status is reserved -> fulfilled OR reserved -> cancelled.",
+        "evidence": "Reference/app.py: 'if entry['status'] != 'reserved': return self.error('invalid_order_state')'",
+        "status": "established",
+        "references": [
+          "C11",
+          "C13",
+          "C25"
+        ]
+      },
+      {
+        "id": "C40",
+        "type": "meaning",
+        "content": "Conservation of Stock: For any product, Available + Reserved + Fulfilled represents the total historical throughput (excluding replenishment additions).",
+        "evidence": "Reference/app.py: Logic in 'register', 'replenish', 'reserve', 'fulfill', 'cancel' updates to 'available', 'reserved', 'fulfilled'.",
+        "status": "hypothesis",
+        "references": [
+          "C06",
+          "C08",
+          "C10",
+          "C12",
+          "C14"
+        ]
+      },
+      {
+        "id": "C41",
+        "type": "gap",
+        "content": "No mechanism to handle partial fulfillment or cancellation of existing orders.",
+        "evidence": "Reference/app.py: 'fulfill' and 'cancel' operate on the full 'quantity' of the order entry.",
+        "status": "established",
+        "references": [
+          "C12",
+          "C14"
+        ]
+      },
+      {
+        "id": "C42",
+        "type": "gap",
+        "content": "No mechanism to inspect individual product or order details; only full state dump is available.",
+        "evidence": "Reference/app.py: 'inspect' returns 'self.products' and 'self.orders' entirely.",
+        "status": "established",
+        "references": [
+          "C03",
+          "C04"
+        ]
+      },
+      {
+        "id": "C43",
+        "type": "contradiction",
+        "content": "None identified. The distinction between Product Identity (key) and Product Representation (value dict) is maintained.",
+        "evidence": "Reference/app.py: 'self.products[product]' vs 'self.products[product]['available']'",
+        "status": "established",
+        "references": [
+          "C28",
+          "C30"
+        ]
+      }
+    ]
+  }
+}

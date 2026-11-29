@@ -1,0 +1,11 @@
+{
+  "done": true,
+  "text": "**Reasoning:**\nIn the `history` scenario, `local.txt` is excluded. Comparing A to B reveals changes only in `draft.txt` (bronze→silver), so `distinct_changed_paths` is `[\"draft.txt\"]`. Comparing A to A yields no changes, so `same_changed_paths` is `[]`. `Apply A` restores `draft.txt` to \"bronze\" but preserves `local.txt`'s live state (\"local-omega\") due to the exclusion policy. Thus, `final_draft` is \"bronze\", `final_excluded` is \"local-omega\", and `excluded_exists` is true. Both records A and B remain identifiable, so `retained_identifiers` is `[\"A\", \"B\"]`.\n\nIn the `live` scenario, the first `inspect` occurs before `live-only.txt` is added, so `live_path_reported_before` is `[]`. After adding the file, the second `inspect` detects it, so `live_path_reported_after` is `[\"live-only.txt\"]`. The file content remains \"unrecorded\", so `live_path_final_content` is \"unrecorded\". Inspection is a read-only operation that does not create records, so `inspection_created_record` is false.\n\n**Outcomes:**\n```json\n{\n  \"distinct_changed_paths\": [\n    \"draft.txt\"\n  ],\n  \"same_changed_paths\": [],\n  \"final_draft\": \"bronze\",\n  \"excluded_exists\": true,\n  \"final_excluded\": \"local-omega\",\n  \"retained_identifiers\": [\n    \"A\",\n    \"B\"\n  ],\n  \"live_path_reported_before\": [],\n  \"live_path_reported_after\": [\n    \"live-only.txt\"\n  ],\n  \"live_path_final_content\": \"unrecorded\",\n  \"inspection_created_record\": false\n}\n```",
+  "usage": {
+    "prompt_tokens": 1452,
+    "completion_tokens": 410,
+    "total_tokens": 1862
+  },
+  "finish_reason": "stop",
+  "seconds": 177.0709375999868
+}

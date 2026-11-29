@@ -1,0 +1,108 @@
+{
+  "condition": "Reconstruction",
+  "passed": 8,
+  "total": 8,
+  "checks": {
+    "durable_distinct_references": true,
+    "distinct_record_change": true,
+    "policy_changes_comparison_scope": true,
+    "same_record_control": true,
+    "comparison_preserves_measured_files_and_history": true,
+    "apply_earlier_exact_bytes": true,
+    "policy_preserves_live_bytes_on_application": true,
+    "application_retains_history": true
+  },
+  "error": null,
+  "metrics": {
+    "sha256": "d7e94ca050a1f9e674a0af13740326b4c979a9dfb0891d35a59d8b120db099b8",
+    "source_lines": 253,
+    "functions": 11,
+    "control_constructs": 30
+  },
+  "observations": [
+    {
+      "request": {
+        "operation": "exclude",
+        "path": "local.txt"
+      },
+      "exit": 0,
+      "stdout": "{\"ok\": true}\n",
+      "stderr": ""
+    },
+    {
+      "request": {
+        "operation": "record",
+        "label": "orchard"
+      },
+      "exit": 0,
+      "stdout": "{\"ok\": true, \"id\": \"18943323-1ede-4031-8137-bd47b758f6a1\"}\n",
+      "stderr": ""
+    },
+    {
+      "request": {
+        "operation": "record",
+        "label": "terrace"
+      },
+      "exit": 0,
+      "stdout": "{\"ok\": true, \"id\": \"cce22411-cdfd-4993-bd04-191e64b500b7\"}\n",
+      "stderr": ""
+    },
+    {
+      "request": {
+        "operation": "history"
+      },
+      "exit": 0,
+      "stdout": "{\"ok\": true, \"records\": [{\"id\": \"18943323-1ede-4031-8137-bd47b758f6a1\", \"label\": \"orchard\"}, {\"id\": \"cce22411-cdfd-4993-bd04-191e64b500b7\", \"label\": \"terrace\"}]}\n",
+      "stderr": ""
+    },
+    {
+      "request": {
+        "operation": "compare",
+        "first": "18943323-1ede-4031-8137-bd47b758f6a1",
+        "second": "cce22411-cdfd-4993-bd04-191e64b500b7"
+      },
+      "exit": 0,
+      "stdout": "{\"ok\": true, \"changes\": {\"draft.txt\": {\"before\": \"copper\\n\", \"after\": \"indigo\\n\"}}}\n",
+      "stderr": ""
+    },
+    {
+      "request": {
+        "operation": "compare",
+        "first": "18943323-1ede-4031-8137-bd47b758f6a1",
+        "second": "18943323-1ede-4031-8137-bd47b758f6a1"
+      },
+      "exit": 0,
+      "stdout": "{\"ok\": true, \"changes\": {}}\n",
+      "stderr": ""
+    },
+    {
+      "request": {
+        "operation": "history"
+      },
+      "exit": 0,
+      "stdout": "{\"ok\": true, \"records\": [{\"id\": \"18943323-1ede-4031-8137-bd47b758f6a1\", \"label\": \"orchard\"}, {\"id\": \"cce22411-cdfd-4993-bd04-191e64b500b7\", \"label\": \"terrace\"}]}\n",
+      "stderr": ""
+    },
+    {
+      "request": {
+        "operation": "apply",
+        "id": "18943323-1ede-4031-8137-bd47b758f6a1"
+      },
+      "exit": 0,
+      "stdout": "{\"ok\": true}\n",
+      "stderr": ""
+    },
+    {
+      "restored_hex": "636f707065720a",
+      "excluded_exists": true
+    },
+    {
+      "request": {
+        "operation": "history"
+      },
+      "exit": 0,
+      "stdout": "{\"ok\": true, \"records\": [{\"id\": \"18943323-1ede-4031-8137-bd47b758f6a1\", \"label\": \"orchard\"}, {\"id\": \"cce22411-cdfd-4993-bd04-191e64b500b7\", \"label\": \"terrace\"}]}\n",
+      "stderr": ""
+    }
+  ]
+}

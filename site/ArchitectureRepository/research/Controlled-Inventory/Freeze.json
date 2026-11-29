@@ -1,0 +1,12 @@
+{
+  "subject": "Controlled Inventory v1",
+  "runtime": "Python 3.14.2",
+  "sha256": {
+    "Control/Specification.md": "e7d9d2cc0402d6572bda0f911f571198982624864536df82d6ad5980a81f6aad",
+    "Reference/app.py": "c3510f7b92ceecccc1faa51a54fad2c19289fe7c2c1d0e1a411b7e52d761ce79",
+    "Control/qualify.py": "aeee95c98a48e2d8b1c7f5099825f6a0a0ae4ce7eb37aa2ba16e19c726a3c150",
+    "Control/Qualification.json": "0a89bbd98be97c9a300cd4d2ba2e4399738c9d2cc863541f9675386317169ca0"
+  },
+  "checks": 1518,
+  "passed": 1518
+}

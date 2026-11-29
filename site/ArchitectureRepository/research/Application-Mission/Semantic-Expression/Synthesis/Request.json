@@ -1,0 +1,19 @@
+{
+  "model": "intellectus-qwen36",
+  "temperature": 0,
+  "max_tokens": 4096,
+  "stream": true,
+  "stream_options": {
+    "include_usage": true
+  },
+  "messages": [
+    {
+      "role": "system",
+      "content": "You are Intellectus's expression specialist. Design from observable obligations only."
+    },
+    {
+      "role": "user",
+      "content": "{\"scope\": \"qualified observed behavior only\", \"obligations\": [\"Accept two distinguishable live file states as separate records. Expose stable caller-visible references and recording labels in a later process.\", \"Given two recorded references, expose changed path content. Comparing an earlier reference with itself reports no change. Observation preserves live bytes and visible recorded identities.\", \"With two recorded states and the live file matching the later one, applying the earlier reference reproduces its exact bytes and keeps both records identifiable.\", \"Configure an exact path policy before recording. A matching path change must be absent from historical comparison and application of the earlier state must preserve its later live bytes. A nonmatching path's change must be visible and earlier application must restore its earlier bytes.\", \"After recording a workspace, report a new live path introduced without another recording. Without the addition, omit that path. Inspection does not alter live files or create a record.\"], \"interface\": \"Use Python 3.14 standard library. Produce one app.py, no dependencies. A new process reads\\none JSON object from stdin and writes one JSON object to stdout. Its cwd is disposable. User files are\\nunder the relative subdirectory workspace/. Store application state outside workspace/ but inside cwd.\\nNever access other directories, spawn processes or use the network. Use UTF-8 text files for this study.\\nSuccess includes ok:true. Operations:\\nrecord {label} returns id (unique nonempty string).\\nhistory {} returns records as [{id,label}].\\ncompare {first,second} returns changes keyed by relative file path, with {before,after} text values\\n(or null for an absent file). An unchanged comparison returns an empty object.\\napply {id} applies the record.\\nexclude {path} sets the exact-path policy before recording.\\ninspect {} returns added as a list of added relative paths.\", \"task\": \"Design the application independently from these obligations. Select your own representation and persistence strategy. Keep the implementation compact. Do not infer author intent or capabilities outside these obligations. Return only executable Python source in one code block or as plain source. Keep all effects inside the declared working directory.\"}"
+    }
+  ]
+}

@@ -1,0 +1,98 @@
+{
+  "@context": {
+    "@vocab": "https://mikevan.github.io/Intellectus/ontology/greeting#",
+    "id": "@id",
+    "type": "@type"
+  },
+  "@id": "GreetingWorkflow",
+  "@type": "BehavioralContract",
+  "version": "1.0",
+  "scope": {
+    "nameCandidates": 2,
+    "allowedCodePoints": [
+      "U+0009–U+000D",
+      "U+0020–U+007E"
+    ],
+    "presentationOptions": [
+      "normal",
+      "loud"
+    ],
+    "defaultPresentation": "normal",
+    "observableOutcome": "one returned text value"
+  },
+  "concepts": [
+    {
+      "@id": "NameCandidate",
+      "@type": "InputConcept",
+      "definition": "A supplied text value that may identify an addressee."
+    },
+    {
+      "@id": "Addressee",
+      "@type": "DomainConcept",
+      "definition": "A nonblank name candidate after the name normalization rules."
+    },
+    {
+      "@id": "Greeting",
+      "@type": "OutputConcept",
+      "definition": "A salutation to the ordered addressees or to the default addressee."
+    },
+    {
+      "@id": "Presentation",
+      "@type": "InputConcept",
+      "definition": "Whether to express the greeting in normal or loud form."
+    }
+  ],
+  "rules": [
+    {
+      "@id": "NormalizeCandidate",
+      "@type": "Transformation",
+      "input": "NameCandidate",
+      "output": "Addressee",
+      "steps": [
+        "Remove leading and trailing ASCII whitespace: space, horizontal tab, line feed, vertical tab, form feed, and carriage return.",
+        "An empty result contributes no addressee.",
+        "If the remaining text contains at least one ASCII letter and all of its letters are uppercase or all are lowercase, capitalize each consecutive run of ASCII letters: first letter uppercase, all later letters lowercase. Every nonletter starts a new run. Preserve all nonletters.",
+        "If the remaining text contains mixed-case letters or no letters, retain it as it is after trimming."
+      ]
+    },
+    {
+      "@id": "OrderAddressees",
+      "@type": "OrderingRule",
+      "relation": "The first candidate precedes the second when both contribute. Preserve repeated names."
+    },
+    {
+      "@id": "ComposeGreeting",
+      "@type": "ConditionalOutcome",
+      "prefix": "Hello, ",
+      "suffix": "!",
+      "cases": [
+        {
+          "when": "zero addressees",
+          "address": "World"
+        },
+        {
+          "when": "one addressee",
+          "address": "that addressee"
+        },
+        {
+          "when": "two addressees",
+          "address": "first addressee, then the literal separator ' and ', then second addressee"
+        }
+      ]
+    },
+    {
+      "@id": "ApplyPresentation",
+      "@type": "Transformation",
+      "cases": [
+        {
+          "when": "normal or omitted",
+          "effect": "Return the greeting as composed."
+        },
+        {
+          "when": "loud",
+          "effect": "Uppercase all ASCII letters of the entire composed greeting. Replace every original exclamation mark with three exclamation marks, including marks inside names."
+        }
+      ]
+    }
+  ]
+}

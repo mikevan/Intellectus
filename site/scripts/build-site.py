@@ -83,3 +83,10 @@ for p in sorted(archive.rglob("*")):
         rel = p.relative_to(archive).as_posix()
         entries.append('<li><a href="ArchitectureRepository/'+quote(rel)+'">'+html.escape(rel)+'</a></li>')
 (site/"archive.html").write_text('<!doctype html><html lang="en"><meta charset="utf-8"><title>Architecture Repository</title><link rel="stylesheet" href="style.css"><main><p><a href="index.html">Home</a></p><h1>Architecture Repository</h1><p>Original records and source documents.</p><ul>'+''.join(entries)+'</ul></main></html>', encoding="utf-8")
+
+# Render and publish the dedicated Devil's Advocate section.
+import runpy
+runpy.run_path(str(root / 'scripts' / 'build-da.py'), run_name='__main__')
+
+# Render and publish the research advocate section.
+runpy.run_path(str(root / 'scripts' / 'build-advocate.py'), run_name='__main__')

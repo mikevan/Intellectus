@@ -1,0 +1,11 @@
+{
+  "done": true,
+  "text": "[\n  [188, \"        with open(file_path, 'wb') as f:\\n            f.write(bytes.fromhex(content))\"]\n]",
+  "usage": {
+    "prompt_tokens": 740,
+    "completion_tokens": 33,
+    "total_tokens": 773
+  },
+  "finish_reason": "stop",
+  "seconds": 44.486741599976085
+}

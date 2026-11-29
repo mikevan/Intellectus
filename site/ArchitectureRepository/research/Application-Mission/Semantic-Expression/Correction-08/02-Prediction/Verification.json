@@ -1,0 +1,23 @@
+{
+  "expected": {
+    "distinct_changed_paths": [
+      "draft.txt"
+    ],
+    "same_changed_paths": [],
+    "final_draft": "bronze",
+    "excluded_exists": true,
+    "final_excluded": "local-omega",
+    "retained_identifiers": [
+      "A",
+      "B"
+    ],
+    "live_path_reported_before": false,
+    "live_path_reported_after": true,
+    "live_path_final_content": "unrecorded",
+    "inspection_created_record": false
+  },
+  "checks": {},
+  "parse_error": "Expecting value: line 1 column 1 (char 0)",
+  "passed": 0,
+  "total": 10
+}

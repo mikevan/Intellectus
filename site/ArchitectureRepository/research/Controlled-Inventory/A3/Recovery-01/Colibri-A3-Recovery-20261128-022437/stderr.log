@@ -1,0 +1,66 @@
+  [PLAN] the plan's VRAM tier is not being applied
+  5.2 GB on 0:NVIDIA GeForce RTX 2070 stays unused: the engine binary has no GPU backend, so there is nothing to apply it with. Rebuild the engine with CUDA=1 to use it.
+== qwen36 Phase-2 engine | cache=53/layer bits=4 ctx=32768 pilot=0 wide=1 hot=0 smooth=0.30 conf=0.92 ==
+[tok] loaded 248044 pieces (max id 248069) from C:\workspace\colibri\models\qwen36-35b/tokenizer.json
+[meta] loaded: q_heads=16 kv_heads=2 head_dim=256 q_head_dim=512 k_head_dim=256 v_head_dim=256 o_in=4096 rotary_dim=64 n_experts=256 topk=8 inter=512 shared_inter=512 n_group=1 topk_group=1 attn_output_gate=1 n_active=10
+[meta] DeltaNet: vheads=32 kheads=16 kdim=128 vdim=128 convk=4 conv_dim=8192
+[dense-i8] 291 matrices quantized during load, 7.2 GB f32 freed
+[qwen36] group-scaled experts: gs=64
+resident weights loaded in 36.5s | RSS after load: 4.82 GB
+[VK] COLI_VK_DEVICE_CAP_MB=3072: the device takes at most 3072.000 MiB of device memory
+[VK] VRAM pressure-proofing: memory_priority on, memory_budget on
+[VK] staged uploads: copied straight from host memory where its pages import (4 KiB pages; COLI_VK_UP_IMPORT=0 stages every copy)
+[VK] memory: staged uploads, resident data in device-local memory (type 1, 8006 MiB heap) copied from host staging memory (type 3) on a transfer queue (214 of 8006 MiB of device-local memory is host-visible)
+[VK] ready: NVIDIA GeForce RTX 2070, compute qfam 0, memtype 5, fused gate+up, absorb attention, tiled GEMM from S=2 and S*O>=4096 (cooperative matrix), staged uploads
+[VK] qwen36: device ready, dense matrices on the device (default)
+[VK] qwen36: dense chain on (a discrete GPU, beside the expert tier)
+[qwen36] expert format on disk: int4 packed (tier fmt=4)
+[qwen36] expert kernel: planar int4 in RAM (expert_ffn.h), QWEN_EXPERT_KERNEL=0 restores int8 unpack
+[VK] qwen36 chain fit: free 3221225472 B, reserve 1073741824 B, fixed 90270976 B (the engine's 69299456 B, the pools' 20971520 B), tail 509552640 B, layers 40171776 40171776 40171776 31804672 40171776 40171776 40171776 31804672 40171776 40171776 40171776 31804672 40171776 40171776 40171776 31804672 40171776 40171776 40171776 31804672 40171776 40171776 40171776 31804672 40171776 40171776 40171776 31804672 40171776 40171776 40171776 31804672 40171776 40171776 40171776 31804672 40171776 40171776 40171776 31804672 B, matrices 37827592 37827592 37827592 30999556 37827592 37827592 37827592 30999556 37827592 37827592 37827592 30999556 37827592 37827592 37827592 30999556 37827592 37827592 37827592 30999556 37827592 37827592 37827592 30999556 37827592 37827592 37827592 30999556 37827592 37827592 37827592 30999556 37827592 37827592 37827592 30999556 37827592 37827592 37827592 30999556 B
+[VK] qwen36 chain: 40 of 40 layers on the device (1.42 GiB), 0 on the CPU (free 3.00 GiB, reserve 1.00 GiB)
+[VK] chain: chain_gemv2 stages x in 48 KiB of shared memory, the device's limit
+[VK] qwen36: dense weights on the device only (a discrete GPU with room for them: 1.81 of 2.00 GiB free; COLI_VK_DENSE_HOST=1 keeps the host copy)
+[VK] qwen36 chain: 40 of 40 layers placed: 1444823320 B of matrices on the device (the fit counted 1444823320 B for these layers), chain buffers 78891776 B, device memory held 1515761664 B
+[VK] qwen36 chain: 40 layers on the device (10 attention), 4.4 MiB of parameters
+[VK] chain: 20 pipelines made before the expert tier, in 0.1 s (COLI_VK_CHAIN_PREWARM=0: at first use)
+[VK] qwen36: 291 dense matrices on the device only, 1.81 GiB of host RAM given back; kept on the host: the embedding (its rows are gathered on the CPU), the DeltaNet's a/b rows and the shared expert's gate vector, norms, the vision tower, any imported pages
+[USAGE] expert history: 58887680 selections (C:\workspace\colibri\models\qwen36-35b/.coli_usage)
+[VK] tier qwen36: the budget (113.8 MiB) holds fewer experts than streaming needs; 6.8 MiB for two residents and two staging slots, every other expert streamed
+[VK] tier qwen36: on, NVIDIA GeForce RTX 2070, budget 6.8 MiB = 2 experts of 1.7 MiB (fmt 4 gs 64, down fmt 4 gs 64), device memory, own queue, up to 16 promotions per token, balanced against the CPU, streaming cold experts of prompt steps through 2 slots
+[VK] tier qwen36: host pool on, 2416 experts in 4.00 GiB of system RAM the device reads over PCIe (the 10238 its memory leaves, not all of them; COLI_VK_TIER_HOST=0 off, COLI_VK_TIER_HOST_GB sets it)
+[qwen36] int4 packed weights detected — kept int4, rows interleaved by 16 for expert_ffn.h (Q36_ILV16=0 keeps the rows)
+[qwen36] int4 packed weights detected — kept int4, rows interleaved by 16 for expert_ffn.h (Q36_ILV16=0 keeps the rows)
+[qwen36] int4 packed weights detected — kept int4, rows interleaved by 16 for expert_ffn.h (Q36_ILV16=0 keeps the rows)
+[qwen36] int4 packed weights detected — kept int4, rows interleaved by 16 for expert_ffn.h (Q36_ILV16=0 keeps the rows)
+[VK] host pool: its blocks are the process's own pages, imported (cached for the CPU; COLI_VK_HOST_POOL_IMPORT=0 takes the driver's)
+[VK] tier qwen36: warm start, 2418 experts in 9.6s (2418 from the history, 0 more to fill the device)
+[gateway] input modalities: text (the engine loaded no vision tower; a picture gets a 400)
+OpenAI-compatible API listening on http://127.0.0.1:8000/v1
+[api] 127.0.0.1 - "GET /v1/models HTTP/1.1" 200 -
+[api] 127.0.0.1 - "GET /v1/models HTTP/1.1" 200 -
+[api] 127.0.0.1 - "GET /v1/models HTTP/1.1" 200 -
+[api] 127.0.0.1 - "GET /v1/models HTTP/1.1" 200 -
+[api] 127.0.0.1 - "GET /v1/models HTTP/1.1" 200 -
+[api] 127.0.0.1 - "GET /v1/models HTTP/1.1" 200 -
+[api] 127.0.0.1 - "GET /v1/models HTTP/1.1" 200 -
+[api] 127.0.0.1 - "GET /v1/models HTTP/1.1" 200 -
+[api] 127.0.0.1 - "GET /v1/models HTTP/1.1" 200 -
+[api] 127.0.0.1 - "GET /v1/models HTTP/1.1" 200 -
+[api] 127.0.0.1 - "GET /v1/models HTTP/1.1" 200 -
+[api] 127.0.0.1 - "GET /v1/models HTTP/1.1" 200 -
+[api] 127.0.0.1 - "GET /v1/models HTTP/1.1" 200 -
+[serve] max_tokens 32768 clamped to 19446 (context 32768 - prompt 13322); raise Q36_MAXT for longer answers
+[api] 127.0.0.1 - "POST /v1/chat/completions HTTP/1.1" 200 -
+[qwen36] KV cache: float16, 0.62 GiB at 32768 positions (half of float32; Q36_KV=f32 keeps float32)
+[VK] tier qwen36: 4.0 MiB of device memory back for the dense chain (0 experts to the host pool, 2 out of the tier; the tier's pool now 0.0 KiB in 0 blocks)
+[VK] qwen36 chain: prompt chunks of up to 1024 rows (389 KiB a row; 0.82 GiB free on the device or in RAM, half of it at most; COLI_VK_CHAIN_ROWS sets it, COLI_VK_CHAIN_ROWS_MAX caps it at 8192)
+[VK] tier qwen36: no device memory for the streaming slots, cold experts stay on the CPU
+[VK] tier qwen36: 768.0 KiB of device memory back for the dense chain (0 experts to the host pool, 0 out of the tier; the tier's pool now 2.0 MiB in 2 blocks)
+[VK] qwen36 chain: the KV mirror grows from 15360 to 17408 positions (40.0 MiB more, 0.8 MiB of them from the expert tier)
+[VK] tier qwen36: 0.0 KiB of device memory back for the dense chain (0 experts to the host pool, 0 out of the tier; the tier's pool now 2.0 MiB in 2 blocks)
+[VK] qwen36 chain: the KV mirror grows from 17408 to 20480 positions (60.0 MiB more, 0.0 MiB of them from the expert tier)
+[qwen36 spec gate] turn 1: T(1) 196.7 ms, rows 2:2.09 3:3.53 4:5.23 5:6.23 6:7.03, rho 1.05, acceptance by position 0.62 0.75 0.70 0.84 0.85
+[qwen36 lookup] turn 1: 1.21 tokens/forward (4653 forwards per 5625 tokens) | acceptance 66.5% (972/1462 drafts in 1161 verifies) | gate on, 2996 declined, 265 probes
+[VK] qwen36: 0 matmuls on the GPU (362 matrices resident, 1863.9 MiB; placed int8 291, int4 0, f32 0)
+[VK] qwen36 chain: 4654 forwards, 378482 frames (3387908 ops, 1684774 matmuls, 4410 tiled GEMM), 304078.9 ms waiting for the device, 2145958.5 ms of routed experts on the host, 0 layer steps with the routed experts in the frame (0 of them a prompt chunk's, 0 in the integer form), 1665.7 MiB on the device
+[VK] tier qwen36 turn: device 2475773 of 6219840 routed experts (39.8%; this turn 2475773 of 6219840) | CPU RAM hits 1716552, disk loads 807064 | resident 0 (budget 0, 1.7 MiB of 2.0 MiB, 2 blocks, frag 0.00) | uploads 5656 (8.29 GiB, 2418 warm), evictions 3240, skipped 224 queue + 599 rate, failed 0 | device 251436.2 ms, CPU share 2099226.8 ms, waited 18227.4 ms (93% of device time hidden) | balance: device share 0.38, 7734 rows handed to the CPU | hybrid: 185110 steps, 1220451 host pool pairs computed by the CPU in place (170386.5 ms, 140 us a pair) | exclusive: 2836 RAM copies of device experts given up first | host pool: resident 2416 (budget 2416, 3.98 GiB of 4.00 GiB)

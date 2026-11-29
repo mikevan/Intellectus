@@ -1,0 +1,24 @@
+{
+  "sha256": {
+    "C:\\workspace-Intellectus\\IntellectusRuntime\\investigation\\retry-expression-budget.py": "deb26e1243a3fc8a293637e94c87975f41cec06c7a5432a41741efb61f4bcec1",
+    "C:\\workspace-Intellectus\\IntellectusRuntime\\investigation\\verify-correction-budget.py": "d350f875c3634ed25c79f302e25a931d0e9a40250148ec05e72ef5bd75b9827d",
+    "C:\\workspace-Intellectus\\site\\ArchitectureRepository\\research\\Application-Mission\\Semantic-Expression\\Correction-01\\Freeze.json": "94e9536c416a7ac4c7dc7dc80447acc27d807ab2f5b33106f4b4bcb8e49f979c",
+    "C:\\workspace-Intellectus\\site\\ArchitectureRepository\\research\\Application-Mission\\Semantic-Expression\\Correction-01\\Reconstruction\\Request.json": "bbaea1ec8b68cc806a874c9631e96da4d9bbc6b721642af616c70a91fd5a411e",
+    "C:\\workspace-Intellectus\\site\\ArchitectureRepository\\research\\Application-Mission\\Semantic-Expression\\Correction-01\\Reconstruction\\Response.json": "30b698a72e9ea0046d73c9cbb3c76933cde1f7ff44bb84681fbb278979f1d399",
+    "C:\\workspace-Intellectus\\site\\ArchitectureRepository\\research\\Application-Mission\\Semantic-Expression\\Correction-02-Budget\\Reconstruction\\Request.json": "b849661ad2d6acb749be05e5203d18c4367942ed6c8a71656dedfbcbbde94f51",
+    "C:\\workspace-Intellectus\\site\\ArchitectureRepository\\research\\Application-Mission\\Semantic-Expression\\Correction-01\\Synthesis\\Request.json": "f078884a846b01f3520e3568f3b409b0a9752b54e7b6fe743854a6ab2153058a",
+    "C:\\workspace-Intellectus\\site\\ArchitectureRepository\\research\\Application-Mission\\Semantic-Expression\\Correction-01\\Synthesis\\Response.json": "2348e82c2d785709b3bc0c76291753e925d9934b05e2362c2c1ae0798b99ca23",
+    "C:\\workspace-Intellectus\\site\\ArchitectureRepository\\research\\Application-Mission\\Semantic-Expression\\Correction-02-Budget\\Synthesis\\Request.json": "c978aff77e1419089cc7be29bd5c9791f79138e2c440989cfbdcb49d236bcc8d"
+  },
+  "conditions": [
+    "Reconstruction",
+    "Synthesis"
+  ],
+  "changed_variable": {
+    "max_tokens": [
+      4096,
+      8192
+    ]
+  },
+  "gpu_memory_cap_gib": 3
+}

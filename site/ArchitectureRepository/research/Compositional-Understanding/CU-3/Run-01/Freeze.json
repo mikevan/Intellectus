@@ -1,0 +1,33 @@
+{
+  "sha256": {
+    "C:\\workspace-Intellectus\\site\\ArchitectureRepository\\research\\Compositional-Understanding\\CU-3\\run_cu3.py": "c316ed0656111afc1ab9e5b50d26e152a3f771d3337c21c9ca53cee604da3a90",
+    "C:\\workspace-Intellectus\\site\\ArchitectureRepository\\research\\Compositional-Understanding\\CU-3\\Models.json": "657fa366988a0e47d0fda56a7b1dc69402896eec25083150457021cacd020e5c",
+    "C:\\workspace-Intellectus\\site\\ArchitectureRepository\\research\\Compositional-Understanding\\CU-3\\README.md": "56462ab4267a8950cad238eed842c517a31ec5f5884bec03784fdf680cbda7af",
+    "C:\\workspace-Intellectus\\site\\ArchitectureRepository\\research\\Application-Flow\\Qualification-01\\Frozen-Skill.md": "cba959e67692dc0c422f30059fe78d027c8f3f84a630f8685e4ff2e9683ee2b8",
+    "C:\\workspace-Intellectus\\site\\ArchitectureRepository\\research\\Compositional-Understanding\\CU-2\\Run-01\\Findings.md": "3a7679c1f62389079e9a2a9b084197571ee593aaaa1e6948c31a777d104e5b7c",
+    "C:\\workspace-Intellectus\\site\\ArchitectureRepository\\research\\Compositional-Understanding\\CU-2\\Run-01\\KeepSafe\\Deterministic.json": "812607439f1958847be14d8f70fdd8255fe92e2f3ed724dce20b258e848520be",
+    "C:\\workspace-Intellectus\\site\\ArchitectureRepository\\research\\Compositional-Understanding\\CU-2\\Run-01\\MVS\\Deterministic.json": "5122db41cbc4bc546bfe5154b50790dd27568ff94059dba25be13438fc128879",
+    "C:\\workspace-Intellectus\\keepsafe\\src\\keepsafe\\__init__.py": "ec7c94fa20238535d9f190aeeaee73783421f284338332c07477598112f3e372",
+    "C:\\workspace-Intellectus\\keepsafe\\src\\keepsafe\\__main__.py": "e8ca2906f278529013ab93baba9a086ccf530a5249af475f3b5166264760e0c4",
+    "C:\\workspace-Intellectus\\keepsafe\\src\\keepsafe\\checkpointing.py": "392805fbcfa1a0a2b7e11e1094d5ac479a60fd6d5228400993b81b72f562bc71",
+    "C:\\workspace-Intellectus\\keepsafe\\src\\keepsafe\\cli.py": "f981b60c6b9d43d5739dedb1de07b23d1d16beda116ced6efa7fd271f3a0222f",
+    "C:\\workspace-Intellectus\\keepsafe\\src\\keepsafe\\core.py": "60451cdd40c75ee58e594e7fec341baaf6fd63cb225689e085e2082a69c7d5de",
+    "C:\\workspace\\MVS\\mvs\\src\\mvs\\__init__.py": "a7c54e8c2dd089018ea1bff7aa0084af826fd1c1145298d78e007058b1a5e840",
+    "C:\\workspace\\MVS\\mvs\\src\\mvs\\cli.py": "780da2d8993e9f6200a0aaaf1493d6b57c4eefe5188666f8b81ec6ef6039c5bd",
+    "C:\\workspace\\MVS\\mvs\\src\\mvs\\core.py": "d843db0115d90a691b754c6454c2d61418fdcf349e240dcc52cf3d7739141a02",
+    "C:\\workspace\\MVS\\mvs\\src\\mvs\\errors.py": "da608be448655ec3396ca6a1d32149b1c25d562f4f7bfec6582124d07d3327a0",
+    "C:\\workspace\\MVS\\mvs\\src\\mvs\\model.py": "0725cb5db341f79192978c7af72faf69740173c04a658de6aa8c366caae615a9",
+    "C:\\workspace-Intellectus\\site\\ArchitectureRepository\\research\\Compositional-Understanding\\CU-3\\Run-01\\Conceptual\\Request.json": "e859dfa4118946bfd7fcfb138c694e68e13af13d1030d36e7a485210ed413eba"
+  },
+  "baseline": {
+    "KeepSafe": {
+      "match": "success",
+      "different": "success"
+    },
+    "MVS": {
+      "match": "success",
+      "different": "failure"
+    }
+  },
+  "gpu_memory_cap_gib": 3
+}

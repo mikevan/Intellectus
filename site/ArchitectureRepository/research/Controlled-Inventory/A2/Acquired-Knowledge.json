@@ -1,0 +1,260 @@
+{
+  "semantic_knowledge": {
+    "application_flows": [
+      {
+        "id": "flow_inspect",
+        "description": "Read-only inspection of current inventory state",
+        "input_op": "inspect",
+        "input_fields": [],
+        "state_impact": "None",
+        "source_evidence": "if op == 'inspect': return {'ok': True, 'products': self.products, 'orders': self.orders}"
+      },
+      {
+        "id": "flow_register",
+        "description": "Register a new product with initial quantity",
+        "input_op": "register",
+        "input_fields": ["product", "quantity"],
+        "state_impact": "Adds entry to self.products with available=quantity, reserved=0, fulfilled=0",
+        "source_evidence": "self.products[product] = {'available': request['quantity'], 'reserved': 0, 'fulfilled': 0}"
+      },
+      {
+        "id": "flow_replenish",
+        "description": "Increase available stock for an existing product",
+        "input_op": "replenish",
+        "input_fields": ["product", "quantity"],
+        "state_impact": "Increases self.products[product]['available'] by quantity",
+        "source_evidence": "self.products[product]['available'] += request['quantity']"
+      },
+      {
+        "id": "flow_reserve",
+        "description": "Reserve stock for a new order",
+        "input_op": "reserve",
+        "input_fields": ["order", "product", "quantity"],
+        "state_impact": "Decreases available, increases reserved for product; creates order entry with status 'reserved'",
+        "source_evidence": "stock['available'] -= quantity; stock['reserved'] += quantity; self.orders[order] = {'product': product, 'quantity': quantity, 'status': 'reserved'}"
+      },
+      {
+        "id": "flow_fulfill",
+        "description": "Fulfill a reserved order",
+        "input_op": "fulfill",
+        "input_fields": ["order"],
+        "state_impact": "Decreases reserved, increases fulfilled for product; updates order status to 'fulfilled'",
+        "source_evidence": "stock['reserved'] -= quantity; stock['fulfilled'] += quantity; entry['status'] = 'fulfilled'"
+      },
+      {
+        "id": "flow_cancel",
+        "description": "Cancel a reserved order",
+        "input_op": "cancel",
+        "input_fields": ["order"],
+        "state_impact": "Increases available, keeps reserved unchanged (net effect: reserved decreases, available increases); updates order status to 'cancelled'",
+        "source_evidence": "stock['reserved'] -= quantity; stock['available'] += quantity; entry['status'] = 'cancelled'"
+      }
+    ],
+    "shared_state": {
+      "products": {
+        "type": "dict",
+        "keys": "product_id (str)",
+        "values": {
+          "available": "int",
+          "reserved": "int",
+          "fulfilled": "int"
+        }
+      },
+      "orders": {
+        "type": "dict",
+        "keys": "order_id (str)",
+        "values": {
+          "product": "str",
+          "quantity": "int",
+          "status": "str (enum: 'reserved', 'fulfilled', 'cancelled')"
+        }
+      }
+    },
+    "invariants": [
+      {
+        "id": "inv_product_exists_before_modify",
+        "description": "A product must exist in self.products before replenish, reserve, fulfill, or cancel operations can succeed.",
+        "evidence": "flow_replenish checks 'if product not in self.products: return self.error('unknown_product')'; flow_reserve checks 'if product not in self.products: return self.error('unknown_product')'; flow_fulfill/cancel access self.products[entry['product']] after verifying order exists.",
+        "type": "established"
+      },
+      {
+        "id": "inv_order_exists_before_modify",
+        "description": "An order must exist in self.orders before fulfill or cancel operations can succeed.",
+        "evidence": "flow_fulfill/cancel checks 'if order not in self.orders: return self.error('unknown_order')'.",
+        "type": "established"
+      },
+      {
+        "id": "inv_order_status_reserved_for_modify",
+        "description": "Only orders with status 'reserved' can be fulfilled or cancelled.",
+        "evidence": "flow_fulfill/cancel checks 'if entry['status'] != 'reserved': return self.error('invalid_order_state')'.",
+        "type": "established"
+      },
+      {
+        "id": "inv_order_uniqueness",
+        "description": "Order IDs must be unique; duplicate order registration is rejected.",
+        "evidence": "flow_reserve checks 'if order in self.orders: return self.error('duplicate_order')'.",
+        "type": "established"
+      },
+      {
+        "id": "inv_product_uniqueness",
+        "description": "Product IDs must be unique; duplicate product registration is rejected.",
+        "evidence": "flow_register checks 'if product in self.products: return self.error('duplicate_product')'.",
+        "type": "established"
+      },
+      {
+        "id": "inv_quantity_positive",
+        "description": "All quantity fields in requests must be positive integers.",
+        "evidence": "Validation loop: 'if field == 'quantity': if type(value) is not int or value <= 0: return self.error('invalid_request')'.",
+        "type": "established"
+      },
+      {
+        "id": "inv_inventory_conservation",
+        "description": "For any product, the sum of available, reserved, and fulfilled quantities should reflect the total registered/replenished minus fulfilled/cancelled logic. Specifically: available + reserved + fulfilled = total_in_stock (where total_in_stock is sum of initial register + replenish). Cancelled orders return quantity to available, so they don't affect the sum available+reserved+fulfilled directly but affect available. Fulfillment moves from reserved to fulfilled. Cancellation moves from reserved to available.",
+        "evidence": "Derived from state transitions: register/replenish add to available. Reserve moves from available to reserved. Fulfill moves from reserved to fulfilled. Cancel moves from reserved to available. Thus, available + reserved + fulfilled = (initial_register_qty + sum_replenish_qty) - (sum_cancelled_qty_returned_to_available_already_in_available) ... actually, let's trace: Total Stock = available + reserved + fulfilled. Register: available += Q. Replenish: available += Q. Reserve: available -= Q, reserved += Q. Fulfill: reserved -= Q, fulfilled += Q. Cancel: reserved -= Q, available += Q. So, Total Stock = available + reserved + fulfilled. Initially 0. Register: +Q to available. Replenish: +Q to available. Reserve: no change to sum. Fulfill: no change to sum. Cancel: no change to sum. Therefore, available + reserved + fulfilled = sum of all register quantities + sum of all replenish quantities for that product.",
+        "type": "established"
+      },
+      {
+        "id": "inv_order_quantity_consistency",
+        "description": "The quantity in an order entry must match the quantity used in reserve, and subsequently in fulfill/cancel.",
+        "evidence": "flow_reserve sets self.orders[order]['quantity'] = quantity. flow_fulfill/cancel retrieves quantity = entry['quantity']. This is an internal consistency invariant.",
+        "type": "established"
+      }
+    ],
+    "dependencies": [
+      {
+        "id": "dep_register_before_replenish",
+        "description": "flow_replenish depends on flow_register having successfully created the product.",
+        "connected_flows": ["flow_register", "flow_replenish"],
+        "evidence": "flow_replenish returns 'unknown_product' if product not in self.products."
+      },
+      {
+        "id": "dep_register_before_reserve",
+        "description": "flow_reserve depends on flow_register having successfully created the product.",
+        "connected_flows": ["flow_register", "flow_reserve"],
+        "evidence": "flow_reserve returns 'unknown_product' if product not in self.products."
+      },
+      {
+        "id": "dep_reserve_before_fulfill",
+        "description": "flow_fulfill depends on flow_reserve having successfully created the order in 'reserved' state.",
+        "connected_flows": ["flow_reserve", "flow_fulfill"],
+        "evidence": "flow_fulfill checks order exists and status is 'reserved'."
+      },
+      {
+        "id": "dep_reserve_before_cancel",
+        "description": "flow_cancel depends on flow_reserve having successfully created the order in 'reserved' state.",
+        "connected_flows": ["flow_reserve", "flow_cancel"],
+        "evidence": "flow_cancel checks order exists and status is 'reserved'."
+      }
+    ],
+    "temporal_constraints": [
+      {
+        "id": "tc_order_lifecycle",
+        "description": "An order must be reserved before it can be fulfilled or cancelled. An order cannot be fulfilled or cancelled twice.",
+        "evidence": "flow_fulfill/cancel check status == 'reserved'. After fulfillment/cancellation, status becomes 'fulfilled'/'cancelled', so subsequent calls will fail 'invalid_order_state'."
+      },
+      {
+        "id": "tc_product_lifecycle",
+        "description": "A product must be registered before it can be replenished, reserved, or have orders fulfilled/cancelled against it.",
+        "evidence": "Various flows check for product existence."
+      }
+    ],
+    "failure_conditions": [
+      {
+        "id": "fail_invalid_request_format",
+        "description": "Request is not a dict, 'op' is missing or not a string, or fields do not match the expected schema for the operation.",
+        "evidence": "Validation in handle() method."
+      },
+      {
+        "id": "fail_invalid_quantity",
+        "description": "Quantity is not an integer or is not positive.",
+        "evidence": "Validation in handle() method."
+      },
+      {
+        "id": "fail_invalid_string_field",
+        "description": "Non-quantity fields are not strings or are empty.",
+        "evidence": "Validation in handle() method."
+      },
+      {
+        "id": "fail_duplicate_product",
+        "description": "Attempting to register a product that already exists.",
+        "evidence": "flow_register check."
+      },
+      {
+        "id": "fail_unknown_product",
+        "description": "Attempting to replenish, reserve, or operate on an order for a product that does not exist.",
+        "evidence": "flow_replenish, flow_reserve checks."
+      },
+      {
+        "id": "fail_insufficient_inventory",
+        "description": "Attempting to reserve more quantity than is currently available.",
+        "evidence": "flow_reserve check: 'if stock['available'] < quantity'."
+      },
+      {
+        "id": "fail_duplicate_order",
+        "description": "Attempting to reserve an order ID that already exists.",
+        "evidence": "flow_reserve check."
+      },
+      {
+        "id": "fail_unknown_order",
+        "description": "Attempting to fulfill or cancel an order that does not exist.",
+        "evidence": "flow_fulfill/cancel check."
+      },
+      {
+        "id": "fail_invalid_order_state",
+        "description": "Attempting to fulfill or cancel an order that is not in 'reserved' state.",
+        "evidence": "flow_fulfill/cancel check."
+      }
+    ],
+    "boundary_conditions": [
+      {
+        "id": "bc_zero_quantity",
+        "description": "Quantity must be > 0. Quantity of 0 is rejected.",
+        "evidence": "Validation: 'value <= 0' returns error."
+      },
+      {
+        "id": "bc_negative_quantity",
+        "description": "Negative quantities are rejected.",
+        "evidence": "Validation: 'value <= 0' returns error."
+      },
+      {
+        "id": "bc_empty_string",
+        "description": "Empty strings for product/order names are rejected.",
+        "evidence": "Validation: 'not value' returns error."
+      }
+    ],
+    "state_preservation_obligations": [
+      {
+        "id": "spo_atomicity",
+        "description": "Each operation is atomic with respect to the shared state. If an error is returned, no state changes are made for that request.",
+        "evidence": "State mutations occur only after all validations pass within the handle() method for each specific op branch."
+      }
+    ],
+    "hypotheses": [
+      {
+        "id": "hyp_concurrent_access",
+        "description": "The application assumes single-threaded access. If multiple threads/processes write to stdin and read from stdout concurrently, race conditions may occur on self.products and self.orders.",
+        "evidence": "The code uses a simple loop over sys.stdin. No locking mechanisms are present. This is a hypothesis because the source does not explicitly state concurrency requirements, but the implementation lacks synchronization."
+      },
+      {
+        "id": "hyp_memory_leak",
+        "description": "The application retains all orders and products in memory indefinitely. There is no mechanism to prune old orders or products.",
+        "evidence": "self.orders and self.products are dicts that only grow. No deletion logic exists."
+      }
+    ],
+    "unknowns": [
+      {
+        "id": "unk_max_capacity",
+        "description": "There is no maximum limit on the number of products, orders, or quantities specified in the source."
+      },
+      {
+        "id": "unk_persistence",
+        "description": "The application state is in-memory only. It is not persisted across restarts."
+      }
+    ],
+    "contradictions": []
+  },
+  "metadata": {
+    "source_file": "Reference/app.py",
+    "analysis_type": "Semantic Knowledge Acquisition"
+  }
+}

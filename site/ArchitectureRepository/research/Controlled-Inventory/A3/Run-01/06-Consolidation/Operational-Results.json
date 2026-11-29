@@ -1,0 +1,13 @@
+{
+  "done": true,
+  "usage": {
+    "prompt_tokens": 13322,
+    "completion_tokens": 3062,
+    "total_tokens": 16384
+  },
+  "finish_reason": "length",
+  "seconds": 1583.4174825000227,
+  "stage": "06-Consolidation",
+  "knowledge_artifact": null,
+  "serialization_error": "Incomplete or unsuccessful inference"
+}

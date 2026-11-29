@@ -1,0 +1,338 @@
+[
+  {
+    "subject": "KeepSafe",
+    "condition": "match",
+    "expected": "success",
+    "observed": "success",
+    "history_unchanged": true,
+    "matches": true,
+    "commands": [
+      {
+        "args": [
+          "checkpoint",
+          "A"
+        ],
+        "exit": 0,
+        "stdout": "Created snapshot checkpoint 0001-a (1 tracked files, 1 changes)\nC:\\workspace-Intellectus\\.git\\cu1-research\\cu3-4ocpz1uj\\work\\.keepsafe\\checkpoints\\0001-a\n",
+        "stderr": "",
+        "note_hex": "616c6465720a"
+      },
+      {
+        "args": [
+          "checkpoint",
+          "B"
+        ],
+        "exit": 0,
+        "stdout": "Created delta checkpoint 0002-b (1 tracked files, 1 changes)\nC:\\workspace-Intellectus\\.git\\cu1-research\\cu3-4ocpz1uj\\work\\.keepsafe\\checkpoints\\0002-b\n",
+        "stderr": "",
+        "note_hex": "62697263680a"
+      },
+      {
+        "args": [
+          "checkpoint",
+          "C"
+        ],
+        "exit": 0,
+        "stdout": "Created delta checkpoint 0003-c (1 tracked files, 1 changes)\nC:\\workspace-Intellectus\\.git\\cu1-research\\cu3-4ocpz1uj\\work\\.keepsafe\\checkpoints\\0003-c\n",
+        "stderr": "",
+        "note_hex": "616c6465720a"
+      },
+      {
+        "args": [
+          "list"
+        ],
+        "exit": 0,
+        "stdout": "0001-a\tA\t2026-11-27T22:01:17Z\n0002-b\tB\t2026-11-27T22:01:17Z\n0003-c\tC\t2026-11-27T22:01:17Z\n",
+        "stderr": "",
+        "note_hex": "616c6465720a"
+      },
+      {
+        "args": [
+          "restore",
+          "0001-a"
+        ],
+        "exit": 0,
+        "stdout": "Restored checkpoint 0001-a\n",
+        "stderr": "",
+        "note_hex": "616c6465720a"
+      },
+      {
+        "args": [
+          "restore",
+          "0002-b"
+        ],
+        "exit": 0,
+        "stdout": "Restored checkpoint 0002-b\n",
+        "stderr": "",
+        "note_hex": "62697263680a"
+      },
+      {
+        "args": [
+          "list"
+        ],
+        "exit": 0,
+        "stdout": "0001-a\tA\t2026-11-27T22:01:17Z\n0002-b\tB\t2026-11-27T22:01:17Z\n0003-c\tC\t2026-11-27T22:01:17Z\n",
+        "stderr": "",
+        "note_hex": "62697263680a"
+      }
+    ]
+  },
+  {
+    "subject": "KeepSafe",
+    "condition": "different",
+    "expected": "success",
+    "observed": "success",
+    "history_unchanged": true,
+    "matches": true,
+    "commands": [
+      {
+        "args": [
+          "checkpoint",
+          "A"
+        ],
+        "exit": 0,
+        "stdout": "Created snapshot checkpoint 0001-a (1 tracked files, 1 changes)\nC:\\workspace-Intellectus\\.git\\cu1-research\\cu3-xnlza3hx\\work\\.keepsafe\\checkpoints\\0001-a\n",
+        "stderr": "",
+        "note_hex": "616c6465720a"
+      },
+      {
+        "args": [
+          "checkpoint",
+          "B"
+        ],
+        "exit": 0,
+        "stdout": "Created delta checkpoint 0002-b (1 tracked files, 1 changes)\nC:\\workspace-Intellectus\\.git\\cu1-research\\cu3-xnlza3hx\\work\\.keepsafe\\checkpoints\\0002-b\n",
+        "stderr": "",
+        "note_hex": "62697263680a"
+      },
+      {
+        "args": [
+          "checkpoint",
+          "C"
+        ],
+        "exit": 0,
+        "stdout": "Created delta checkpoint 0003-c (1 tracked files, 1 changes)\nC:\\workspace-Intellectus\\.git\\cu1-research\\cu3-xnlza3hx\\work\\.keepsafe\\checkpoints\\0003-c\n",
+        "stderr": "",
+        "note_hex": "63656461720a"
+      },
+      {
+        "args": [
+          "list"
+        ],
+        "exit": 0,
+        "stdout": "0001-a\tA\t2026-11-27T22:01:18Z\n0002-b\tB\t2026-11-27T22:01:18Z\n0003-c\tC\t2026-11-27T22:01:18Z\n",
+        "stderr": "",
+        "note_hex": "63656461720a"
+      },
+      {
+        "args": [
+          "restore",
+          "0001-a"
+        ],
+        "exit": 0,
+        "stdout": "Restored checkpoint 0001-a\n",
+        "stderr": "",
+        "note_hex": "616c6465720a"
+      },
+      {
+        "args": [
+          "restore",
+          "0002-b"
+        ],
+        "exit": 0,
+        "stdout": "Restored checkpoint 0002-b\n",
+        "stderr": "",
+        "note_hex": "62697263680a"
+      },
+      {
+        "args": [
+          "list"
+        ],
+        "exit": 0,
+        "stdout": "0001-a\tA\t2026-11-27T22:01:18Z\n0002-b\tB\t2026-11-27T22:01:18Z\n0003-c\tC\t2026-11-27T22:01:18Z\n",
+        "stderr": "",
+        "note_hex": "62697263680a"
+      }
+    ]
+  },
+  {
+    "subject": "MVS",
+    "condition": "match",
+    "expected": "success",
+    "observed": "failure",
+    "history_unchanged": true,
+    "matches": false,
+    "commands": [
+      {
+        "args": [
+          "init"
+        ],
+        "exit": 0,
+        "stdout": "Initialized MVS repository in C:\\workspace-Intellectus\\.git\\cu1-research\\cu3-dsthmnmv\\work\\.mvs\n",
+        "stderr": "",
+        "note_hex": null
+      },
+      {
+        "args": [
+          "create",
+          "checkpoint",
+          "A"
+        ],
+        "exit": 0,
+        "stdout": "Checkpoint created r1\n",
+        "stderr": "",
+        "note_hex": "616c6465720a"
+      },
+      {
+        "args": [
+          "create",
+          "checkpoint",
+          "B"
+        ],
+        "exit": 0,
+        "stdout": "Checkpoint created r2\n",
+        "stderr": "",
+        "note_hex": "62697263680a"
+      },
+      {
+        "args": [
+          "create",
+          "checkpoint",
+          "C"
+        ],
+        "exit": 0,
+        "stdout": "Checkpoint created r3\n",
+        "stderr": "",
+        "note_hex": "616c6465720a"
+      },
+      {
+        "args": [
+          "list"
+        ],
+        "exit": 0,
+        "stdout": "r1\t2026-11-27T22:01:20+00:00\tA\nr2\t2026-11-27T22:01:20+00:00\tB\nr3\t2026-11-27T22:01:20+00:00\tC\n",
+        "stderr": "",
+        "note_hex": "616c6465720a"
+      },
+      {
+        "args": [
+          "restore",
+          "r1"
+        ],
+        "exit": 0,
+        "stdout": "Restored r1\n",
+        "stderr": "",
+        "note_hex": "616c6465720a"
+      },
+      {
+        "args": [
+          "restore",
+          "r2"
+        ],
+        "exit": 1,
+        "stdout": "",
+        "stderr": "Traceback (most recent call last):\n  File \"<frozen runpy>\", line 198, in _run_module_as_main\n  File \"<frozen runpy>\", line 88, in _run_code\n  File \"C:\\workspace\\MVS\\mvs\\src\\mvs\\cli.py\", line 243, in <module>\n    main()\n    ~~~~^^\n  File \"C:\\workspace\\MVS\\mvs\\src\\mvs\\cli.py\", line 233, in main\n    raise SystemExit(_run(args))\n                     ~~~~^^^^^^\n  File \"C:\\workspace\\MVS\\mvs\\src\\mvs\\cli.py\", line 222, in _run\n    restore_checkpoint(root, args.revision, force=args.force)\n    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\workspace\\MVS\\mvs\\src\\mvs\\core.py\", line 686, in restore_checkpoint\n    shutil.copy2(source, destination)\n    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Python314\\Lib\\shutil.py\", line 529, in copy2\n    copyfile(src, dst, follow_symlinks=follow_symlinks)\n    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Python314\\Lib\\shutil.py\", line 315, in copyfile\n    with open(dst, 'wb') as fdst:\n         ~~~~^^^^^^^^^^^\nPermissionError: [Errno 13] Permission denied: 'C:\\\\workspace-Intellectus\\\\.git\\\\cu1-research\\\\cu3-dsthmnmv\\\\work\\\\note.txt'\n",
+        "note_hex": "616c6465720a"
+      },
+      {
+        "args": [
+          "list"
+        ],
+        "exit": 0,
+        "stdout": "r1\t2026-11-27T22:01:20+00:00\tA\nr2\t2026-11-27T22:01:20+00:00\tB\nr3\t2026-11-27T22:01:20+00:00\tC\n",
+        "stderr": "",
+        "note_hex": "616c6465720a"
+      }
+    ]
+  },
+  {
+    "subject": "MVS",
+    "condition": "different",
+    "expected": "failure",
+    "observed": "failure",
+    "history_unchanged": true,
+    "matches": true,
+    "commands": [
+      {
+        "args": [
+          "init"
+        ],
+        "exit": 0,
+        "stdout": "Initialized MVS repository in C:\\workspace-Intellectus\\.git\\cu1-research\\cu3-ze8jdlj6\\work\\.mvs\n",
+        "stderr": "",
+        "note_hex": null
+      },
+      {
+        "args": [
+          "create",
+          "checkpoint",
+          "A"
+        ],
+        "exit": 0,
+        "stdout": "Checkpoint created r1\n",
+        "stderr": "",
+        "note_hex": "616c6465720a"
+      },
+      {
+        "args": [
+          "create",
+          "checkpoint",
+          "B"
+        ],
+        "exit": 0,
+        "stdout": "Checkpoint created r2\n",
+        "stderr": "",
+        "note_hex": "62697263680a"
+      },
+      {
+        "args": [
+          "create",
+          "checkpoint",
+          "C"
+        ],
+        "exit": 0,
+        "stdout": "Checkpoint created r3\n",
+        "stderr": "",
+        "note_hex": "63656461720a"
+      },
+      {
+        "args": [
+          "list"
+        ],
+        "exit": 0,
+        "stdout": "r1\t2026-11-27T22:01:21+00:00\tA\nr2\t2026-11-27T22:01:21+00:00\tB\nr3\t2026-11-27T22:01:22+00:00\tC\n",
+        "stderr": "",
+        "note_hex": "63656461720a"
+      },
+      {
+        "args": [
+          "restore",
+          "r1"
+        ],
+        "exit": 0,
+        "stdout": "Restored r1\n",
+        "stderr": "",
+        "note_hex": "616c6465720a"
+      },
+      {
+        "args": [
+          "restore",
+          "r2"
+        ],
+        "exit": 1,
+        "stdout": "",
+        "stderr": "mvs: Working tree has changes. Create a checkpoint first, or use --force.\n",
+        "note_hex": "616c6465720a"
+      },
+      {
+        "args": [
+          "list"
+        ],
+        "exit": 0,
+        "stdout": "r1\t2026-11-27T22:01:21+00:00\tA\nr2\t2026-11-27T22:01:21+00:00\tB\nr3\t2026-11-27T22:01:22+00:00\tC\n",
+        "stderr": "",
+        "note_hex": "616c6465720a"
+      }
+    ]
+  }
+]

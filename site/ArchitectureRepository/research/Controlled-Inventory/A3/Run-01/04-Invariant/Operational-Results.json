@@ -1,0 +1,13 @@
+{
+  "done": true,
+  "usage": {
+    "prompt_tokens": 7179,
+    "completion_tokens": 4122,
+    "total_tokens": 11301
+  },
+  "finish_reason": "stop",
+  "seconds": 1842.3653567999718,
+  "stage": "04-Invariant",
+  "knowledge_artifact": "Acquired-Knowledge.json",
+  "serialization": "direct_json"
+}
