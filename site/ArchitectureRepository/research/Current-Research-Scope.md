@@ -10,6 +10,10 @@ Build reliable, evidence-grounded, implementation-independent knowledge of exist
 
 The [TFO-1–7 programme](Temporal-Flow-Ontology-Research-Plan.md) investigates evidence-qualified state transitions and cross-flow causality on Controlled Inventory before attempting cross-language reconstruction. The MacBook Pro is the primary development platform. Forecasting remains deferred.
 
+## November 29, 2026 — Native Semantic Reasoning
+
+The [NSR-1–8 programme](Native-Semantic-Reasoning-Research-Plan.md) investigates native graph reasoning, acquisition and verification; MVS is the first AI articulation subject and Controlled Inventory is a later qualification subject. Forecasting remains deferred.
+
 ## Future research horizon (deferred)
 
 Understanding may eventually integrate historical states, causal models, present observations, forecasts, counterfactual scenarios and strategic alternatives. Financial records across multiple years are a candidate future application: infer economic relationships, test forecasts against withheld periods and evaluate possible interventions. This is a research hypothesis, not an established capability. Historical, observed, inferred and hypothetical knowledge must remain distinct.

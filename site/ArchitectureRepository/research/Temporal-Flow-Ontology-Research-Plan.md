@@ -2,6 +2,10 @@
 
 Decision date: November 29, 2026. Research director: Michael Van Geertruy. Status: planned, not executed. Protocols, samples and acceptance thresholds remain to be frozen before each trial.
 
+## November 29 sequencing amendment
+
+Begin TFO-1 with independent AI flow articulation of MVS, rather than a human-authored Controlled Inventory ontology. Representational adequacy remains a separate obligation; subsequent stages and their numbering are to be frozen before execution. The complementary [Native Semantic Reasoning programme](Native-Semantic-Reasoning-Research-Plan.md) develops a native graph engine. The original plan below is retained for provenance.
+
 ## Research hypothesis
 
 An evidence-qualified, language-independent graph of flows, state transitions and temporal causal relationships can preserve software understanding as durable, transferable knowledge. The research asks whether an AI can acquire, combine and apply that knowledge to predict behavior and explain the application's mission independently of the original implementation. The ontology is intended to become canonical only after qualification; its adequacy is a hypothesis, not an established result.

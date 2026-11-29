@@ -8,6 +8,10 @@ The canonical documentation is ArchitectureRepository/ in the Intellectus monore
 
 The next planned [TFO-1–7 research programme](../research/Temporal-Flow-Ontology-Research-Plan.md) tests the eight candidate primitives, state epochs, cross-flow causality, evidence qualification and mission comprehension. The optimized MacBook Pro is the primary development and experimental platform. This extends the prior direction without altering historical results.
 
+## November 29, 2026 — Native Semantic Reasoning
+
+The [NSR-1–8 programme](../research/Native-Semantic-Reasoning-Research-Plan.md) introduces a native binary graph and reasoning engine as a research direction, not an established capability. Use Qwen as acquisition and narrative specialist, with independent behavioral verification and the optimized MacBook Pro as primary platform.
+
 ## Application flow and contextual explanation
 
 Extract explicit application flows deterministically from the control constructs used by MBCC. Record the decisions evaluated on each path and the function-level MBCC score as separate measures. Verify paths and outcomes before passing them to Colibri.

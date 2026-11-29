@@ -2,11 +2,28 @@
 
 [Experimental testing evidence](testing-evidence.md) — direct access to protocols, recorded checks, raw outputs and independent assessments.
 
+## Native Semantic Reasoning experiments
+
+The NSR series investigates a purpose-built native semantic reasoning engine that works directly on a compact temporal graph. Qwen remains an acquisition specialist and comparison baseline. The MacBook Pro is the primary development platform. All formal NSR experiments are planned.
+
+| Experiment | Research question | Proposed acceptance evidence | Status |
+|---|---|---|---|
+| NSR-1 | Binary semantic representation | Lossless round trip of qualified typed ontology; measure bytes, latency and memory. | Planned |
+| NSR-2 | Individual flow reasoning | Predict outcomes from native graph plus initial state; independent behavioral checks. | Planned |
+| NSR-3 | Temporal reasoning | Predict multi-flow sequences, before/after epochs, rejection and cross-flow effects. | Planned |
+| NSR-4 | Causal discovery | Discover dependencies and qualify them through withheld controlled interventions. | Planned |
+| NSR-5 | Invariant discovery | Propose cross-flow constraints and test them against independent observations and negative controls. | Planned |
+| NSR-6 | Conceptual composition | Derive higher-level capabilities and compare them with verified mission obligations. | Planned |
+| NSR-7 | Acquisition and transfer | Investigate specialized learned reasoning only where deterministic specialists are inadequate; test unseen subjects. | Planned |
+| NSR-8 | Comparative qualification | Compare Qwen-only, Qwen acquisition plus native reasoning, and native acquisition plus reasoning on matched tasks. | Planned |
+
+[Native Semantic Reasoning research programme](ArchitectureRepository/research/Native-Semantic-Reasoning-Research-Plan.md)
+
 ## Planned scientific experiments
 
 | Experiment | Research question | Proposed method / acceptance evidence | Status |
 |---|---|---|---|
-| TFO-1 | Representational adequacy | Map all six verified flows, including rejection precedence, state changes, and cross-flow dependencies; record any semantic loss. | Planned |
+| TFO-1 | Independent AI flow articulation (revised) | Acquire MVS flows, temporal relationships and mission from source without oracle answers; assess independently. | Active investigation; qualification pending |
 | TFO-2 | Independent semantic acquisition | Acquire the ontology from application evidence without the reference ontology or oracle answers; measure flow and claim accuracy separately from serialization. | Planned |
 | TFO-3 | Temporal comprehension | Predict behavior without source code; compare no knowledge, prior representation, complete temporal ontology, and ontology with explicit inter-flow links removed. | Planned |
 | TFO-4 | Mission comprehension | Explain individual flows, their cooperation, invariants, failure outcomes and application mission using only the acquired ontology; check factual claims independently. | Planned |
