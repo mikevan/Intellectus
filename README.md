@@ -21,7 +21,17 @@ On Windows, run `pwsh -NoProfile -File ./Bootstrap-Intellectus.ps1` from your ch
 
 ## Why Intellectus?
 
-Software contains knowledge about how to accomplish tasks, but that knowledge is usually bound to source code, frameworks and runtime assumptions. Intellectus investigates whether an AI system can acquire the meaning of a software system, retain it independently, and use it to construct a new implementation. The goal is understanding, not translation.
+Modern artificial intelligence systems can examine software, describe its behavior, and explain how individual functions and application flows interact. Intellectus does not seek to recreate that capability.
+
+Instead, Intellectus investigates whether an understanding of software can be acquired, explicitly represented, preserved, independently verified, and applied independently of the artificial intelligence system and implementation from which it was derived.
+
+The research explores a temporal, flow-based ontology that represents what an application accomplishes, how its state changes over time, and how individual flows compose into a broader functional purpose.
+
+Our central research hypothesis is that this representation can contain sufficient semantic knowledge for an independent intelligence to understand individual flows, explain their relationships, predict application behavior, and produce a coherent narrative of its functional purpose without access to the original implementation.
+
+We evaluate understanding through independently observable evidence rather than the plausibility of an explanation or the confidence of the intelligence producing it. To test that hypothesis, we will compare ontology-based understanding with conventional AI analysis of source code and ordinary semantic summaries, using the same behavioral questions and previously unseen scenarios.
+
+Intellectus does not presume that its approach offers an advantage over existing artificial intelligence systems. Establishing whether such an advantage exists is itself a research objective.
 
 ## Explore the project
 
