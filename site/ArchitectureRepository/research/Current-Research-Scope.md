@@ -14,6 +14,22 @@ The [TFO-1–7 programme](Temporal-Flow-Ontology-Research-Plan.md) investigates 
 
 The [NSR-1–8 programme](Native-Semantic-Reasoning-Research-Plan.md) investigates native graph reasoning, acquisition and verification; MVS is the first AI articulation subject and Controlled Inventory is a later qualification subject. Forecasting remains deferred.
 
+## Hierarchical semantic composition — November 29, 2026
+
+The hierarchy retains evidence, primitives, individual flows, temporal relationships, functional capabilities and application mission as connected levels. Abstraction preserves the lower-level knowledge; verification is explicit and scoped, never inferred from narrative agreement. The MVS comparison tests direct, hierarchical and evidence-constrained composition. [Research protocol](Hierarchical-Semantic-Graph.md).
+
+## Opt-in Witness temporal execution — November 29, 2026
+
+Distinguish static flow definitions from observed instances; capture opt-in Witness intervals, repeated activity types, before/after state and cross-flow overlap. Native verification checks scoped observations before mission expression. Temporal capture defaults off; compare its overhead and behavior with the same workload. [Research protocol](Temporal-Execution-Graph.md).
+
+## Internal semantic flow discovery — November 29, 2026
+
+The next internal-flow experiment distinguishes CLI entry points from reusable internal semantic flows. Use MBCC and the Python structural encoder for candidate regions, Witness for actual execution segments, and native verification before semantic interpretation. No fixed semantic flow count is assumed. [Research protocol](Internal-Semantic-Flow-Discovery.md).
+
+## Integration-first milestone
+
+The current [integrated orchestration](Integrated-Semantic-Orchestration.md) uses Witness first and all available specialist components before evaluating an application mission. The earlier source-only comparison was stopped at the owner’s direction.
+
 ## Future research horizon (deferred)
 
 Understanding may eventually integrate historical states, causal models, present observations, forecasts, counterfactual scenarios and strategic alternatives. Financial records across multiple years are a candidate future application: infer economic relationships, test forecasts against withheld periods and evaluate possible interventions. This is a research hypothesis, not an established capability. Historical, observed, inferred and hypothetical knowledge must remain distinct.

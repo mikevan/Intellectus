@@ -79,6 +79,18 @@ The NSR series investigates a purpose-built native semantic reasoning engine tha
 
 [Full research plan](Native-Semantic-Reasoning-Research-Plan.md)
 
+## Internal semantic flow discovery — exploratory comparison
+
+The next internal-flow experiment distinguishes CLI entry points from reusable internal semantic flows. Use MBCC and the Python structural encoder for candidate regions, Witness for actual execution segments, and native verification before semantic interpretation. No fixed semantic flow count is assumed. [Research protocol](Internal-Semantic-Flow-Discovery.md).
+
+## TFO-3 / NSR-3 — Opt-in temporal execution
+
+Distinguish static flow definitions from observed instances; capture opt-in Witness intervals, repeated activity types, before/after state and cross-flow overlap. Native verification checks scoped observations before mission expression. Temporal capture defaults off; compare its overhead and behavior with the same workload. [Research protocol](Temporal-Execution-Graph.md).
+
+## TFO-4 / NSR-6 — Hierarchical semantic composition
+
+The hierarchy retains evidence, primitives, individual flows, temporal relationships, functional capabilities and application mission as connected levels. Abstraction preserves the lower-level knowledge; verification is explicit and scoped, never inferred from narrative agreement. The MVS comparison tests direct, hierarchical and evidence-constrained composition. [Protocol and architecture](Hierarchical-Semantic-Graph.md).
+
 ## Measurement protocol
 
 - **Behavior:** oracle cases passed / executed cases; exact domain and coverage; report sampled versus exhaustive.

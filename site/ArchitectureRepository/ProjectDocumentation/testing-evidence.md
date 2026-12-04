@@ -2,6 +2,22 @@
 
 Intellectus maintains an inspectable record of hypotheses, protocols, observed behavior, negative results and independent assessments. Select an experiment below to access its evidence directly. A completed inference request is not equivalent to scientific qualification; the recorded findings distinguish those outcomes.
 
+## Integrated semantic orchestration
+
+Witness-first integration of actual structural, temporal, native verification and seven council roles. Test the complete platform before ablations. [Integrated research protocol](ArchitectureRepository/research/Integrated-Semantic-Orchestration.md).
+
+## Internal semantic flow discovery
+
+The next internal-flow experiment distinguishes CLI entry points from reusable internal semantic flows. Use MBCC and the Python structural encoder for candidate regions, Witness for actual execution segments, and native verification before semantic interpretation. No fixed semantic flow count is assumed. [Research protocol](ArchitectureRepository/research/Internal-Semantic-Flow-Discovery.md).
+
+## Opt-in temporal execution graph
+
+Distinguish static flow definitions from observed instances; capture opt-in Witness intervals, repeated activity types, before/after state and cross-flow overlap. Native verification checks scoped observations before mission expression. Temporal capture defaults off; compare its overhead and behavior with the same workload. [Temporal execution graph](ArchitectureRepository/research/Temporal-Execution-Graph.md)
+
+## Hierarchical semantic composition (TFO-4 / NSR-6)
+
+The hierarchy retains evidence, primitives, individual flows, temporal relationships, functional capabilities and application mission as connected levels. Abstraction preserves the lower-level knowledge; verification is explicit and scoped, never inferred from narrative agreement. The MVS comparison tests direct, hierarchical and evidence-constrained composition. [Hierarchical temporal semantic graph](ArchitectureRepository/research/Hierarchical-Semantic-Graph.md) — exploratory comparison; formal qualification pending.
+
 ## Planned research — Native Semantic Reasoning (NSR)
 
 The NSR series investigates a purpose-built native semantic reasoning engine that works directly on a compact temporal graph. Qwen remains an acquisition specialist and comparison baseline. The MacBook Pro is the primary development platform. All formal NSR experiments are planned.

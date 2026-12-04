@@ -22,6 +22,7 @@
  * entered: { path: [functionIds] } }, and coverage-<pid>.json per process in
  * Istanbul's shape. The design is in docs/witness.md.
  */
+export type { TemporalEvent } from './temporal';
 export { Instrumenter, DECORATED_FIELD, MISPARSE } from './instrument';
 export { BoundaryInstrumenter } from './boundary';
 export type { BoundaryTarget, BoundaryMatch, BoundaryInstrumented, Captured, OutcomeKind, Observation, Problem, BoundaryRecord } from './boundary';

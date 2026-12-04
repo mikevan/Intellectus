@@ -3,7 +3,13 @@
 set -Eeuo pipefail
 
 REPO_URL="https://github.com/mikevan/Intellectus.git"
-REPO="${INTELLECTUS_HOME:-$HOME/Intellectus}"
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd -P)"
+if [[ -e "$SCRIPT_DIR/.git" && -f "$SCRIPT_DIR/Understanding/package.json" ]]; then
+    DEFAULT_REPO="$SCRIPT_DIR"
+else
+    DEFAULT_REPO="$HOME/Intellectus"
+fi
+REPO="${INTELLECTUS_HOME:-$DEFAULT_REPO}"
 TOOLS="$HOME/.local/opt"
 STATE="$HOME/.local/share/intellectus"
 KARAF_VERSION="4.4.13"
@@ -12,9 +18,16 @@ MODEL_REPO="Kreuzzelg/qwen36-35b-a3b-colibri-i4-gs64"
 
 CORE_ONLY=false
 
-if [[ "${1:-}" == "--core-only" ]]; then
-    CORE_ONLY=true
-fi
+for arg in "$@"; do
+    case "$arg" in
+        --core-only) CORE_ONLY=true ;;
+        -h|--help)
+            printf 'Usage: bash %s [--core-only]\n' "${0##*/}"
+            printf 'Install and verify Intellectus; --core-only skips Colibri and the model.\n'
+            exit 0 ;;
+        *) printf 'Unknown option: %s\n' "$arg" >&2; exit 2 ;;
+    esac
+done
 
 info() { printf '\033[1;32m[INFO]\033[0m %s\n' "$*"; }
 warn() { printf '\033[1;33m[WARN]\033[0m %s\n' "$*"; }
@@ -24,7 +37,7 @@ has() {
     command -v "$1" >/dev/null 2>&1
 }
 
-trap 'fail "Bootstrap failed at line $LINENO."' ERR
+trap 'fail "Bootstrap failed at line $LINENO (exit $?): $BASH_COMMAND"' ERR
 
 OS="$(uname -s)"
 ARCH="$(uname -m)"
@@ -44,7 +57,7 @@ case "$OS" in
     Darwin)
         sw_vers
         sysctl -n machdep.cpu.brand_string 2>/dev/null || true
-        RAM_BYTES="$(sysctl -n hw.memsize)"
+        RAM_BYTES="$(sysctl -n hw.memsize 2>/dev/null || true)"
         ;;
     Linux)
         cat /etc/os-release
@@ -55,8 +68,13 @@ case "$OS" in
         ;;
 esac
 
-RAM_GIB=$((RAM_BYTES / 1024 / 1024 / 1024))
-info "Physical RAM: approximately ${RAM_GIB} GiB"
+if [[ "$RAM_BYTES" =~ ^[0-9]+$ ]]; then
+    RAM_GIB=$((RAM_BYTES / 1024 / 1024 / 1024))
+    info "Physical RAM: approximately ${RAM_GIB} GiB"
+else
+    RAM_GIB=0
+    warn "Unable to determine physical RAM."
+fi
 df -h "$HOME"
 
 # ---------------------------------------------------------
@@ -75,39 +93,94 @@ if [[ "$OS" == "Darwin" ]]; then
         exit 1
     fi
 
-    if ! has brew; then
-        if [[ -x /usr/local/bin/brew ]]; then
-            eval "$(/usr/local/bin/brew shellenv)"
-        elif [[ -x /opt/homebrew/bin/brew ]]; then
-            eval "$(/opt/homebrew/bin/brew shellenv)"
-        fi
-    fi
+    if [[ "$ARCH" == "x86_64" ]]; then
+        # Homebrew no longer provisions this Intel Mac. Use upstream
+        # distributions that support x86_64 macOS instead.
+        info "Installing Intel Mac prerequisites without Homebrew."
 
-    if ! has brew; then
-        info "Installing Homebrew."
-
-        /bin/bash -c "$(curl -fsSL \
-          https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
-
-        if [[ "$ARCH" == "arm64" ]]; then
-            eval "$(/opt/homebrew/bin/brew shellenv)"
+        if ! has python3.14; then
+            if ! has uv; then
+                curl -fsSL https://astral.sh/uv/install.sh -o "$STATE/install-uv.sh"
+                UV_INSTALL_DIR="$HOME/.local/bin" UV_NO_MODIFY_PATH=1 sh "$STATE/install-uv.sh"
+                hash -r
+            fi
+            uv python install 3.14
+            PYTHON="$(uv python find 3.14)"
         else
-            eval "$(/usr/local/bin/brew shellenv)"
+            PYTHON="$(command -v python3.14)"
         fi
+
+        NODE_VERSION="22.23.2"
+        NODE_DIST="node-v$NODE_VERSION-darwin-x64"
+        NODE_HOME="$TOOLS/$NODE_DIST"
+        if [[ ! -x "$NODE_HOME/bin/node" || ! -x "$NODE_HOME/bin/npm" ]]; then
+            info "Installing Node.js $NODE_VERSION for Intel macOS."
+            NODE_BASE="https://nodejs.org/dist/v$NODE_VERSION"
+            curl -fsSL "$NODE_BASE/SHASUMS256.txt" -o "$STATE/node-shasums.txt"
+            curl -fsSL "$NODE_BASE/$NODE_DIST.tar.gz" -o "$STATE/$NODE_DIST.tar.gz"
+            (
+                cd "$STATE"
+                awk -v file="$NODE_DIST.tar.gz" '$2 == file {print; found=1} END {if (!found) exit 1}' node-shasums.txt |
+                    shasum -a 256 -c -
+            )
+            tar -xzf "$STATE/$NODE_DIST.tar.gz" -C "$TOOLS"
+        fi
+        export PATH="$NODE_HOME/bin:$PATH"
+
+        JAVA_HOME="$(/usr/libexec/java_home -v 17 2>/dev/null || true)"
+        if [[ -z "$JAVA_HOME" || ! -x "$JAVA_HOME/bin/javac" ]] ||
+           ! "$JAVA_HOME/bin/java" -version 2>&1 | grep '"17\.' >/dev/null; then
+            JAVA_HOME="$TOOLS/temurin-17-intel/Contents/Home"
+            if [[ ! -x "$JAVA_HOME/bin/javac" ]]; then
+                info "Installing Eclipse Temurin JDK 17 for Intel macOS."
+                JAVA_API="https://api.adoptium.net/v3/binary/latest/17/ga/mac/x64/jdk/hotspot/normal/eclipse"
+                JAVA_LINK="$(curl -fsS -o /dev/null -w '%{redirect_url}' "$JAVA_API")"
+                [[ "$JAVA_LINK" == https://* ]] || fail "No Intel macOS JDK download returned by Adoptium."
+                curl -fsSL "$JAVA_LINK.sha256.txt" -o "$STATE/temurin-17-intel.sha256"
+                JAVA_SHA="$(awk 'NR == 1 {print $1}' "$STATE/temurin-17-intel.sha256")"
+                curl -fsSL "$JAVA_LINK" -o "$STATE/temurin-17-intel.tar.gz"
+                (
+                    cd "$STATE"
+                    printf '%s  %s\n' "$JAVA_SHA" temurin-17-intel.tar.gz | shasum -a 256 -c -
+                )
+                mkdir -p "$TOOLS/temurin-17-intel"
+                tar -xzf "$STATE/temurin-17-intel.tar.gz" --strip-components 1 -C "$TOOLS/temurin-17-intel"
+            fi
+        fi
+        export JAVA_HOME
+        export PATH="$JAVA_HOME/bin:$PATH"
+    elif [[ "$ARCH" == "arm64" ]]; then
+        if ! has brew; then
+            if [[ -x /opt/homebrew/bin/brew ]]; then
+                eval "$(/opt/homebrew/bin/brew shellenv)"
+            fi
+        fi
+
+        if ! has brew; then
+            info "Installing Homebrew."
+
+            curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh \
+                -o "$STATE/install-homebrew.sh"
+            /bin/bash "$STATE/install-homebrew.sh"
+
+            eval "$(/opt/homebrew/bin/brew shellenv)"
+        fi
+
+        for package in git python@3.14 node@22 openjdk@17; do
+            if [[ -z "$(brew list --versions "$package" 2>/dev/null)" ]]; then
+                brew install "$package"
+            fi
+        done
+
+        export PATH="$(brew --prefix node@22)/bin:$PATH"
+        export PATH="$(brew --prefix python@3.14)/libexec/bin:$(brew --prefix python@3.14)/bin:$PATH"
+        export JAVA_HOME="$(brew --prefix openjdk@17)/libexec/openjdk.jdk/Contents/Home"
+        export PATH="$JAVA_HOME/bin:$PATH"
+
+        PYTHON="$(brew --prefix python@3.14)/bin/python3.14"
+    else
+        fail "Unsupported macOS architecture: $ARCH"
     fi
-
-    for package in git python@3.14 node@22 openjdk@17; do
-        if ! brew list --versions "$package" >/dev/null 2>&1; then
-            brew install "$package"
-        fi
-    done
-
-    export PATH="$(brew --prefix node@22)/bin:$PATH"
-    export PATH="$(brew --prefix python@3.14)/bin:$PATH"
-    export JAVA_HOME="$(brew --prefix openjdk@17)/libexec/openjdk.jdk/Contents/Home"
-    export PATH="$JAVA_HOME/bin:$PATH"
-
-    PYTHON="$(brew --prefix python@3.14)/bin/python3.14"
 
 else
 
@@ -217,14 +290,15 @@ import sys
 assert sys.version_info[:2] >= (3, 14)
 '
 
-java -version 2>&1 | grep -q '"17\.' ||
+JAVA_VERSION="$(java -version 2>&1)"
+printf '%s\n' "$JAVA_VERSION" | grep '"17\.' >/dev/null ||
     fail "Java 17 is required."
 
 # ---------------------------------------------------------
 # 4. Obtain Intellectus
 # ---------------------------------------------------------
 
-if [[ ! -d "$REPO/.git" ]]; then
+if [[ ! -e "$REPO/.git" ]]; then
     info "Cloning Intellectus into $REPO."
 
     git clone --branch main "$REPO_URL" "$REPO"
@@ -233,6 +307,7 @@ else
 fi
 
 cd "$REPO"
+REPO="$(pwd -P)"
 
 info "Repository revision:"
 git rev-parse HEAD
@@ -245,17 +320,31 @@ LOCAL="$REPO/.intellectus-local"
 
 mkdir -p "$LOCAL"
 
-if [[ ! -x "$LOCAL/python/bin/python" ]]; then
-    "$PYTHON" -m venv "$LOCAL/python"
+if [[ ! -x "$LOCAL/python/bin/python" ]] ||
+   ! "$LOCAL/python/bin/python" -c 'import sys; assert sys.version_info[:2] == (3, 14)' 2>/dev/null; then
+    if [[ -f "$LOCAL/python/pyvenv.cfg" ]]; then
+        "$PYTHON" -m venv --upgrade "$LOCAL/python"
+    else
+        "$PYTHON" -m venv "$LOCAL/python"
+    fi
 fi
 
 source "$LOCAL/python/bin/activate"
 
 python -m pip install --upgrade pip
-python -m pip install pathspec==0.12.1 huggingface_hub
+python -m pip install pathspec==0.12.1
+if [[ "$CORE_ONLY" == false ]]; then
+    python -m pip install huggingface_hub
+fi
 
 export INTELLECTUS_PYTHON="$LOCAL/python/bin/python"
 export INTELLECTUS_UNDERSTANDING="$REPO/Understanding"
+export INTELLECTUS_MONOREPO="$REPO"
+export INTELLECTUS_COMPLEXITY="$REPO/complexity"
+export PYTHONUTF8=1
+export PYTHONDONTWRITEBYTECODE=1
+export npm_config_cache="$LOCAL/npm-cache"
+export npm_config_python="$INTELLECTUS_PYTHON"
 
 # ---------------------------------------------------------
 # 6. Install locked Node dependencies
@@ -357,7 +446,8 @@ node --test IntellectusRuntime/test/bridge.test.mjs
 
 info "Testing round-trip reconstruction."
 
-node IntellectusRuntime/roundtrip/roundtrip.mjs "$REPO"
+REPORT="$(mktemp -d "$LOCAL/qualification-XXXXXXXX")"
+node IntellectusRuntime/roundtrip/roundtrip.mjs "$REPO" "$REPORT/roundtrip"
 
 # ---------------------------------------------------------
 # 10. Build and validate documentation
@@ -386,7 +476,7 @@ if [[ "$CORE_ONLY" == false ]]; then
         fail "At least 30 GiB free disk space is required for Colibri and its checkpoint."
     fi
 
-    if (( RAM_GIB < 30 )); then
+    if (( RAM_GIB > 0 && RAM_GIB < 30 )); then
         warn "This machine has ${RAM_GIB} GiB RAM."
         warn "The reference Qwen checkpoint may perform poorly or fail to load."
         warn "The model will be installed but inference will not start automatically."
@@ -411,39 +501,43 @@ if [[ "$CORE_ONLY" == false ]]; then
     [[ -x "$COLIBRI_HOME/c/qwen36" ]] ||
         fail "Colibri engine build did not produce an executable."
 
-    python "$COLIBRI_HOME/c/coli" info
-
     COLIBRI_MODEL_DIR="$STATE/models/qwen36-35b"
 
     mkdir -p "$COLIBRI_MODEL_DIR"
 
     info "Downloading or resuming the Qwen checkpoint."
 
-    hf download "$MODEL_REPO" \
+    "$LOCAL/python/bin/hf" download "$MODEL_REPO" \
         --local-dir "$COLIBRI_MODEL_DIR"
 
     export COLIBRI_HOME
     export COLIBRI_MODEL_DIR
+
+    info "Inspecting the downloaded Colibri model."
+    python "$COLIBRI_HOME/c/coli" info --model "$COLIBRI_MODEL_DIR"
 
     info "Running Colibri diagnostics."
 
     python "$COLIBRI_HOME/c/coli" doctor \
         --model "$COLIBRI_MODEL_DIR"
 
-    # Save reusable environment configuration.
+fi
 
-    {
+# Save reusable environment configuration for both installation modes.
+{
+    if [[ "$CORE_ONLY" == false ]]; then
         printf 'export COLIBRI_HOME=%q\n' "$COLIBRI_HOME"
         printf 'export COLIBRI_MODEL_DIR=%q\n' "$COLIBRI_MODEL_DIR"
         printf 'export COLI_ENGINE=%q\n' "$COLIBRI_HOME/c/qwen36"
-        printf 'export INTELLECTUS_PYTHON=%q\n' "$INTELLECTUS_PYTHON"
-        printf 'export INTELLECTUS_UNDERSTANDING=%q\n' "$INTELLECTUS_UNDERSTANDING"
-        printf 'export KARAF_HOME=%q\n' "$KARAF_HOME"
-        printf 'export JAVA_HOME=%q\n' "$JAVA_HOME"
-        printf 'export PATH=%q:$PATH\n' "$(dirname "$(command -v node)")"
-    } > "$LOCAL/environment.sh"
-
-fi
+    fi
+    printf 'export INTELLECTUS_PYTHON=%q\n' "$INTELLECTUS_PYTHON"
+    printf 'export INTELLECTUS_UNDERSTANDING=%q\n' "$INTELLECTUS_UNDERSTANDING"
+    printf 'export INTELLECTUS_MONOREPO=%q\n' "$INTELLECTUS_MONOREPO"
+    printf 'export INTELLECTUS_COMPLEXITY=%q\n' "$INTELLECTUS_COMPLEXITY"
+    printf 'export KARAF_HOME=%q\n' "$KARAF_HOME"
+    printf 'export JAVA_HOME=%q\n' "$JAVA_HOME"
+    printf 'export PATH=%q:%q:%q:$PATH\n' "$LOCAL/python/bin" "$(dirname "$(command -v node)")" "$JAVA_HOME/bin"
+} > "$LOCAL/environment.sh"
 
 # ---------------------------------------------------------
 # 12. Completion report
@@ -462,8 +556,9 @@ echo "Karaf:      $KARAF_HOME"
 if [[ "$CORE_ONLY" == false ]]; then
     echo "Colibri:    $COLIBRI_HOME"
     echo "Model:      $COLIBRI_MODEL_DIR"
-    echo "Environment: $LOCAL/environment.sh"
 fi
+echo "Environment: $LOCAL/environment.sh"
+echo "Reports:     $REPORT"
 
 echo
 echo "Live inference and full historical Karaf lifecycle qualification"

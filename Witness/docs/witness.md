@@ -136,3 +136,12 @@ There are no runtime dependencies between DeepTest and UntangleIt, because they 
 - The engine counters (`Profiler.startPreciseCoverage` / `takePreciseCoverage` through `node:inspector` and the DevTools protocol) are the path for code Witness cannot transform: bundles a builder already produced, browser pages, Playwright component tests. They also give a second, independent count of the same run to check the first against.
 - `outcomes` and `entered` are recorded and not yet read. DeepTest's route confirmation and UntangleIt's fingerprint gate are the readers.
 - Four of the declared validator ids still have no bodies, and three of those have no constraint pointing at them. Recorded rather than fixed, because writing a body for a check nothing asks for would be adding surface, not coverage.
+
+
+## Opt-in temporal execution observations (Python)
+
+The separate `witness_temporal.py` hook records selected activity intervals only when a caller explicitly creates a TemporalRecorder and wraps the selected operations. The MVS research harness exposes `--temporal`; omitted, no temporal events or wrapper overhead are created. The existing boundary parity schema, comparison and default recorders are unchanged.
+
+Each record carries a run and process identity, a sequence number, monotonic nanosecond timestamp and wall-time provenance, activity type and unique execution identity, flow definition and flow instance identity, parent activity and optional resource label. Start and end are separate events. An explicitly supplied bounded state projection can be recorded; arbitrary arguments, secrets and return values are not captured by this hook. Context-local nesting separates threads and asynchronous tasks. Clock comparisons are supported within one process/recorder only; wall time is not used to infer causal ordering. Overlap is an observation, not proof of conflict or causality. The intervals include recording/snapshot overhead and reflect the boundaries that were selected, not an exhaustive trace of all application operations.
+
+Intellectus's native temporal graph retains completed intervals and their evidence digest, checks ordering and identity, reports overlapping same-type activities across distinct flow instances, and can verify selected before/after state and precedence claims. Incomplete record sets are never silently repaired. Workload parity and measurement overhead are separately qualified.

@@ -1,0 +1,19 @@
+You are acquiring a language-independent executable semantic flow, not translating source syntax. Return exactly one JSON object with keys nodes, flows, relations. Do not invent behavior. The graph will be compiled into a native semantic engine and verified independently.
+
+Scope: determine the revision pair from the supplied source function. This is one bounded subflow of MVS comparison, not the full application. Assume the input values are signed 64-bit integers within small ordinary application ranges. The input binding contains head (existing recorded head revision), count (number of requested revision arguments), first and second (arguments when present, zero placeholders when absent). The modeled state has two writable integer fields older and newer. All four bindings are Input operands, not State operands. The graph's single flow ID must be resolve_pair. On successful resolution write both output fields and Accept; on business-rule error Reject without state mutation. Preserve source-based alternative ordering. Do not perform actual file access.
+
+Typed exchange contract:
+- nodes: array of objects. Each has id, primitive, op. Each ID unique.
+- flows: [{id,entry}], where entry is a node ID.
+- relations: [] (only one scoped flow).
+- A nonterminal node uses next (node ID); only a Decision also has otherwise (false branch).
+- Decision ops are AtLeast (left >= right), Equal (left == right). Both have subject and rhs. subject is {"source":"Input" or "State","ref":"field"}. rhs is {"source":"Literal","value":integer} or {"source":"Input" or "State","ref":"field"}.
+- StateInteraction ops Set, Add, Subtract use subject {"source":"State","ref":"older" or "newer"} and rhs as above. Set replaces the field, Add and Subtract modify its current value. Use these operations to express the transition.
+- Trigger op Nop uses next only. Outcome op Accept or Reject is terminal, no next.
+- Any node may include evidence as a short string identifying source line(s). Do not include other keys.
+- No cycles, no arbitrary code, no undefined operations. Every path must terminate. Keep the graph concise and use the actual source, not guesses.
+- The fixture is independent, and no expected outcomes or oracle are supplied.
+
+Before emitting the graph, mentally validate each path from the flow entry, including the zero-input case. Every generated node must be reachable, every decision must have both destinations, every accepting path must set both outputs, and every Reject or Accept MUST use primitive Outcome. A Trigger can only use Nop. Subtract changes the current value of its state field; initialize an output from its intended source before arithmetic. Do not assume any previous output value. Use the source as the sole authority for which branches apply and which values to set. These are structural checks, not additional business rules.
+
+SOURCE:

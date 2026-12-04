@@ -69,3 +69,19 @@ export async function investigateFixture(c,{structural,conceptual,domain,enabled
  }else if(active.has('skeptic'))add('skeptic','independent-complete-domain-v1',{status:'unresolved',reason:'No proposed supported relation'});
  return {contract:c,initial,sealedDigest,packets,verification,record,verificationEvidence,enabled:[...active]};
 }
+
+// Application research packet handoff. Unlike the finite fixture coordinator,
+// this seals supplied specialist evidence without asserting finite equivalence
+// or promoting hypotheses. The application orchestrator owns evidence acquisition.
+export function sealApplicationCouncil(entries,{complete=false}={}){
+ if(!Array.isArray(entries))throw Error('Expected specialist entries');
+ const packets=[],seen=new Set();
+ for(const e of entries){
+  if(!e||!roles.includes(e.role)||seen.has(e.role)||typeof e.method!=='string'||!e.method||!e.body||typeof e.body!=='object')throw Error('Invalid application specialist entry');
+  if(!['observed','proposed','unresolved','verified-in-scope'].includes(e.body.status))throw Error('Invalid application specialist status');
+  if(e.body.status==='verified-in-scope'&&!['behavioral','mathematical','skeptic'].includes(e.role))throw Error('Unsupported application verification promotion');
+  seen.add(e.role);packets.push(validatePacket(packet(e.role,e.method,e.body),e.role));
+ }
+ if(complete&&roles.some(r=>!seen.has(r)))throw Error('Missing application specialist');
+ return {scope:'application-exploratory',complete:roles.every(r=>seen.has(r)),packets,digest:hash(packets)};
+}

@@ -13,7 +13,8 @@ enum class Primitive : std::uint8_t {
     Trigger, Transform, Decision, StateInteraction, Iteration,
     ResourceLifecycle, ExternalEffect, Outcome
 };
-enum class Op : std::uint8_t { Nop, AtLeast, Equal, Set, Add, Accept, Reject };
+enum class Op : std::uint8_t { Nop, AtLeast, Equal, Set, Add, Accept, Reject, Subtract };
+enum class Operand : std::uint8_t { Literal, State, Input };
 struct Node {
     Primitive primitive;
     Op op;
@@ -22,6 +23,9 @@ struct Node {
     Id next = none;
     Id otherwise = none;
     Id evidence = none;        // symbol identifying a source/evidence reference
+    Operand operand = Operand::Literal;
+    Id operand_ref = none;
+    Operand subject_source = Operand::State; // Input is allowed for decisions only
 };
 struct Flow { Id name; Id entry; };
 struct Relation { Id from_flow; Id to_flow; Id meaning; Id evidence; };
@@ -41,5 +45,5 @@ struct Result {
 };
 void encode(const Graph&, std::ostream&);
 Graph decode(std::istream&);
-Result predict(const Graph&, Id flow, const Epoch& before);
+Result predict(const Graph&, Id flow, const Epoch& before, const State& inputs = {});
 }

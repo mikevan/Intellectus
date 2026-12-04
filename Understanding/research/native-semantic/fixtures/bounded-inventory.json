@@ -1,0 +1,18 @@
+{
+  "nodes": [
+    {"id":"reserve_trigger","primitive":"Trigger","op":"Nop","next":"reserve_positive","evidence":"authored-control-v1"},
+    {"id":"reserve_positive","primitive":"Decision","op":"AtLeast","subject":{"source":"Input","ref":"quantity"},"rhs":{"source":"Literal","value":1},"next":"reserve_enough","otherwise":"reject"},
+    {"id":"reserve_enough","primitive":"Decision","op":"AtLeast","subject":{"source":"State","ref":"available"},"rhs":{"source":"Input","ref":"quantity"},"next":"reserve_available","otherwise":"reject"},
+    {"id":"reserve_available","primitive":"StateInteraction","op":"Subtract","subject":{"source":"State","ref":"available"},"rhs":{"source":"Input","ref":"quantity"},"next":"reserve_reserved"},
+    {"id":"reserve_reserved","primitive":"StateInteraction","op":"Add","subject":{"source":"State","ref":"reserved"},"rhs":{"source":"Input","ref":"quantity"},"next":"accept"},
+    {"id":"release_trigger","primitive":"Trigger","op":"Nop","next":"release_positive"},
+    {"id":"release_positive","primitive":"Decision","op":"AtLeast","subject":{"source":"Input","ref":"quantity"},"rhs":{"source":"Literal","value":1},"next":"release_enough","otherwise":"reject"},
+    {"id":"release_enough","primitive":"Decision","op":"AtLeast","subject":{"source":"State","ref":"reserved"},"rhs":{"source":"Input","ref":"quantity"},"next":"release_reserved","otherwise":"reject"},
+    {"id":"release_reserved","primitive":"StateInteraction","op":"Subtract","subject":{"source":"State","ref":"reserved"},"rhs":{"source":"Input","ref":"quantity"},"next":"release_available"},
+    {"id":"release_available","primitive":"StateInteraction","op":"Add","subject":{"source":"State","ref":"available"},"rhs":{"source":"Input","ref":"quantity"},"next":"accept"},
+    {"id":"accept","primitive":"Outcome","op":"Accept"},
+    {"id":"reject","primitive":"Outcome","op":"Reject"}
+  ],
+  "flows":[{"id":"reserve","entry":"reserve_trigger"},{"id":"release","entry":"release_trigger"}],
+  "relations":[{"from":"reserve","to":"release","meaning":"reservation establishes releasable balance","evidence":"authored-control-v1"}]
+}

@@ -1,0 +1,13 @@
+{
+  "scope": "Explicit operator-selected mapping from observed MVS entry boundaries to acquired primary flow definitions; not an inferred semantic equivalence",
+  "bindings": {
+    "init": "Initialize MVS Repository",
+    "checkpoint": "Create Checkpoint",
+    "list": "List Checkpoints",
+    "status": "Show Status",
+    "diff": "Compare Revisions",
+    "verify": "Verify Checkpoint Integrity",
+    "restore": "Restore Checkpoint"
+  },
+  "case_labels": {"restore-reject": "restore"}
+}

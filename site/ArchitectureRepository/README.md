@@ -24,6 +24,14 @@ The research program seeks an evidence-grounded representation of computational 
 
 Start with the [experiment environment setup](ProjectDocumentation/experiment-setup.md), then choose the [run instructions for the experiment](ProjectDocumentation/experiment-runs.md).
 
+## Temporal execution observations
+
+Distinguish static flow definitions from observed instances; capture opt-in Witness intervals, repeated activity types, before/after state and cross-flow overlap. Native verification checks scoped observations before mission expression. Temporal capture defaults off; compare its overhead and behavior with the same workload. [Research protocol](research/Temporal-Execution-Graph.md).
+
+## Hierarchical semantic composition
+
+The hierarchy retains evidence, primitives, individual flows, temporal relationships, functional capabilities and application mission as connected levels. Abstraction preserves the lower-level knowledge; verification is explicit and scoped, never inferred from narrative agreement. The MVS comparison tests direct, hierarchical and evidence-constrained composition. [Hierarchical temporal semantic graph](research/Hierarchical-Semantic-Graph.md)
+
 ## Native Semantic Reasoning (NSR)
 
 The NSR series investigates a purpose-built native semantic reasoning engine that works directly on a compact temporal graph. Qwen remains an acquisition specialist and comparison baseline. The MacBook Pro is the primary development platform. All formal NSR experiments are planned.

@@ -12,6 +12,14 @@ The canonical candidate is a binary semantic graph with interned symbols, typed 
 
 Native C++ reasoning operates directly on the graph. Deterministic structural, behavioral, temporal, causal, mathematical and skeptical specialists should contribute where independently checkable; conceptual or other learned specialization is introduced only where it adds measurable value. Language-specific encoders remain downstream of qualified knowledge. Keep unsupported claims, uncertainty and evidence provenance explicit.
 
+## Hierarchical semantic composition amendment
+
+The hierarchy retains evidence, primitives, individual flows, temporal relationships, functional capabilities and application mission as connected levels. Abstraction preserves the lower-level knowledge; verification is explicit and scoped, never inferred from narrative agreement. The MVS comparison tests direct, hierarchical and evidence-constrained composition. [Research direction and protocol](Hierarchical-Semantic-Graph.md).
+
+## Temporal execution amendment
+
+Distinguish static flow definitions from observed instances; capture opt-in Witness intervals, repeated activity types, before/after state and cross-flow overlap. Native verification checks scoped observations before mission expression. Temporal capture defaults off; compare its overhead and behavior with the same workload. [Research protocol](Temporal-Execution-Graph.md).
+
 ## Proposed experiments
 
 | Experiment | Research question | Proposed acceptance evidence | Status |
