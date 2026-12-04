@@ -44,7 +44,12 @@ def render(body):
             i += 1
             out.append("<pre><code>" + html.escape("\n".join(code)) + "</code></pre>")
         elif l.startswith("#"):
-            n=len(l)-len(l.lstrip("#"));n=min(n+1,6);out.append(f"<h{n}>{inline(l.lstrip('# '))}</h{n}>")
+            n=len(l)-len(l.lstrip("#"));n=min(n+1,6)
+            heading=l.lstrip("# ")
+            anchor=re.search(r" \{#([a-zA-Z][a-zA-Z0-9_-]*)\}$",heading)
+            attribute=f' id="{anchor.group(1)}"' if anchor else ""
+            if anchor: heading=heading[:anchor.start()]
+            out.append(f"<h{n}{attribute}>{inline(heading)}</h{n}>")
         elif l.startswith("|"):
             rows=[l]
             while i<len(lines) and lines[i].startswith("|"):rows.append(lines[i]);i+=1
