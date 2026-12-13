@@ -1,12 +1,12 @@
 # Documentation
 
-Choose a task and follow it from a working example to the corresponding source and evidence.
+Start by [running Intellectus locally](get-started.md). The pilot tests whether six implementations follow the same rule. The guides below extend that question to shared state, translation and predictions about real workflows.
 
 ## Run an example
 
 | Task | Requirements | What to check |
 |---|---|---|
-| [Trace a reservation](get-started.md) | Python | Inspect the orders after rejection and retry |
+| [Trace a reservation](inventory.md) | Python | Inspect the orders after rejection and retry |
 | [Compare six implementations](equivalence.md) | Python and Node 22 | Find the single input that contradicts a prediction |
 | [Translate a discount rule](rt-1.md) | Python, Node 22, built Understanding and Complexity modules | Compare the original and generated decisions |
 | [Examine a restore failure](workflows.md) | Browser | Trace a failed prediction to a missing condition |

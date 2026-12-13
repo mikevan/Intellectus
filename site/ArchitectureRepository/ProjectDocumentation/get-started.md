@@ -1,48 +1,29 @@
-# Run your first experiment
+# Run Intellectus locally
 
-An order reserves the last three units of a product. A second customer tries to reserve one. What happens if the first customer cancels?
+Can two programs implement the same rule even when one uses a loop and the other uses a lookup table? Run the Understanding pilot to see Intellectus infer rules from examples and test them against cases it has never seen.
 
-In Controlled Inventory, you can replay these decisions and check the result. This exercise tests the reference application. The recorded baseline uses Python 3.14. Start with that version and a [source checkout](https://github.com/mikevan/Intellectus). No model download is needed.
+## Run the comparison
 
-## Follow two orders
-
-From the checkout root, start the program.
+Use Python on your PATH and Node.js 22 with TypeScript stripping. Start in the root of an [Intellectus checkout](https://github.com/mikevan/Intellectus). The pilot runs locally without downloading a language model. It prints a summary to the terminal.
 
 ~~~
-python -B site/ArchitectureRepository/research/Controlled-Inventory/Reference/app.py
+node Understanding/research/knowledge/run-pilot.mjs
 ~~~
 
-Enter one line at a time.
+## Read the result
 
-~~~
-{"op":"register","product":"book","quantity":3}
-{"op":"reserve","product":"book","order":"A","quantity":3}
-{"op":"reserve","product":"book","order":"B","quantity":1}
-{"op":"cancel","order":"A"}
-{"op":"reserve","product":"book","order":"B","quantity":1}
-{"op":"inspect"}
-~~~
+Look for `pilot-pass` and six entries under `subjects`. Each entry compares the learned rule with an independent check. All six should report `oracleMatch` as true.
 
-The first attempt at B returns insufficient_inventory. Cancelling A releases three units. The retry succeeds because the failed attempt left no order behind. Inspection shows two available units, one reserved unit and zero fulfilled units. Stop the process with Ctrl+C.
+| Subjects | Expected result | What it tells you |
+|---|---|---|
+| branch, iteration, direct and lookup | Same identity | Four implementations agree on the tested rule |
+| Shift control | Different identity | A consistent change in the result is detectable |
+| Late control | contradicted | A rule that fits the discovery cases fails a withheld case |
 
-## Change the order of events
+The last result explains why the pilot passes. On the first eight examples, the late control behaves like the other four programs. For the input pair (4, 1), the inferred rule predicts 9. The control returns 10. Intellectus catches the exception.
 
-Start a fresh process with the same command. Register the books and reserve all three for A. This time cancel A before B makes its first request. B succeeds immediately. Compare the two order histories even though the final balances match.
+[Compare the recorded outputs](equivalence.md) or [inspect the pilot source](https://github.com/mikevan/Intellectus/tree/main/Understanding/research/knowledge).
 
-[How the model represents the interaction](semantic-model.md)
+## What changes when an action has a history?
 
-## Check the full reference behavior
-
-~~~
-python -B site/ArchitectureRepository/research/Controlled-Inventory/Control/qualify.py
-~~~
-
-The verifier runs 15 scenarios in fresh processes. Compare the summary with the [recorded baseline](ArchitectureRepository/research/Controlled-Inventory/Control/Qualification.json). Expect 1,518 checks, 1,518 passes and an empty failures list. This result covers the reference program only.
-
-## Continue
-
-- [Compare implementations](equivalence.md) to see how a single input can disprove a prediction.
-- [Explore reconstruction](round-trip.md) to see why checking the final balance alone misses errors.
-- [Reproduce RT-1](rt-1.md) to investigate cross-language translation.
-- [Set up the full environment](experiment-setup.md) for runtime and model experiments.
-- [Read the installation guide](portability.md) for platform-specific instructions.
+The pilot works with independent inputs. In an inventory service, the answer to a request depends on earlier reservations, cancellations and deliveries. [Replay two orders](inventory.md) to see how the timing of a cancellation changes the outcome. Then [trace how we reconstruct an application](round-trip.md) from the relationships between those actions.

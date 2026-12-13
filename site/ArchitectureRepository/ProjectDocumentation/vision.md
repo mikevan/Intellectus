@@ -1,6 +1,12 @@
-# From experience to independent judgment
+# Developing independent ethical judgment
 
 Our long-term goal is to give AI the capacity to develop its own ethics. We investigate how an intelligence can learn from experience, form principles about how it ought to act and revise those principles when it encounters a case it cannot explain.
+
+## Where the work began
+
+Intellectus grew out of Vixen, a project that used a temporal ontology to alert refugees to incoming drone strikes. The work raised a broader question. If an AI can use past events to anticipate what happens next, can it also learn to judge the consequences of its own actions?
+
+We want AI to identify the people a decision affects, consider the consequences of acting or declining and develop principles it can apply independently.
 
 ## Learning from interacting flows
 
@@ -27,7 +33,7 @@ We use software because we can preserve the starting conditions, run an experime
 1. Select a Python program and specify its expected behavior independently.
 2. Extract a representation of the program using Intellectus.
 3. Generate TypeScript from the representation alone.
-4. Run the same behavioral checks against both implementations.
+4. Recover a fresh model from TypeScript and reconstruct Python from that model alone. Check all three implementations against the same requirements.
 5. Trace each discrepancy to acquisition, representation or generation. Change the model when the evidence points to a missing or incorrect relationship.
 6. Repeat the experiment on the same program. Reserve other programs and unseen cases to test how well the change generalizes.
 
@@ -43,4 +49,4 @@ We keep the original evidence so another investigator can test a different expla
 
 For a team migrating a legacy service, a useful result would be a set of executable checks and a traceable account of the rules those checks cover. For a maintainer investigating a change, it would identify which other workflows depend on the affected state. We evaluate these goals on bounded examples before applying them to larger systems.
 
-[Study the semantic model](semantic-model.md) · [Run the reference application](get-started.md) · [Read the experimental record](testing-evidence.md)
+[Study the semantic model](semantic-model.md) · [Run the reference application](inventory.md) · [Read the experimental record](testing-evidence.md)

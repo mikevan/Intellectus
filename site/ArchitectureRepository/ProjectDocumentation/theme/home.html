@@ -1,51 +1,102 @@
-<section class="lead">
-  <div class="wrap">
-    <h1>Intellectus</h1>
-    {{INTRODUCTION}}
-    <a class="action" href="get-started.html">Get started →</a>
-    <a href="vision.html">Project goals</a>
-    <a href="https://github.com/mikevan/Intellectus">Source code ↗</a>
-  </div>
+<div id="ix-site">
+<section class="hero">
+ <div class="identity">Intellectus is an open-source semantic software engineering platform.</div>
+ <h1>Our goal is to give AI the capacity to <span>develop its own ethical principles</span> and apply them independently.</h1>
+ <p>We investigate how intelligence acquires an understanding of the world by observing behavior and its consequences over time.</p>
+ <div class="row"><button class="primary" id="ix-purpose">Why we built Intellectus ↓</button><button id="ix-run" style="background:transparent;color:inherit;border-color:#709086">Explore the experiment ↓</button><a href="https://github.com/mikevan/Intellectus">Source code ↗</a></div>
 </section>
-<div class="wrap">
-  <section class="band">
-    <h2>Verified capabilities</h2>
-    <div class="columns">
-      <div><h3><a href="rt-1.html">Reconstruct a program</a></h3>Intellectus translated a Python discount function into TypeScript and back. Each implementation passed the same 40,004 behavioral checks.</div>
-      <div><h3><a href="equivalence.html">Compare implementations</a></h3>Intellectus identified four Python and TypeScript implementations with identical behavior across the tested inputs. It distinguished both controls, including one that differed on a single input.</div>
-      <div><h3><a href="workflows.html">Predict workflow outcomes</a></h3>In KeepSafe and MVS, deterministic analysis identified relationships between activities that predicted outcomes in previously unseen workflows.</div>
-    </div>
-  </section>
-  <section class="band example">
-    <div class="label">Cross-language reconstruction &nbsp; / &nbsp; RT-1</div>
-    <h2>What survives translation?</h2>
-    <p>In our first experiment, Intellectus encodes a Python discount rule as a decision tree and generates TypeScript from it. For members spending at least 10,000 cents, both programs check the threshold twice. The second check always yields a 15 percent discount.</p>
-    <ol class="pipeline" aria-label="Translation stages">
-      <li><a href="ArchitectureRepository/experiments/RT-1/original.py">Python</a></li>
-      <li><a href="ArchitectureRepository/experiments/RT-1/run-01/semantic-1.json">Intellectus <span>· recorded model</span></a></li>
-      <li><a href="ArchitectureRepository/experiments/RT-1/run-01/generated.ts">TypeScript</a></li>
-    </ol>
-    <div class="sources">{{RT1_EXCERPTS}}</div>
-    <p>All 40,004 test cases passed in both languages. The translation also preserved the redundant check. That result led us to ask which parts of the decision tree express the discount policy and which reflect only how the programmer wrote it.</p>
-    <a href="rt-1.html">Reproduce RT-1 →</a> &nbsp; · &nbsp; <a href="analytics.html#translation">Compare the four trials</a>
-  </section>
-  <section class="band">
-    <div class="label">Behavioral flows</div><h2>When orders compete for stock</h2>
-    <p>One customer reserves the last three books. Another requests a copy. The second order succeeds or fails depending on when the first customer cancels. A useful model needs to capture how the orders interact through shared stock.</p>
-    <div class="columns">
-      <div><h3><a href="get-started.html">Run the example</a></h3>Send six requests to the Python reference program. Inspect the ledger and run the independent checks.</div>
-      <div><h3><a href="semantic-model.html">Examine the model</a></h3>Trace the events, conditions and changes in state that connect two separate orders.</div>
-      <div><h3><a href="round-trip.html">Study the proposed test</a></h3>See how we plan to check whether a second implementation preserves the same rules.</div>
-    </div>
-  </section>
-  <section class="band" id="current-research-goals">
-    <div class="label">Research and development</div>
-    <h2>From observations to predictions</h2>
-    <p>We test each revision of the semantic model against known behavior. When a prediction fails, we trace the error back to the observations, the representation or the generated program. We publish the evidence so other developers can challenge our conclusions.</p>
-    <div class="columns">
-      <div><h3><a href="projects.html">Software components</a></h3>Inspect the code for observation, analysis, knowledge storage and language adapters.</div>
-      <div><h3><a href="research.html">Research program</a></h3>Review the <a href="investigations.html">current investigations</a>, <a href="testing-evidence.html">experiment records</a> and unresolved questions.</div>
-      <div><h3><a href="community.html">Contribute</a></h3>Reproduce a result, submit a failing case or propose a change to a component.</div>
-    </div>
-  </section>
+<div class="ix-body">
+ <section class="chapter" id="ix-origin">
+ <div class="tag">Project statement</div>
+ <h2>When should an AI refuse an instruction?</h2>
+ <p>Russia has programmed AI systems to target civilians in Ukraine. This use of AI is one of the reasons we are building Intellectus.</p>
+ <div class="invite row"><strong>Would you like to join the team teaching AI ethics?</strong>
+ <a href="https://github.com/mikevan/Intellectus/discussions">Join the discussion →</a></div>
+ <p>A developer can prohibit a particular action in advance. What happens when a request falls outside the situations the developer anticipated? An AI needs a way to recognize who stands to be affected, anticipate what may happen to them and decide whether it should act.</p>
+ <p class="definition">We define ethical judgment in AI as the capacity to understand the consequences of an action and decide independently whether to take it.</p>
+ <p>That definition gives us two problems to solve. How does a system learn what an action can cause? How does it form principles for deciding which consequences it should accept? Our engineering work begins with the first question.</p>
+ <p class="refs"><a href="vision.html">From Vixen to Intellectus →</a></p>
+ </section>
+ <section class="chapter">
+ <div class="tag">The semantic model</div>
+ <h2>How one action changes another</h2>
+ <p>A driver accelerates as the light turns yellow. A pedestrian steps into the crossing three seconds early, expecting traffic to stop. The car hits the pedestrian. To explain the collision, an observer needs to connect two sequences of decisions at the moment their paths intersect.</p>
+ <p>Our semantic model describes an action through the participants, the conditions under which they act and the changes that follow. We express those relationships in an <strong>ontology</strong>. Ordering the events in time gives us a <strong>behavioral flow</strong>.</p>
+ <div class="pair"><div><h3>Driver</h3>Approaches the intersection → sees yellow → accelerates → enters the crossing</div><div><h3>Pedestrian</h3>Sees three seconds remaining → expects traffic to stop → steps into the crossing</div></div>
+ <p>Change the timing of either flow and the outcome can change. We want AI to retain experiences like these, recognize similar interactions in new circumstances and predict the consequences of different choices.</p>
+ <p class="refs"><a href="semantic-model.html">Temporal ontology →</a></p>
+ </section>
+ <section class="chapter">
+ <div class="tag">Experimental method</div>
+ <h2>Why we use software</h2>
+ <p>A program contains many interacting flows. We can start it in a known state, observe what happens, change one event and repeat the run. We can also compare a prediction against the actual outcome without putting anyone at risk.</p>
+ <p>Consider two orders for the last books in a shop. One customer reserves all three. Another asks for one. If the first customer cancels before the second request, the order succeeds. If the cancellation comes later, the request fails. The two orders interact through the same stock balance.</p>
+ <h3>Extracting behavior from an application</h3>
+ <p>We developed a language-model workflow that characterizes behavioral flows from evidence. Witness records program execution. The analysis combines observations with information about the structure of the code. Specialists propose explanations that we can check against the program.</p>
+ <p>In a separate source-only test, the model identified all six operations in our Python inventory application, including their main conditions and successful state changes. It missed a relationship between the reserved stock and the orders that account for it. A later investigation recovered that relationship.</p>
+ <p class="refs"><a href="ArchitectureRepository/research/Controlled-Inventory/Control/A1-Assessment.html">First assessment →</a><a href="ArchitectureRepository/research/Controlled-Inventory/A3/Independent-Assessment/Scientific-Assessment.html">Follow-up findings →</a></p>
+ </section>
+ <section class="chapter">
+ <div class="tag">Testing understanding</div>
+ <h2>Could another system rebuild the program?</h2>
+ <p>A description can sound convincing while leaving out a rule that matters. Reconstruction makes the omission observable. If a model loses the order in which two events occurred, a rebuilt application may promise a customer a book that someone else has already reserved.</p>
+ <h3>First pass · Acquire and express</h3>
+ <div class="path">Python <b>→</b> Behavioral model A <b>→</b> TypeScript</div>
+ <p>We ask the system to recover the flows and their interactions from Python. The generator receives only the model. It must produce a TypeScript implementation without consulting the original Python program.</p>
+ <h3>Return pass · Acquire again</h3>
+ <div class="path">TypeScript <b>→</b> Behavioral model B <b>→</b> Python</div>
+ <p>A fresh investigation starts with the generated TypeScript. It must recover the behavior again. The second generator receives only model B. We withhold the original program, model A and the expected test answers.</p>
+ <p>The return trip tests whether the knowledge survives a second acquisition. We compare all three programs against independently specified outcomes and examine which relationships both models recovered. Passing the same tests twice can still conceal the same mistake.</p>
+ <p class="refs"><a href="round-trip.html">Full behavioral reconstruction protocol →</a></p>
+ </section>
+ <div class="row between"><div><div class="tag" id="ix-tag">RT-1 · Recorded model</div><h2 id="ix-heading">What survives translation?</h2></div>
+ <button id="ix-other">Explore interacting flows →</button></div>
+ <div class="demo">
+ <div id="ix-explanation"><h3>The deterministic baseline</h3>
+ <p>We first ran the round trip with a decision tree. A Python function gives members a 15% discount on orders of $100 or more. It checks the threshold twice, even though both branches of the second check return 15%.</p>
+ <p>The generated TypeScript retained that check. All three implementations passed 40,004 cases each. Removing the redundant decision required an explicit transformation.</p>
+ <p>Compare the simplified program with the one-cent defect. One change preserves the rule. The other changes what a customer pays.</p>
+ <a href="analytics.html#translation">Compare the four trials →</a></div>
+ <div id="ix-shared" hidden><h3>What does one order change for another?</h3>
+ <p>One customer reserves the last three books. Another customer asks for one. The outcome depends on when the first customer cancels.</p>
+ <p>Changing the sequence reveals how two separate activities interact through a shared resource.</p>
+ <a href="semantic-model.html">Examine the temporal model →</a></div>
+ <figure><svg class="tree" viewBox="0 0 390 222" role="img" aria-label="Discount decision tree"></svg><figcaption id="ix-caption"></figcaption></figure>
+ </div>
+ <section id="ix-rt">
+ <div class="row tabs" aria-label="Select representation"><button data-mode="0" aria-pressed="true">Python</button><button data-mode="1" aria-pressed="false">TypeScript</button><button data-mode="2" aria-pressed="false">Simplified Python</button><button data-mode="3" aria-pressed="false">One-cent defect</button></div>
+ <div class="workspace">
+ <div class="codebox"><div class="bar row between"><span id="ix-file"></span><button id="ix-expand">Full source</button></div><pre id="ix-code"></pre></div>
+ <div>
+ <div class="row controls"><label>Order total<select id="ix-money"><option value="9999">$99.99</option><option selected value="10000">$100.00</option><option value="10001">$100.01</option></select></label><label>Customer<select id="ix-member"><option value="1">Member</option><option value="0">Nonmember</option></select></label></div>
+ <div aria-live="polite"><div class="metrics"><div><small>Expected discount</small><strong id="ix-expect"></strong></div><div><small>Model output</small><strong id="ix-actual"></strong></div></div>
+ <div class="result" id="ix-check"></div><p class="detail" id="ix-note"></p></div>
+ <div class="row"><button class="test" id="ix-defect">Introduce a 1¢ defect</button><a href="rt-1.html">Reproduce RT-1 ↗</a></div>
+ </div></div>
+ </section>
+ <section id="ix-flow" hidden>
+ <div class="row tabs"><button data-order="0" aria-pressed="true">Request before cancellation</button><button data-order="1" aria-pressed="false">Cancel before request</button></div>
+ <div class="workspace"><div id="ix-events"></div><div><div class="metrics"><div><small>Available books</small><strong id="ix-count"></strong></div><div><small>Order B</small><strong id="ix-b"></strong></div></div><p class="detail" id="ix-why" aria-live="polite"></p><a href="inventory.html">Run the reference program ↗</a></div></div>
+ </section>
+ <section class="chapter experiment">
+ <div class="tag">Architecture</div>
+ <h2>The Council of Experts</h2>
+ <p>The first translators carried the structure of the code across languages. To discover which relationships explain behavior, we developed a council of seven specialists. Each examines a different part of the evidence.</p>
+ <details open><summary>Three deterministic specialists</summary><p>The structural specialist identifies branches and calls. The behavioral specialist records what executes. The mathematical specialist checks relationships such as whether the stock balance agrees with the order ledger.</p></details>
+ <details open><summary>Two hybrid specialists</summary><p>The causal specialist changes a condition to test its effect. The skeptic searches for a counterexample that would invalidate the proposed explanation.</p></details>
+ <details open><summary>Two AI agents</summary><p>The conceptual specialist identifies relationships that span several flows. The domain specialist connects those relationships to the purpose of the application. Their proposals go back through verification.</p></details>
+ <h3>Running the work locally</h3>
+ <p>Apache Karaf manages modular services in the Intellectus runtime. Colibri runs language models locally for the AI specialists. Our engineering goal is to support the full workflow, including specialist training, on accessible hardware without requiring expensive AI accelerators.</p>
+ <p class="refs"><a href="architecture.html">Architecture →</a><a href="colibri-setup.html">Local inference →</a><a href="models.html">Specialist training →</a></p>
+ </section>
+ <section class="chapter">
+ <div class="tag">Current investigations</div>
+ <h2>What happens when flows interact at scale?</h2>
+ <div class="pair"><div><h3>Fluid dynamics</h3><p>We borrow ideas about rates, accumulation and conservation to study how a change in one activity propagates through a system. In a manufacturing simulation, adding dynamics improved exact predictions from 26 to 32 of 46 transitions. The model still missed blocked operations.</p><a href="ArchitectureRepository/research/Weekend-Spikes/S1-Assessment.html">Study the results →</a></div>
+ <div><h3>Game theory</h3><p>When participants pursue different objectives, each may change course in response to the others. Our protocols ask how to distinguish competing explanations for the same behavior and how to measure what each specialist contributes to a shared conclusion.</p><a href="investigations.html">Review the protocols →</a></div></div>
+ <h3>From prediction to judgment</h3>
+ <p>A model may correctly predict who receives the last book. It still has to decide whether a shop should break an existing reservation to favor another customer. We want AI to develop principles it can explain, apply consistently and reconsider when the circumstances change.</p>
+ </section>
+ <div class="catalog row between"><a href="get-started.html">Run Intellectus locally →</a><a href="equivalence.html">Compare six implementations ↗</a><a href="workflows.html">Inspect a failed prediction ↗</a></div>
+</div>
 </div>

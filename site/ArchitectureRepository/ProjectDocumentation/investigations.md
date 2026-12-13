@@ -1,37 +1,27 @@
-# Current investigations
+# Predicting interactions between flows
 
-December 2026 — Mathematical foundations for understanding
+A factory can have enough raw material to start a job and nowhere to put the finished product. Tracking the amount of material explains part of the outcome. Predicting whether work stops also requires knowing when a capacity limit blocks the next action.
 
-Intellectus is investigating how recent mathematical breakthroughs can inform the understanding of interacting behaviors. The immediate goal is to build applications that use Intellectus as an understanding platform, without modifying the platform itself. Three independent research spikes will test whether application-specific mathematics adds measurable value to acquired semantic knowledge.
+## Fluid dynamics and accumulation
 
-### Spike 1 — Behavioral fluid dynamics
+We borrow ideas from fluid dynamics to describe what enters a process, what accumulates and what leaves. In the S1 manufacturing study, both models started from the same temporal ontology. One also tracked changes in quantities through discrete equations. We tested them on 12 withheld sequences.
 
-The [Navier–Stokes existence and smoothness problem](https://www.claymath.org/millennium/navier-stokes-equation/) examines how fluid motion evolves. In September 2026, OpenAI [announced a proof](https://openai.com/index/navier-stokes-solution/) of finite-time singularity formation in three-dimensional fluid dynamics.
+| Measure | Ontology alone | With dynamics |
+|---|---|---|
+| Exact transitions | 26 of 46 | 32 of 46 |
+| Conservation violations | 16 | 4 |
+| Blocked outcomes identified | 0 of 5 | 0 of 5 |
 
-We are investigating whether the principles of interacting flows, conservation, feedback and instability can help Intellectus understand the collective behavior of a system. The initial application models a manufacturing facility with receiving, assembly and shipping activities that interact through finite resources. We will compare the existing temporal ontology with a discrete dynamical representation, using independently verified behavior. We are not assuming that behavioral flows obey the physical equations of fluids.
+Adding dynamics improved six more predictions and introduced two violations of finished stock capacity. Both models missed every blocked operation. A better model has to account for the decision to stop as well as the movement of material.
 
-Status: application integration passed. Witness captured 36 flow instances with behavioral parity, and the existing native temporal engine passed 179 scoped verification checks. Semantic acquisition and comparative qualification remain pending.
+[Read the S1 assessment](ArchitectureRepository/research/Weekend-Spikes/S1-Assessment.md) · [Review the experiment register](ArchitectureRepository/research/Weekend-Spikes/Experiment-Register.md)
 
-### Spike 2 — Cooperative game theory
+## Game theory and cooperation
 
-The [Unique Games Theorem](https://github.com/openai/math/tree/main/preprints/The-Unique-Games-Theorem-September-23-2026), announced in 2026, addresses the computational difficulty of approximating certain constraint satisfaction problems. It provides a motivation for examining the limits of knowledge reconciliation, not a new general-purpose optimization algorithm.
+When several specialists reach a conclusion together, which combinations contributed useful information? The cooperative game theory study proposes comparing groups of specialists on the same tasks. A useful contribution improves an independently measured outcome, such as identifying a dependency that another specialist missed.
 
-We will use cooperative game theory and constraint optimization to investigate whether the seven specialists can contribute more independently verifiable knowledge by rewarding genuine discovery, justified correction and constructive disagreement. We will compare existing collaboration with independent acquisition and a contribution-based reconciliation rule. Verified evidence must take precedence over agreement or reward.
+## Game theory and competing objectives
 
-Status: exploratory protocol prepared; experiments pending.
+An observed choice can be consistent with several objectives. A driver might slow down for a crossing or because traffic ahead has stopped. The strategic study asks what additional observations would distinguish competing explanations and how one participant's choices change another's response.
 
-### Spike 3 — Strategic behavioral understanding
-
-Classical noncooperative game theory studies the interaction of independent participants with distinct objectives. It is mathematically distinct from the Unique Games Conjecture, but complements our research into competing constraints.
-
-We will investigate whether Intellectus can distinguish an actor's observable behavior from the objective that might explain it. A controlled simulation of producers, distributors and consumers will allow us to test objective hypotheses against known reference conditions, including cases in which the available evidence cannot distinguish competing explanations.
-
-Status: exploratory protocol prepared; experiments pending.
-
-### Why this matters
-
-Understanding an individual behavior is not the same as understanding a system of interacting behaviors. These spikes test whether Intellectus can support applications that reason about collective dynamics, collaboration and competing objectives using acquired semantic knowledge. They are application-level investigations, not claims of general understanding or architectural changes.
-
-The recently announced mathematical proofs remain subject to independent scrutiny and broader mathematical acceptance. The proposed applications use established methods where appropriate and will be assessed on their own evidence.
-
-[Logical-flow ontology review and proposed extensions](ArchitectureRepository/research/Weekend-Spikes/Logical-Flow-Ontology-Review.md) | [Experiment register](ArchitectureRepository/research/Weekend-Spikes/Experiment-Register.md) | [Weekend research protocols](ArchitectureRepository/research/Weekend-Spikes/README.md) | [Mathematical reasoning research proposal](ArchitectureRepository/research/Mathematical-Reasoning-Extensions.md) | [Clay Mathematics Institute's December 2026 update](https://www.claymath.org/news/millennium-prize-problems-update/)
+[Study protocols](ArchitectureRepository/research/Weekend-Spikes/README.md) · [Proposed ontology extensions](ArchitectureRepository/research/Weekend-Spikes/Logical-Flow-Ontology-Review.md) · [Mathematical reasoning proposal](ArchitectureRepository/research/Mathematical-Reasoning-Extensions.md)

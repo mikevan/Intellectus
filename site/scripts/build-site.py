@@ -21,7 +21,7 @@ for p in src.iterdir():
         svg = re.sub(r"<style>.*?</style>", "", p.read_text(), flags=re.S)
         pos = svg.index(">") + 1
         (site/p.name).write_text(svg[:pos]+"<style>"+theme+chart+"</style>"+svg[pos:], encoding="utf-8")
-shutil.copytree(src/"theme",site/"theme",dirs_exist_ok=True,ignore=shutil.ignore_patterns("home.html"))
+shutil.copytree(src/"theme",site/"theme",dirs_exist_ok=True,ignore=shutil.ignore_patterns("home.html", "experiment.js"))
 def inline(s):
     s=html.escape(s)
     s=re.sub(r"\*\*(.+?)\*\*",r"<strong>\1</strong>",s)
@@ -74,22 +74,39 @@ def render(body):
     return "\n".join(out)
 groups = {
     "Overview": "index vision",
-    "Get started": "get-started examples round-trip semantic-first portability experiment-setup experiment-setup-windows experiment-setup-mac-linux experiment-runs",
+    "Get started": "get-started inventory examples round-trip semantic-first portability experiment-setup experiment-setup-windows experiment-setup-mac-linux experiment-runs",
     "Architecture": "architecture semantic-model models",
     "Software": "projects understanding complexity witness deeptest untangleit keepsafe madt runtime linguistic colibri-setup colibri-windows colibri-mac-linux downloads",
-    "Research": "research investigations foundations rt-1 equivalence workflows analytics testing testing-evidence archive",
+    "Research": "research research-plan investigations foundations rt-1 equivalence workflows analytics testing testing-evidence archive",
     "Documentation": "documentation user-guide developer-guide glossary standards",
     "Community": "community charter",
 }
 repo = 'https://github.com/mikevan/Intellectus'
 archive = site / "ArchitectureRepository"
 shutil.copytree(root / "ArchitectureRepository", archive, dirs_exist_ok=True)
-entries = []
-for p in sorted(archive.rglob("*")):
-    if p.is_file():
-        rel = p.relative_to(archive).as_posix()
-        entries.append('<li><a href="ArchitectureRepository/'+quote(rel)+'">'+html.escape(rel.removesuffix('.md'))+'</a></li>')
-docs['archive']=('Research archive','Browse the original protocols, source files, data and assessments.')
+def archive_browser():
+    categories = {}
+    originals = root / 'ArchitectureRepository'
+    for p in sorted(originals.rglob('*')):
+        rel = p.relative_to(originals)
+        if not p.is_file() or rel.parts[0] == 'ProjectDocumentation':
+            continue
+        category = rel.parts[0].capitalize() if len(rel.parts)>1 else 'Overview'
+        name = p.name
+        if p.suffix == '.md':
+            first = p.read_text(encoding='utf-8-sig').strip().splitlines()
+            if first and first[0].startswith('# '):
+                name = first[0][2:]
+        categories.setdefault(category, []).append(
+            f'<li><a href="ArchitectureRepository/{quote(rel.as_posix())}">{html.escape(name)}</a>'
+            f'<span>{html.escape(rel.as_posix())}</span></li>')
+    sections = ''.join(
+        f'<details><summary>{name} <span>({len(rows)})</span></summary><ul>{"".join(rows)}</ul></details>'
+        for name,rows in sorted(categories.items()))
+    return ('<label>Filter by title, file or folder<input type="search" id="filter"></label>'
+            '<div id="matches" role="status"></div><div id="files">'+sections+'</div>')
+
+docs['archive']=('Research archive','Browse original protocols, sources, data and assessments. Start with the [translation results](rt-1.md), the [inventory study](round-trip.md) or the [interaction studies](investigations.md).')
 groups={k:v.split() for k,v in groups.items()}
 section={s:k for k,slugs in groups.items() for s in slugs}
 assert set(section)==set(docs), set(section)^set(docs)
@@ -117,43 +134,34 @@ def pilot_results():
             f'<thead><tr>{headings}</tr></thead><tbody>{"".join(rows)}</tbody></table></div>'
             '<p id="comparison" aria-live="polite"></p>')
 
-def source_example():
-    """Read both snippets from the recorded translation."""
-    trial = root / 'ArchitectureRepository/experiments/RT-1'
-    excerpts = []
-    for language, filename, start, stop, repeat in [
-        ('Python', 'original.py', 3, 8, 5),
-        ('TypeScript', 'run-01/generated.ts', 2, 8, 4),
-    ]:
-        lines = (trial / filename).read_text(encoding='utf-8').splitlines()
-        excerpt = []
-        for number in range(start, stop+1):
-            line = html.escape(lines[number-1][4:])
-            excerpt.append(f'<mark>{line}</mark>' if number==repeat else line)
-        caption = f'{language} · {Path(filename).name} · lines {start}–{stop}'
-        code = '\n'.join(excerpt)
-        excerpts.append(f'<figure><figcaption>{caption}</figcaption><pre><code>{code}</code></pre></figure>')
-    return ''.join(excerpts)
+def build_experiment():
+    trial = archive / 'experiments/RT-1'
+    def load_model(name):
+        return json.loads((trial / 'run-01' / name).read_text(encoding='utf-8'))
 
-home=(src/'theme/home.html').read_text(encoding='utf-8').replace('{{RT1_EXCERPTS}}',source_example())
-# Share the public project definition with the Markdown overview.
-definition, capabilities, goal, _ = docs['index'][1].split('\n\n', 3)
-home = home.replace('{{INTRODUCTION}}', (
-    f'<p class="mission">{inline(definition)}</p>'
-    f'<p>{inline(capabilities)}</p><p>{inline(goal)}</p>'
-))
+    models = [load_model(name)['executables'][0]['ir']
+              for name in ('semantic-1.json', 'semantic-2.json')]
+    models.append(load_model('semantic-optimized.json'))
+    files = [(trial / name).read_text(encoding='utf-8').splitlines()
+             for name in ('original.py', 'run-01/generated.ts', 'run-01/improved.py', 'run-01/negative.py')]
+    script = (src/'theme/experiment.js').read_text(encoding='utf-8')
+    (site/'experiment.js').write_text(script.replace('RT1_DATA', json.dumps([models, files])), encoding='utf-8')
+
+build_experiment()
+home=(src/'theme/home.html').read_text(encoding='utf-8')
 search=[]
 def link(s,label,current):
     attr=' aria-current="page"' if current else ''
     return f'<a href="{s}.html"{attr}>{html.escape(label)}</a>'
 
 def shell(slug,title,content,description):
+    demo = '<link rel="stylesheet" href="theme/home.css"><script defer src="experiment.js"></script>' if slug == 'index' else ''
     group=section[slug]
     nav=''.join(link(items[0],key,key==group) for key,items in groups.items())
     return f'''<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{'Intellectus | Semantic software engineering' if slug=='index' else html.escape(title)+' | Intellectus'}</title><meta name="description" content="{html.escape(description)}">
-<link rel="stylesheet" href="style.css"><script defer src="search.js"></script><script defer src="theme/site.js"></script></head>
+<link rel="stylesheet" href="style.css">{demo}<script defer src="theme/site.js"></script></head>
 <body><header><a href="#content" class="skip">Skip to content</a>
 <div class="wrap mast"><a href="index.html" class="brand"><img src="theme/intellectus.png" alt="">INTELLECTUS</a>
 <div class="tools"><a href="{repo}">GitHub ↗</a><button id="open" aria-label="Search documentation">Search</button><button id="mode" aria-label="Switch color theme">◐</button></div></div>
@@ -176,7 +184,7 @@ for slug,(title,body) in docs.items():
         items=groups[group]
         siblings=''.join(link(s,docs[s][0],s==slug) for s in items)
         if slug=='archive':
-            content+='<label>Filter by file or folder<input type="search" id="filter"></label><ul id="files">'+''.join(entries)+'</ul>'
+            content+=archive_browser()
         toc=[]
         def heading(m):
             anchor=m[1] or f'section-{len(toc)+1}'
