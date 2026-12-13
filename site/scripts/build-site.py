@@ -128,6 +128,12 @@ def source_example():
     return ''.join(excerpts)
 
 home=(src/'theme/home.html').read_text(encoding='utf-8').replace('{{RT1_EXCERPTS}}',source_example())
+# Share the public project definition with the Markdown overview.
+definition, capabilities, goal, _ = docs['index'][1].split('\n\n', 3)
+home = home.replace('{{INTRODUCTION}}', (
+    f'<p class="mission">{inline(definition)}</p>'
+    f'<p>{inline(capabilities)}</p><p>{inline(goal)}</p>'
+))
 search=[]
 def link(s,label,current):
     attr=' aria-current="page"' if current else ''
@@ -153,7 +159,7 @@ for slug,(title,body) in docs.items():
     plain=html.unescape(re.sub(r'<[^>]+>', ' ',content))
     plain=' '.join(plain.split())
     if slug=='index':
-        plain=docs[slug][1].split('\n')[0]+' '+plain
+        plain=plain.removeprefix('Intellectus ').strip()
     search.append([slug+'.html',title,plain])
     if slug!='index':
         group=section[slug]

@@ -2,7 +2,17 @@
 
 [Compare the translation trials](#translation) or inspect the studies below. Each study uses its own measures and independent checks.
 
-## CU-1 — compositional relationships
+## Behavioral equivalence across languages {#equivalence}
+
+The P1 and P2 pilots tested six arithmetic functions on the same ten inputs. Four used different implementations of the same rule, including a Python loop and a TypeScript lookup. Intellectus produced the same representation of the input and output pairs for all four.
+
+It distinguished both controls. One returned a different value on just one input, which the discovery step had never seen. Verification caught the error. Two separate runs produced identical evidence across all 60 cases.
+
+[Read the P1 and P2 findings](ArchitectureRepository/research/P1-P2-Pilot-Findings.md)
+
+## Predicting outcomes across activities {#prediction}
+
+CU-1 tested two hypotheses. H1 asked whether relationships between activities could predict outcomes in new workflows. The deterministic method met that criterion in both applications. H2 asked whether Colibri contributed an additional verified relationship beyond that baseline.
 
 | Subject | Deterministic H1 | Colibri H1 | Incremental AI H2 |
 |---|---|---|---|

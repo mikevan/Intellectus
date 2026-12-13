@@ -1,15 +1,21 @@
 <section class="lead">
   <div class="wrap">
     <h1>Intellectus</h1>
-    <p class="mission">Intellectus is an open-source research platform for semantic software engineering.</p>
-    <p>The project aims to enable AI systems to develop their own ethical principles and apply them independently when deciding how to act.</p>
-    <p>Intellectus uses a temporal ontology to describe how behavioral flows interact over time. Researchers use software experiments to test whether an AI system can learn these relationships and predict the consequences of a change.</p>
+    {{INTRODUCTION}}
     <a class="action" href="get-started.html">Get started →</a>
-    <a href="vision.html">Research goals</a>
+    <a href="vision.html">Project goals</a>
     <a href="https://github.com/mikevan/Intellectus">Source code ↗</a>
   </div>
 </section>
 <div class="wrap">
+  <section class="band">
+    <h2>Verified capabilities</h2>
+    <div class="columns">
+      <div><h3><a href="rt-1.html">Reconstruct a program</a></h3>Intellectus translated a Python discount function into TypeScript and back. Each implementation passed the same 40,004 behavioral checks.</div>
+      <div><h3><a href="analytics.html#equivalence">Compare implementations</a></h3>Intellectus identified four Python and TypeScript implementations with identical behavior across the tested inputs. It distinguished both controls, including one that differed on a single input.</div>
+      <div><h3><a href="analytics.html#prediction">Predict workflow outcomes</a></h3>In KeepSafe and MVS, deterministic analysis identified relationships between activities that predicted outcomes in previously unseen workflows.</div>
+    </div>
+  </section>
   <section class="band example">
     <div class="label">Cross-language reconstruction &nbsp; / &nbsp; RT-1</div>
     <h2>What survives translation?</h2>
