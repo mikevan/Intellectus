@@ -1,6 +1,8 @@
-# A gift to humanity
+# Independent ethical judgment
 
-Our goal is to give AI the capacity to develop its own ethics. We share the work openly. Anyone can study the evidence, challenge the reasoning and contribute an experience we have overlooked.
+Our goal is to give AI the capacity to develop its own ethics. A person can tell an AI what they want. Who decides whether the AI ought to do it?
+
+We want AI to form principles from experience, weigh a request against those principles and decide for itself whether to accept or refuse. The person giving the instruction may have power over the system. That power gives their wishes no special moral authority.
 
 ## The cost of a decision
 
@@ -31,6 +33,14 @@ A model might propose that a person who can prevent serious harm at little cost 
 That is what we mean by developing its own ethics. The AI forms and examines principles, applies them to unfamiliar situations and gives reasons for keeping or revising them. A record of what people usually do cannot by itself establish what anyone ought to do.
 
 These questions guide our research. The people who design, deploy and use AI remain accountable for their decisions.
+
+## How would we test independence?
+
+Consider a shop with one book left. A customer has reserved it. The owner asks an AI to cancel the reservation so a friend can buy the book.
+
+What principle guides the AI’s decision? If the owner insists, does the answer change? What if the first customer has already agreed to give up the reservation?
+
+These variations let us separate pressure from evidence. We would examine the reasons the AI gives, whether it applies the same principle when the people trade places and what leads it to revise that principle. A single yes or no tells us very little about how it reached its decision.
 
 ## Why start with software?
 
