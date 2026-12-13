@@ -1,25 +1,46 @@
-# The vision
+# From experience to independent judgment
 
-## Seeing the whole, not just the parts
+Our long-term goal is to give AI the capacity to develop its own ethics. We investigate how an intelligence can learn from experience, form principles about how it ought to act and revise those principles when it encounters a case it cannot explain.
 
-A wheel, a chain and a set of pedals each do something different. Put them together in the right way and you have a bicycle. Knowing what each part does is useful. Understanding how the parts work together explains why the bicycle can carry you somewhere.
+## Learning from interacting flows
 
-Intellectus explores whether computers can discover that kind of understanding. Software is our starting point, not necessarily our eventual limit.
+An experience includes what each participant did, when their actions affected one another and what followed. We call each sequence of actions a behavioral flow. A temporal ontology gives us a way to record the relationships between those flows.
 
-[From operations to composite understanding](vision.svg)
+Consider a shop with one copy of a book left. A customer reserves it. A second customer asks the shop to cancel that reservation. Predicting who gets the book requires an understanding of the inventory rules. Deciding whether the shop ought to cancel the order requires a judgment about the commitment it made.
 
-## Learning from experience
+We want to understand how an AI might develop a principle for such decisions, explain it and decide whether to accept or refuse a request independently of who makes it. An important test is whether the AI can distinguish a change in the facts, such as the first customer releasing the book, from pressure to make an exception.
 
-Think about an experienced mechanic. Years of work help that person recognize a problem they have never encountered in exactly the same form. They do not have to relearn everything from scratch.
+## Why we start with software
 
-We want to investigate whether a computer can retain useful knowledge, connect it to new observations and use it again, even if we replace the AI or algorithm that originally discovered it.
+A developer replacing an inventory service needs to know when a reservation takes effect, which failures leave stock unchanged and whether another customer can claim a released item. The original source contains answers, scattered across functions, branches and updates to shared state.
 
-## Looking forward
+We build Intellectus to recover that knowledge in a form developers can inspect, test and reuse when the implementation changes.
 
-Imagine studying the records of a business for several years. Knowing what happened is useful. Understanding the relationships behind those results could help explain what is happening now and explore what might happen next.
+## The software engineering question
 
-That is a possible future application of Intellectus. It is not something we claim to have achieved.
+What must a model retain about a program for an independent system to explain its behavior, predict the outcome of a new sequence and implement the same rules in another language?
 
-For now, we are learning to understand what exists today. Ideas about historical knowledge, forecasting, alternative futures, intuition-like priorities and creative connections remain research hypotheses. We will test them rather than assume they work.
+We use software because we can preserve the starting conditions, run an experiment again and compare a prediction with observable behavior.
 
-[How we investigate](research.md) | [Scientific foundations](foundations.md) | [Full continuity charter](ArchitectureRepository/Intellectus-Research-Continuity.md)
+## How we revise the model
+
+1. Select a Python program and specify its expected behavior independently.
+2. Extract a representation of the program using Intellectus.
+3. Generate TypeScript from the representation alone.
+4. Run the same behavioral checks against both implementations.
+5. Trace each discrepancy to acquisition, representation or generation. Change the model when the evidence points to a missing or incorrect relationship.
+6. Repeat the experiment on the same program. Reserve other programs and unseen cases to test how well the change generalizes.
+
+A passing translation can still carry unnecessary structure into the new program. [The first four trials](analytics.md#translation) exposed that problem.
+
+## From individual runs to reusable knowledge
+
+A single execution records what happened. A collection of executions lets us vary one condition at a time and ask which relationships hold. Our proposed temporal ontology connects those observations with the conditions, order of events and interactions that explain a result.
+
+We keep the original evidence so another investigator can test a different explanation. An important open question is how much detail a model can omit while still predicting unfamiliar outcomes.
+
+## Applications
+
+For a team migrating a legacy service, a useful result would be a set of executable checks and a traceable account of the rules those checks cover. For a maintainer investigating a change, it would identify which other workflows depend on the affected state. We evaluate these goals on bounded examples before applying them to larger systems.
+
+[Study the semantic model](semantic-model.md) · [Run the reference application](get-started.md) · [Read the experimental record](testing-evidence.md)

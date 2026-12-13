@@ -1,7 +1,9 @@
 """Render canonical Markdown sources to a static site using Python 3."""
 from pathlib import Path
-import html, re, shutil
-import functools
+import html, re, shutil, runpy
+import json
+import posixpath
+from urllib.parse import quote, unquote, urlsplit
 root=Path(__file__).resolve().parent.parent
 src=root/"ArchitectureRepository/ProjectDocumentation"
 site=root/"public"
@@ -19,13 +21,13 @@ for p in src.iterdir():
         svg = re.sub(r"<style>.*?</style>", "", p.read_text(), flags=re.S)
         pos = svg.index(">") + 1
         (site/p.name).write_text(svg[:pos]+"<style>"+theme+chart+"</style>"+svg[pos:], encoding="utf-8")
-shutil.copytree(src/"theme",site/"theme",dirs_exist_ok=True)
+shutil.copytree(src/"theme",site/"theme",dirs_exist_ok=True,ignore=shutil.ignore_patterns("home.html"))
 def inline(s):
     s=html.escape(s)
+    s=re.sub(r"\*\*(.+?)\*\*",r"<strong>\1</strong>",s)
+    s=re.sub(r"`([^`]+)`",r"<code>\1</code>",s)
     def link(m):
         label,href=m.groups()
-        if href.endswith(".md") and href[:-3] in docs:
-            href=href[:-3]+".html"
         if href.endswith(".svg"):return f'<figure><img src="{href}" alt="{label}"/><figcaption>{label}</figcaption></figure>'
         return f'<a href="{href}">{label}</a>'
     return re.sub(r'\[([^\]]+)\]\(([^)]+)\)',link,s)
@@ -34,9 +36,10 @@ def render(body):
     while i<len(lines):
         l=lines[i];i+=1
         if not l.strip():continue
-        if l.startswith("~~~"):
+        if l.startswith(('~~~','```')):
+            fence = l[:3]
             code = []
-            while i < len(lines) and lines[i] != "~~~":
+            while i < len(lines) and lines[i].strip() != fence:
                 code.append(lines[i])
                 i += 1
             if i == len(lines):
@@ -44,7 +47,7 @@ def render(body):
             i += 1
             out.append("<pre><code>" + html.escape("\n".join(code)) + "</code></pre>")
         elif l.startswith("#"):
-            n=len(l)-len(l.lstrip("#"));n=min(n+1,6)
+            n=len(l)-len(l.lstrip("#"));n=max(2,min(n,6))
             heading=l.lstrip("# ")
             anchor=re.search(r" \{#([a-zA-Z][a-zA-Z0-9_-]*)\}$",heading)
             attribute=f' id="{anchor.group(1)}"' if anchor else ""
@@ -69,29 +72,180 @@ def render(body):
         else:
             x=inline(l);out.append(x if x.startswith("<figure>") else "<p>"+x+"</p>")
     return "\n".join(out)
-nav=[("index","Home"),("vision","Vision"),("foundations","Research Foundations"),("architecture","Architecture"),("research","Research"),("analytics","Analytics"),("projects","Software"),("community","Community"),("archive","Archive")]
-(site/"style.css").write_text('@import url("theme/theme.css");\n@import url("theme/layout.css");\n@import url("theme/components.css");\n@import url("theme/charts.css");\n')
-for slug,(title,body) in docs.items():
-    links=" ".join(f'<a href="{s}.html"'+(' aria-current="page"' if s==slug else '')+f'>{l}</a>' for s,l in nav)
-    foot=" · ".join(f'<a href="{s}.html">{l}</a>' for s,l in [("charter","Charter"),("standards","Standards"),("testing","Validation"),("glossary","Glossary")])
-    banner='<div class="review">Documentation preview — November 26, 2026. Review historical evidence before public release.</div>'
-    headline=f'<div class="hero"><h1>{html.escape(title)}</h1><p>Can computers learn what their work accomplishes?</p></div>' if slug=="index" else f'<h1>{html.escape(title)}</h1>'
-    (site/(slug+".html")).write_text(f'<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{html.escape(title)} | Intellectus</title><link rel="stylesheet" href="style.css"></head><body><header><div class="brand"><img src="theme/intellectus.png" alt="Intellectus semantic modelling logo"/><div><strong>INTELLECTUS</strong><p>Learning what software really does.</p></div></div><nav aria-label="Main navigation">{links}</nav></header><main>{banner}{headline}{render(body)}</main><footer>{foot}<p>Intellectus · Research · Engineering · Community</p></footer></body></html>', encoding="utf-8")
-
-# Build a browsable generated copy of the single canonical repository.
-from urllib.parse import quote
+groups = {
+    "Overview": "index vision",
+    "Get started": "get-started examples round-trip semantic-first portability experiment-setup experiment-setup-windows experiment-setup-mac-linux experiment-runs",
+    "Architecture": "architecture semantic-model models",
+    "Software": "projects understanding complexity witness deeptest untangleit keepsafe madt runtime linguistic colibri-setup colibri-windows colibri-mac-linux downloads",
+    "Research": "research investigations foundations rt-1 equivalence workflows analytics testing testing-evidence archive",
+    "Documentation": "documentation user-guide developer-guide glossary standards",
+    "Community": "community charter",
+}
+repo = 'https://github.com/mikevan/Intellectus'
 archive = site / "ArchitectureRepository"
 shutil.copytree(root / "ArchitectureRepository", archive, dirs_exist_ok=True)
 entries = []
 for p in sorted(archive.rglob("*")):
     if p.is_file():
         rel = p.relative_to(archive).as_posix()
-        entries.append('<li><a href="ArchitectureRepository/'+quote(rel)+'">'+html.escape(rel)+'</a></li>')
-(site/"archive.html").write_text('<!doctype html><html lang="en"><meta charset="utf-8"><title>Architecture Repository</title><link rel="stylesheet" href="style.css"><main><p><a href="index.html">Home</a></p><h1>Architecture Repository</h1><p>Original records and source documents.</p><ul>'+''.join(entries)+'</ul></main></html>', encoding="utf-8")
+        entries.append('<li><a href="ArchitectureRepository/'+quote(rel)+'">'+html.escape(rel.removesuffix('.md'))+'</a></li>')
+docs['archive']=('Research archive','Browse the original protocols, source files, data and assessments.')
+groups={k:v.split() for k,v in groups.items()}
+section={s:k for k,slugs in groups.items() for s in slugs}
+assert set(section)==set(docs), set(section)^set(docs)
+(site/'style.css').write_text('@import url("theme/theme.css");\n@import url("theme/layout.css");\n@import url("theme/components.css");\n@import url("theme/charts.css");\n')
+def pilot_results():
+    """Build the comparison from the archived observations, without rerunning the pilot."""
+    evidence = archive / 'evidence/phase-I/pilot-56348eb740814dcfbd66090989adcf46.json'
+    subjects = json.loads(evidence.read_text(encoding='utf-8'))['subjects']
+    names = ['branch', 'iteration', 'direct', 'lookup', 'shift', 'late']
+    if [s['name'] for s in subjects] != names:
+        raise ValueError('Check the archived pilot column order')
+    labels = ['Branch (Python)', 'Loop (Python)', 'Expression (TS)', 'Lookup (TS)', 'Shift (TS)', 'Late (TS)']
+    outputs = [{tuple(r['input']): r['outcome']['value'] for r in s['actual']['rows']} for s in subjects]
+    discovery = {tuple(r['input']) for r in subjects[0]['initial']['rows']}
+    controls = '<div class="compare-tools" hidden><label for="sample">Show inputs</label><select id="sample"><option value="all">All ten</option><option value="observed">Discovery only</option><option value="held">Held out</option></select></div>'
+    rows = []
+    for pair in outputs[0]:
+        stage = 'observed' if pair in discovery else 'held'
+        values = [col[pair] for col in outputs]
+        cells = ''.join(f'<td>{html.escape(v) if v == values[0] else "<strong>"+html.escape(v)+"*</strong>"}</td>' for v in values)
+        rows.append(f'<tr data-stage="{stage}"><th scope="row">({", ".join(pair)})</th>{cells}</tr>')
+    headings = ''.join(f'<th scope="col">{name}</th>' for name in ['Input (a, b)']+labels)
+    return (controls+'<div class="table-wrap" tabindex="0" role="region" aria-label="Recorded observations"><table id="pilot">'
+            '<caption>Outputs by input pair. An asterisk marks a difference from the Python branch. TS means TypeScript.</caption>'
+            f'<thead><tr>{headings}</tr></thead><tbody>{"".join(rows)}</tbody></table></div>'
+            '<p id="comparison" aria-live="polite"></p>')
+
+def source_example():
+    """Read both snippets from the recorded translation."""
+    trial = root / 'ArchitectureRepository/experiments/RT-1'
+    excerpts = []
+    for language, filename, start, stop, repeat in [
+        ('Python', 'original.py', 3, 8, 5),
+        ('TypeScript', 'run-01/generated.ts', 2, 8, 4),
+    ]:
+        lines = (trial / filename).read_text(encoding='utf-8').splitlines()
+        excerpt = []
+        for number in range(start, stop+1):
+            line = html.escape(lines[number-1][4:])
+            excerpt.append(f'<mark>{line}</mark>' if number==repeat else line)
+        caption = f'{language} · {Path(filename).name} · lines {start}–{stop}'
+        code = '\n'.join(excerpt)
+        excerpts.append(f'<figure><figcaption>{caption}</figcaption><pre><code>{code}</code></pre></figure>')
+    return ''.join(excerpts)
+
+home=(src/'theme/home.html').read_text(encoding='utf-8').replace('{{RT1_EXCERPTS}}',source_example())
+# Share the public project definition with the Markdown overview.
+definition, capabilities, goal, _ = docs['index'][1].split('\n\n', 3)
+home = home.replace('{{INTRODUCTION}}', (
+    f'<p class="mission">{inline(definition)}</p>'
+    f'<p>{inline(capabilities)}</p><p>{inline(goal)}</p>'
+))
+search=[]
+def link(s,label,current):
+    attr=' aria-current="page"' if current else ''
+    return f'<a href="{s}.html"{attr}>{html.escape(label)}</a>'
+
+def shell(slug,title,content,description):
+    group=section[slug]
+    nav=''.join(link(items[0],key,key==group) for key,items in groups.items())
+    return f'''<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{'Intellectus | Semantic software engineering' if slug=='index' else html.escape(title)+' | Intellectus'}</title><meta name="description" content="{html.escape(description)}">
+<link rel="stylesheet" href="style.css"><script defer src="search.js"></script><script defer src="theme/site.js"></script></head>
+<body><header><a href="#content" class="skip">Skip to content</a>
+<div class="wrap mast"><a href="index.html" class="brand"><img src="theme/intellectus.png" alt="">INTELLECTUS</a>
+<div class="tools"><a href="{repo}">GitHub ↗</a><button id="open" aria-label="Search documentation">Search</button><button id="mode" aria-label="Switch color theme">◐</button></div></div>
+<nav aria-label="Main"><div class="wrap">{nav}</div></nav>
+<dialog aria-label="Site search"><form method="dialog"><label>Search Intellectus<input id="query" type="search" autofocus></label><button>Close</button></form><div id="results" aria-live="polite"></div></dialog></header>
+<main id="content">{content}</main>
+<footer><div class="wrap"><b>Intellectus</b><a href="vision.html">Project goals</a><a href="archive.html">Archive</a><a href="charter.html">Charter</a><a href="glossary.html">Glossary</a><a href="community.html">Contribute</a><a href="{repo}">Source</a></div></footer></body></html>'''
+
+for slug,(title,body) in docs.items():
+    content=render(body) if slug!='index' else home
+    if slug == 'equivalence':
+        content=content.replace('<p>{{PILOT_RESULTS}}</p>',pilot_results())
+    plain=html.unescape(re.sub(r'<[^>]+>', ' ',content))
+    plain=' '.join(plain.split())
+    if slug=='index':
+        plain=plain.removeprefix('Intellectus ').strip()
+    search.append([slug+'.html',title,plain])
+    if slug!='index':
+        group=section[slug]
+        items=groups[group]
+        siblings=''.join(link(s,docs[s][0],s==slug) for s in items)
+        if slug=='archive':
+            content+='<label>Filter by file or folder<input type="search" id="filter"></label><ul id="files">'+''.join(entries)+'</ul>'
+        toc=[]
+        def heading(m):
+            anchor=m[1] or f'section-{len(toc)+1}'
+            toc.append(f'<a href="#{anchor}">{m[2]}</a>')
+            return f'<h2 id="{anchor}">{m[2]}</h2>'
+        content=re.sub(r'<h2(?: id="([^"]+)")?>([^<]+)</h2>',heading,content)
+        if len(toc)>2:
+            siblings+='<strong>On this page</strong>'+''.join(toc)
+        i=items.index(slug)
+        paging=''.join(link(items[j],arrow+docs[items[j]][0],False) for j,arrow in [(i-1,'← '),(i+1,'Next → ')] if 0<=j<len(items))
+        content=f'''<div class="wrap reader"><aside><details open><summary>{group}</summary>{siblings}</details></aside>
+        <article><div class="label"><a href="index.html">Home</a> / <a href="{items[0]}.html">{group}</a></div>
+        <h1>{html.escape(title)}</h1>{content}<div class="paging">{paging}</div></article></div>'''
+    (site/(slug+'.html')).write_text(shell(slug,title,content,plain[:165]),encoding='utf-8')
 
 # Render and publish the dedicated Devil's Advocate section.
-import runpy
 runpy.run_path(str(root / 'scripts' / 'build-da.py'), run_name='__main__')
 
 # Render and publish the research advocate section.
 runpy.run_path(str(root / 'scripts' / 'build-advocate.py'), run_name='__main__')
+
+# Give every Markdown record a readable view alongside its unmodified source.
+# Only site-owned HTML is rewritten. Evidence files keep their original bytes.
+
+def relative_page(path, href):
+    from_root = href.startswith(('https://mikevan.github.io/Intellectus/', repo+'/blob/main/site/'))
+    href = href.removeprefix(repo+'/blob/main/site/')
+    if href.startswith('https://mikevan.github.io/Intellectus/'):
+        href = href.split('/Intellectus/',1)[1]
+    parts = urlsplit(href)
+    if parts.scheme or parts.netloc or not parts.path:
+        return href
+    target = unquote(parts.path)
+    if 'ProjectDocumentation/' in target and Path(target).stem in docs:
+        target = Path(target).stem+'.html'
+        from_root = True
+    if from_root or target.startswith('ArchitectureRepository/'):
+        target = posixpath.relpath(target,path.parent.relative_to(site).as_posix())
+    if 'Understanding/research/knowledge/' in target:
+        suffix = target.split('Understanding/',1)[1]
+        return repo+('/tree/' if suffix.endswith('/') else '/blob/')+'main/Understanding/'+suffix
+    if target.endswith('.md'):
+        target = target[:-3]+'.html'
+    return parts._replace(path=quote(target)).geturl()
+
+pages = list(site.glob('*.html')) + list((site/'research').glob('*/index.html'))
+for source in sorted((root/'ArchitectureRepository').rglob('*.md')):
+    rel = source.relative_to(root/'ArchitectureRepository')
+    path = (archive/rel).with_suffix('.html')
+    prefix = '../' * len(path.parent.relative_to(site).parts)
+    if source.parent == src:
+        # Documentation lives at the site root, with one canonical URL per page.
+        continue
+    text = source.read_text(encoding='utf-8-sig').strip()
+    first,_,rest = text.partition('\n')
+    title = first[2:].strip() if first.startswith('# ') else source.stem
+    body = render(rest if first.startswith('# ') else text)
+    search.append([path.relative_to(site).as_posix(),title,re.sub(r'<[^>]+>',' ',body)])
+    chrome = shell('archive',title,'<!--record-->',title)
+    chrome = re.sub(r'(href|src)="(?![a-zA-Z]+:|/|#)',lambda m:m[0]+prefix,chrome)
+    content = (f'<article class="wrap report"><div class="label"><a href="{prefix}archive.html">Research archive</a> / {html.escape(rel.parent.as_posix())}</div>'
+               f'<h1>{html.escape(title)}</h1>{body}</article>')
+    path.write_text(chrome.replace('<!--record-->',content),encoding='utf-8')
+    pages.append(path)
+
+for path in pages:
+    def rewrite(match):
+        href = html.unescape(match[1])
+        return 'href="'+html.escape(relative_page(path,href))+'"'
+    page = re.sub(r'href="([^"]+)"',rewrite,path.read_text(encoding='utf-8'))
+    path.write_text(page,encoding='utf-8')
+(site/'search.js').write_text('const pages = '+json.dumps(search)+';',encoding='utf-8')

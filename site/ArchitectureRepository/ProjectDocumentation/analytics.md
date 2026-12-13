@@ -1,8 +1,18 @@
-# Research analytics
+# Experimental results
 
-Numbers matter when they help us decide what to believe. Each set of measurements below explains what we tested, what the results tell us, and what they do not establish.
+[Compare the translation trials](#translation) or inspect the studies below. Each study uses its own measures and independent checks.
 
-## CU-1 — compositional relationships
+## Behavioral equivalence across languages {#equivalence}
+
+The P1 and P2 pilots tested six arithmetic functions on the same ten inputs. Four used different implementations of the same rule, including a Python loop and a TypeScript lookup. Intellectus produced the same representation of the input and output pairs for all four.
+
+It distinguished both controls. One returned a different value on just one input, which the discovery step had never seen. Verification caught the error. Two separate runs produced identical evidence across all 60 cases.
+
+[Compare the six implementations](equivalence.md) · [Read the P1 and P2 findings](ArchitectureRepository/research/P1-P2-Pilot-Findings.md)
+
+## Predicting outcomes across activities {#prediction}
+
+CU-1 tested two hypotheses. H1 asked whether relationships between activities could predict outcomes in new workflows. The deterministic method met that criterion in both applications. H2 asked whether Colibri contributed an additional verified relationship beyond that baseline.
 
 | Subject | Deterministic H1 | Colibri H1 | Incremental AI H2 |
 |---|---|---|---|
@@ -17,9 +27,9 @@ All 18 held-out workflows passed the oracle; all six SSE replies completed with 
 
 Finding: deterministic analysis supported scoped relationships across both applications. Colibri's verified KeepSafe relationship was already entailed by the baseline; the MVS claims were unsupported under the scoring rules. Emergent capability and purpose were not qualified. Consequence: evaluate capability-level abstractions rather than merely increasing inference.
 
-[Full CU-1 findings](ArchitectureRepository/research/Compositional-Understanding/CU-1-Run-01/Findings.md) · [Scores](ArchitectureRepository/research/Compositional-Understanding/CU-1-Run-01/Scores.json)
+[Trace the restore workflows](workflows.md) · [Full CU-1 findings](ArchitectureRepository/research/Compositional-Understanding/CU-1-Run-01/Findings.md) · [Scores](ArchitectureRepository/research/Compositional-Understanding/CU-1-Run-01/Scores.json)
 
-## RT-1–4: why the representation changed
+## RT-1 through RT-4 {#translation}
 
 [Historical complexity comparison](complexity.svg)
 

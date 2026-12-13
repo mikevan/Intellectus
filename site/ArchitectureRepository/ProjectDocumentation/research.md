@@ -1,10 +1,20 @@
 # Research program
 
-[Experimental testing evidence](testing-evidence.md) — direct access to protocols, recorded checks, raw outputs and independent assessments.
+What information does an independent system need to reconstruct a program’s behavior? We test this question by translating a Python program into an Intellectus representation, generating TypeScript from it and comparing both programs against the same requirements.
 
-Intellectus investigates whether computational behavior can be understood independently of the implementation through which it is expressed. Drawing on behavioral psychology, cognitive science, formal semantics and knowledge engineering, the research operationalizes understanding through observable evidence, relational discovery, generalization, knowledge revision and independent qualification.
+## How we test a model revision
 
-The objective is a flow-based semantic model represented by a temporal ontology: an evidence-grounded account of what software accomplishes, under which conditions, and how that knowledge can be expressed through alternative implementations.
+Keep the source program, input domain and acceptance cases fixed. Record the representation and generated code for each trial. A failed case may expose a missing observation, an inadequate representation or a bug in the renderer. Isolate the cause before revising the model. Use previously unseen programs to test whether the change generalizes.
+
+| Study | Finding or question | Evidence |
+|---|---|---|
+| RT-1 through RT-4 | Explicit transformations removed redundant branches. Translation alone preserved them. | [Compare the trials](analytics.md#translation) |
+| P1 and P2 | Four implementations agreed across ten input pairs. Verification distinguished both controls. | [Compare the outputs](equivalence.md) |
+| CU-1 and CU-3 | Changing one step revealed how file restoration depends on the state of the workspace. | [Trace the workflows](workflows.md) |
+| Controlled Inventory | Which relationships connect orders to stock across multiple operations? | [Inspect the assessments](testing-evidence.md) |
+| Reconstruction from a temporal ontology | Can a second system recover the same relationships from a generated implementation? | [Proposed protocol](round-trip.md) |
+
+[Reproduce an experiment](experiment-runs.md) · [Current investigations](investigations.md) · [Research archive](archive.html)
 
 ## Integrated semantic orchestration
 

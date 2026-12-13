@@ -1,28 +1,38 @@
-# Semantic knowledge and representation
+# The semantic model
 
-A map is not the place it represents. Likewise, an organized description of software is not proof that a computer understands it. We are investigating how to acquire reliable knowledge first, and then choose a useful way to store it.
+A behavioral flow describes how an activity unfolds over time. An interaction occurs when one flow changes the conditions, choices or outcomes of another. Intellectus studies which of these relationships a model needs to preserve to explain and predict program behavior.
 
-## From implementation-shaped IR to emergent knowledge
+## Two orders, one stock balance
 
-RT-1–4 used a language-neutral intermediate representation that retained implementation structure. The experiments established reconstruction within restricted obligations, not the intended implementation-independent meaning. The current research investigates knowledge acquisition rather than prescribing a single replacement notation.
+Order A reserves the last three books. Order B requests one book. Consider two executions with the same initial stock and requests.
 
-An ontology is one representation of structured conceptual knowledge. Flow, state, mathematical relations, causal graphs and temporal constraints may all contribute useful views. No predefined taxonomy of software operations or higher-order capabilities is imposed on discovery.
+| Sequence after A reserves | Result for B | Available | Reserved |
+|---|---|---|---|
+| A cancels, then B requests one | Accepted | 2 | 1 |
+| B requests one, then A cancels | Rejected | 3 | 0 |
 
-## What is retained?
+In the second execution, cancellation restores the stock. It does not retry B. To predict the result, the model needs the available quantity when B makes its request. The final balance alone cannot explain the sequence.
 
-| Record | Meaning |
-|---|---|
-| Observation | Directly recorded behavior or structural evidence |
-| Candidate claim | Proposed relation, dimension, abstraction or interpretation |
-| Declared obligation | Independently supplied requirement |
-| Verification | Reproducible evidence and scoped result |
-| Contradiction or uncertainty | Counterexample, unresolved relationship or limitation |
-| Revision | Traceable change to an earlier candidate or claim |
+[Run both sequences](get-started.md) · [Read the inventory specification](ArchitectureRepository/research/Controlled-Inventory/Control/Specification.md)
 
-These are evidence-envelope distinctions, not a required domain ontology. Distinguish what happens from why it happens; observed behavior alone may not establish ultimate purpose.
+## Model, ontology and evidence
 
-## Current and future scope
+| Term | Meaning in this research | Inventory example |
+|---|---|---|
+| Semantic model | Our account of what a system needs to know to explain behavior | An order can depend on a state change made by another order |
+| Temporal ontology | The vocabulary and relationships used to represent that account over time | A reservation reduces availability until cancellation or fulfillment changes the order state |
+| Observation | A recorded event or state | B received an insufficient inventory error |
+| Candidate claim | A proposed explanation to test | A rejected reservation leaves no order behind |
+| Verification | A check against independently supplied expectations | Inspect the ledger and retry B after cancellation |
 
-CU-1 investigates relationships spanning activities. CU-2 will investigate whether those relationships establish reusable functional capabilities. Temporal and predictive reasoning remain future research. Implementations may be selected after knowledge acquisition and independently checked, but automatic optimization and general synthesis remain unproven.
+## What an execution can teach us
 
-[Research curriculum](research.md) · [Claim contract](ArchitectureRepository/architecture/Semantic-Knowledge-Contract.md)
+A trace preserves a particular sequence. A reusable rule needs to cover variations in quantities, order and prior state. For example, we can test whether the reserved balance always equals the sum of the quantities on orders whose status is reserved. This relationship applies both to a service that updates counters and to one that calculates totals from an order ledger.
+
+We retain the evidence for each claim, record counterexamples and track revisions. These records let us compare two versions of the semantic model against the same cases. The research also asks which relationships a trained model can learn to recover on unfamiliar programs.
+
+## Evidence to date
+
+The early translators encoded program structure in a language-neutral intermediate representation. [RT-1](rt-1.md) preserved a redundant condition across languages. In a separate [Controlled Inventory assessment](ArchitectureRepository/research/Controlled-Inventory/A3/Independent-Assessment/Scientific-Assessment.md), the system identified aggregate relationships between orders and stock. A later consolidation step retained an incorrect equation. These results give us separate tests for discovery, retention and correction.
+
+[Knowledge contract](ArchitectureRepository/architecture/Semantic-Knowledge-Contract.md) · [Proposed reconstruction experiment](round-trip.md) · [Specialist models](models.md)

@@ -1,0 +1,51 @@
+<section class="lead">
+  <div class="wrap">
+    <h1>Intellectus</h1>
+    {{INTRODUCTION}}
+    <a class="action" href="get-started.html">Get started →</a>
+    <a href="vision.html">Project goals</a>
+    <a href="https://github.com/mikevan/Intellectus">Source code ↗</a>
+  </div>
+</section>
+<div class="wrap">
+  <section class="band">
+    <h2>Verified capabilities</h2>
+    <div class="columns">
+      <div><h3><a href="rt-1.html">Reconstruct a program</a></h3>Intellectus translated a Python discount function into TypeScript and back. Each implementation passed the same 40,004 behavioral checks.</div>
+      <div><h3><a href="equivalence.html">Compare implementations</a></h3>Intellectus identified four Python and TypeScript implementations with identical behavior across the tested inputs. It distinguished both controls, including one that differed on a single input.</div>
+      <div><h3><a href="workflows.html">Predict workflow outcomes</a></h3>In KeepSafe and MVS, deterministic analysis identified relationships between activities that predicted outcomes in previously unseen workflows.</div>
+    </div>
+  </section>
+  <section class="band example">
+    <div class="label">Cross-language reconstruction &nbsp; / &nbsp; RT-1</div>
+    <h2>What survives translation?</h2>
+    <p>In our first experiment, Intellectus encodes a Python discount rule as a decision tree and generates TypeScript from it. For members spending at least 10,000 cents, both programs check the threshold twice. The second check always yields a 15 percent discount.</p>
+    <ol class="pipeline" aria-label="Translation stages">
+      <li><a href="ArchitectureRepository/experiments/RT-1/original.py">Python</a></li>
+      <li><a href="ArchitectureRepository/experiments/RT-1/run-01/semantic-1.json">Intellectus <span>· recorded model</span></a></li>
+      <li><a href="ArchitectureRepository/experiments/RT-1/run-01/generated.ts">TypeScript</a></li>
+    </ol>
+    <div class="sources">{{RT1_EXCERPTS}}</div>
+    <p>All 40,004 test cases passed in both languages. The translation also preserved the redundant check. That result led us to ask which parts of the decision tree express the discount policy and which reflect only how the programmer wrote it.</p>
+    <a href="rt-1.html">Reproduce RT-1 →</a> &nbsp; · &nbsp; <a href="analytics.html#translation">Compare the four trials</a>
+  </section>
+  <section class="band">
+    <div class="label">Behavioral flows</div><h2>When orders compete for stock</h2>
+    <p>One customer reserves the last three books. Another requests a copy. The second order succeeds or fails depending on when the first customer cancels. A useful model needs to capture how the orders interact through shared stock.</p>
+    <div class="columns">
+      <div><h3><a href="get-started.html">Run the example</a></h3>Send six requests to the Python reference program. Inspect the ledger and run the independent checks.</div>
+      <div><h3><a href="semantic-model.html">Examine the model</a></h3>Trace the events, conditions and changes in state that connect two separate orders.</div>
+      <div><h3><a href="round-trip.html">Study the proposed test</a></h3>See how we plan to check whether a second implementation preserves the same rules.</div>
+    </div>
+  </section>
+  <section class="band" id="current-research-goals">
+    <div class="label">Research and development</div>
+    <h2>From observations to predictions</h2>
+    <p>We test each revision of the semantic model against known behavior. When a prediction fails, we trace the error back to the observations, the representation or the generated program. We publish the evidence so other developers can challenge our conclusions.</p>
+    <div class="columns">
+      <div><h3><a href="projects.html">Software components</a></h3>Inspect the code for observation, analysis, knowledge storage and language adapters.</div>
+      <div><h3><a href="research.html">Research program</a></h3>Review the <a href="investigations.html">current investigations</a>, <a href="testing-evidence.html">experiment records</a> and unresolved questions.</div>
+      <div><h3><a href="community.html">Contribute</a></h3>Reproduce a result, submit a failing case or propose a change to a component.</div>
+    </div>
+  </section>
+</div>

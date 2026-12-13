@@ -1,10 +1,28 @@
-# Architecture: complementary methods of knowing
+# Architecture
 
-Think of a group examining an unfamiliar machine. Some inspect the parts, some watch it work, some propose explanations, and others test whether those explanations hold up. Intellectus combines these different methods rather than trusting one person's answer.
+In the first translation experiment the Python adapter encodes a function as a decision tree. The TypeScript renderer consumes that tree. A separate verifier runs the original and generated implementations against independently specified outcomes.
+
+| Responsibility | Component | Evidence |
+|---|---|---|
+| Encode source functions | [Linguistic adapters](linguistic.html) | [Original Python](ArchitectureRepository/experiments/RT-1/original.py) |
+| Represent behavior | [Understanding](understanding.html) | [Serialized decision tree](ArchitectureRepository/experiments/RT-1/run-01/semantic-1.json) |
+| Coordinate translation | [Intellectus Runtime](runtime.html) | [Generated TypeScript](ArchitectureRepository/experiments/RT-1/run-01/generated.ts) |
+| Measure structural changes | [Complexity](complexity.html) | [RT-1 results](rt-1.md) |
+
+## From a run to a claim
+
+1. [Witness](witness.md) records observed activities. A run can contain multiple instances of the same flow.
+2. A candidate explanation connects observations. For example, the presence of pending changes may explain why a restore failed.
+3. An independent check varies one condition while keeping the rest of the sequence fixed. The [restore study](workflows.md) shows why accepting a request and completing a write need separate checks.
+4. The [Understanding journal](understanding.md) provides a way to retain assertions and later revisions. The experiment record preserves the observations used to assess them.
+
+## Investigating interactions
+
+How does a reservation affect the next customer? Code shows which branches can run. Execution records show which branches ran. A mathematical check compares the order ledger with the remaining stock. Intellectus brings those perspectives together to test an explanation.
 
 [Specialist architecture](architecture.svg)
 
-The research architecture separates evidence acquisition, candidate interpretation, independent verification and persistent knowledge. The proposed seven-specialist architecture is not a claim that every role is fully integrated or necessary.
+The architecture separates evidence acquisition, interpretation, verification and retained knowledge. We evaluate the contribution of each of the seven proposed specialists against independent controls.
 
 | Specialist | Execution | Contribution |
 |---|---|---|
@@ -16,7 +34,7 @@ The research architecture separates evidence acquisition, candidate interpretati
 | Conceptual | AI-driven | Candidate abstractions, compositional relationships and emergent capabilities |
 | Domain | AI-driven | Interpret independently supplied context and declared obligations |
 
-Three deterministic, two hybrid and two AI-driven roles. Colibri supplies local inference when needed. Purpose-trained SLMs and adapters remain research options; no successful training is asserted. Measure contribution and ablate before consolidating.
+Colibri provides local inference for selected experiments. To measure the contribution of a specialist, compare results with and without that role on the same cases. See the [model evaluation plan](models.md).
 
 ## Evidence over agreement
 
