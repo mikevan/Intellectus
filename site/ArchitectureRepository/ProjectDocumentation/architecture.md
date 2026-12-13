@@ -9,6 +9,13 @@ In the first translation experiment the Python adapter encodes a function as a d
 | Coordinate translation | [Intellectus Runtime](runtime.html) | [Generated TypeScript](ArchitectureRepository/experiments/RT-1/run-01/generated.ts) |
 | Measure structural changes | [Complexity](complexity.html) | [RT-1 results](rt-1.md) |
 
+## From a run to a claim
+
+1. [Witness](witness.md) records observed activities. A run can contain multiple instances of the same flow.
+2. A candidate explanation connects observations. For example, the presence of pending changes may explain why a restore failed.
+3. An independent check varies one condition while keeping the rest of the sequence fixed. The [restore study](workflows.md) shows why accepting a request and completing a write need separate checks.
+4. The [Understanding journal](understanding.md) provides a way to retain assertions and later revisions. The experiment record preserves the observations used to assess them.
+
 ## Investigating interactions
 
 How does a reservation affect the next customer? Code shows which branches can run. Execution records show which branches ran. A mathematical check compares the order ledger with the remaining stock. Intellectus brings those perspectives together to test an explanation.

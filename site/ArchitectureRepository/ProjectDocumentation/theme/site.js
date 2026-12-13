@@ -37,3 +37,19 @@ if (select('#filter')) select('#filter').oninput = event => {
   const term = event.target.value.toLowerCase();
   for (const li of select('#files').children) li.hidden = !li.textContent.toLowerCase().includes(term);
 };
+
+const sample = select('#sample');
+if (sample) {
+  const rows = Array.from(document.querySelectorAll('#pilot tbody tr'));
+  const updateComparison = () => {
+    const visible = rows.filter(row => {
+      row.hidden = sample.value !== 'all' && row.dataset.stage !== sample.value;
+      return !row.hidden;
+    });
+    const differences = visible.filter(row => row.cells[6].querySelector('strong')).length;
+    select('#comparison').textContent = 'The late control differs from the Python branch on '+differences+' of '+visible.length+' displayed inputs.';
+  };
+  sample.closest('.compare-tools').hidden = false;
+  sample.addEventListener('change', updateComparison);
+  updateComparison();
+}

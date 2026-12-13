@@ -41,6 +41,7 @@ The verifier runs 15 scenarios in fresh processes. Compare the summary with the 
 
 ## Continue
 
+- [Compare implementations](equivalence.md) to see how a single input can disprove a prediction.
 - [Explore reconstruction](round-trip.md) to see why checking the final balance alone misses errors.
 - [Reproduce RT-1](rt-1.md) to investigate cross-language translation.
 - [Set up the full environment](experiment-setup.md) for runtime and model experiments.

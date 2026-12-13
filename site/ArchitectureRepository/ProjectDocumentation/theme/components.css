@@ -16,3 +16,12 @@ input{width:100%;display:block}
 #results{max-height:55vh;overflow:auto}
 #results a{display:block;padding:.7rem;border-bottom:1px solid var(--rule)}
 #files{font-size:.9rem;padding-left:1rem}
+
+.compare-tools label{margin-right:.8rem;font-weight:600}
+.compare-tools select{font:inherit;padding:.35rem .75rem;background:var(--surface);color:var(--text);border:1px solid var(--rule);border-radius:4px}
+#pilot{font-variant-numeric:tabular-nums}
+#pilot caption{text-align:left;margin-bottom:.8rem;color:var(--soft)}
+#pilot td,#pilot th{text-align:center;min-width:5.4rem}
+#pilot th:first-child{position:sticky;left:0}
+#pilot strong{background:#ffdb90;color:#18372d;padding:.15rem .42rem;border-radius:3px}
+#comparison{font-weight:600}

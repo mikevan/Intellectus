@@ -8,7 +8,7 @@ The P1 and P2 pilots tested six arithmetic functions on the same ten inputs. Fou
 
 It distinguished both controls. One returned a different value on just one input, which the discovery step had never seen. Verification caught the error. Two separate runs produced identical evidence across all 60 cases.
 
-[Read the P1 and P2 findings](ArchitectureRepository/research/P1-P2-Pilot-Findings.md)
+[Compare the six implementations](equivalence.md) · [Read the P1 and P2 findings](ArchitectureRepository/research/P1-P2-Pilot-Findings.md)
 
 ## Predicting outcomes across activities {#prediction}
 
@@ -27,7 +27,7 @@ All 18 held-out workflows passed the oracle; all six SSE replies completed with 
 
 Finding: deterministic analysis supported scoped relationships across both applications. Colibri's verified KeepSafe relationship was already entailed by the baseline; the MVS claims were unsupported under the scoring rules. Emergent capability and purpose were not qualified. Consequence: evaluate capability-level abstractions rather than merely increasing inference.
 
-[Full CU-1 findings](ArchitectureRepository/research/Compositional-Understanding/CU-1-Run-01/Findings.md) · [Scores](ArchitectureRepository/research/Compositional-Understanding/CU-1-Run-01/Scores.json)
+[Trace the restore workflows](workflows.md) · [Full CU-1 findings](ArchitectureRepository/research/Compositional-Understanding/CU-1-Run-01/Findings.md) · [Scores](ArchitectureRepository/research/Compositional-Understanding/CU-1-Run-01/Scores.json)
 
 ## RT-1 through RT-4 {#translation}
 

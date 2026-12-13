@@ -1,19 +1,30 @@
-# User guide
+# Checking program behavior
 
-Start with a [working example](get-started.md) or [reproduce a recorded study](experiment-runs.md).
+A useful behavioral contract identifies the starting state, allowed actions and observable outcomes. Use it to decide whether a change preserves the behavior other software depends on.
 
-## Proposed workflow for investigating an application
-1. Define the application's boundary, supported inputs, externally observable behavior and environment.
-2. Identify the linguistic adapters and lexicons applicable to the application.
-3. Acquire evidence and candidate semantic claims through independent specialists.
-4. Resolve or retain uncertainties and contradictions; review the temporal ontology and its scope.
-5. Choose an implementation target and separately specify deployment constraints.
-6. Generate an implementation and independently validate it against the observation contract.
+## Specify a rule
 
-The [round-trip protocol](round-trip.md) describes how we plan to test the full sequence.
+In the [inventory application](get-started.md), a failed reservation leaves the order identifier available for reuse. A check that only counts remaining books misses this obligation.
 
-## Starting from a semantic model
-Author purpose, actors, events, state transitions, conditions, effects, exceptions and acceptance criteria. Review ambiguous requirements before generation. See [semantic-first development](semantic-first.md).
+| Step | Expected observation |
+|---|---|
+| Reserve the last three books for A | Available stock falls to zero |
+| Request one book for B | The request fails and the ledger contains no B |
+| Cancel A | All three books become available |
+| Retry B | The request succeeds and leaves two books available |
 
-## Reading results
-A verified claim applies only within its recorded scope. Unknown semantics must remain visible. Do not equate a model's confidence, consensus or matching structural hash with proof.
+## Change one condition
+
+Start another process. Cancel A before the first request for B. Compare the order history with the first run. The two final balances agree, but only the first run contains a rejection. If callers depend on that response, the order of events belongs in the contract.
+
+## Interpret the evidence
+
+- A matching return value establishes agreement on that observation. Inspect state and effects separately.
+- A counterexample identifies an input or sequence that contradicts a claim. Keep the smallest sequence that reproduces it.
+- When evidence is missing, record what remains unknown. For example, a fresh process checks session reset. It cannot tell you how concurrent requests interact.
+
+## Trace a discrepancy
+
+Compare the expected outcome with the reference program first. Next inspect the recorded model. If a required condition is absent, examine the acquisition step. If the model contains the condition, check how the target program applies it.
+
+[Compare a pair of programs](equivalence.md) · [Examine a failed prediction](workflows.md) · [Explore the proposed reconstruction protocol](round-trip.md)

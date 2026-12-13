@@ -77,26 +77,11 @@ groups = {
     "Get started": "get-started examples round-trip semantic-first portability experiment-setup experiment-setup-windows experiment-setup-mac-linux experiment-runs",
     "Architecture": "architecture semantic-model models",
     "Software": "projects understanding complexity witness deeptest untangleit keepsafe madt runtime linguistic colibri-setup colibri-windows colibri-mac-linux downloads",
-    "Research": "research investigations foundations rt-1 analytics testing testing-evidence archive",
+    "Research": "research investigations foundations rt-1 equivalence workflows analytics testing testing-evidence archive",
     "Documentation": "documentation user-guide developer-guide glossary standards",
     "Community": "community charter",
 }
 repo = 'https://github.com/mikevan/Intellectus'
-components = {
-    'understanding': ('Understanding','Understanding','Retain the evidence behind a claim','Understanding records concepts, observations and revisions. The Python and TypeScript adapters encode a restricted set of functions into a common intermediate representation. The journal and query interfaces let an investigator revisit evidence after an adapter stops.','A fingerprint can establish structural agreement in the encoded fragment. It cannot establish a shared purpose. Inspect RT-1 and its unoptimized control RT-3.'),
-    'runtime': ('Intellectus Runtime','IntellectusRuntime','Run an investigation','The Node bridge calls the language adapters. The Java prototypes use Karaf and OSGi to discover providers and test their lifecycles.','RT-1 uses the direct bridge. RT-2 uses services and a separate snapshot store. Coordinating arbitrary investigations remains research.'),
-    'linguistic': ('Linguistic adapters','Understanding/src/adapters','Move between source and evidence','Adapters identify supported language constructs and encode their structure. The round-trip experiments pair these encoders with restricted renderers.','The RT-1 renderer handles integer decision trees. Unknown constructs require separate qualification.'),
-    'complexity': ('Complexity','complexity','Measure a structural change','The scorer walks a syntax tree and measures cyclomatic complexity, Campbell cognitive complexity and MBCC for each function.','RT-1 removes duplicate branches. The scores fall. Separate behavioral tests establish what stayed the same.'),
-    'witness': ('Witness','Witness','Observe an execution','Witness instruments program code and records which tests reach individual statements, branches and functions. DeepTest and UntangleIt consume this evidence.','A recorded path shows what ran. It leaves the purpose of the activity open to investigation.'),
-    'deeptest': ('DeepTest','DeepTest','Find gaps in a test suite','DeepTest runs tests and reports which lines they cover. A developer can find missed paths and add cases for them.','Reaching a line does not establish that the test checked its result. The inventory verifier uses independently specified expectations.'),
-    'untangleit': ('UntangleIt','UntangleIt','Review a refactoring','UntangleIt identifies complex methods and guides a developer through a smaller implementation. It compares measurements and behavioral observations before and after an edit.','The developer reviews the evidence. Agreement on observed cases leaves untested behavior open.'),
-    'keepsafe': ('KeepSafe','keepsafe','Review changes to code','KeepSafe helps developers monitor changes. Its own workflows also serve as subjects for studies of how several activities achieve a larger purpose.','The compositional study compared deterministic analysis and model contributions. Consult the recorded results before drawing conclusions about other programs.'),
-    'madt': ('MADTPackage','MADTPackage','Install companion tools together','The extension pack groups KeepSafe, DeepTest and UntangleIt for developers who use VS Code.','The pack distributes the companion tools. The Intellectus research runtime has its own setup procedure.'),
-}
-for slug, (name,path,task,description,limit) in components.items():
-    docs[slug]=(name, f"{description}\n\n## {task}\n{limit}\n\n[Explore {name} source]({repo}/tree/main/{path}) · [Review results](analytics.md) · [Developer guide](developer-guide.md)")
-docs['projects']=(docs['projects'][0], 'Choose a component to explore its role, scope and source.\n\n'+'\n'.join(f'- [{v[0]}]({k}.md) — {v[2]}' for k,v in components.items())+'\n- [Colibri](colibri-setup.md) — Set up local inference\n\n## Integration status\n'+docs['projects'][1])
-
 archive = site / "ArchitectureRepository"
 shutil.copytree(root / "ArchitectureRepository", archive, dirs_exist_ok=True)
 entries = []
@@ -109,8 +94,31 @@ groups={k:v.split() for k,v in groups.items()}
 section={s:k for k,slugs in groups.items() for s in slugs}
 assert set(section)==set(docs), set(section)^set(docs)
 (site/'style.css').write_text('@import url("theme/theme.css");\n@import url("theme/layout.css");\n@import url("theme/components.css");\n@import url("theme/charts.css");\n')
-# Pull both snippets from the original experiment so the example stays verifiable.
+def pilot_results():
+    """Build the comparison from the archived observations, without rerunning the pilot."""
+    evidence = archive / 'evidence/phase-I/pilot-56348eb740814dcfbd66090989adcf46.json'
+    subjects = json.loads(evidence.read_text(encoding='utf-8'))['subjects']
+    names = ['branch', 'iteration', 'direct', 'lookup', 'shift', 'late']
+    if [s['name'] for s in subjects] != names:
+        raise ValueError('Check the archived pilot column order')
+    labels = ['Branch (Python)', 'Loop (Python)', 'Expression (TS)', 'Lookup (TS)', 'Shift (TS)', 'Late (TS)']
+    outputs = [{tuple(r['input']): r['outcome']['value'] for r in s['actual']['rows']} for s in subjects]
+    discovery = {tuple(r['input']) for r in subjects[0]['initial']['rows']}
+    controls = '<div class="compare-tools" hidden><label for="sample">Show inputs</label><select id="sample"><option value="all">All ten</option><option value="observed">Discovery only</option><option value="held">Held out</option></select></div>'
+    rows = []
+    for pair in outputs[0]:
+        stage = 'observed' if pair in discovery else 'held'
+        values = [col[pair] for col in outputs]
+        cells = ''.join(f'<td>{html.escape(v) if v == values[0] else "<strong>"+html.escape(v)+"*</strong>"}</td>' for v in values)
+        rows.append(f'<tr data-stage="{stage}"><th scope="row">({", ".join(pair)})</th>{cells}</tr>')
+    headings = ''.join(f'<th scope="col">{name}</th>' for name in ['Input (a, b)']+labels)
+    return (controls+'<div class="table-wrap" tabindex="0" role="region" aria-label="Recorded observations"><table id="pilot">'
+            '<caption>Outputs by input pair. An asterisk marks a difference from the Python branch. TS means TypeScript.</caption>'
+            f'<thead><tr>{headings}</tr></thead><tbody>{"".join(rows)}</tbody></table></div>'
+            '<p id="comparison" aria-live="polite"></p>')
+
 def source_example():
+    """Read both snippets from the recorded translation."""
     trial = root / 'ArchitectureRepository/experiments/RT-1'
     excerpts = []
     for language, filename, start, stop, repeat in [
@@ -156,6 +164,8 @@ def shell(slug,title,content,description):
 
 for slug,(title,body) in docs.items():
     content=render(body) if slug!='index' else home
+    if slug == 'equivalence':
+        content=content.replace('<p>{{PILOT_RESULTS}}</p>',pilot_results())
     plain=html.unescape(re.sub(r'<[^>]+>', ' ',content))
     plain=' '.join(plain.split())
     if slug=='index':

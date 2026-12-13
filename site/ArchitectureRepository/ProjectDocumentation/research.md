@@ -9,6 +9,8 @@ Keep the source program, input domain and acceptance cases fixed. Record the rep
 | Study | Finding or question | Evidence |
 |---|---|---|
 | RT-1 through RT-4 | Explicit transformations removed redundant branches. Translation alone preserved them. | [Compare the trials](analytics.md#translation) |
+| P1 and P2 | Four implementations agreed across ten input pairs. Verification distinguished both controls. | [Compare the outputs](equivalence.md) |
+| CU-1 and CU-3 | Changing one step revealed how file restoration depends on the state of the workspace. | [Trace the workflows](workflows.md) |
 | Controlled Inventory | Which relationships connect orders to stock across multiple operations? | [Inspect the assessments](testing-evidence.md) |
 | Reconstruction from a temporal ontology | Can a second system recover the same relationships from a generated implementation? | [Proposed protocol](round-trip.md) |
 

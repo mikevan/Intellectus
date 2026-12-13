@@ -1,5 +1,15 @@
 # Developer guide
 
+## Run a deterministic check
+
+Start with the [six-function comparison](equivalence.md). It requires Python and Node 22. For changes to observation or verification, run these module tests from the checkout root.
+
+~~~
+node --test Understanding/research/knowledge/knowledge.test.mjs Understanding/research/knowledge/observation.test.mjs
+~~~
+
+Use the [pilot runner](https://github.com/mikevan/Intellectus/blob/main/Understanding/research/knowledge/run-pilot.mjs) to trace how the discovery sample, expected outcomes and independent executions are compared.
+
 ## Contribution workflow
 Select a scoped issue, identify affected service contracts and add a reproducible test. Keep modules independently versioned and independently testable. Use existing PascalCase naming: Understanding, Linguistic<Language>, Lexicon<Domain> or Lexicon<Framework>. Do not invent names for reserved components.
 
@@ -11,7 +21,7 @@ Preserve immutable evidence references; distinguish structural fingerprint from 
 
 ## Local development setup
 
-Use the [experiment environment setup](experiment-setup.md) to install Java, Python, Node.js, Karaf, and Colibri. Then follow the [run instructions for your experiment](experiment-runs.md).
+Use the [experiment environment setup](experiment-setup.md) to identify the dependencies your study needs. Then follow the [run instructions for your experiment](experiment-runs.md).
 
 ## Reproduce the P3 experiment
 
