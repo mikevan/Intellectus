@@ -1,7 +1,7 @@
 # Downloads and release compatibility
 
 ## Releases
-This documentation edition does not establish a downloadable Intellectus release. Once a release has been qualified, publish source archive, checksum, signature if available, release notes, dependency prerequisites, installation instructions and evidence manifest in the repository's release area.
+Use the [source checkout](https://github.com/mikevan/Intellectus) and record your revision when reproducing an experiment. This table lists the configurations used in specific studies.
 
 | Item | Historical experiment configuration | Supported release status |
 |---|---|---|
@@ -10,5 +10,5 @@ This documentation edition does not establish a downloadable Intellectus release
 | Python and TypeScript | Restricted round-trip adapters | Version and construct matrix to qualify |
 | Colibri | Interface inventoried | Serving compatibility to qualify |
 
-## Approval
-Record a release candidate and immutable source revision, test gate results, known limitations, license/dependency inventory, reviewer decisions and checksums. Distinguish snapshots from reviewed releases. Users should not be told that experimental code is production-qualified.
+## Reproduction
+[Check the setup instructions](portability.md) and follow the version requirements for your [selected experiment](experiment-runs.md).

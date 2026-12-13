@@ -1,6 +1,11 @@
-# Semantic knowledge and representation
+# Behavioral flows and temporal knowledge
 
-A map is not the place it represents. Likewise, an organized description of software is not proof that a computer understands it. We are investigating how to acquire reliable knowledge first, and then choose a useful way to store it.
+A behavioral flow records how an activity unfolds. Our temporal ontology connects events, actors, state changes and consequences across flows. We ask how a system can use past interactions as experience when it encounters a new situation.
+
+## When two orders meet
+Order A reserves the final three books. Order B requests one. If A cancels before B arrives, B succeeds. If A cancels afterward, B must try again. The same activities produce different outcomes because they interact through shared stock at different times.
+
+A useful account preserves those conditions, the evidence for them and cases where the prediction fails. [Replay the orders](get-started.md) or [consider how decisions interact at a crossing](vision.md).
 
 ## From implementation-shaped IR to emergent knowledge
 
@@ -23,6 +28,6 @@ These are evidence-envelope distinctions, not a required domain ontology. Distin
 
 ## Current and future scope
 
-CU-1 investigates relationships spanning activities. CU-2 will investigate whether those relationships establish reusable functional capabilities. Temporal and predictive reasoning remain future research. Implementations may be selected after knowledge acquisition and independently checked, but automatic optimization and general synthesis remain unproven.
+The [CU-1 through CU-3 studies](testing-evidence.md) investigate relationships across activities and the capabilities they support. The next challenge is to use those relationships to make reliable predictions in unfamiliar situations.
 
 [Research curriculum](research.md) · [Claim contract](ArchitectureRepository/architecture/Semantic-Knowledge-Contract.md)

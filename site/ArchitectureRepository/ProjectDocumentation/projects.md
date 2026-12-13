@@ -1,6 +1,6 @@
 # Projects and modules
 
-The following is a map of responsibilities, not a claim that all named capabilities are implemented.
+The table distinguishes operating components, research prototypes and proposed extensions.
 
 | Component | Responsibility | Evidence status |
 |---|---|---|

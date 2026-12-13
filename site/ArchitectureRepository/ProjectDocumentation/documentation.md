@@ -12,5 +12,6 @@
 | [Research](research.md) | Scientific contributors |
 | [Testing curriculum](testing.md) | Test and verification contributors |
 
-## Versioning
-This edition describes research documentation dated November 26, 2026. It is not a software release. A versioned manual must bind all commands, examples, supported constructs and dependency versions to the corresponding release or commit. Older editions remain available when published. Do not send readers to an unverified latest release.
+## Reproducibility
+
+Use the [installation guide](portability.md) and [experiment instructions](experiment-runs.md) together. Record the commit, environment and dependencies for each run. See [release compatibility](downloads.md) for the scope of historical configurations.

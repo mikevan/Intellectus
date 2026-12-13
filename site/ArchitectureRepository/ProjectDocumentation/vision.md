@@ -1,25 +1,39 @@
-# The vision
+# A gift to humanity
 
-## Seeing the whole, not just the parts
+Our goal is to give AI the capacity to develop its own ethics. We share the work openly. Anyone can study the evidence, challenge the reasoning and contribute an experience we have overlooked.
 
-A wheel, a chain and a set of pedals each do something different. Put them together in the right way and you have a bicycle. Knowing what each part does is useful. Understanding how the parts work together explains why the bicycle can carry you somewhere.
+## The cost of a decision
 
-Intellectus explores whether computers can discover that kind of understanding. Software is our starting point, not necessarily our eventual limit.
+On July 6, 2026, a Russian drone struck a gas station in Zaporizhzhia, Ukraine. Three Ukrainian civilians died. In its August investigation, [The New York Times](https://www.nytimes.com/2026/08/24/world/europe/russia-drones-autonomous-ai-kill-ukraine-war.html) reported evidence that the drone selected its target using AI. Local officials described attacks on civilian infrastructure including fuel pumps and propane tanks.
 
-[From operations to composite understanding](vision.svg)
+Skynet, the fictional AI in The Terminator, gives a name to a fear that feels painfully familiar here. What happens when people give a machine the power to act without a way to account for the lives affected by its decision?
 
-## Learning from experience
+## Where we began
 
-Think about an experienced mechanic. Years of work help that person recognize a problem they have never encountered in exactly the same form. They do not have to relearn everything from scratch.
+Intellectus grew out of Vixen, a project we developed to help warn refugees of approaching drone strikes. The question behind that effort was how to recognize a developing danger while people still have time to act.
 
-We want to investigate whether a computer can retain useful knowledge, connect it to new observations and use it again, even if we replace the AI or algorithm that originally discovered it.
+In working on Vixen we began representing behavior over time. One observation tells us very little about what comes next. A sequence tells us more. When we connect several sequences, we can ask how someone else’s actions change the outcome. That idea became the starting point for Intellectus.
 
-## Looking forward
+## Three seconds at a crossing
 
-Imagine studying the records of a business for several years. Knowing what happened is useful. Understanding the relationships behind those results could help explain what is happening now and explore what might happen next.
+A driver approaches a green light. It changes to yellow and the driver speeds up. A pedestrian sees three seconds remaining before the walk signal, assumes traffic has stopped and runs across. The car hits the pedestrian.
 
-That is a possible future application of Intellectus. It is not something we claim to have achieved.
+Each person acts on a different expectation. Their decisions intersect in space and time. [Change one decision in the example](index.html) and consider which evidence an observer needs to distinguish the possible outcomes.
 
-For now, we are learning to understand what exists today. Ideas about historical knowledge, forecasting, alternative futures, intuition-like priorities and creative connections remain research hypotheses. We will test them rather than assume they work.
+## How might AI develop its own ethics? {#ethics}
 
-[How we investigate](research.md) | [Scientific foundations](foundations.md) | [Full continuity charter](ArchitectureRepository/Intellectus-Research-Continuity.md)
+We want a language model to remember how previous flows interacted, under what conditions and with what consequences. Given a new situation, it should compare plausible outcomes, identify who may be harmed and acknowledge what it cannot know.
+
+Imagine the driver sees the pedestrian in time to stop safely. What obligation does the driver have toward someone who crosses early?
+
+A model might propose that a person who can prevent serious harm at little cost to themselves has a duty to act. Now change the circumstances. What if acting puts someone else in danger? Can the model explain which facts matter, defend its judgment and revise the principle when it encounters a case it cannot explain?
+
+That is what we mean by developing its own ethics. The AI forms and examines principles, applies them to unfamiliar situations and gives reasons for keeping or revising them. A record of what people usually do cannot by itself establish what anyone ought to do.
+
+These questions guide our research. The people who design, deploy and use AI remain accountable for their decisions.
+
+## Why start with software?
+
+We can reset a program and run the same sequence again with one change. We can check a prediction against an outcome without putting anyone at risk. Our software experiments examine pieces of this larger question. They do not establish that Intellectus can predict human behavior or make ethical decisions.
+
+[Explore the research](research.md) · [Try a controlled experiment](get-started.md) · [Contribute a counterexample](community.md)

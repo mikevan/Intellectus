@@ -59,29 +59,28 @@ def build(section='DA'):
     source = root / 'research' / section
     destination = root / 'public' / 'research' / section
     content = render((source / 'README.md').read_text(encoding='utf-8-sig'))
-    # Reuse the standard Research page chrome, without changing its wording,
-    # brand, nav entries, review banner or footer. Only relative URLs differ.
+    # Reuse the shared navigation with links relative to the report.
     research = (root / 'public' / 'research.html').read_text(encoding='utf-8-sig')
     title = 'Devil’s Advocate' if section == 'DA' else 'Research Advocate'
     header = re.search(r'<header>.*?</header>', research, re.S).group(0)
-    banner = re.search(r'<main>\s*(<div class="review">.*?</div>)', research, re.S)
     footer = re.search(r'<footer>.*?</footer>', research, re.S).group(0)
     def relative_urls(fragment):
         return re.sub(r'(href|src)="(?![a-zA-Z]+:|/|#)([^" ]+)"', r'\1="../../\2"', fragment)
     page = ('<!doctype html><html lang="en"><head><meta charset="utf-8">'
             '<meta name="viewport" content="width=device-width,initial-scale=1">'
             f'<title>{html.escape(title)} | Intellectus</title>'
-            '<link rel="stylesheet" href="../../style.css">'
+            '<link rel="stylesheet" href="../../style.css"><script defer src="../../search.js"></script><script defer src="../../theme/site.js"></script>'
             '<style>main li{margin:.8rem 0;line-height:1.65}figure{max-width:960px}'
             'figure img{display:block;width:100%;height:auto}h2{margin-top:2.5rem}</style>'
-            '</head><body>' + relative_urls(header) + '<main>' +
-            (banner.group(1) if banner else '') + content + '</main>' +
+            '</head><body>' + relative_urls(header) + '<main id="content" class="wrap report">' +
+            content + '</main>' +
             relative_urls(footer) + '</body></html>')
-    (source / 'index.html').write_text(page, encoding='utf-8')
+
     destination.mkdir(parents=True, exist_ok=True)
     for item in source.iterdir():
-        if item.is_file():
+        if item.is_file() and item.name != "index.html":
             shutil.copy2(item, destination / item.name)
+    (destination / 'index.html').write_text(page, encoding='utf-8')
 
 
 if __name__ == '__main__':

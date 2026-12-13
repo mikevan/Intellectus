@@ -1,16 +1,41 @@
-# Get started
+# Run your first experiment
 
-## Choose your starting point
-- New reader: read the [mission](index.md) and [round-trip example](round-trip.md).
-- Researcher: start with the [research method](research.md) and [testing curriculum](testing.md).
-- Developer: read the [architecture](architecture.md), [semantic model](semantic-model.md) and [developer guide](developer-guide.md).
+An order reserves the last three units of a product. A second customer tries to reserve one. What happens if the first customer cancels?
 
-## Runtime prerequisites
+In Controlled Inventory, you can replay these decisions and check the result. This exercise tests the reference application. The recorded baseline uses Python 3.14. Start with that version and a [source checkout](https://github.com/mikevan/Intellectus). No model download is needed.
 
-For a research checkout, start with the [experiment environment setup](experiment-setup.md), then use the [experiment run instructions](experiment-runs.md).
-The reported historical Karaf prototype used Java 17 and Karaf 4.4.13. Python and Node/TypeScript tooling were used for the restricted experiments. These are historical observations, not a supported-version matrix for a public release. Check the actual checkout's build descriptors, dependency locks and documented experiment prerequisites.
+## Follow one order
 
-## Install and run
-No verified public distribution or universal installation command is asserted here. Select a tagged release when one is documented, verify the source checksum, and follow its release-specific build/run instructions. For a research checkout, record the commit, tool versions and configuration; build according to the repository's actual module instructions; run the selected frozen protocol in a fresh evidence directory. Do not substitute illustrative examples for executable test evidence.
+From the checkout root, start the program.
 
-See [downloads and compatibility](downloads.md).
+~~~
+python -B site/ArchitectureRepository/research/Controlled-Inventory/Reference/app.py
+~~~
+
+Enter one line at a time.
+
+~~~
+{"op":"register","product":"book","quantity":3}
+{"op":"reserve","product":"book","order":"A","quantity":3}
+{"op":"reserve","product":"book","order":"B","quantity":1}
+{"op":"cancel","order":"A"}
+{"op":"reserve","product":"book","order":"B","quantity":1}
+{"op":"inspect"}
+~~~
+
+The first attempt at B returns insufficient_inventory. Cancelling A releases three units. The retry succeeds because the failed attempt left no order behind. Inspection shows two available units, one reserved unit and zero fulfilled units. Stop the process with Ctrl+C.
+
+## Check the full reference behavior
+
+~~~
+python -B site/ArchitectureRepository/research/Controlled-Inventory/Control/qualify.py
+~~~
+
+The verifier runs 15 scenarios in fresh processes. Compare the summary with the [recorded baseline](ArchitectureRepository/research/Controlled-Inventory/Control/Qualification.json). Expect 1,518 checks, 1,518 passes and an empty failures list. This result covers the reference program only.
+
+## Continue
+
+- [Explore reconstruction](round-trip.md) to see why checking the final balance alone misses errors.
+- [Reproduce RT-1](rt-1.md) to investigate cross-language translation.
+- [Set up the full environment](experiment-setup.md) for runtime and model experiments.
+- [Read the installation guide](portability.md) for platform-specific instructions.

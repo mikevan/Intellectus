@@ -14,4 +14,4 @@ For an inventory system, a developer defines reservation, release and fulfillmen
 | C# | Microsoft-oriented environments |
 | Rust | Resource-constrained or high-performance systems |
 
-Target languages and integrations are examples, not a supported-language promise. Developers set target-specific requirements such as persistence, accessibility, performance or deployment environment. Maintain shared business obligations; explicitly version any change in meaning. Reverify every generated implementation.
+These examples illustrate possible targets. Each environment introduces its own constraints on storage, accessibility and performance. The same acceptance cases let a team check that the business rules survive each change.

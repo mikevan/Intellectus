@@ -1,10 +1,10 @@
 # Architecture: complementary methods of knowing
 
-Think of a group examining an unfamiliar machine. Some inspect the parts, some watch it work, some propose explanations, and others test whether those explanations hold up. Intellectus combines these different methods rather than trusting one person's answer.
+How does a reservation affect the next customer? Code shows which branches can run. Execution records show which branches ran. A mathematical check compares the order ledger with the remaining stock. Intellectus brings those perspectives together to test an explanation.
 
 [Specialist architecture](architecture.svg)
 
-The research architecture separates evidence acquisition, candidate interpretation, independent verification and persistent knowledge. The proposed seven-specialist architecture is not a claim that every role is fully integrated or necessary.
+The architecture separates evidence acquisition, interpretation, verification and retained knowledge. We evaluate the contribution of each of the seven proposed specialists against independent controls.
 
 | Specialist | Execution | Contribution |
 |---|---|---|

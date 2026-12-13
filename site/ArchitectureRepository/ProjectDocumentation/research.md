@@ -2,9 +2,9 @@
 
 [Experimental testing evidence](testing-evidence.md) — direct access to protocols, recorded checks, raw outputs and independent assessments.
 
-Intellectus investigates whether computational behavior can be understood independently of the implementation through which it is expressed. Drawing on behavioral psychology, cognitive science, formal semantics and knowledge engineering, the research operationalizes understanding through observable evidence, relational discovery, generalization, knowledge revision and independent qualification.
+Our goal is to give AI the capacity to develop its own ethics. We start by studying how separate activities interact over time. Can a system infer the rules that connect them, predict an unfamiliar outcome and explain its reasoning to someone who has never seen the code?
 
-The objective is a flow-based semantic model represented by a temporal ontology: an evidence-grounded account of what software accomplishes, under which conditions, and how that knowledge can be expressed through alternative implementations.
+Our first test uses software. We represent behavior over time in a [temporal ontology](semantic-model.md) and ask whether a different implementation can preserve the same observable behavior.
 
 ## Integrated semantic orchestration
 
