@@ -109,7 +109,25 @@ groups={k:v.split() for k,v in groups.items()}
 section={s:k for k,slugs in groups.items() for s in slugs}
 assert set(section)==set(docs), set(section)^set(docs)
 (site/'style.css').write_text('@import url("theme/theme.css");\n@import url("theme/layout.css");\n@import url("theme/components.css");\n@import url("theme/charts.css");\n')
-home=(src/'theme/home.html').read_text(encoding='utf-8')
+# Pull both snippets from the original experiment so the example stays verifiable.
+def source_example():
+    trial = root / 'ArchitectureRepository/experiments/RT-1'
+    excerpts = []
+    for language, filename, start, stop, repeat in [
+        ('Python', 'original.py', 3, 8, 5),
+        ('TypeScript', 'run-01/generated.ts', 2, 8, 4),
+    ]:
+        lines = (trial / filename).read_text(encoding='utf-8').splitlines()
+        excerpt = []
+        for number in range(start, stop+1):
+            line = html.escape(lines[number-1][4:])
+            excerpt.append(f'<mark>{line}</mark>' if number==repeat else line)
+        caption = f'{language} · {Path(filename).name} · lines {start}–{stop}'
+        code = '\n'.join(excerpt)
+        excerpts.append(f'<figure><figcaption>{caption}</figcaption><pre><code>{code}</code></pre></figure>')
+    return ''.join(excerpts)
+
+home=(src/'theme/home.html').read_text(encoding='utf-8').replace('{{RT1_EXCERPTS}}',source_example())
 search=[]
 def link(s,label,current):
     attr=' aria-current="page"' if current else ''
@@ -120,7 +138,7 @@ def shell(slug,title,content,description):
     nav=''.join(link(items[0],key,key==group) for key,items in groups.items())
     return f'''<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{html.escape(title)} | Intellectus</title><meta name="description" content="{html.escape(description)}">
+<title>{'Intellectus | Semantic software engineering' if slug=='index' else html.escape(title)+' | Intellectus'}</title><meta name="description" content="{html.escape(description)}">
 <link rel="stylesheet" href="style.css"><script defer src="search.js"></script><script defer src="theme/site.js"></script></head>
 <body><header><a href="#content" class="skip">Skip to content</a>
 <div class="wrap mast"><a href="index.html" class="brand"><img src="theme/intellectus.png" alt="">INTELLECTUS</a>
@@ -128,7 +146,7 @@ def shell(slug,title,content,description):
 <nav aria-label="Main"><div class="wrap">{nav}</div></nav>
 <dialog aria-label="Site search"><form method="dialog"><label>Search Intellectus<input id="query" type="search" autofocus></label><button>Close</button></form><div id="results" aria-live="polite"></div></dialog></header>
 <main id="content">{content}</main>
-<footer><div class="wrap"><b>Intellectus</b><a href="vision.html">Our mission</a><a href="archive.html">Archive</a><a href="charter.html">Charter</a><a href="glossary.html">Glossary</a><a href="community.html">Contribute</a><a href="{repo}">Source</a></div></footer></body></html>'''
+<footer><div class="wrap"><b>Intellectus</b><a href="vision.html">Project goals</a><a href="archive.html">Archive</a><a href="charter.html">Charter</a><a href="glossary.html">Glossary</a><a href="community.html">Contribute</a><a href="{repo}">Source</a></div></footer></body></html>'''
 
 for slug,(title,body) in docs.items():
     content=render(body) if slug!='index' else home

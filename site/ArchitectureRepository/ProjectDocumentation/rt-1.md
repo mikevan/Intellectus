@@ -8,6 +8,12 @@ A customer spends exactly 10,000 cents. A member earns a 15 percent discount and
 
 Understanding encoded a Python function as a decision tree. A renderer produced TypeScript. The experiment encoded that program again, removed two decisions with identical outcomes and generated Python. A separate oracle supplied the expected discount for each case.
 
+## Inspect the translation
+
+[Python source](ArchitectureRepository/experiments/RT-1/original.py) → [Intellectus decision tree](ArchitectureRepository/experiments/RT-1/run-01/semantic-1.json) → [Generated TypeScript](ArchitectureRepository/experiments/RT-1/run-01/generated.ts)
+
+The member branch repeats the same threshold test. Look for the comparison with 10000 in both programs. The second check disappears only after the renderer’s input changes. Compare the [recorded transformations](ArchitectureRepository/experiments/RT-1/run-01/transformations.json) with the [reconstructed Python](ArchitectureRepository/experiments/RT-1/run-01/improved.py).
+
 ## Findings
 
 | Measure | Original | Reconstructed |

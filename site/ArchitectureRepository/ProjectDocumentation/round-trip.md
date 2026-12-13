@@ -1,6 +1,6 @@
-# Can another program preserve what we learned?
+# Cross-language reconstruction
 
-Proposed experiment · Cross-language reconstruction
+Proposed experiment · Controlled Inventory
 
 Two inventory applications can agree on how many books remain and disagree about who owns a reservation. How can we tell if a reconstructed application preserves the rules people depend on?
 

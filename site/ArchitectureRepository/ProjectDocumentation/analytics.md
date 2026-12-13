@@ -1,6 +1,6 @@
-# Research analytics
+# Experimental results
 
-Numbers matter when they help us decide what to believe. Each set of measurements below explains what we tested, what the results tell us, and what they do not establish.
+[Compare the translation trials](#translation) or inspect the studies below. Each study uses its own measures and independent checks.
 
 ## CU-1 — compositional relationships
 
@@ -19,7 +19,7 @@ Finding: deterministic analysis supported scoped relationships across both appli
 
 [Full CU-1 findings](ArchitectureRepository/research/Compositional-Understanding/CU-1-Run-01/Findings.md) · [Scores](ArchitectureRepository/research/Compositional-Understanding/CU-1-Run-01/Scores.json)
 
-## RT-1–4: why the representation changed
+## RT-1 through RT-4 {#translation}
 
 [Historical complexity comparison](complexity.svg)
 

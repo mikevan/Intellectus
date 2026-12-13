@@ -1,4 +1,15 @@
-# Architecture: complementary methods of knowing
+# Architecture
+
+In the first translation experiment the Python adapter encodes a function as a decision tree. The TypeScript renderer consumes that tree. A separate verifier runs the original and generated implementations against independently specified outcomes.
+
+| Responsibility | Component | Evidence |
+|---|---|---|
+| Encode source functions | [Linguistic adapters](linguistic.html) | [Original Python](ArchitectureRepository/experiments/RT-1/original.py) |
+| Represent behavior | [Understanding](understanding.html) | [Serialized decision tree](ArchitectureRepository/experiments/RT-1/run-01/semantic-1.json) |
+| Coordinate translation | [Intellectus Runtime](runtime.html) | [Generated TypeScript](ArchitectureRepository/experiments/RT-1/run-01/generated.ts) |
+| Measure structural changes | [Complexity](complexity.html) | [RT-1 results](rt-1.md) |
+
+## Investigating interactions
 
 How does a reservation affect the next customer? Code shows which branches can run. Execution records show which branches ran. A mathematical check compares the order ledger with the remaining stock. Intellectus brings those perspectives together to test an explanation.
 
@@ -16,7 +27,7 @@ The architecture separates evidence acquisition, interpretation, verification an
 | Conceptual | AI-driven | Candidate abstractions, compositional relationships and emergent capabilities |
 | Domain | AI-driven | Interpret independently supplied context and declared obligations |
 
-Three deterministic, two hybrid and two AI-driven roles. Colibri supplies local inference when needed. Purpose-trained SLMs and adapters remain research options; no successful training is asserted. Measure contribution and ablate before consolidating.
+Colibri provides local inference for selected experiments. To measure the contribution of a specialist, compare results with and without that role on the same cases. See the [model evaluation plan](models.md).
 
 ## Evidence over agreement
 

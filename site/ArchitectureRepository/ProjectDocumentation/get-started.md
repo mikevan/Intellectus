@@ -4,7 +4,7 @@ An order reserves the last three units of a product. A second customer tries to 
 
 In Controlled Inventory, you can replay these decisions and check the result. This exercise tests the reference application. The recorded baseline uses Python 3.14. Start with that version and a [source checkout](https://github.com/mikevan/Intellectus). No model download is needed.
 
-## Follow one order
+## Follow two orders
 
 From the checkout root, start the program.
 
@@ -24,6 +24,12 @@ Enter one line at a time.
 ~~~
 
 The first attempt at B returns insufficient_inventory. Cancelling A releases three units. The retry succeeds because the failed attempt left no order behind. Inspection shows two available units, one reserved unit and zero fulfilled units. Stop the process with Ctrl+C.
+
+## Change the order of events
+
+Start a fresh process with the same command. Register the books and reserve all three for A. This time cancel A before B makes its first request. B succeeds immediately. Compare the two order histories even though the final balances match.
+
+[How the model represents the interaction](semantic-model.md)
 
 ## Check the full reference behavior
 

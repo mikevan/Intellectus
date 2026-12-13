@@ -37,17 +37,3 @@ if (select('#filter')) select('#filter').oninput = event => {
   const term = event.target.value.toLowerCase();
   for (const li of select('#files').children) li.hidden = !li.textContent.toLowerCase().includes(term);
 };
-const cases = [
-  [259,196,select('#outcome')?.textContent],
-  [182,96,'The driver stops before the crossing. The pedestrian passes through the lane while the car stays still.'],
-  [410,211,'The pedestrian waits on the curb. The driver clears the crossing before the pedestrian enters.']
-];
-for (const button of document.querySelectorAll('[data-case]')) button.onclick = () => {
-  const index = Number(button.dataset.case);
-  const [x,y,description] = cases[index];
-  for (const b of document.querySelectorAll('[data-case]')) b.setAttribute('aria-pressed', b===button);
-  select('#car').setAttribute('transform','translate('+x+' 152)');
-  select('#walker').setAttribute('transform','translate(328 '+y+')');
-  select('#risk').style.display = index ? 'none' : '';
-  select('#outcome').textContent = description;
-};

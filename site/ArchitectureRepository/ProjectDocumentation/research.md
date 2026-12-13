@@ -1,10 +1,18 @@
 # Research program
 
-[Experimental testing evidence](testing-evidence.md) — direct access to protocols, recorded checks, raw outputs and independent assessments.
+What information does an independent system need to reconstruct a program’s behavior? We test this question by translating a Python program into an Intellectus representation, generating TypeScript from it and comparing both programs against the same requirements.
 
-Our goal is to give AI the capacity to develop its own ethics. We start by studying how separate activities interact over time. Can a system infer the rules that connect them, predict an unfamiliar outcome and explain its reasoning to someone who has never seen the code?
+## How we test a model revision
 
-Our first test uses software. We represent behavior over time in a [temporal ontology](semantic-model.md) and ask whether a different implementation can preserve the same observable behavior.
+Keep the source program, input domain and acceptance cases fixed. Record the representation and generated code for each trial. A failed case may expose a missing observation, an inadequate representation or a bug in the renderer. Isolate the cause before revising the model. Use previously unseen programs to test whether the change generalizes.
+
+| Study | Finding or question | Evidence |
+|---|---|---|
+| RT-1 through RT-4 | Explicit transformations removed redundant branches. Translation alone preserved them. | [Compare the trials](analytics.md#translation) |
+| Controlled Inventory | Which relationships connect orders to stock across multiple operations? | [Inspect the assessments](testing-evidence.md) |
+| Reconstruction from a temporal ontology | Can a second system recover the same relationships from a generated implementation? | [Proposed protocol](round-trip.md) |
+
+[Reproduce an experiment](experiment-runs.md) · [Current investigations](investigations.md) · [Research archive](archive.html)
 
 ## Integrated semantic orchestration
 

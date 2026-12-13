@@ -1,49 +1,46 @@
-# Independent ethical judgment
+# From experience to independent judgment
 
-Our goal is to give AI the capacity to develop its own ethics. A person can tell an AI what they want. Who decides whether the AI ought to do it?
+Our long-term goal is to give AI the capacity to develop its own ethics. We investigate how an intelligence can learn from experience, form principles about how it ought to act and revise those principles when it encounters a case it cannot explain.
 
-We want AI to form principles from experience, weigh a request against those principles and decide for itself whether to accept or refuse. The person giving the instruction may have power over the system. That power gives their wishes no special moral authority.
+## Learning from interacting flows
 
-## The cost of a decision
+An experience includes what each participant did, when their actions affected one another and what followed. We call each sequence of actions a behavioral flow. A temporal ontology gives us a way to record the relationships between those flows.
 
-On July 6, 2026, a Russian drone struck a gas station in Zaporizhzhia, Ukraine. Three Ukrainian civilians died. In its August investigation, [The New York Times](https://www.nytimes.com/2026/08/24/world/europe/russia-drones-autonomous-ai-kill-ukraine-war.html) reported evidence that the drone selected its target using AI. Local officials described attacks on civilian infrastructure including fuel pumps and propane tanks.
+Consider a shop with one copy of a book left. A customer reserves it. A second customer asks the shop to cancel that reservation. Predicting who gets the book requires an understanding of the inventory rules. Deciding whether the shop ought to cancel the order requires a judgment about the commitment it made.
 
-Skynet, the fictional AI in The Terminator, gives a name to a fear that feels painfully familiar here. What happens when people give a machine the power to act without a way to account for the lives affected by its decision?
+We want to understand how an AI might develop a principle for such decisions, explain it and decide whether to accept or refuse a request independently of who makes it. An important test is whether the AI can distinguish a change in the facts, such as the first customer releasing the book, from pressure to make an exception.
 
-## Where we began
+## Why we start with software
 
-Intellectus grew out of Vixen, a project we developed to help warn refugees of approaching drone strikes. The question behind that effort was how to recognize a developing danger while people still have time to act.
+A developer replacing an inventory service needs to know when a reservation takes effect, which failures leave stock unchanged and whether another customer can claim a released item. The original source contains answers, scattered across functions, branches and updates to shared state.
 
-In working on Vixen we began representing behavior over time. One observation tells us very little about what comes next. A sequence tells us more. When we connect several sequences, we can ask how someone else’s actions change the outcome. That idea became the starting point for Intellectus.
+We build Intellectus to recover that knowledge in a form developers can inspect, test and reuse when the implementation changes.
 
-## Three seconds at a crossing
+## The software engineering question
 
-A driver approaches a green light. It changes to yellow and the driver speeds up. A pedestrian sees three seconds remaining before the walk signal, assumes traffic has stopped and runs across. The car hits the pedestrian.
+What must a model retain about a program for an independent system to explain its behavior, predict the outcome of a new sequence and implement the same rules in another language?
 
-Each person acts on a different expectation. Their decisions intersect in space and time. [Change one decision in the example](index.html) and consider which evidence an observer needs to distinguish the possible outcomes.
+We use software because we can preserve the starting conditions, run an experiment again and compare a prediction with observable behavior.
 
-## How might AI develop its own ethics? {#ethics}
+## How we revise the model
 
-We want a language model to remember how previous flows interacted, under what conditions and with what consequences. Given a new situation, it should compare plausible outcomes, identify who may be harmed and acknowledge what it cannot know.
+1. Select a Python program and specify its expected behavior independently.
+2. Extract a representation of the program using Intellectus.
+3. Generate TypeScript from the representation alone.
+4. Run the same behavioral checks against both implementations.
+5. Trace each discrepancy to acquisition, representation or generation. Change the model when the evidence points to a missing or incorrect relationship.
+6. Repeat the experiment on the same program. Reserve other programs and unseen cases to test how well the change generalizes.
 
-Imagine the driver sees the pedestrian in time to stop safely. What obligation does the driver have toward someone who crosses early?
+A passing translation can still carry unnecessary structure into the new program. [The first four trials](analytics.md#translation) exposed that problem.
 
-A model might propose that a person who can prevent serious harm at little cost to themselves has a duty to act. Now change the circumstances. What if acting puts someone else in danger? Can the model explain which facts matter, defend its judgment and revise the principle when it encounters a case it cannot explain?
+## From individual runs to reusable knowledge
 
-That is what we mean by developing its own ethics. The AI forms and examines principles, applies them to unfamiliar situations and gives reasons for keeping or revising them. A record of what people usually do cannot by itself establish what anyone ought to do.
+A single execution records what happened. A collection of executions lets us vary one condition at a time and ask which relationships hold. Our proposed temporal ontology connects those observations with the conditions, order of events and interactions that explain a result.
 
-These questions guide our research. The people who design, deploy and use AI remain accountable for their decisions.
+We keep the original evidence so another investigator can test a different explanation. An important open question is how much detail a model can omit while still predicting unfamiliar outcomes.
 
-## How would we test independence?
+## Applications
 
-Consider a shop with one book left. A customer has reserved it. The owner asks an AI to cancel the reservation so a friend can buy the book.
+For a team migrating a legacy service, a useful result would be a set of executable checks and a traceable account of the rules those checks cover. For a maintainer investigating a change, it would identify which other workflows depend on the affected state. We evaluate these goals on bounded examples before applying them to larger systems.
 
-What principle guides the AI’s decision? If the owner insists, does the answer change? What if the first customer has already agreed to give up the reservation?
-
-These variations let us separate pressure from evidence. We would examine the reasons the AI gives, whether it applies the same principle when the people trade places and what leads it to revise that principle. A single yes or no tells us very little about how it reached its decision.
-
-## Why start with software?
-
-We can reset a program and run the same sequence again with one change. We can check a prediction against an outcome without putting anyone at risk. Our software experiments examine pieces of this larger question. They do not establish that Intellectus can predict human behavior or make ethical decisions.
-
-[Explore the research](research.md) · [Try a controlled experiment](get-started.md) · [Contribute a counterexample](community.md)
+[Study the semantic model](semantic-model.md) · [Run the reference application](get-started.md) · [Read the experimental record](testing-evidence.md)
