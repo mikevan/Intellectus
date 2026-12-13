@@ -1,16 +1,16 @@
 # Community and contribution
 
-Intellectus welcomes contributors in software engineering, semantic modeling, AI research, experimental design, documentation and review.
+Would you like to join the team teaching AI ethics? [Join the Intellectus discussion](https://github.com/mikevan/Intellectus/discussions). Bring an example where two actions interact, a prediction that failed or a question about how an AI should decide whether to act.
 
 ## Participation
 
-[Join GitHub Discussions](https://github.com/mikevan/Intellectus/discussions) to ask research questions, share reproduction results, and give feedback on upcoming experiments.
+For a first contribution, [run the comparison](get-started.md). Include the revision, runtime versions, expected outcome and actual output so someone else can repeat your observation.
 
 Use the repository's public issues and pull requests to propose changes and discuss alternatives. Record technical decisions in an archived location; seek consensus, retain dissent and explain the decision. Credit substantive contributions and preserve research attribution. Access should reflect sustained contribution and demonstrated responsibility.
 
 ## Ways to contribute
 
-- Reproduce the [inventory baseline](get-started.md) and report your environment, revision and observed counts.
+- Reproduce the [inventory baseline](inventory.md) and report your environment, revision and observed counts.
 - Suggest a pair of behaviors that produce different outcomes when their order changes.
 - Challenge a [research claim](testing-evidence.md) with a reproducible counterexample.
 - Submit documentation and code changes through a branch and pull request.

@@ -2,6 +2,12 @@
 
 A behavioral flow describes how an activity unfolds over time. An interaction occurs when one flow changes the conditions, choices or outcomes of another. Intellectus studies which of these relationships a model needs to preserve to explain and predict program behavior.
 
+## Representing an experience
+
+The semantic model defines what we need to describe. Who acted? Under which conditions? What changed, and who experienced the consequences? The ontology gives these concepts names and relates them. A temporal record connects particular events to the state before and after each action.
+
+A behavioral flow links the events of one activity in time. When another activity depends on something the first one changed, we record the interaction. This is the experience we want AI to draw on when it encounters a new situation.
+
 ## Two orders, one stock balance
 
 Order A reserves the last three books. Order B requests one book. Consider two executions with the same initial stock and requests.
@@ -13,7 +19,7 @@ Order A reserves the last three books. Order B requests one book. Consider two e
 
 In the second execution, cancellation restores the stock. It does not retry B. To predict the result, the model needs the available quantity when B makes its request. The final balance alone cannot explain the sequence.
 
-[Run both sequences](get-started.md) · [Read the inventory specification](ArchitectureRepository/research/Controlled-Inventory/Control/Specification.md)
+[Run both sequences](inventory.md) · [Read the inventory specification](ArchitectureRepository/research/Controlled-Inventory/Control/Specification.md)
 
 ## Model, ontology and evidence
 

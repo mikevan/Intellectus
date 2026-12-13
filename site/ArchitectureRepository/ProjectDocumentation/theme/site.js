@@ -16,26 +16,57 @@ if (sidebar) {
 }
 const dialog = select('dialog');
 const query = select('#query');
+let index;
 function search() {
   const results = select('#results');
   results.replaceChildren();
   const term = query.value.trim().toLowerCase();
-  if (!term) return;
-  const matches = pages.filter(([,title,body]) => (title+' '+body).toLowerCase().includes(term));
-  matches.sort((a,b) => Number(b[1].toLowerCase().includes(term))-Number(a[1].toLowerCase().includes(term)));
-  for (const [url,title] of matches) {
+  if (!index || !term) return;
+  const words = term.split(/\s+/);
+  const ranked = [];
+  for (const [url,title,body] of index) {
+    const heading = title.toLowerCase();
+    const text = heading+' '+body.toLowerCase();
+    if (!words.every(word => text.includes(word))) continue;
+    const score = (url.includes('/') ? 0 : 100) + (heading.includes(term) ? 10 : 0)
+      + words.filter(word => heading.includes(word)).length;
+    ranked.push({url,title,score});
+  }
+  for (const {url,title} of ranked.sort((a,b) => b.score-a.score)) {
     const a = document.createElement('a');
     a.href = new URL(url, siteRoot).href;
     a.textContent = title;
     results.append(a);
   }
-  if (!matches.length) results.textContent = 'No pages found. Try a shorter phrase or browse the archive.';
+  if (!ranked.length) results.textContent = 'No pages found. Try a shorter phrase or browse the archive.';
 }
-select('#open').onclick = () => { dialog.showModal(); query.focus(); };
+select('#open').onclick = () => {
+  dialog.showModal();
+  query.focus();
+  if (index || select('#search-data')) return;
+  const script = document.createElement('script');
+  script.id = 'search-data';
+  script.src = new URL('search.js', siteRoot).href;
+  script.onload = () => { index = pages; search(); };
+  script.onerror = () => { script.remove(); select('#results').textContent = 'Search unavailable. Reopen to retry.'; };
+  document.head.append(script);
+};
 query.oninput = search;
 if (select('#filter')) select('#filter').oninput = event => {
-  const term = event.target.value.toLowerCase();
-  for (const li of select('#files').children) li.hidden = !li.textContent.toLowerCase().includes(term);
+  const term = event.target.value.trim().toLowerCase();
+  let total = 0;
+  for (const section of select('#files').children) {
+    let count = 0;
+    for (const li of section.querySelectorAll('li')) {
+      li.hidden = !li.textContent.toLowerCase().includes(term);
+      if (!li.hidden) count++;
+    }
+    section.hidden = count === 0;
+    section.open = !!term && count > 0;
+    section.querySelector('summary span').textContent = '('+count+')';
+    total += count;
+  }
+  select('#matches').textContent = term ? total+(total === 1 ? ' matching file' : ' matching files') : '';
 };
 
 const sample = select('#sample');

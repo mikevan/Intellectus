@@ -4,7 +4,7 @@ A useful behavioral contract identifies the starting state, allowed actions and 
 
 ## Specify a rule
 
-In the [inventory application](get-started.md), a failed reservation leaves the order identifier available for reuse. A check that only counts remaining books misses this obligation.
+In the [inventory application](inventory.md), a failed reservation leaves the order identifier available for reuse. A check that only counts remaining books misses this obligation.
 
 | Step | Expected observation |
 |---|---|
