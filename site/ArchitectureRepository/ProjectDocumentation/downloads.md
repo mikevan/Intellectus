@@ -7,8 +7,8 @@ Use the [source checkout](https://github.com/mikevan/Intellectus) and record you
 
 | Item | Historical experiment configuration | Supported release status |
 |---|---|---|
-| Karaf | 4.4.13 reported | To qualify |
-| Java | 17 reported | To qualify |
+| Karaf | 4.4.13 tested in the [Windows replay](runtime.md#replay) | Release qualification pending |
+| Java | JDK 17.0.20.1 tested with Karaf | Release qualification pending |
 | Python and TypeScript | Restricted round-trip adapters | Version and construct matrix to qualify |
 | Colibri | Interface inventoried | Serving compatibility to qualify |
 

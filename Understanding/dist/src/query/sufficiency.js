@@ -67,106 +67,7 @@ export function checkSufficiency(j) {
     const calledBy = new Set(s.live.filter((a) => a.relation === "CALLS").map((a) => String(a.object)));
     // an entry is an executable nothing in the corpus calls: the head of a thread
     const entries = executables.filter((e) => !calledBy.has(String(e)));
-    const threads = [];
-    for (const entry of entries) {
-        const members = membersOf(entry, s);
-        const occurrences = [];
-        let branches = 0, observableEffects = 0, boundaryCrossings = 0, opaqueStatements = 0;
-        const effectsPerExecutable = new Map();
-        for (const m of members) {
-            const where = s.nameOf(m);
-            for (const a of s.live.filter((x) => x.subject === m)) {
-                if (a.relation === "HAS_PREDICATE")
-                    branches++;
-                if (a.relation === "HAS_EFFECT") {
-                    const kind = String(a.attributes?.kind ?? "");
-                    const eff = a.object;
-                    const operation = eff.value?.operation ?? "";
-                    if (operation.startsWith("opaque:")) {
-                        opaqueStatements++;
-                        continue;
-                    }
-                    if (OBSERVABLE.has(kind)) {
-                        observableEffects++;
-                        effectsPerExecutable.set(m, (effectsPerExecutable.get(m) ?? 0) + 1);
-                        // an effect is recorded as an operation, an argument count and a path condition, and nothing else:
-                        // no target identity, no operation semantics, no observable behaviour
-                        occurrences.push({ fact: "EFFECT_UNDERSPECIFIED", where: `${where}: ${operation}`,
-                            because: "The store records the operation, an argument count and the path condition. It holds no target identity, no semantics for the operation, and no externally observable behaviour, so an equivalent effect cannot be produced from it." });
-                    }
-                }
-            }
-            // calls whose callee is not identified
-            for (const inv of s.invocationsOf.get(m) ?? []) {
-                const invId = inv.object;
-                const operation = String(inv.evidence.operation ?? "");
-                if (operation.startsWith("opaque:")) {
-                    opaqueStatements++;
-                    continue;
-                }
-                const resolved = s.live.some((x) => x.relation === "INVOKES" && x.subject === invId);
-                const receiver = s.live.find((x) => x.relation === "HAS_ARGUMENT" && x.subject === invId && x.attributes?.role === "receiver");
-                if (!resolved) {
-                    occurrences.push({ fact: "CALLEE_UNIDENTIFIED", where: `${where}: ${operation}`,
-                        because: `The store does not identify what ${operation} refers to, so an emitter cannot know what to call.` });
-                }
-                if (receiver) {
-                    const from = String(receiver.attributes?.from ?? "");
-                    const inFlow = s.live.some((x) => x.relation === "FLOWS_TO" && String(x.object) === String(receiver.object));
-                    if (!inFlow && from !== "input") {
-                        occurrences.push({ fact: "RECEIVER_UNIDENTIFIED", where: `${where}: ${operation}`,
-                            because: `The receiver of ${operation} is recorded as ${from} and is joined to nothing, so an emitter cannot know what the operation acts on.` });
-                    }
-                    if (from === "read") {
-                        occurrences.push({ fact: "EXPRESSION_UNREPRESENTED", where: `${where}: receiver of ${operation}`,
-                            because: "The receiver is a member read, which the store holds as an operand kind and not as a concept, so there is nothing to render the transformation from." });
-                    }
-                }
-                // arguments recorded as unknown
-                for (const arg of s.live.filter((x) => x.relation === "HAS_ARGUMENT" && x.subject === invId && x.attributes?.role !== "receiver")) {
-                    if (String(arg.attributes?.from ?? "") === "unknown")
-                        occurrences.push({ fact: "OPERAND_UNIDENTIFIED", where: `${where}: argument of ${operation}`,
-                            because: "The store records this operand as unknown, so an emitter cannot know which value is passed." });
-                }
-                // a constructed entity: the operation names nothing callable and the store has no concept for a class
-                if (!resolved && /^[A-Z]/.test(operation))
-                    occurrences.push({ fact: "ENTITY_UNREPRESENTED", where: `${where}: ${operation}`,
-                        because: `${operation} is constructed and the store has no concept for a class or structured object, so its semantic entity identity is absent.` });
-            }
-            if (boundaryCrossingsIn(m, s))
-                boundaryCrossings++;
-        }
-        // two or more observable effects in one executable and nothing fixing their order
-        for (const [m, n] of effectsPerExecutable)
-            if (n >= 2)
-                occurrences.push({ fact: "ORDER_UNSPECIFIED", where: s.nameOf(m),
-                    because: `${n} observable effects in one executable, and the store fixes no order between them.` });
-        const failed = [];
-        if (members.length < 3)
-            failed.push(`only ${members.length} executable(s), needs 3`);
-        if (branches < 1)
-            failed.push("no branch");
-        if (observableEffects < 1)
-            failed.push("no observable effect");
-        if (boundaryCrossings < 1)
-            failed.push("no value crosses an executable boundary");
-        if (opaqueStatements > 0)
-            failed.push(`${opaqueStatements} opaque construct(s)`);
-        const qualification = { executables: members.length, branches, observableEffects, boundaryCrossings, opaqueStatements, qualifies: failed.length === 0, failed };
-        const byFact = new Map();
-        for (const o of occurrences) {
-            const l = byFact.get(o.fact) ?? [];
-            l.push(o.where);
-            byFact.set(o.fact, l);
-        }
-        threads.push({
-            entry: s.nameOf(entry), entryConcept: entry, members: members.map((m) => s.nameOf(m)),
-            qualification, sufficient: qualification.qualifies && occurrences.length === 0,
-            missing: [...byFact].map(([fact, where]) => ({ fact, count: where.length, where: [...new Set(where)].slice(0, 6) })).sort((a, b) => b.count - a.count),
-            occurrences,
-            order: pairsOf(effectsPerExecutable),
-        });
-    }
+    const threads = entries.map((entry) => inspectThread(entry, s));
     const qualifying = threads.filter((t) => t.qualification.qualifies);
     const rankMap = new Map();
     for (const t of qualifying)
@@ -177,31 +78,16 @@ export function checkSufficiency(j) {
             rankMap.set(o.fact, r);
         }
     // R-1B0: the same accounting over every executable in the corpus, not only those inside threads.
-    const corpusEffects = new Map();
-    for (const a of s.live)
-        if (a.relation === "HAS_EFFECT" && OBSERVABLE.has(String(a.attributes?.kind ?? "")))
-            corpusEffects.set(a.subject, (corpusEffects.get(a.subject) ?? 0) + 1);
-    const corpusPairs = pairsOf(corpusEffects);
-    const order = {
-        orderRelations: ORDER_RELATIONS,
-        definition: ORDER_DEFINITION,
-        executables: [...corpusEffects.values()].filter((n) => n >= 2).length,
-        pairs: corpusPairs.pairs,
-        fixed: corpusPairs.pairs - corpusPairs.unordered,
-        unordered: corpusPairs.unordered,
-        limits: [
-            "No relation is designated as an order relation yet, so no pair can be fixed. That is the starting point R-1B measures from, not a result.",
-            "Effects are stored as literals on HAS_EFFECT, with no occurrence identity, so there is no node an order fact could name. R-1B1 must give effect occurrences an identity before any candidate relation can be tried.",
-            "HAS_EFFECT records only whether an effect is under a condition, and HAS_PREDICATE is not linked to any particular effect, so the store cannot tell whether two effects can run on the same path. Pairs on mutually exclusive branches are counted as unordered, which inflates the count until path membership is represented.",
-        ],
-    };
+    const order = orderAccounting(s);
     return {
         emitterNeeds: EMITTER_NEEDS,
         order,
         threads,
         qualifying: qualifying.length,
         sufficientThreads: threads.filter((t) => t.sufficient).length,
-        ranked: [...rankMap].map(([fact, r]) => ({ fact, occurrences: r.occurrences, threads: r.threads.size })).sort((a, b) => b.occurrences - a.occurrences),
+        ranked: [...rankMap]
+            .map(([fact, r]) => ({ fact, occurrences: r.occurrences, threads: r.threads.size }))
+            .sort((a, b) => b.occurrences - a.occurrences),
         limits: [
             "A thread here is an entry executable and everything reachable from it through RESOLVED calls. With 12 and 16 resolved calls in the two corpora, threads are short, and a thread's members understate the work the source actually does.",
             "TYPE_REQUIRED is not populated by this checker. It is counted only where equivalent regeneration actually requires type information that cannot be recovered from the semantic facts present, and deciding that needs an emitter to fail for that reason. Convenience does not count, and nothing here guesses.",
@@ -230,4 +116,175 @@ function boundaryCrossingsIn(m, s) {
             return true;
     }
     return false;
+}
+function inspectEffects(s, m, occurrences, effectsPerExecutable) {
+    const where = s.nameOf(m);
+    let branches = 0, opaqueStatements = 0, observableEffects = 0;
+    for (const a of s.live.filter((x) => x.subject === m)) {
+        if (a.relation === "HAS_PREDICATE")
+            branches++;
+        if (a.relation === "HAS_EFFECT") {
+            const kind = String(a.attributes?.kind ?? "");
+            const eff = a.object;
+            const operation = eff.value?.operation ?? "";
+            if (operation.startsWith("opaque:")) {
+                opaqueStatements++;
+                continue;
+            }
+            if (OBSERVABLE.has(kind)) {
+                observableEffects++;
+                effectsPerExecutable.set(m, (effectsPerExecutable.get(m) ?? 0) + 1);
+                // an effect is recorded as an operation, an argument count and a path condition, and nothing else:
+                // no target identity, no operation semantics, no observable behaviour
+                occurrences.push({
+                    fact: "EFFECT_UNDERSPECIFIED",
+                    where: `${where}: ${operation}`,
+                    because: "The store records the operation, an argument count and the path condition. It holds no target identity, no semantics for the operation, and no externally observable behaviour, so an equivalent effect cannot be produced from it.",
+                });
+            }
+        }
+    }
+    return { branches, opaqueStatements, observableEffects };
+}
+function inspectReceiver(s, receiver, where, operation, occurrences) {
+    const from = String(receiver.attributes?.from ?? "");
+    const inFlow = s.live.some((x) => x.relation === "FLOWS_TO" && String(x.object) === String(receiver.object));
+    if (!inFlow && from !== "input") {
+        occurrences.push({
+            fact: "RECEIVER_UNIDENTIFIED",
+            where: `${where}: ${operation}`,
+            because: `The receiver of ${operation} is recorded as ${from} and is joined to nothing, so an emitter cannot know what the operation acts on.`,
+        });
+    }
+    if (from === "read") {
+        occurrences.push({
+            fact: "EXPRESSION_UNREPRESENTED",
+            where: `${where}: receiver of ${operation}`,
+            because: "The receiver is a member read, which the store holds as an operand kind and not as a concept, so there is nothing to render the transformation from.",
+        });
+    }
+}
+function inspectArguments(s, invId, where, operation, occurrences) {
+    for (const arg of s.live.filter((x) => x.relation === "HAS_ARGUMENT" && x.subject === invId && x.attributes?.role !== "receiver")) {
+        if (String(arg.attributes?.from ?? "") === "unknown")
+            occurrences.push({
+                fact: "OPERAND_UNIDENTIFIED",
+                where: `${where}: argument of ${operation}`,
+                because: "The store records this operand as unknown, so an emitter cannot know which value is passed.",
+            });
+    }
+}
+function inspectCall(s, invId, where, operation, occurrences) {
+    const resolved = s.live.some((x) => x.relation === "INVOKES" && x.subject === invId);
+    const receiver = s.live.find((x) => x.relation === "HAS_ARGUMENT" && x.subject === invId && x.attributes?.role === "receiver");
+    if (!resolved) {
+        occurrences.push({
+            fact: "CALLEE_UNIDENTIFIED",
+            where: `${where}: ${operation}`,
+            because: `The store does not identify what ${operation} refers to, so an emitter cannot know what to call.`,
+        });
+    }
+    if (receiver)
+        inspectReceiver(s, receiver, where, operation, occurrences);
+    inspectArguments(s, invId, where, operation, occurrences);
+    if (!resolved && /^[A-Z]/.test(operation))
+        occurrences.push({
+            fact: "ENTITY_UNREPRESENTED",
+            where: `${where}: ${operation}`,
+            because: `${operation} is constructed and the store has no concept for a class or structured object, so its semantic entity identity is absent.`,
+        });
+}
+function inspectCalls(s, m, occurrences) {
+    let opaqueStatements = 0;
+    for (const inv of s.invocationsOf.get(m) ?? []) {
+        const invId = inv.object;
+        const operation = String(inv.evidence.operation ?? "");
+        if (operation.startsWith("opaque:")) {
+            opaqueStatements++;
+            continue;
+        }
+        inspectCall(s, invId, s.nameOf(m), operation, occurrences);
+    }
+    return opaqueStatements;
+}
+function inspectThread(entry, s) {
+    const members = membersOf(entry, s);
+    const occurrences = [];
+    let branches = 0, observableEffects = 0, boundaryCrossings = 0, opaqueStatements = 0;
+    const effectsPerExecutable = new Map();
+    for (const m of members) {
+        const effects = inspectEffects(s, m, occurrences, effectsPerExecutable);
+        branches += effects.branches;
+        observableEffects += effects.observableEffects;
+        opaqueStatements += effects.opaqueStatements + inspectCalls(s, m, occurrences);
+        if (boundaryCrossingsIn(m, s))
+            boundaryCrossings++;
+    }
+    // two or more observable effects in one executable and nothing fixing their order
+    for (const [m, n] of effectsPerExecutable)
+        if (n >= 2)
+            occurrences.push({
+                fact: "ORDER_UNSPECIFIED",
+                where: s.nameOf(m),
+                because: `${n} observable effects in one executable, and the store fixes no order between them.`,
+            });
+    const failed = [];
+    if (members.length < 3)
+        failed.push(`only ${members.length} executable(s), needs 3`);
+    if (branches < 1)
+        failed.push("no branch");
+    if (observableEffects < 1)
+        failed.push("no observable effect");
+    if (boundaryCrossings < 1)
+        failed.push("no value crosses an executable boundary");
+    if (opaqueStatements > 0)
+        failed.push(`${opaqueStatements} opaque construct(s)`);
+    const qualification = {
+        executables: members.length,
+        branches,
+        observableEffects,
+        boundaryCrossings,
+        opaqueStatements,
+        qualifies: failed.length === 0,
+        failed,
+    };
+    const byFact = new Map();
+    for (const o of occurrences) {
+        const l = byFact.get(o.fact) ?? [];
+        l.push(o.where);
+        byFact.set(o.fact, l);
+    }
+    return {
+        entry: s.nameOf(entry),
+        entryConcept: entry,
+        members: members.map((m) => s.nameOf(m)),
+        qualification,
+        sufficient: qualification.qualifies && occurrences.length === 0,
+        missing: [...byFact]
+            .map(([fact, where]) => ({ fact, count: where.length, where: [...new Set(where)].slice(0, 6) }))
+            .sort((a, b) => b.count - a.count),
+        occurrences,
+        order: pairsOf(effectsPerExecutable),
+    };
+}
+function orderAccounting(s) {
+    const corpusEffects = new Map();
+    for (const a of s.live)
+        if (a.relation === "HAS_EFFECT" && OBSERVABLE.has(String(a.attributes?.kind ?? "")))
+            corpusEffects.set(a.subject, (corpusEffects.get(a.subject) ?? 0) + 1);
+    const corpusPairs = pairsOf(corpusEffects);
+    const order = {
+        orderRelations: ORDER_RELATIONS,
+        definition: ORDER_DEFINITION,
+        executables: [...corpusEffects.values()].filter((n) => n >= 2).length,
+        pairs: corpusPairs.pairs,
+        fixed: corpusPairs.pairs - corpusPairs.unordered,
+        unordered: corpusPairs.unordered,
+        limits: [
+            "No relation is designated as an order relation yet, so no pair can be fixed. That is the starting point R-1B measures from, not a result.",
+            "Effects are stored as literals on HAS_EFFECT, with no occurrence identity, so there is no node an order fact could name. R-1B1 must give effect occurrences an identity before any candidate relation can be tried.",
+            "HAS_EFFECT records only whether an effect is under a condition, and HAS_PREDICATE is not linked to any particular effect, so the store cannot tell whether two effects can run on the same path. Pairs on mutually exclusive branches are counted as unordered, which inflates the count until path membership is represented.",
+        ],
+    };
+    return order;
 }

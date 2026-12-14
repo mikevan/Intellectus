@@ -5,6 +5,8 @@ import static com.intellectus.semantic.Json.*;
 
 /** Shared entry point for direct tests and OSGi dispatch. */
 public final class Engines {
+    private Engines() {}
+
     public static String invoke(String engine, String request, SemanticService validator) throws Exception {
         var body=parse(request);
         try {

@@ -1,4 +1,4 @@
-"""Replay WBS 1.1 on the tracked build after npm ci in Understanding."""
+"""Run the WBS 1.1 suites plus current regression tests on the tracked build after npm ci in Understanding."""
 import os
 from pathlib import Path
 import re
@@ -27,9 +27,9 @@ def main():
     run("node", "node_modules/typescript/bin/tsc", "--noEmit")
     total = 0
     for suite, count in [
-        ("dist/test/**/*.test.js", 181),
-        ("research/knowledge/*.test.mjs", 42),
-        ("../IntellectusRuntime/test/bridge.test.mjs", 4),
+        ("dist/test/**/*.test.js", 206),
+        ("research/knowledge/*.test.mjs", 62),
+        ("../IntellectusRuntime/test/bridge.test.mjs", 7),
         ("research/native-semantic/test_application_council.mjs", 2),
     ]:
         output = run("node", "--test", "--test-reporter=tap", suite, log=("core" if suite.startswith("dist/") else Path(suite).parent.name) + ".tap")

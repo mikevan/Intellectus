@@ -71,6 +71,7 @@ public class Direct {
         });
         test("store:escape", () -> rejects(IllegalArgumentException.class, () -> new FileStore(base).put("../other","x")));
         test("store:missing", () -> rejects(NoSuchFileException.class, () -> new FileStore(base).read("missing")));
+        RegistryChecks.run(work);
         Files.writeString(work.resolve("tests.json"),new Gson().toJson(names));
         System.out.println(names.size()+" direct tests passed");
     }

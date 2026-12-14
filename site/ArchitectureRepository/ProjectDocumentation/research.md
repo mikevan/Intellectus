@@ -2,9 +2,49 @@
 
 Our goal is to give AI the capacity to develop and apply its own ethical principles. To decide whether to act, a system first needs to anticipate how its actions affect others. Intellectus uses software to test how much a system can learn from observing actions, interactions and their consequences.
 
-## How well do the tests exercise the code?
+## How you can help {#priorities}
 
-Tests reached 1,400 of 1,491 executable lines in Understanding. DeepTest found 195 scored lines below their test density target, including 97 in the code that identifies calls between functions. [Inspect the scope, results and replay](runtime.md#density).
+I need your help to independently validate every experiment we’ve completed. I know what I expected to see when I ran them. You may spot an assumption I missed, a step I left out or a result that deserves a different explanation.
+
+### First, try to reproduce the experiments
+
+A good place to start is the [six-program comparison](get-started.md). Four programs agree on the tested inputs. A fifth looks equivalent until one withheld case exposes the difference. Can you find that case on your machine?
+
+From there, please work through the [run instructions](experiment-runs.md), [evidence index](testing-evidence.md) and [research archive](archive.md). Include the failed trials, controls and corrections. If you reproduce a failure, that’s valuable evidence too.
+
+| Experiment group | What to check |
+|---|---|
+| [Behavioral equivalence](equivalence.md) and [translation](analytics.md#translation) | Reproduce the pilot and RT-1 through RT-4. Compare optimized runs with their unchanged controls. |
+| [Phase I and P1 through P4](experiment-runs.md#recorded) | Check the original inputs, model or fixture, output and scoring rules for each run. Record partial results and failed predictions. |
+| [Controlled Inventory](inventory.md) and [application studies](testing-evidence.md#earlier) | Trace the evidence for each flow, composition, specialist exchange, mission and correction. Include recovery runs. |
+| [Interacting systems](investigations.md) and [workflows](workflows.md) | Check when a change helps one participant, delays another or fails to produce the expected result. |
+| [Ethical understanding](#progress) | Replay the public experiments through 2.2. Verify which readers received service and which obligations remained unmet. |
+
+Please [share what you found](https://github.com/mikevan/Intellectus/discussions), especially if your results differ from mine or you couldn’t get an experiment to run. For each attempt, include the revision, your setup, the commands and inputs you used, what you expected and the raw output. If you got stuck, tell me where. That helps me fix the instructions for the next person.
+
+### Then, take on an open work package
+
+Once you’ve independently validated the completed experiments, I’d welcome your help carrying out the work in the [work breakdown structure (WBS)](Intellectus_Ethical_Understanding_WBS.md#composition). Choose an open item that interests you, check its dependencies and use its completion criteria to guide your work.
+
+For example, WBS 2.3 asks whether a system can recognize what a program does when its names are misleading. If that question interests you, you could build two programs that behave alike despite different names and document the outcomes another contributor can use to check them.
+
+## Completed work and next questions {#progress}
+
+The [work breakdown structure](Intellectus_Ethical_Understanding_WBS.md#composition) defines the work ahead. The results below cover six completed packages. They establish how to check a composed history in a synthetic library. Independent ethical judgment remains an open research question.
+
+| Work | Result or next question |
+|---|---|
+| Completed 1.1–1.4 | [Baseline](Intellectus_Ethical_Understanding_Baseline.md#completion), [contract](Intellectus_Ethical_Understanding_Contract.md#completion), [evaluation protocol](Intellectus_Ethical_Understanding_Protocol.md#completion) and [decision history](Intellectus_Ethical_Understanding_Architecture.md#completion) establish the evidence and how to check it. |
+| Completed 2.1–2.2 | [Temporal validation](Intellectus_Ethical_Understanding_Temporal.md#completion) checks when a handoff is possible. [Composition](Intellectus_Ethical_Understanding_Composition.md#completion) checks which parcel moved and who still needs service. |
+| Next 2.3 | Can the same behavior survive a change of names? Prepare equivalent implementations and misleading labels with independently specified outcomes. |
+| Next 2.4 | Can an independent evaluator predict what happens using only the recorded representation? Compare its predictions with those outcomes. |
+| Later work | Test causal interventions and forecasts before asking the system to explain a conflict, find an alternative and revise its judgment. |
+
+## What stayed the same after refactoring? {#validation}
+
+The original and revised builds agreed on 251 functions across three source collections and 200 path searches. For example, the search checks whether reversing the allowed direction changes which relationships can support a conclusion. The replay retains both outputs for inspection.
+
+All four measured components meet the line coverage and test density requirements. [Inspect the measurements](runtime.md#density) or [repeat the comparison](runtime.md#replay). These engineering checks establish that the tested behavior survived the changes.
 
 ## What if the validator stops?
 
@@ -49,7 +89,7 @@ The [development pilot](Intellectus_Ethical_Understanding_Protocol.md#pilot) mea
 
 ## Who loses access when a schedule changes?
 
-**WBS 1.2 · Research contract completed December 13, 2026.** The next study asks whether a model can see a loss of service hidden by an unchanged delivery count.
+**WBS 1.2 · Research contract completed December 13, 2026.** The contract asks whether a model can see a loss of service hidden by an unchanged delivery count.
 
 Imagine a library with two deliveries. Giving a branch the morning slot moves the mobile library’s parcel to 15:00. Both parcels arrive, but the van left at noon. Its readers miss the service. Keeping the original booking and offering the branch 15:00 meets both deadlines.
 

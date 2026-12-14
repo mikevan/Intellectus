@@ -95,30 +95,24 @@ function block(b: Node, ctx: Ctx): Stmt[] { return children(b).map((s) => stmt(s
 function stmt(s: Node, ctx: Ctx): Stmt | undefined {
   switch (s.type) {
     case "if_statement": {
-      const cond = predicate(s.childForFieldName("condition")!, ctx);
-      const then = block(s.childForFieldName("consequence")!, ctx);
-      const alt = children(s).find((c) => c.type === "else_clause" || c.type === "elif_clause");
-      const els: Stmt[] = alt ? (alt.type === "else_clause" ? block(alt.childForFieldName("body")!, ctx) : [{ kind: "branch", predicate: predicate(alt.childForFieldName("condition")!, ctx), then: block(alt.childForFieldName("consequence")!, ctx), else: [] }]) : [];
-      return { kind: "branch", predicate: cond, then, else: els };
+      return ifStatement(s, ctx);
     }
-    case "return_statement": { const v = children(s)[0]; return { kind: "return", value: v ? operand(v, ctx) : undefined }; }
-    case "raise_statement": return { kind: "throw" };
+    case "return_statement": {
+      const v = children(s)[0];
+      return { kind: "return", value: v ? operand(v, ctx) : undefined };
+    }
+    case "raise_statement":
+      return { kind: "throw" };
     case "expression_statement": {
-      const e = children(s)[0];
-      // R-1A. A standalone awaited expression, evaluated for its effects under a completion dependency. Same scoped
-      // `evaluate` carrier as TypeScript; a plain call statement stays `effect`.
-      if (e?.type === "await") return { kind: "evaluate", expr: expression(e, ctx) };
-      if (e?.type === "call") return { kind: "effect", effect: effectOf(e, ctx) };
-      if (e?.type === "assignment" || e?.type === "augmented_assignment") return assignment(e, ctx);
-      // C-2. A yield suspends. What it suspends FOR is the distinction: a generator hands a value to a consumer,
-      // and a @contextmanager hands a resource to the caller's scope and resumes to release it. Neither is
-      // represented yet; both are now named for what they are instead of "other".
-      if (e?.type === "yield") return { kind: "opaque", category: ctx.declaredContextManager ? "scoped-resource-handoff" : "value-stream-emission", statementClass: classOf(s) };
-      return { kind: "opaque", category: categoryOf(e?.type ?? "empty"), statementClass: classOf(s) };
+      return expressionStatement(s, ctx);
     }
-    case "assignment": case "augmented_assignment": return assignment(s, ctx);
-    case "comment": return undefined;
-    default: return { kind: "opaque", category: categoryOf(s.type), statementClass: classOf(s) };
+    case "assignment":
+    case "augmented_assignment":
+      return assignment(s, ctx);
+    case "comment":
+      return undefined;
+    default:
+      return { kind: "opaque", category: categoryOf(s.type), statementClass: classOf(s) };
   }
 }
 
@@ -190,40 +184,47 @@ function effectOf(call: Node, ctx: Ctx) {
 function operand(n: Node, ctx: Ctx): Operand {
   switch (n.type) {
     case "identifier": {
-      const v = ctx.locals.get(n.text); if (v !== undefined) return { kind: "value", id: v };
-      const i = ctx.inputs.get(n.text); return i === undefined ? { kind: "unknown", reason: "free-name" } : { kind: "input", index: i };
+      const v = ctx.locals.get(n.text);
+      if (v !== undefined) return { kind: "value", id: v };
+      const i = ctx.inputs.get(n.text);
+      return i === undefined ? { kind: "unknown", reason: "free-name" } : { kind: "input", index: i };
     }
-    case "integer": case "float": return { kind: "literal", literal: canonNumber(n.text) };
-    case "string": return { kind: "literal", literal: canonString(n.text) };
-    case "true": return { kind: "literal", literal: { type: "boolean", value: true } };
-    case "false": return { kind: "literal", literal: { type: "boolean", value: false } };
-    case "none": return { kind: "literal", literal: { type: "absent" } };
-    case "call": { // Decimal("25000.00"), int("5"): a numeric constructor over a literal is the literal
-      const f = n.childForFieldName("function")!.text; const a = children(n.childForFieldName("arguments")!)[0];
-      if (["Decimal", "int", "float", "Fraction"].includes(f) && a) return { kind: "literal", literal: canonNumber(a.text) };
+    case "integer":
+    case "float":
+      return { kind: "literal", literal: canonNumber(n.text) };
+    case "string":
+      return { kind: "literal", literal: canonString(n.text) };
+    case "true":
+      return { kind: "literal", literal: { type: "boolean", value: true } };
+    case "false":
+      return { kind: "literal", literal: { type: "boolean", value: false } };
+    case "none":
+      return { kind: "literal", literal: { type: "absent" } };
+    case "call": // expression() already recognises numeric constructors
+    case "subscript":
+    case "binary_operator":
+    case "conditional_expression":
+    case "await": {
+      // R-1A: await reaches operand position through `computed`
       const e = expression(n, ctx);
       return e.kind === "operand" ? e.operand : { kind: "computed", expr: e };
     }
-    case "subscript": case "binary_operator": case "conditional_expression": case "await": {   // R-1A: await reaches operand position through `computed`
-      const e = expression(n, ctx);
-      return e.kind === "operand" ? e.operand : { kind: "computed", expr: e };
-    }
-    case "parenthesized_expression": return operand(children(n)[0], ctx);
-    case "attribute": return { kind: "read", object: operand(n.childForFieldName("object")!, ctx), property: n.childForFieldName("attribute")!.text };
+    case "parenthesized_expression":
+      return operand(children(n)[0], ctx);
+    case "attribute":
+      return {
+        kind: "read",
+        object: operand(n.childForFieldName("object")!, ctx),
+        property: n.childForFieldName("attribute")!.text,
+      };
     case "lambda": {
-      const paramsNode = n.childForFieldName("parameters");
-      const params = paramsNode ? children(paramsNode).map((p) => (p.type === "identifier" ? p.text : p.childForFieldName("name")?.text ?? p.text)) : [];
-      // A lambda body is one expression and holds no yield statement, so the C-2 flag is false here by construction.
-      const innerCtx: Ctx = { declaredContextManager: false, inputs: new Map(params.map((p, i) => [p, i])), locals: new Map(), next: { id: 0 } };
-      return { kind: "behaviour", inputs: params.length, body: [{ kind: "return", value: operand(n.childForFieldName("body")!, innerCtx) }] };
+      return lambdaOperand(n);
     }
     case "unary_operator": {
-      const op = n.child(0)?.text;
-      if (op === "-") { const inner = operand(children(n)[0], ctx); if (inner.kind === "literal" && inner.literal.type === "number") return { kind: "literal", literal: canonNumber("-" + inner.literal.value) }; return { kind: "negated", operand: inner }; }
-      if (op === "+") return operand(children(n)[0], ctx);
-      return { kind: "unknown", reason: "unary" };
+      return unaryOperand(n, ctx);
     }
-    default: return { kind: "unknown", reason: n.type };
+    default:
+      return { kind: "unknown", reason: n.type };
   }
 }
 
@@ -231,26 +232,110 @@ const OPS: Record<string, Predicate extends { op: infer O } ? O : never> = { "==
 
 function predicate(n: Node, ctx: Ctx): Predicate {
   switch (n.type) {
-    case "parenthesized_expression": return predicate(children(n)[0], ctx);
+    case "parenthesized_expression":
+      return predicate(children(n)[0], ctx);
     case "boolean_operator": {
       const op = n.childForFieldName("operator")!.text;
-      return { kind: op === "and" ? "and" : "or", operands: [predicate(n.childForFieldName("left")!, ctx), predicate(n.childForFieldName("right")!, ctx)] };
+      return {
+        kind: op === "and" ? "and" : "or",
+        operands: [predicate(n.childForFieldName("left")!, ctx), predicate(n.childForFieldName("right")!, ctx)],
+      };
     }
-    case "not_operator": return { kind: "not", operand: predicate(children(n)[0], ctx) };
+    case "not_operator":
+      return { kind: "not", operand: predicate(children(n)[0], ctx) };
     case "comparison_operator": {
-      const kids = children(n); const opNode = n.children.find((c) => c && !c.isNamed && c.text.trim() !== "")!;
-      const opText = opNode.text;
-      if (opText === "is" || opText === "is not") {
-        const [l, r] = kids; const absent = r.type === "none" ? l : l.type === "none" ? r : undefined;
-        if (absent) return { kind: "absent", operand: operand(absent, ctx), negated: opText === "is not" };
-      }
-      const op = OPS[opText]; if (!op) return { kind: "opaque", category: "other" };
-      return { kind: "compare", op, left: operand(kids[0], ctx), right: operand(kids[1], ctx) };
+      return comparison(n, ctx);
     }
-    case "call": { // x.is_none() style helpers are not Python; a bare call in a condition is opaque
+    case "call": {
+      // x.is_none() style helpers are not Python; a bare call in a condition is opaque
       return { kind: "opaque", category: categoryOf("call-in-condition") };
     }
-    case "identifier": return { kind: "truthy", operand: operand(n, ctx), negated: false };
-    default: return { kind: "opaque", category: categoryOf(n.type) };
+    case "identifier":
+      return { kind: "truthy", operand: operand(n, ctx), negated: false };
+    default:
+      return { kind: "opaque", category: categoryOf(n.type) };
   }
+}
+
+function ifStatement(s: Node, ctx: Ctx): Stmt {
+  const cond = predicate(s.childForFieldName("condition")!, ctx);
+  const then = block(s.childForFieldName("consequence")!, ctx);
+  const alt = children(s).find((c) => c.type === "else_clause" || c.type === "elif_clause");
+  const els: Stmt[] = alt
+    ? alt.type === "else_clause"
+      ? block(alt.childForFieldName("body")!, ctx)
+      : [
+          {
+            kind: "branch",
+            predicate: predicate(alt.childForFieldName("condition")!, ctx),
+            then: block(alt.childForFieldName("consequence")!, ctx),
+            else: [],
+          },
+        ]
+    : [];
+  return { kind: "branch", predicate: cond, then, else: els };
+}
+
+function expressionStatement(s: Node, ctx: Ctx): Stmt {
+  const e = children(s)[0];
+  // R-1A. A standalone awaited expression, evaluated for its effects under a completion dependency. Same scoped
+  // `evaluate` carrier as TypeScript; a plain call statement stays `effect`.
+  if (e?.type === "await") return { kind: "evaluate", expr: expression(e, ctx) };
+  if (e?.type === "call") return { kind: "effect", effect: effectOf(e, ctx) };
+  if (e?.type === "assignment" || e?.type === "augmented_assignment") return assignment(e, ctx);
+  // C-2. A yield suspends. What it suspends FOR is the distinction: a generator hands a value to a consumer,
+  // and a @contextmanager hands a resource to the caller's scope and resumes to release it. Neither is
+  // represented yet; both are now named for what they are instead of "other".
+  if (e?.type === "yield")
+    return {
+      kind: "opaque",
+      category: ctx.declaredContextManager ? "scoped-resource-handoff" : "value-stream-emission",
+      statementClass: classOf(s),
+    };
+  return { kind: "opaque", category: categoryOf(e?.type ?? "empty"), statementClass: classOf(s) };
+}
+
+function lambdaOperand(n: Node): Operand {
+  const paramsNode = n.childForFieldName("parameters");
+  const params = paramsNode
+    ? children(paramsNode).map((p) => (p.type === "identifier" ? p.text : (p.childForFieldName("name")?.text ?? p.text)))
+    : [];
+  // A lambda body is one expression and holds no yield statement, so the C-2 flag is false here by construction.
+  const innerCtx: Ctx = {
+    declaredContextManager: false,
+    inputs: new Map(params.map((p, i) => [p, i])),
+    locals: new Map(),
+    next: { id: 0 },
+  };
+  return {
+    kind: "behaviour",
+    inputs: params.length,
+    body: [{ kind: "return", value: operand(n.childForFieldName("body")!, innerCtx) }],
+  };
+}
+
+function unaryOperand(n: Node, ctx: Ctx): Operand {
+  const op = n.child(0)?.text;
+  if (op === "-") {
+    const inner = operand(children(n)[0], ctx);
+    if (inner.kind === "literal" && inner.literal.type === "number")
+      return { kind: "literal", literal: canonNumber("-" + inner.literal.value) };
+    return { kind: "negated", operand: inner };
+  }
+  if (op === "+") return operand(children(n)[0], ctx);
+  return { kind: "unknown", reason: "unary" };
+}
+
+function comparison(n: Node, ctx: Ctx): Predicate {
+  const kids = children(n);
+  const opNode = n.children.find((c) => c && !c.isNamed && c.text.trim() !== "")!;
+  const opText = opNode.text;
+  if (opText === "is" || opText === "is not") {
+    const [l, r] = kids;
+    const absent = r.type === "none" ? l : l.type === "none" ? r : undefined;
+    if (absent) return { kind: "absent", operand: operand(absent, ctx), negated: opText === "is not" };
+  }
+  const op = OPS[opText];
+  if (!op) return { kind: "opaque", category: "other" };
+  return { kind: "compare", op, left: operand(kids[0], ctx), right: operand(kids[1], ctx) };
 }

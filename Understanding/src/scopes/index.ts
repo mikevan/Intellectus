@@ -19,10 +19,23 @@ export function declareAuthorityOver(j: Journal, parent: ConceptId, child: Conce
 export function hasStanding(j: Journal, authority: { level: string; scope?: ConceptId }, scope: ConceptId): boolean {
   if (authority.level !== "OWNER" || !authority.scope) return false;
   if (authority.scope === scope) return true;
-  const seen = new Set<ConceptId>(); const stack: ConceptId[] = [authority.scope];
+  const seen = new Set<ConceptId>();
+  const stack: ConceptId[] = [authority.scope];
   while (stack.length) {
-    const s = stack.pop()!; if (seen.has(s)) continue; seen.add(s);
-    for (const a of j.liveAssertions()) if (a.relation === "AUTHORITATIVE_OVER" && a.subject === s) { if (a.object === scope) return true; stack.push(a.object as ConceptId); }
+    const s = stack.pop()!;
+    if (seen.has(s)) continue;
+    seen.add(s);
+    for (const target of delegatedScopes(j, s)) {
+      if (target === scope) return true;
+      stack.push(target);
+    }
   }
   return false;
+}
+
+function delegatedScopes(j: Journal, subject: ConceptId) {
+  return j
+    .liveAssertions()
+    .filter((a) => a.relation === "AUTHORITATIVE_OVER" && a.subject === subject)
+    .map((a) => a.object as ConceptId);
 }

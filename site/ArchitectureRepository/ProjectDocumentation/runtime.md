@@ -23,12 +23,12 @@ The composition service generates a candidate history and computes its expected 
 
 | Live test | Observed result |
 |---|---|
-| Stop temporal and submit the original library plan | Composition stayed registered and [refused the request](ArchitectureRepository/evidence/karaf-0.3.0/missing.out). No decision was returned. |
-| Restart temporal and resubmit | The [restored output](ArchitectureRepository/evidence/karaf-0.3.0/restored.out) matched the original composition response byte for byte. |
+| Stop temporal and submit the original library plan | Composition stayed registered and [refused the request](ArchitectureRepository/evidence/runtime-validation-v1/missing.out). No decision was returned. |
+| Restart temporal and resubmit | The [restored output](ArchitectureRepository/evidence/runtime-validation-v1/restored.out) matched the original composition response byte for byte. |
 | Stop and restart composition itself | The service disappeared from the registry. The request failed while absent, then reproduced the original response. |
 | Stop the Python adapter and restart the store | The TypeScript adapter stayed available. The probe recalled four stored assertions without invoking the Python adapter. The journal hash stayed identical through learn, recall and comparison after restart. |
 
-The [console log](ArchitectureRepository/evidence/karaf-0.3.0/console.log) shows each registry transition. The [result summary](ArchitectureRepository/evidence/karaf-0.3.0/results.json) records the encoding comparisons and journal digest. The same four records survived the store restart.
+The [console log](ArchitectureRepository/evidence/runtime-validation-v1/console.log) shows each registry transition. The [result summary](ArchitectureRepository/evidence/runtime-validation-v1/results.json) records the encoding comparisons and journal digest. The same four records survived the store restart.
 
 Two earlier checks exposed problems. Stopping a feature left a provider active because the aggregate feature still required it. The test now stops the provider bundle directly. A Windows line-ending error also split successful composition responses into extra records. The bridge now writes explicit line separators, and the test checks every response count and value.
 
@@ -38,42 +38,38 @@ All 75 service requests matched their recorded outputs or expected rejection rea
 
 | Original test | Added runtime check |
 |---|---|
-| [1.1 Baseline](Intellectus_Ethical_Understanding_Baseline.md#completion) | Python and TypeScript encoding parity, adapter restart, journal recall, [council correction and invalid candidate input](ArchitectureRepository/evidence/karaf-0.3.0/council.out) |
+| [1.1 Baseline](Intellectus_Ethical_Understanding_Baseline.md#completion) | Python and TypeScript encoding parity, adapter restart, journal recall, [council correction and invalid candidate input](ArchitectureRepository/evidence/runtime-validation-v1/council.out) |
 | [1.2 Contract](Intellectus_Ethical_Understanding_Contract.md#completion) | Preserve the independent library calculation. Use its outcomes to check library flows. |
 | [1.3 Protocol](Intellectus_Ethical_Understanding_Protocol.md#completion) | Keep allocation and scoring outside the runtime. The live suite receives only public examples. |
-| [1.4 Architecture](Intellectus_Ethical_Understanding_Architecture.md#completion) | [14 packet cases](ArchitectureRepository/evidence/karaf-0.3.0/decision.out) cover a linked revision and 13 rejection reasons. Plan accounting stays outside the service. |
-| [2.1 Temporal schema](Intellectus_Ethical_Understanding_Temporal.md#completion) | [32 histories](ArchitectureRepository/evidence/karaf-0.3.0/temporal.out) compare final states and errors with the archived expected results. |
-| [2.2 Composition](Intellectus_Ethical_Understanding_Composition.md#completion) | [27 calls](ArchitectureRepository/evidence/karaf-0.3.0/composition.in) compare [complete traces and failures](ArchitectureRepository/evidence/karaf-0.3.0/composition.out), including unmet service goals and evidence links. |
+| [1.4 Architecture](Intellectus_Ethical_Understanding_Architecture.md#completion) | [14 packet cases](ArchitectureRepository/evidence/runtime-validation-v1/decision.out) cover a linked revision and 13 rejection reasons. Plan accounting stays outside the service. |
+| [2.1 Temporal schema](Intellectus_Ethical_Understanding_Temporal.md#completion) | [32 histories](ArchitectureRepository/evidence/runtime-validation-v1/temporal.out) compare final states and errors with the archived expected results. |
+| [2.2 Composition](Intellectus_Ethical_Understanding_Composition.md#completion) | [27 calls](ArchitectureRepository/evidence/runtime-validation-v1/composition.in) compare [complete traces and failures](ArchitectureRepository/evidence/runtime-validation-v1/composition.out), including unmet service goals and evidence links. |
 
 These are synthetic service checks. The council receives supplied candidates. The journal probe has a dedicated store and does not automatically retain every engine response. No live model, general-purpose ontology store, causal simulator, ethical planner or real-world execution gateway was qualified.
 
 ## Coverage and test density {#density}
 
-The [development standards](development-standards.md#tests) require 99% line coverage and 90% density. None of the four measured components reached both minimums. The [recorded report](ArchitectureRepository/evidence/karaf-0.3.0/coverage.json) preserves DeepTest's original 80% coverage setting. Its coverage flags describe that earlier setting.
+All four measured components meet the [development standards](development-standards.md#tests) of at least 99% line coverage and 90% test density. [Download the counts](ArchitectureRepository/evidence/runtime-validation-v1/coverage.json).
 
-| Scope | Covered lines | Lines meeting density target | Mean tests per scored line | Below standard |
-|---|---|---|---|---|
-| Java runtime including probes | 502/524 (95.80%) | 478/524 (91.22%) | 19.97 | Coverage |
-| Understanding TypeScript source | 1,400/1,491 (93.90%) | 1,252/1,447 (86.52%) | 25.12 | Both |
-| Knowledge research JavaScript | 327/406 (80.54%) | 306/346 (88.44%) | 11.00 | Both |
-| Node language bridge | 9/15 (60.00%) | 8/8 (100%) | 5.25 | Coverage |
+| Component | Executable lines reached | Scored lines meeting the density target |
+|---|---|---|
+| Java runtime including probes | 517/519 (99.61%) | 494/519 (95.18%) |
+| Understanding TypeScript source | 1,809/1,817 (99.56%) | 1,669/1,766 (94.51%) |
+| Knowledge research JavaScript | 478/480 (99.58%) | 394/420 (93.81%) |
+| Node language bridge | 15/15 (100%) | 8/8 (100%) |
 
-JaCoCo recorded 287 of 389 Java branches (73.78%). The 84 direct tests comprise the 75 archived requests, four storage checks and five controls for invalid requests and conflicting results. One control gives composition an empty state from its validator. The service must reject that disagreement. Karaf reached 497 lines and direct tests reached 362. Their union reached 502. The lifecycle trace counts once on lines reached only through Karaf. The experimental Java adapter estimates nesting from compiler syntax trees.
+JaCoCo recorded 296 of 389 Java branches (76.09%). Line coverage and branch coverage answer different questions. A line containing a condition can run even when only one outcome occurs. Java density uses an experimental estimate of decision depth. A line reached only by Karaf receives one lifecycle trace.
 
-Witness recorded 229 Node tests. DeepTest scored distinct test names against decision depth. The call-site analysis in Understanding has 97 of 279 scored lines below target. The bridge illustrates why both measures matter. Six lines missed by the Node suite fall outside its density denominator, including command-line handling. Karaf exercises the bridge in a separate process outside that measurement.
+The 95 direct Java checks include the same 75 public requests run in Karaf. They also exercise storage failures, invalid requests, conflicting validator results and service faults. Witness tracked 277 Node tests. Child processes count under their parent test. The command-line checks use a simulated inference response and make no claim about live model performance.
 
-### MBCC by function
-
-The [MBCC standard](development-standards.md#mbcc) sets a maximum of 15 for new functions. The highest MBCC scores were 192 for ingest in Understanding, 49 for conciseColibriPort in knowledge research and 1 for encode in the bridge. The detailed reports list each measured function and its source lines. Java MBCC remains unmeasured.
-
-These scopes exclude other products, Python research scripts, test harness scripts, vendored libraries and frozen copies. They do not establish a repository-wide rate.
+Coverage excludes other repository products, Python research scripts, test harness scripts, dependencies and frozen copies. The 12 Python checks ran separately. No repository-wide percentage was calculated.
 
 ## Run on another machine {#replay}
 
-Download the [runtime 0.3.0 replay archive](ArchitectureRepository/evidence/karaf-0.3.0/runtime-0.3.0.zip). It contains the Java services, adapters, DeepTest and Witness sources, per-test traces, locked dependencies list, build and test scripts, reference fixtures, input and response files, test journal and console log with temporary paths redacted. Compare the archive SHA-256 with Get-FileHash before extraction.
+Download the [validation replay archive](ArchitectureRepository/evidence/runtime-validation-v1/runtime-validation-v1.zip). It includes source, fixtures, pinned dependencies, expected results, per-test traces and the original and new behavioral outputs. Verify the ZIP with Get-FileHash before extraction.
 
 ```
-724f462194e70966c75b0cb6a5967a75fce3a11853d2c24f70bddcad9625444b
+7d4eccaf1ff91db649858acbc482f3df12675ef7a7cdf8824f4dc8578bc20b19
 ```
 
 Use a clean directory on Windows with PowerShell 7, JDK 17.0.20.1, Python 3.14.2, Node 22.23.2 and npm 10.9.8. Set JAVA_HOME to the JDK directory and put python, node and pwsh on PATH. Supply the original Apache Karaf 4.4.13 binary ZIP. The recorded distribution SHA-256 was `b0afa5b7af1388f8f5be35bb5d6a82ad8c70c699347193590f7242781c295756`.
@@ -84,8 +80,8 @@ npm.cmd ci --prefix Understanding --ignore-scripts --no-audit --no-fund
 python verify.py C:/path/to/apache-karaf-4.4.13.zip
 ```
 
-The first command verifies the packaged files. Use the npm registry or a populated cache. The runner verifies Gson and JaCoCo against pinned hashes and fetches missing JARs from Maven Central. The last command builds the bundles and starts a disposable local Karaf instance with SSH and management features disabled. It prints the new run directory and shuts down the instance after the checks.
+The first command verifies the packaged files. Use the npm registry or a populated cache. The runner verifies Gson and JaCoCo against pinned hashes and fetches missing JARs from Maven Central. The last command recompiles Understanding, compares both builds, runs 289 checks including the 277 Node tests and verifies each corpus. It then builds the bundles and starts a disposable local Karaf instance with SSH and management features disabled. It prints the new run directory and shuts down the instance after the checks.
 
-Expect PASS, a match for recorded coverage and per-line attribution, and exit code zero. This confirms reproduction even when a metric is below the standard. Compare recorded/results.json and trial.ndjson to the new run. Inspect recorded/java-lines.json, tests.json, attribution.json, witness.tap and the four detailed component reports to trace individual results. If a check fails, retain console.log and the corresponding .in, .out and .expected.json files. A registered service can still be unavailable when its dependency is offline. Treat that as a runtime failure, never as a negative judgment about a case.
+Expect PASS, a match for recorded coverage and per-line attribution, and exit code zero. Inspect recorded/comparison/original.json and current.json for the 251 functions and 200 path searches. The comparison replaces generated concept identifiers by creation order and removes assertion timestamps. Compare recorded/results.json and trial.ndjson to the new run. Inspect recorded/java-lines.json, tests.json, attribution.json, witness.tap and the four detailed component reports to trace individual results. If a check fails, retain console.log and the corresponding .in, .out and .expected.json files. A registered service can still be unavailable when its dependency is offline. Treat that as a runtime failure, never as a negative judgment about a case.
 
-[Earlier runtime 0.2.0 archive](ArchitectureRepository/evidence/karaf-0.2.0/runtime-0.2.0.zip)
+[Original runtime 0.3.0 baseline](ArchitectureRepository/evidence/karaf-0.3.0/runtime-0.3.0.zip) · [Earlier runtime 0.2.0 archive](ArchitectureRepository/evidence/karaf-0.2.0/runtime-0.2.0.zip)

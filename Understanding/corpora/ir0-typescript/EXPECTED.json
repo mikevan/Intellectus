@@ -327,8 +327,37 @@
         "linux",
         "windows"
       ],
-      "current": true,
+      "current": false,
       "note": "R-1A, ir_schema 6: the first representational change since IR-9. The standalone `await ready` at adapters/treeSitter.ts line 11 is represented (evaluate{awaited{operand}}) instead of opaque, so opaque 16 to 15 with the statement count unchanged at 240, and its pseudo-invocation is gone: REPRESENTATION_LOSS 16 to 15, invocations 81 to 80. All five awaits in the corpus are completion dependencies in the IR, and the four awaited calls keep operation, arguments, receiver and outcome exactly as at C-5 (monotonicity, tested at the projection level). Collision-group membership unchanged; fingerprint values changed with the schema number. 0 non-semantic and 0 metadata statements left the denominator."
+    },
+    {
+      "ir": 15,
+      "step": "MBCC",
+      "measured": "2026-12-13",
+      "buildId": null,
+      "encoder": "typescript-adapter/0.5",
+      "irSchema": 6,
+      "categories": {
+        "loop": 9,
+        "multi-branch": 6
+      },
+      "statements": 240,
+      "opaque": 15,
+      "opaquePct": 6.3,
+      "files": 10,
+      "functions": 58,
+      "nonSemanticExcluded": 0,
+      "metadataExcluded": 0,
+      "collisionGroups": 2,
+      "collisionFingerprints": [
+        "edc1f1604a42f46c9973548f",
+        "d1013e379434b7aef934a35a"
+      ],
+      "confirmed": [
+        "windows"
+      ],
+      "current": true,
+      "note": "Function extraction with IR schema 6 unchanged. The pre-refactor and current builds produced identical representations, projections and fingerprints on this corpus."
     }
   ]
 }

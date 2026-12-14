@@ -22,12 +22,17 @@ export function hasStanding(j, authority, scope) {
         if (seen.has(s))
             continue;
         seen.add(s);
-        for (const a of j.liveAssertions())
-            if (a.relation === "AUTHORITATIVE_OVER" && a.subject === s) {
-                if (a.object === scope)
-                    return true;
-                stack.push(a.object);
-            }
+        for (const target of delegatedScopes(j, s)) {
+            if (target === scope)
+                return true;
+            stack.push(target);
+        }
     }
     return false;
+}
+function delegatedScopes(j, subject) {
+    return j
+        .liveAssertions()
+        .filter((a) => a.relation === "AUTHORITATIVE_OVER" && a.subject === subject)
+        .map((a) => a.object);
 }

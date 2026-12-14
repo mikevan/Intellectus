@@ -69,48 +69,81 @@ export function verifyFinite(c,proposed,observed){
  const i=p.findIndex((r,j)=>r.value!==a[j].value);
  return {status:'contradicted',checker:'finite-exact-v1',contractId:c.id,expected:expected.id,actual:actual.id,counterexample:{input:a[i].input,predicted:p[i].value,observed:a[i].value}};
 }
-export class ResearchJournal{
- constructor(path){this.path=path;this.events=[];this.claims=new Map();this.artifacts=new Map();this.state=new Map();
-  if(path&&existsSync(path)){const raw=readFileSync(path,'utf8');if(raw&&!raw.endsWith('\n'))throw Error('Incomplete journal record');for(const line of raw.split('\n').filter(Boolean))this.#apply(JSON.parse(line));}
- }
- #apply(e){
-  if(e.seq!==this.events.length+1)throw Error('Journal sequence mismatch');
-  if(e.kind==='artifact'){if(this.artifacts.has(e.record.digest))throw Error('Duplicate artifact');this.artifacts.set(e.record.digest,e.record);}
-  else if(e.kind==='claim'){
-   const r=e.record;if(this.claims.has(r.id))throw Error('Duplicate claim');
-   if(claim(r).id!==r.id)throw Error('Claim identity mismatch');
-   for(const id of r.evidenceRefs)if(!this.artifacts.has(id))throw Error('Unknown evidence');
-   for(const id of r.dependencies)if(!this.claims.has(id))throw Error('Unknown dependency');
-   this.claims.set(r.id,r);this.state.set(r.id,'proposed');
-  }else if(e.kind==='assessment'){
-   const r=this.claims.get(e.claimId);if(!r)throw Error('Unknown claim');
-   if(r.contractId!==e.result.contractId)throw Error('Assessment scope mismatch');
-   for(const id of e.evidenceRefs)if(!this.artifacts.has(id))throw Error('Unknown assessment evidence');
-   const status=e.result.status;
-   if(!['verified-in-scope','contradicted','unresolved'].includes(status))throw Error('Invalid assessment');
-   if(status==='verified-in-scope'&&r.dependencies.some(id=>this.state.get(id)!=='verified-in-scope'))throw Error('Unverified dependency');
-   this.state.set(r.id,status);
-   if(status!=='verified-in-scope')this.#invalidate(r.id);
-  }else throw Error('Unknown event');
-  this.events.push(immutable(e));
- }
- #invalidate(id){
-  for(const [key,r] of this.claims)if(r.dependencies.includes(id)){this.state.set(key,'unresolved');this.#invalidate(key);}
- }
- #append(event){
-  const e={...immutable(event),seq:this.events.length+1};
-  // Validate against a replayed in-memory projection before persisting.
-  const dry=new ResearchJournal();for(const prior of this.events)dry.#apply(prior);dry.#apply(e);
-  if(this.path)appendFileSync(this.path,canonical(e)+'\n',{encoding:'utf8'});
-  this.#apply(e);
- }
- recordArtifact(record){this.#append({kind:'artifact',record});}
- recordClaim(record){this.#append({kind:'claim',record});}
- assessFinite(id,c,proposed,observed,refs){
-  const r=this.claims.get(id);if(!r||r.contractId!==c.id||r.kind!=='inferred'||r.representation.type!=='finite-mapping')throw Error('Unsupported claim or scope');
-  if(r.payload.behavioralId!==behavioralIdentity(c,proposed).id)throw Error('Prediction differs from claim');
-  if(!refs.includes(sha(JSON.stringify(observed))))throw Error('Assessment must reference exact observed rows');
-  const result=verifyFinite(c,proposed,observed);
-  this.#append({kind:'assessment',claimId:id,result,evidenceRefs:refs});return result;
- }
+export class ResearchJournal {
+  constructor(path) {
+    this.path = path;
+    this.events = [];
+    this.claims = new Map();
+    this.artifacts = new Map();
+    this.state = new Map();
+    if (path && existsSync(path)) {
+      const raw = readFileSync(path, 'utf8');
+      if (raw && !raw.endsWith('\n')) throw Error('Incomplete journal record');
+      for (const line of raw.split('\n').filter(Boolean)) this.#apply(JSON.parse(line));
+    }
+  }
+  #apply(e) {
+    if (e.seq !== this.events.length + 1) throw Error('Journal sequence mismatch');
+    if (e.kind === 'artifact') {
+      if (this.artifacts.has(e.record.digest)) throw Error('Duplicate artifact');
+      this.artifacts.set(e.record.digest, e.record);
+    } else if (e.kind === 'claim') this.#applyClaim(e.record);
+    else if (e.kind === 'assessment') this.#applyAssessment(e);
+    else throw Error('Unknown event');
+    this.events.push(immutable(e));
+  }
+
+  #applyClaim(r) {
+    if (this.claims.has(r.id)) throw Error('Duplicate claim');
+    if (claim(r).id !== r.id) throw Error('Claim identity mismatch');
+    for (const id of r.evidenceRefs) if (!this.artifacts.has(id)) throw Error('Unknown evidence');
+    for (const id of r.dependencies) if (!this.claims.has(id)) throw Error('Unknown dependency');
+    this.claims.set(r.id, r);
+    this.state.set(r.id, 'proposed');
+  }
+
+  #applyAssessment(e) {
+    const r = this.claims.get(e.claimId);
+    if (!r) throw Error('Unknown claim');
+    if (r.contractId !== e.result.contractId) throw Error('Assessment scope mismatch');
+    for (const id of e.evidenceRefs) if (!this.artifacts.has(id)) throw Error('Unknown assessment evidence');
+    const status = e.result.status;
+    if (!['verified-in-scope', 'contradicted', 'unresolved'].includes(status)) throw Error('Invalid assessment');
+    if (status === 'verified-in-scope' && r.dependencies.some((id) => this.state.get(id) !== 'verified-in-scope'))
+      throw Error('Unverified dependency');
+    this.state.set(r.id, status);
+    if (status !== 'verified-in-scope') this.#invalidate(r.id);
+  }
+  #invalidate(id) {
+    for (const [key, r] of this.claims)
+      if (r.dependencies.includes(id)) {
+        this.state.set(key, 'unresolved');
+        this.#invalidate(key);
+      }
+  }
+  #append(event) {
+    const e = { ...immutable(event), seq: this.events.length + 1 };
+    // Validate against a replayed in-memory projection before persisting.
+    const dry = new ResearchJournal();
+    for (const prior of this.events) dry.#apply(prior);
+    dry.#apply(e);
+    if (this.path) appendFileSync(this.path, canonical(e) + '\n', { encoding: 'utf8' });
+    this.#apply(e);
+  }
+  recordArtifact(record) {
+    this.#append({ kind: 'artifact', record });
+  }
+  recordClaim(record) {
+    this.#append({ kind: 'claim', record });
+  }
+  assessFinite(id, c, proposed, observed, refs) {
+    const r = this.claims.get(id);
+    if (!r || r.contractId !== c.id || r.kind !== 'inferred' || r.representation.type !== 'finite-mapping')
+      throw Error('Unsupported claim or scope');
+    if (r.payload.behavioralId !== behavioralIdentity(c, proposed).id) throw Error('Prediction differs from claim');
+    if (!refs.includes(sha(JSON.stringify(observed)))) throw Error('Assessment must reference exact observed rows');
+    const result = verifyFinite(c, proposed, observed);
+    this.#append({ kind: 'assessment', claimId: id, result, evidenceRefs: refs });
+    return result;
+  }
 }

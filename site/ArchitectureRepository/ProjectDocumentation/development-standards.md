@@ -17,11 +17,11 @@ DeepTest counts distinct tests reaching each scored line. The target starts at o
 
 New functions must score 15 or less on MikeVan’s Better Cognitive Complexity (MBCC). Keep functions already within that limit at 15 or below. When modifying a function already above 15, do not increase its score. Compare against the version immediately before the change. Record the function name, location and both scores.
 
-The [baseline report](ArchitectureRepository/evidence/standards-v1/report.json) lists 44 of 445 measured functions above 15. Understanding accounts for 34 and knowledge research for 10. Start with ingest (192), walkOccurrences (161) and checkSufficiency (104). Java has no measured MBCC score.
+[Current validation](runtime.md#density) gives coverage and density for the four measured components. Use the [replay instructions](runtime.md#replay) to inspect the underlying traces. Preserve the original baseline when comparing later work.
 
 MBCC accounts for decisions, nesting and conditions whose order matters. In `reader && reader.hasCard()`, the first condition protects the call. MBCC counts both operands. The [complexity scorer](complexity.md) also reports cyclomatic and Campbell scores. Use the MBCC field for this standard.
 
-## Check the baseline on another machine {#baseline}
+## Check the historical baseline on another machine {#baseline}
 
 Download the [comparison script](ArchitectureRepository/evidence/standards-v1/standards.py), [boundary tests](ArchitectureRepository/evidence/standards-v1/test_standards.py) and [runtime archive](ArchitectureRepository/evidence/karaf-0.3.0/runtime-0.3.0.zip) into one directory. Run these commands with Python 3.14.
 
@@ -30,7 +30,7 @@ python -B test_standards.py
 python -B standards.py runtime-0.3.0.zip
 ```
 
-Expect three passing checks and the same counts as the baseline report. To compare a fresh run, append its output directory to the second command. The script compares against the fixed baseline by path and function name. Inspect renamed, anonymous or repeated names manually. Check the previous revision as well when a score has improved since the baseline.
+Expect three passing checks and the same counts as the baseline report. To compare a fresh run, append its output directory to the second command. The historical archive preserves the earlier settings. The comparison script applies the current minimums. The script compares against the fixed baseline by path and function name. Inspect renamed, anonymous or repeated names manually. Check the previous revision as well when a score has improved since the baseline.
 
 ## Working in VS Code {#workflow}
 

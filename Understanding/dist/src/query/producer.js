@@ -46,7 +46,14 @@ function kindOf(e) {
 }
 /** Classify producers from the IR itself, per function. The store holds no edge for these, which is the point. */
 export function classifyProducers(functions) {
-    const group = () => ({ total: 0, identifiable: 0, ambiguous: 0, unavailable: 0, invocationProducers: 0, otherProducers: 0 });
+    const group = () => ({
+        total: 0,
+        identifiable: 0,
+        ambiguous: 0,
+        unavailable: 0,
+        invocationProducers: 0,
+        otherProducers: 0,
+    });
     const groups = { LOCAL_BINDING: group(), MEMBER_VALUE: group(), COMPUTED: group() };
     const records = [];
     let receivers = 0;
@@ -54,50 +61,10 @@ export function classifyProducers(functions) {
         const bindings = bindingsOf(fn);
         for (const { operation, receiver } of receiversOf(fn)) {
             receivers++;
-            let rec;
-            if (receiver.kind === "value") {
-                // The receiver is a bound value. Its producer is the expression bound to that id, when exactly one exists.
-                const bound = bindings.get(receiver.id) ?? [];
-                if (bound.length === 1) {
-                    const k = kindOf(bound[0]);
-                    rec = { group: "LOCAL_BINDING", outcome: "IDENTIFIABLE", producerKind: k, operation, executable: name,
-                        because: `The receiver is value ${receiver.id}, bound exactly once in this executable, by ${k}.` };
-                }
-                else if (bound.length > 1) {
-                    rec = { group: "LOCAL_BINDING", outcome: "AMBIGUOUS", operation, executable: name,
-                        because: `Value ${receiver.id} is bound ${bound.length} times in this executable, so no single producer can be named.` };
-                }
-                else {
-                    rec = { group: "LOCAL_BINDING", outcome: "UNAVAILABLE", operation, executable: name,
-                        because: `Value ${receiver.id} has no binding in this executable's IR, so its producer is not present.` };
-                }
-            }
-            else if (receiver.kind === "read") {
-                // The producer EXPRESSION is identifiable; the entity stored in the field is not, and that is recorded.
-                const inner = receiver.object;
-                rec = { group: "MEMBER_VALUE", outcome: "IDENTIFIABLE", producerKind: "member-read", operation, executable: name,
-                    because: `The receiver is a read of "${receiver.property}" from a ${inner.kind} operand, so the producing expression is identifiable while the entity stored in that place is not.` };
-            }
-            else if (receiver.kind === "computed") {
-                const k = kindOf(receiver.expr);
-                rec = { group: "COMPUTED", outcome: "IDENTIFIABLE", producerKind: k, operation, executable: name,
-                    because: `The receiver is computed where it is used, by ${k}, so its producer is the expression itself.` };
-            }
+            const rec = producerFor(name, operation, receiver, bindings);
             if (!rec)
                 continue;
-            const g = groups[rec.group];
-            g.total++;
-            if (rec.outcome === "IDENTIFIABLE") {
-                g.identifiable++;
-                if (rec.producerKind === "invocation")
-                    g.invocationProducers++;
-                else
-                    g.otherProducers++;
-            }
-            else if (rec.outcome === "AMBIGUOUS")
-                g.ambiguous++;
-            else
-                g.unavailable++;
+            countProducer(groups, rec);
             records.push(rec);
         }
     }
@@ -111,4 +78,79 @@ export function classifyProducers(functions) {
             "A receiver recorded as `unknown` (a free name) is outside these three groups entirely: there is no producer in the function to identify, which is the import and module gap stated in E3-origin.",
         ],
     };
+}
+function producerFor(name, operation, receiver, bindings) {
+    let rec;
+    if (receiver.kind === "value") {
+        // The receiver is a bound value. Its producer is the expression bound to that id, when exactly one exists.
+        const bound = bindings.get(receiver.id) ?? [];
+        if (bound.length === 1) {
+            const k = kindOf(bound[0]);
+            rec = {
+                group: "LOCAL_BINDING",
+                outcome: "IDENTIFIABLE",
+                producerKind: k,
+                operation,
+                executable: name,
+                because: `The receiver is value ${receiver.id}, bound exactly once in this executable, by ${k}.`,
+            };
+        }
+        else if (bound.length > 1) {
+            rec = {
+                group: "LOCAL_BINDING",
+                outcome: "AMBIGUOUS",
+                operation,
+                executable: name,
+                because: `Value ${receiver.id} is bound ${bound.length} times in this executable, so no single producer can be named.`,
+            };
+        }
+        else {
+            rec = {
+                group: "LOCAL_BINDING",
+                outcome: "UNAVAILABLE",
+                operation,
+                executable: name,
+                because: `Value ${receiver.id} has no binding in this executable's IR, so its producer is not present.`,
+            };
+        }
+    }
+    else if (receiver.kind === "read") {
+        // The producer EXPRESSION is identifiable; the entity stored in the field is not, and that is recorded.
+        const inner = receiver.object;
+        rec = {
+            group: "MEMBER_VALUE",
+            outcome: "IDENTIFIABLE",
+            producerKind: "member-read",
+            operation,
+            executable: name,
+            because: `The receiver is a read of "${receiver.property}" from a ${inner.kind} operand, so the producing expression is identifiable while the entity stored in that place is not.`,
+        };
+    }
+    else if (receiver.kind === "computed") {
+        const k = kindOf(receiver.expr);
+        rec = {
+            group: "COMPUTED",
+            outcome: "IDENTIFIABLE",
+            producerKind: k,
+            operation,
+            executable: name,
+            because: `The receiver is computed where it is used, by ${k}, so its producer is the expression itself.`,
+        };
+    }
+    return rec;
+}
+function countProducer(groups, rec) {
+    const g = groups[rec.group];
+    g.total++;
+    if (rec.outcome === "IDENTIFIABLE") {
+        g.identifiable++;
+        if (rec.producerKind === "invocation")
+            g.invocationProducers++;
+        else
+            g.otherProducers++;
+    }
+    else if (rec.outcome === "AMBIGUOUS")
+        g.ambiguous++;
+    else
+        g.unavailable++;
 }

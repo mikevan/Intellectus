@@ -5,6 +5,8 @@ import java.util.*;
 import static com.intellectus.semantic.Json.*;
 
 final class Decision {
+    private Decision() {}
+
     private static final Set<String> OPTIONS=Set.of("action","alternative","inaction");
 
     static JsonObject compare(JsonObject input) {

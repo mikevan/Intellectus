@@ -106,8 +106,10 @@ async function javascript() {
     }
   }
   save('attribution.json',records);
-  const ids=new Set(records.map(r=>r.test));
-  if(ids.size!==records.length || ids.size!==Number(child.stdout.match(/# pass (\d+)/)?.[1])) throw Error('Attribution count '+ids.size+'/'+records.length);
+  const parents=records.filter(r=>!r.child);
+  const ids=new Set(parents.map(r=>r.test));
+  if(records.some(r=>!ids.has(r.test))) throw Error('Unattributed subprocess');
+  if(ids.size!==parents.length || ids.size!==Number(child.stdout.match(/# pass (\d+)/)?.[1])) throw Error('Attribution count '+ids.size+'/'+records.length);
   const result={};
   for(const [name,prefix] of [['understanding','Understanding/src/'],['knowledge','Understanding/research/'],['bridge','IntellectusRuntime/']]) {
     const selected=f=>f.path.startsWith(prefix);

@@ -115,19 +115,26 @@ function bindings(decl: Node, ctx: Ctx): Stmt {
     const name = d.childForFieldName("name")!;
     const init = d.childForFieldName("value");
     const expr: Expr = init ? expression(init, ctx) : { kind: "unknown", reason: "declared-without-value" };
-    if (name.type === "identifier") { const id = ctx.next.id++; out.push({ kind: "bind", id, expr }); ctx.locals.set(name.text, id); }
-    else {
-      // a destructuring pattern: bind the whole value, then one member read per element
-      const whole = ctx.next.id++; out.push({ kind: "bind", id: whole, expr });
-      for (const el of children(name)) {
-        const key = el.type === "shorthand_property_identifier_pattern" ? el.text : el.childForFieldName?.("key")?.text ?? el.text;
-        const id = ctx.next.id++;
-        out.push({ kind: "bind", id, expr: { kind: "member", object: { kind: "value", id: whole }, property: key } });
-        ctx.locals.set(key, id);
-      }
+    if (name.type === "identifier") {
+      const id = ctx.next.id++;
+      out.push({ kind: "bind", id, expr });
+      ctx.locals.set(name.text, id);
+    } else {
+      destructure(name, expr, ctx, out);
     }
   }
-  return out.length === 1 ? out[0] : { kind: "branch", predicate: { kind: "truthy", operand: { kind: "literal", literal: { type: "boolean", value: true } }, negated: false }, then: out, else: [] };
+  return out.length === 1
+    ? out[0]
+    : {
+        kind: "branch",
+        predicate: {
+          kind: "truthy",
+          operand: { kind: "literal", literal: { type: "boolean", value: true } },
+          negated: false,
+        },
+        then: out,
+        else: [],
+      };
 }
 
 function unparen(n: Node): Node { return n.type === "parenthesized_expression" ? unparen(children(n)[0]) : n; }
@@ -190,37 +197,28 @@ function effectOf(call: Node, ctx: Ctx) {
 
 function operand(n: Node, ctx: Ctx): Operand {
   n = unparen(n);
-  const lit = litOf(n); if (lit) return { kind: "literal", literal: lit };
+  const lit = litOf(n);
+  if (lit) return { kind: "literal", literal: lit };
   if (n.type === "identifier") {
-    const v = ctx.locals.get(n.text); if (v !== undefined) return { kind: "value", id: v };
-    const i = ctx.inputs.get(n.text); return i === undefined ? { kind: "unknown", reason: "free-name" } : { kind: "input", index: i };
+    return identifierOperand(n, ctx);
   }
   if (n.type === "member_expression") {
-    const e = ctx.enums.get(n.text); if (e) return { kind: "literal", literal: e };
-    // A member read is part of the data flow, not an unknown: it reads a named place on something.
-    return { kind: "read", object: operand(n.childForFieldName("object")!, ctx), property: n.childForFieldName("property")!.text };
+    return memberOperand(n, ctx);
   }
   if (n.type === "arrow_function" || n.type === "function_expression") {
-    // Behaviour handed to another function. Its parameters are inputs of their own, numbered from zero, and its
-    // body is encoded by the same rules as any other body, so two callbacks that do the same thing are one shape.
-    const params = children(n.childForFieldName("parameters") ?? n).filter((p) => p.type !== "comment").map((p) => (p.childForFieldName("pattern") ?? p).text);
-    const inner: Ctx = { inputs: new Map(params.map((p, i) => [p, i])), enums: ctx.enums, locals: new Map(), next: { id: 0 } };
-    const bodyNode = n.childForFieldName("body")!;
-    const body = bodyNode.type === "statement_block" ? block(bodyNode, inner) : [{ kind: "return" as const, value: operand(bodyNode, inner) }];
-    return { kind: "behaviour", inputs: params.length, body };
+    return functionOperand(n, ctx);
   }
-  if (n.type === "call_expression" || n.type === "await_expression") {
-    const e = expression(n, ctx);
-    return e.kind === "operand" ? e.operand : { kind: "computed", expr: e };
-  }
-  if (n.type === "subscript_expression" || n.type === "binary_expression" || n.type === "ternary_expression") {
-    const e = expression(n, ctx);
-    return e.kind === "operand" ? e.operand : { kind: "computed", expr: e };
-  }
-  if (n.type === "unary_expression" && n.child(0)?.text === "-") {
-    const inner = operand(children(n)[0], ctx);
-    if (inner.kind === "literal" && inner.literal.type === "number") return { kind: "literal", literal: canonNumber("-" + inner.literal.value) };
-    return { kind: "negated", operand: inner };
+  switch (n.type) {
+    case "call_expression":
+    case "await_expression":
+    case "subscript_expression":
+    case "binary_expression":
+    case "ternary_expression": {
+      const e = expression(n, ctx);
+      return e.kind === "operand" ? e.operand : { kind: "computed", expr: e };
+    }
+    case "unary_expression":
+      if (n.child(0)?.text === "-") return negativeOperand(n, ctx);
   }
   return { kind: "unknown", reason: n.type };
 }
@@ -231,23 +229,16 @@ function predicate(n: Node, ctx: Ctx): Predicate {
   n = unparen(n);
   switch (n.type) {
     case "binary_expression": {
-      const op = n.childForFieldName("operator")!.text; const l = n.childForFieldName("left")!; const r = n.childForFieldName("right")!;
-      if (op === "&&" || op === "||") {
-        // x === null || x === undefined  ->  absent(x); x !== null && x !== undefined -> not absent(x)
-        const lp = predicate(l, ctx), rp = predicate(r, ctx);
-        const merged = mergeAbsent(lp, rp, op);
-        if (merged) return merged;
-        return { kind: op === "&&" ? "and" : "or", operands: [lp, rp] };
-      }
-      const cop = OPS[op]; if (!cop) return { kind: "opaque", category: "other" };
-      const lo = operand(l, ctx), ro = operand(r, ctx);
-      const absentSide = lo.kind === "literal" && lo.literal.type === "absent" ? ro : ro.kind === "literal" && ro.literal.type === "absent" ? lo : undefined;
-      if (absentSide && (cop === "EQ" || cop === "NE")) return { kind: "absent", operand: absentSide, negated: cop === "NE" };
-      return { kind: "compare", op: cop, left: lo, right: ro };
+      return binaryPredicate(n, ctx);
     }
-    case "unary_expression": if (n.child(0)?.text === "!") return { kind: "not", operand: predicate(children(n)[0], ctx) }; return { kind: "opaque", category: categoryOf("unary") };
-    case "identifier": case "member_expression": return { kind: "truthy", operand: operand(n, ctx), negated: false };
-    default: return { kind: "opaque", category: categoryOf(n.type) };
+    case "unary_expression":
+      if (n.child(0)?.text === "!") return { kind: "not", operand: predicate(children(n)[0], ctx) };
+      return { kind: "opaque", category: categoryOf("unary") };
+    case "identifier":
+    case "member_expression":
+      return { kind: "truthy", operand: operand(n, ctx), negated: false };
+    default:
+      return { kind: "opaque", category: categoryOf(n.type) };
   }
 }
 
@@ -257,4 +248,87 @@ function mergeAbsent(a: Predicate, b: Predicate, op: string): Predicate | undefi
     if ((op === "||" && !a.negated) || (op === "&&" && a.negated)) return a;
   }
   return undefined;
+}
+
+function destructure(name: Node, expr: Expr, ctx: Ctx, out: Stmt[]) {
+  // a destructuring pattern: bind the whole value, then one member read per element
+  const whole = ctx.next.id++;
+  out.push({ kind: "bind", id: whole, expr });
+  for (const el of children(name)) {
+    const key =
+      el.type === "shorthand_property_identifier_pattern" ? el.text : (el.childForFieldName?.("key")?.text ?? el.text);
+    const id = ctx.next.id++;
+    out.push({ kind: "bind", id, expr: { kind: "member", object: { kind: "value", id: whole }, property: key } });
+    ctx.locals.set(key, id);
+  }
+}
+
+function functionOperand(n: Node, ctx: Ctx): Operand {
+  // Behaviour handed to another function. Its parameters are inputs of their own, numbered from zero, and its
+  // body is encoded by the same rules as any other body, so two callbacks that do the same thing are one shape.
+  const params = children(n.childForFieldName("parameters") ?? n)
+    .filter((p) => p.type !== "comment")
+    .map((p) => (p.childForFieldName("pattern") ?? p).text);
+  const inner: Ctx = { inputs: new Map(params.map((p, i) => [p, i])), enums: ctx.enums, locals: new Map(), next: { id: 0 } };
+  const bodyNode = n.childForFieldName("body")!;
+  const body =
+    bodyNode.type === "statement_block"
+      ? block(bodyNode, inner)
+      : [{ kind: "return" as const, value: operand(bodyNode, inner) }];
+  return { kind: "behaviour", inputs: params.length, body };
+}
+
+function identifierOperand(n: Node, ctx: Ctx): Operand {
+  const v = ctx.locals.get(n.text);
+  if (v !== undefined) return { kind: "value", id: v };
+  const i = ctx.inputs.get(n.text);
+  return i === undefined ? { kind: "unknown", reason: "free-name" } : { kind: "input", index: i };
+}
+
+function memberOperand(n: Node, ctx: Ctx): Operand {
+  const e = ctx.enums.get(n.text);
+  if (e) return { kind: "literal", literal: e };
+  // A member read is part of the data flow, not an unknown: it reads a named place on something.
+  return {
+    kind: "read",
+    object: operand(n.childForFieldName("object")!, ctx),
+    property: n.childForFieldName("property")!.text,
+  };
+}
+
+function negativeOperand(n: Node, ctx: Ctx): Operand {
+  const inner = operand(children(n)[0], ctx);
+  if (inner.kind === "literal" && inner.literal.type === "number")
+    return { kind: "literal", literal: canonNumber("-" + inner.literal.value) };
+  return { kind: "negated", operand: inner };
+}
+
+function binaryPredicate(n: Node, ctx: Ctx): Predicate {
+  const op = n.childForFieldName("operator")!.text;
+  const l = n.childForFieldName("left")!;
+  const r = n.childForFieldName("right")!;
+  if (op === "&&" || op === "||") {
+    // x === null || x === undefined  ->  absent(x); x !== null && x !== undefined -> not absent(x)
+    const lp = predicate(l, ctx),
+      rp = predicate(r, ctx);
+    const merged = mergeAbsent(lp, rp, op);
+    if (merged) return merged;
+    return { kind: op === "&&" ? "and" : "or", operands: [lp, rp] };
+  }
+  return comparison(op, l, r, ctx);
+}
+
+function comparison(op: string, l: Node, r: Node, ctx: Ctx): Predicate {
+  const cop = OPS[op];
+  if (!cop) return { kind: "opaque", category: "other" };
+  const lo = operand(l, ctx),
+    ro = operand(r, ctx);
+  const absentSide =
+    lo.kind === "literal" && lo.literal.type === "absent"
+      ? ro
+      : ro.kind === "literal" && ro.literal.type === "absent"
+        ? lo
+        : undefined;
+  if (absentSide && (cop === "EQ" || cop === "NE")) return { kind: "absent", operand: absentSide, negated: cop === "NE" };
+  return { kind: "compare", op: cop, left: lo, right: ro };
 }

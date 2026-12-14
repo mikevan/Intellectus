@@ -4,7 +4,7 @@ Would you like to join the team teaching AI ethics? [Join the Intellectus discus
 
 ## Participation
 
-For a first contribution, [run the comparison](get-started.md). Include the revision, runtime versions, expected outcome and actual output so someone else can repeat your observation.
+Follow the [contributor priorities](research.md#priorities). First validate every completed experiment, beginning with the [local comparison](get-started.md). Then use the limits you observed to guide improvements to the core.
 
 Use the repository's public issues and pull requests to propose changes and discuss alternatives. Record technical decisions in an archived location; seek consensus, retain dissent and explain the decision. Credit substantive contributions and preserve research attribution. Access should reflect sustained contribution and demonstrated responsibility.
 

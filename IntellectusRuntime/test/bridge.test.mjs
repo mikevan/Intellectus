@@ -24,3 +24,24 @@ for(const [language, corpus, ext] of [['typescript','ir0-typescript','.ts'],['py
 }
 test('unsupported JavaScript is explicit',async()=>{await assert.rejects(encode('javascript','',base),/Unsupported language/);});
 
+
+import { spawnSync } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
+for (const language of ['python','typescript','unsupported']) {
+  test('bridge command line '+language,()=>{
+    const source=language==='python'?'def echo(x): return x':'function echo(x:number){return x;}';
+    const child=spawnSync(process.execPath,[...process.execArgv.filter(a=>!a.startsWith('--test')),
+      fileURLToPath(new URL('../bridge.mjs',import.meta.url)),language,base],{
+      env:{...process.env,TRACE_CHILD:process.env.TRACE_PARENT??''},input:source,encoding:'utf8',timeout:10000});
+    if(language==='unsupported'){
+      assert.equal(child.status,1);
+      assert.match(child.stderr,/Unsupported language/);
+      assert.equal(child.stdout,'');
+    } else {
+      assert.equal(child.status,0,child.stderr);
+      const actual=JSON.parse(child.stdout);
+      assert.equal(actual.language,language);
+      assert.deepEqual(actual.executables.map(e=>e.name),['echo']);
+    }
+  });
+}

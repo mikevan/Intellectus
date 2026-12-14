@@ -21,7 +21,6 @@ The member branch repeats the same threshold test. Look for the comparison with 
 | Cases passed | 40,004 | 40,004 |
 | Cyclomatic complexity | 6 | 4 |
 | Campbell cognitive complexity | 16 | 8 |
-| MBCC | 21 | 7 |
 
 The TypeScript implementation also passed all 40,004 cases. A deliberately changed threshold of 10,001 failed at 10,000 for both membership states. This control shows that the test detected a one-cent error at the boundary.
 

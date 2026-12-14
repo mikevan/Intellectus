@@ -31,16 +31,14 @@ Finding: deterministic analysis supported scoped relationships across both appli
 
 ## RT-1 through RT-4 {#translation}
 
-[Historical complexity comparison](complexity.svg)
+| Trial | Cyclomatic | Campbell | Oracle cases per implementation |
+|---|---|---|---|
+| RT-1 | 6 → 4 | 16 → 8 | 40,004 |
+| RT-2 | 3 → 2 | 5 → 2 | 202 |
+| RT-3 | 6 → 6 | 16 → 16 | 40,004 |
+| RT-4 | 3 → 3 | 5 → 5 | 202 |
 
-| Trial | Cyclomatic | Campbell | MBCC | Oracle cases per implementation |
-|---|---|---|---|---:|
-| RT-1 | 6 → 4 | 16 → 8 | 21 → 7 | 40,004 |
-| RT-2 | 3 → 2 | 5 → 2 | 6 → 1 | 202 |
-| RT-3 | 6 → 6 | 16 → 16 | 21 → 21 | 40,004 |
-| RT-4 | 3 → 3 | 5 → 5 | 6 → 6 | 202 |
-
-Finding: explicit optimization changed implementation fingerprints; unoptimized reconstruction preserved redundancy. Compare paired fixtures, not a chronological trend. RT-1/3 sampled a large domain; RT-2/4 exercised every declared pair. Consequence: redesign semantic identity. Metric thresholds remain 15/12/15.
+Optimization changed implementation fingerprints. Unoptimized reconstruction preserved redundancy. Compare RT-1 with RT-3 and RT-2 with RT-4. The first pair sampled a large domain. The second exercised every declared pair. The [original reports](testing-evidence.md#earlier) preserve the study records.
 
 ## Hello World — bounded prediction and knowledge reuse
 

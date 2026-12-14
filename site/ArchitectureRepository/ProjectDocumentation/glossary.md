@@ -14,3 +14,7 @@
 | Semantic identity | Equivalence under a defined observable contract |
 | Structural IR | Intermediate representation of implementation structure |
 | OSGi | Modular service lifecycle framework used by Karaf |
+| Line coverage | Percentage of executable lines reached during the measured run |
+| Test density | Percentage of scored lines reached by enough distinct tests for their decision depth |
+| Independent replication | Repeating an experiment from its recorded inputs and checking its findings against the original evidence |
+| WBS | Work breakdown structure describing deliverables and their dependencies |

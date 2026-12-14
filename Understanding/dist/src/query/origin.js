@@ -10,25 +10,17 @@ export const ORIGIN_DEFINITIONS = {
 };
 export function classifyReceiverOrigins(j) {
     const live = j.liveAssertions();
-    const receiverArgs = live.filter((a) => a.relation === "HAS_ARGUMENT" && a.attributes?.role === "receiver");
-    const invocationOf = new Map();
-    for (const a of live.filter((x) => x.relation === "HAS_INVOCATION"))
-        invocationOf.set(a.object, { caller: a.subject, operation: String(a.evidence.operation ?? "") });
-    const parameters = new Set(live.filter((a) => a.relation === "HAS_PARAMETER").map((a) => String(a.object)));
-    const outcomes = new Set(live.filter((a) => a.relation === "HAS_OUTCOME").map((a) => String(a.object)));
-    const flowsInto = new Map();
-    const flowsOutOf = new Set();
-    for (const f of live.filter((a) => a.relation === "FLOWS_TO")) {
-        const to = String(f.object);
-        const list = flowsInto.get(to) ?? [];
-        list.push({ from: f.subject, assertion: f.id });
-        flowsInto.set(to, list);
-        flowsOutOf.add(f.subject);
-    }
+    const index = receiverIndex(live);
+    const { receiverArgs, invocationOf, flowsInto, flowsOutOf } = index;
     const empty = () => ({ occurrences: 0, inFlow: 0, operations: [] });
     const byOrigin = {
-        PARAMETER: empty(), LOCAL_BINDING: empty(), CALL_OUTCOME: empty(), MEMBER_VALUE: empty(),
-        MODULE_OR_IMPORTED: empty(), LITERAL_OR_CONSTRUCTED: empty(), UNRESOLVED: empty(),
+        PARAMETER: empty(),
+        LOCAL_BINDING: empty(),
+        CALL_OUTCOME: empty(),
+        MEMBER_VALUE: empty(),
+        MODULE_OR_IMPORTED: empty(),
+        LITERAL_OR_CONSTRUCTED: empty(),
+        UNRESOLVED: empty(),
     };
     const records = [];
     for (const ra of receiverArgs) {
@@ -39,47 +31,8 @@ export function classifyReceiverOrigins(j) {
         const supporting = [ra.id, ...incoming.map((i) => i.assertion)];
         // Follow the value graph backwards as far as it goes, counting steps. No inference: these are FLOWS_TO
         // assertions ingestion wrote from parsed evidence.
-        let steps = 0;
-        let at = value;
-        const seen = new Set([value]);
-        for (;;) {
-            const back = flowsInto.get(at);
-            if (!back || back.length !== 1 || seen.has(back[0].from))
-                break;
-            at = back[0].from;
-            seen.add(at);
-            steps++;
-        }
-        let origin;
-        let because;
-        if (incoming.length === 1 && parameters.has(at)) {
-            origin = "PARAMETER";
-            because = `The receiver is traceable back ${steps} step${steps === 1 ? "" : "s"} to a parameter of the executable, so its identity arrives from the caller.`;
-        }
-        else if (incoming.length === 1 && outcomes.has(at)) {
-            origin = "CALL_OUTCOME";
-            because = "The receiver is traceable back to the outcome of another invocation in this executable.";
-        }
-        else if (from === "value") {
-            origin = "LOCAL_BINDING";
-            because = "The encoder recorded the receiver as a value bound earlier in this executable, though no flow edge joins it to its binding.";
-        }
-        else if (from === "read") {
-            origin = "MEMBER_VALUE";
-            because = "The receiver was read from a named place on something else.";
-        }
-        else if (from === "literal") {
-            origin = "LITERAL_OR_CONSTRUCTED";
-            because = "The receiver is a literal value where it is used.";
-        }
-        else if (from === "input") {
-            origin = "PARAMETER";
-            because = "The encoder recorded the receiver as a parameter of the executable.";
-        }
-        else {
-            origin = "UNRESOLVED";
-            because = `IR-7 recorded the receiver as ${String(from)}, which does not say where it came from. Establishing that needs information IR-7 does not hold.`;
-        }
+        const { at, steps } = traceOrigin(value, flowsInto);
+        const { origin, because } = explainOrigin(index, at, steps, incoming.length, from);
         const participatesInFlow = incoming.length > 0 || flowsOutOf.has(value);
         const bucket = byOrigin[origin];
         bucket.occurrences++;
@@ -87,7 +40,17 @@ export function classifyReceiverOrigins(j) {
             bucket.inFlow++;
         if (!bucket.operations.includes(inv.operation))
             bucket.operations.push(inv.operation);
-        records.push({ origin, operation: inv.operation, caller: inv.caller, invocation: ra.subject, receiverValue: value, participatesInFlow, traceableSteps: steps, because, supporting });
+        records.push({
+            origin,
+            operation: inv.operation,
+            caller: inv.caller,
+            invocation: ra.subject,
+            receiverValue: value,
+            participatesInFlow,
+            traceableSteps: steps,
+            because,
+            supporting,
+        });
     }
     return {
         receivers: receiverArgs.length,
@@ -100,4 +63,75 @@ export function classifyReceiverOrigins(j) {
             "LOCAL_BINDING and MEMBER_VALUE are read from the operand kind the encoder recorded, not followed through the value graph, because ingestion writes no flow edge from a binding to a receiver use.",
         ],
     };
+}
+function receiverIndex(live) {
+    const receiverArgs = live.filter((a) => a.relation === "HAS_ARGUMENT" && a.attributes?.role === "receiver");
+    const invocationOf = new Map();
+    for (const a of live.filter((x) => x.relation === "HAS_INVOCATION"))
+        invocationOf.set(a.object, {
+            caller: a.subject,
+            operation: String(a.evidence.operation ?? ""),
+        });
+    const parameters = new Set(live.filter((a) => a.relation === "HAS_PARAMETER").map((a) => String(a.object)));
+    const outcomes = new Set(live.filter((a) => a.relation === "HAS_OUTCOME").map((a) => String(a.object)));
+    const flowsInto = new Map();
+    const flowsOutOf = new Set();
+    for (const f of live.filter((a) => a.relation === "FLOWS_TO")) {
+        const to = String(f.object);
+        const list = flowsInto.get(to) ?? [];
+        list.push({ from: f.subject, assertion: f.id });
+        flowsInto.set(to, list);
+        flowsOutOf.add(f.subject);
+    }
+    return { receiverArgs, invocationOf, parameters, outcomes, flowsInto, flowsOutOf };
+}
+function traceOrigin(value, flowsInto) {
+    let steps = 0;
+    let at = value;
+    const seen = new Set([value]);
+    for (;;) {
+        const back = flowsInto.get(at);
+        if (!back || back.length !== 1 || seen.has(back[0].from))
+            break;
+        at = back[0].from;
+        seen.add(at);
+        steps++;
+    }
+    return { at, steps };
+}
+function explainOrigin(index, at, steps, count, from) {
+    const { parameters, outcomes } = index;
+    if (count === 1 && parameters.has(at)) {
+        return {
+            origin: "PARAMETER",
+            because: `The receiver is traceable back ${steps} step${steps === 1 ? "" : "s"} to a parameter of the executable, so its identity arrives from the caller.`,
+        };
+    }
+    if (count === 1 && outcomes.has(at)) {
+        return {
+            origin: "CALL_OUTCOME",
+            because: "The receiver is traceable back to the outcome of another invocation in this executable.",
+        };
+    }
+    if (from === "value") {
+        return {
+            origin: "LOCAL_BINDING",
+            because: "The encoder recorded the receiver as a value bound earlier in this executable, though no flow edge joins it to its binding.",
+        };
+    }
+    if (from === "read") {
+        return { origin: "MEMBER_VALUE", because: "The receiver was read from a named place on something else." };
+    }
+    if (from === "literal") {
+        return { origin: "LITERAL_OR_CONSTRUCTED", because: "The receiver is a literal value where it is used." };
+    }
+    if (from === "input") {
+        return { origin: "PARAMETER", because: "The encoder recorded the receiver as a parameter of the executable." };
+    }
+    else {
+        return {
+            origin: "UNRESOLVED",
+            because: `IR-7 recorded the receiver as ${String(from)}, which does not say where it came from. Establishing that needs information IR-7 does not hold.`,
+        };
+    }
 }

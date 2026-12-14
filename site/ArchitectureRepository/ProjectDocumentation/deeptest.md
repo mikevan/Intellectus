@@ -2,7 +2,7 @@
 
 DeepTest runs tests and reports which lines they cover. A developer can find missed paths and add cases for them.
 
-[Inspect the Intellectus field test](runtime.md#density) for a Witness run on JavaScript and TypeScript and an experimental JaCoCo adapter for Java.
+[Inspect the Intellectus field test](runtime.md#density) for line coverage and density across four components. Witness links JavaScript and TypeScript execution to individual tests. The experimental Java adapter uses JaCoCo traces. [Repeat the run](runtime.md#replay).
 
 ## Find gaps in a test suite
 

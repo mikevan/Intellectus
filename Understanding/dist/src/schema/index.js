@@ -19,6 +19,20 @@ export function checkAssertion(a, lookup) {
         throw new SchemaViolation("unknown-subject", `Subject ${a.subject} is not a concept.`);
     if (!rel.subject.includes(subj.kind))
         throw new SchemaViolation("subject-kind", `${rel.name} does not accept a ${subj.kind} as subject.`);
+    checkObject(a, rel, subj, lookup);
+    for (const attr of rel.requiredAttributes ?? []) {
+        if (a.attributes === undefined || !(attr in a.attributes))
+            throw new SchemaViolation("missing-attribute", `${rel.name} requires attribute ${attr}.`);
+    }
+    checkProvenance(a, rel);
+    if (a.authority?.scope) {
+        const sc = lookup(a.authority.scope);
+        if (!sc || sc.kind !== "scope")
+            throw new SchemaViolation("authority-scope", "An authority scope must be a concept of kind scope.");
+    }
+    return rel;
+}
+function checkObject(a, rel, subj, lookup) {
     if (isConceptId(a.object)) {
         const obj = lookup(a.object);
         if (!obj)
@@ -32,10 +46,8 @@ export function checkAssertion(a, lookup) {
         if (!rel.object.includes("literal"))
             throw new SchemaViolation("object-literal", `${rel.name} does not accept a literal as object.`);
     }
-    for (const attr of rel.requiredAttributes ?? []) {
-        if (a.attributes === undefined || !(attr in a.attributes))
-            throw new SchemaViolation("missing-attribute", `${rel.name} requires attribute ${attr}.`);
-    }
+}
+function checkProvenance(a, rel) {
     if (!(a.confidence >= 0 && a.confidence <= 1))
         throw new SchemaViolation("confidence-range", "Confidence must be within [0, 1].");
     if (a.source === "DECLARED" && !a.authority)
@@ -44,10 +56,4 @@ export function checkAssertion(a, lookup) {
         throw new SchemaViolation("verification-of-nonlinferred", "Only INFERRED assertions carry a verification other than NONE.");
     if (rel.layer === "derived" && !a.derived_from)
         throw new SchemaViolation("derived-needs-dependencies", `${rel.name} is derived and must carry derived_from.`);
-    if (a.authority?.scope) {
-        const sc = lookup(a.authority.scope);
-        if (!sc || sc.kind !== "scope")
-            throw new SchemaViolation("authority-scope", "An authority scope must be a concept of kind scope.");
-    }
-    return rel;
 }

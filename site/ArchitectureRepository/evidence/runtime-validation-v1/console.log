@@ -1,0 +1,42 @@
+karaf.bat: KARAF_LOG doesn't exist: "<TEMP>\intellectus-vroof25f\apache-karaf-4.4.13\bin\..\data\log"
+karaf.bat: Creating "<TEMP>\intellectus-vroof25f\apache-karaf-4.4.13\bin\..\data\log"
+[36m        __ __                  ____      [0m
+[36m       / //_/____ __________ _/ __/      [0m
+[36m      / ,<  / __ `/ ___/ __ `/ /_        [0m
+[36m     / /| |/ /_/ / /  / /_/ / __/        [0m
+[36m    /_/ |_|\__,_/_/   \__,_/_/         [0m
+
+[1m  Apache Karaf[0m (4.4.13)
+
+Hit '[1m<tab>[0m' for a list of available commands
+and '[1m[cmd] --help[0m' for help on a specific command.
+Hit '[1m<ctrl-d>[0m' or type '[1msystem:shutdown[0m' or '[1mlogout[0m' to shutdown Karaf.
+
+[1mkaraf[0m@root()>                                                    [1mkaraf[0m@root()> [1mkaraf[0m@root()>                                                    [1mkaraf[0m@root()> [1mkaraf[0m@root()>                                                    [1mkaraf[0m@root()> [1mkaraf[0m@root()>                                                    [1mkaraf[0m@root()> karaf@root()> [1mkaraf[0m@root()>                                                    [1mkaraf[0m@root()> [1mkaraf[0m@root()>                                                    [1mkaraf[0m@root()> [1mkaraf[0m@root()>                                                    [1mkaraf[0m@root()> [1mkaraf[0m@root()>                                                    [1mkaraf[0m@root()> shell:source 'file:///<TEMP>/intellectu s-vroof25f/qualification.gogo'
+Adding feature url file:///<TEMP>/intellectus-vroof25f/bundles/features.xml
+ENGINES none
+INTELLECTUS_PASS adapters none
+ENGINES composition,council,decision,temporal
+INTELLECTUS_PASS adapters python,typescript
+INTELLECTUS_PASS encode python
+INTELLECTUS_PASS encode typescript
+INTELLECTUS_PERSIST_PASS learn journalHash=87fa4e90402c25bbe196176441fc61686b0317927c1fcbc2f345805bea2e0aa4
+INTELLECTUS_PASS adapters typescript
+INTELLECTUS_PERSIST_PASS recall journalHash=87fa4e90402c25bbe196176441fc61686b0317927c1fcbc2f345805bea2e0aa4
+INTELLECTUS_PASS adapters python,typescript
+INTELLECTUS_PERSIST_PASS compare journalHash=87fa4e90402c25bbe196176441fc61686b0317927c1fcbc2f345805bea2e0aa4
+INTELLECTUS_PASS encode python
+REPLAY temporal 32
+REPLAY composition 27
+REPLAY council 2
+REPLAY decision 14
+ENGINES composition,council,decision
+REPLAY missing 1
+ENGINES composition,council,decision,temporal
+REPLAY restored 1
+ENGINES council,decision,temporal
+REPLAY stopped 1
+ENGINES composition,council,decision,temporal
+REPLAY restarted 1
+[1mkaraf[0m@root()>                                                    [1mkaraf[0m@root()> karaf@root()> [1mkaraf[0m@root()>                                                    [1mkaraf[0m@root()> system:shutdown -f
+karaf@root()> 

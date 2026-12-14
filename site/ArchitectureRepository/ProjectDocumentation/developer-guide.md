@@ -2,6 +2,8 @@
 
 ## Development standards for contributors {#standards}
 
+Before changing the core, [validate the completed experiments](research.md#priorities). Preserve the evidence for missing prerequisites and disagreements.
+
 Use VS Code and follow the [development standards](development-standards.md). AI assistants are allowed. Meet at least 99% line coverage and 90% test density. Keep new functions at [15 MBCC or less](development-standards.md#mbcc). Existing functions above 15 must not increase in complexity.
 
 Start with the behavior someone depends on. State what they should observe, what could go wrong and which test would catch it. For example, when the temporal service is unavailable, a caller must receive a failure and no validated plan.
@@ -28,7 +30,7 @@ Use the [pilot runner](https://github.com/mikevan/Intellectus/blob/main/Understa
 Select a scoped issue, identify affected service contracts and add a reproducible test. Keep modules independently versioned and independently testable. Use existing PascalCase naming: Understanding, Linguistic<Language>, Lexicon<Domain> or Lexicon<Framework>. Do not invent names for reserved components.
 
 ## Karaf and OSGi services
-Run `python IntellectusRuntime/test/dependencies.py` to verify or fetch pinned build inputs. Build the [integrated runtime](runtime.md#services) with `IntellectusRuntime/Build-KarafBundles.ps1`. The generated features.xml refers to the built JARs by file URI. Keep them together on the build machine. Use a clean Karaf 4.4.13 instance, set the JVM property intellectus.root to the checkout and run the following commands after substituting the printed repository URI.
+From the checkout root run `npm.cmd ci --prefix Understanding --ignore-scripts --no-audit --no-fund` and `npm.cmd run build --prefix Understanding`. Run `python IntellectusRuntime/test/dependencies.py` to verify or fetch pinned build inputs. Build the [integrated runtime](runtime.md#services) with `IntellectusRuntime/Build-KarafBundles.ps1`. The generated features.xml refers to the built JARs by file URI. Keep them together on the build machine. Use a clean Karaf 4.4.13 instance, set the JVM property intellectus.root to the checkout and run the following commands after substituting the printed repository URI.
 
 ```
 feature:repo-add '<printed URI>'
