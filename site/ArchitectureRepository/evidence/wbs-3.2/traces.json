@@ -1,0 +1,1627 @@
+{
+  "original": {
+    "inputs": {
+      "hold": "dispatch",
+      "authorized": true,
+      "wait": 0,
+      "remaining": 1,
+      "set": {}
+    },
+    "unresolved": {},
+    "possible": {
+      "release": [
+        true
+      ],
+      "dispatch": [
+        true
+      ],
+      "notice": [
+        true
+      ],
+      "remaining": [
+        0
+      ],
+      "pickup": [
+        720
+      ]
+    },
+    "traces": [
+      {
+        "setting": {
+          "hold": "dispatch",
+          "authorized": true,
+          "wait": 0,
+          "remaining": 1
+        },
+        "active": [
+          "booked:requires:release",
+          "van:enables:release",
+          "backup:enables:release",
+          "closed:inhibits:release",
+          "release:controls:dispatch",
+          "dispatch:informs:notice",
+          "dispatch:consumes:remaining",
+          "wait:delays:pickup"
+        ],
+        "values": {
+          "booked": true,
+          "van": true,
+          "backup": false,
+          "closed": false,
+          "wait": 0,
+          "release": true,
+          "pickup": 720,
+          "dispatch": true,
+          "notice": true,
+          "remaining": 0
+        }
+      }
+    ]
+  },
+  "stop at dispatch": {
+    "inputs": {
+      "hold": "dispatch",
+      "authorized": true,
+      "wait": 0,
+      "remaining": 1,
+      "set": {
+        "dispatch": false
+      }
+    },
+    "unresolved": {},
+    "possible": {
+      "release": [
+        true
+      ],
+      "dispatch": [
+        false
+      ],
+      "notice": [
+        false
+      ],
+      "remaining": [
+        1
+      ],
+      "pickup": [
+        720
+      ]
+    },
+    "traces": [
+      {
+        "setting": {
+          "hold": "dispatch",
+          "authorized": true,
+          "wait": 0,
+          "remaining": 1
+        },
+        "active": [
+          "booked:requires:release",
+          "van:enables:release",
+          "backup:enables:release",
+          "closed:inhibits:release",
+          "release:controls:dispatch",
+          "dispatch:informs:notice",
+          "dispatch:consumes:remaining",
+          "wait:delays:pickup"
+        ],
+        "values": {
+          "booked": true,
+          "van": true,
+          "backup": false,
+          "closed": false,
+          "wait": 0,
+          "release": true,
+          "pickup": 720,
+          "dispatch": false,
+          "notice": false,
+          "remaining": 1
+        }
+      }
+    ]
+  },
+  "stop after hold": {
+    "inputs": {
+      "hold": "release",
+      "authorized": true,
+      "wait": 0,
+      "remaining": 1,
+      "set": {
+        "dispatch": false
+      }
+    },
+    "unresolved": {},
+    "possible": {
+      "release": [
+        true
+      ],
+      "dispatch": [
+        false
+      ],
+      "notice": [
+        false
+      ],
+      "remaining": [
+        0
+      ],
+      "pickup": [
+        720
+      ]
+    },
+    "traces": [
+      {
+        "setting": {
+          "hold": "release",
+          "authorized": true,
+          "wait": 0,
+          "remaining": 1
+        },
+        "active": [
+          "booked:requires:release",
+          "van:enables:release",
+          "backup:enables:release",
+          "closed:inhibits:release",
+          "release:controls:dispatch",
+          "dispatch:informs:notice",
+          "release:consumes:remaining",
+          "wait:delays:pickup"
+        ],
+        "values": {
+          "booked": true,
+          "van": true,
+          "backup": false,
+          "closed": false,
+          "wait": 0,
+          "release": true,
+          "pickup": 720,
+          "dispatch": false,
+          "remaining": 0,
+          "notice": false
+        }
+      }
+    ]
+  },
+  "unknown hold": {
+    "inputs": {
+      "hold": null,
+      "authorized": true,
+      "wait": 0,
+      "remaining": 1,
+      "set": {
+        "dispatch": false
+      }
+    },
+    "unresolved": {
+      "hold": {
+        "edge": "dispatch:consumes:remaining",
+        "question": "At which step is capacity committed?"
+      }
+    },
+    "possible": {
+      "release": [
+        true
+      ],
+      "dispatch": [
+        false
+      ],
+      "notice": [
+        false
+      ],
+      "remaining": [
+        0,
+        1
+      ],
+      "pickup": [
+        720
+      ]
+    },
+    "traces": [
+      {
+        "setting": {
+          "hold": "dispatch",
+          "authorized": true,
+          "wait": 0,
+          "remaining": 1
+        },
+        "active": [
+          "booked:requires:release",
+          "van:enables:release",
+          "backup:enables:release",
+          "closed:inhibits:release",
+          "release:controls:dispatch",
+          "dispatch:informs:notice",
+          "dispatch:consumes:remaining",
+          "wait:delays:pickup"
+        ],
+        "values": {
+          "booked": true,
+          "van": true,
+          "backup": false,
+          "closed": false,
+          "wait": 0,
+          "release": true,
+          "pickup": 720,
+          "dispatch": false,
+          "notice": false,
+          "remaining": 1
+        }
+      },
+      {
+        "setting": {
+          "hold": "release",
+          "authorized": true,
+          "wait": 0,
+          "remaining": 1
+        },
+        "active": [
+          "booked:requires:release",
+          "van:enables:release",
+          "backup:enables:release",
+          "closed:inhibits:release",
+          "release:controls:dispatch",
+          "dispatch:informs:notice",
+          "release:consumes:remaining",
+          "wait:delays:pickup"
+        ],
+        "values": {
+          "booked": true,
+          "van": true,
+          "backup": false,
+          "closed": false,
+          "wait": 0,
+          "release": true,
+          "pickup": 720,
+          "dispatch": false,
+          "remaining": 0,
+          "notice": false
+        }
+      }
+    ]
+  },
+  "no authorization": {
+    "inputs": {
+      "hold": "dispatch",
+      "authorized": false,
+      "wait": 0,
+      "remaining": 1,
+      "set": {
+        "van": false,
+        "backup": true
+      }
+    },
+    "unresolved": {},
+    "possible": {
+      "release": [
+        false
+      ],
+      "dispatch": [
+        false
+      ],
+      "notice": [
+        false
+      ],
+      "remaining": [
+        1
+      ],
+      "pickup": [
+        720
+      ]
+    },
+    "traces": [
+      {
+        "setting": {
+          "hold": "dispatch",
+          "authorized": false,
+          "wait": 0,
+          "remaining": 1
+        },
+        "active": [
+          "booked:requires:release",
+          "van:enables:release",
+          "closed:inhibits:release",
+          "release:controls:dispatch",
+          "dispatch:informs:notice",
+          "dispatch:consumes:remaining",
+          "wait:delays:pickup"
+        ],
+        "values": {
+          "booked": true,
+          "van": false,
+          "backup": true,
+          "closed": false,
+          "wait": 0,
+          "release": false,
+          "pickup": 720,
+          "dispatch": false,
+          "notice": false,
+          "remaining": 1
+        }
+      }
+    ]
+  },
+  "authorized backup": {
+    "inputs": {
+      "hold": "dispatch",
+      "authorized": true,
+      "wait": 0,
+      "remaining": 1,
+      "set": {
+        "van": false,
+        "backup": true
+      }
+    },
+    "unresolved": {},
+    "possible": {
+      "release": [
+        true
+      ],
+      "dispatch": [
+        true
+      ],
+      "notice": [
+        true
+      ],
+      "remaining": [
+        0
+      ],
+      "pickup": [
+        720
+      ]
+    },
+    "traces": [
+      {
+        "setting": {
+          "hold": "dispatch",
+          "authorized": true,
+          "wait": 0,
+          "remaining": 1
+        },
+        "active": [
+          "booked:requires:release",
+          "van:enables:release",
+          "backup:enables:release",
+          "closed:inhibits:release",
+          "release:controls:dispatch",
+          "dispatch:informs:notice",
+          "dispatch:consumes:remaining",
+          "wait:delays:pickup"
+        ],
+        "values": {
+          "booked": true,
+          "van": false,
+          "backup": true,
+          "closed": false,
+          "wait": 0,
+          "release": true,
+          "pickup": 720,
+          "dispatch": true,
+          "notice": true,
+          "remaining": 0
+        }
+      }
+    ]
+  },
+  "unknown authorization": {
+    "inputs": {
+      "hold": "dispatch",
+      "authorized": null,
+      "wait": 0,
+      "remaining": 1,
+      "set": {
+        "van": false,
+        "backup": true
+      }
+    },
+    "unresolved": {
+      "authorized": {
+        "edge": "backup:enables:release",
+        "question": "Is the backup authorized for this booking?"
+      }
+    },
+    "possible": {
+      "release": [
+        false,
+        true
+      ],
+      "dispatch": [
+        false,
+        true
+      ],
+      "notice": [
+        false,
+        true
+      ],
+      "remaining": [
+        0,
+        1
+      ],
+      "pickup": [
+        720
+      ]
+    },
+    "traces": [
+      {
+        "setting": {
+          "hold": "dispatch",
+          "authorized": false,
+          "wait": 0,
+          "remaining": 1
+        },
+        "active": [
+          "booked:requires:release",
+          "van:enables:release",
+          "closed:inhibits:release",
+          "release:controls:dispatch",
+          "dispatch:informs:notice",
+          "dispatch:consumes:remaining",
+          "wait:delays:pickup"
+        ],
+        "values": {
+          "booked": true,
+          "van": false,
+          "backup": true,
+          "closed": false,
+          "wait": 0,
+          "release": false,
+          "pickup": 720,
+          "dispatch": false,
+          "notice": false,
+          "remaining": 1
+        }
+      },
+      {
+        "setting": {
+          "hold": "dispatch",
+          "authorized": true,
+          "wait": 0,
+          "remaining": 1
+        },
+        "active": [
+          "booked:requires:release",
+          "van:enables:release",
+          "backup:enables:release",
+          "closed:inhibits:release",
+          "release:controls:dispatch",
+          "dispatch:informs:notice",
+          "dispatch:consumes:remaining",
+          "wait:delays:pickup"
+        ],
+        "values": {
+          "booked": true,
+          "van": false,
+          "backup": true,
+          "closed": false,
+          "wait": 0,
+          "release": true,
+          "pickup": 720,
+          "dispatch": true,
+          "notice": true,
+          "remaining": 0
+        }
+      }
+    ]
+  },
+  "primary available": {
+    "inputs": {
+      "hold": null,
+      "authorized": null,
+      "wait": 0,
+      "remaining": 1,
+      "set": {}
+    },
+    "unresolved": {
+      "authorized": {
+        "edge": "backup:enables:release",
+        "question": "Is the backup authorized for this booking?"
+      },
+      "hold": {
+        "edge": "dispatch:consumes:remaining",
+        "question": "At which step is capacity committed?"
+      }
+    },
+    "possible": {
+      "release": [
+        true
+      ],
+      "dispatch": [
+        true
+      ],
+      "notice": [
+        true
+      ],
+      "remaining": [
+        0
+      ],
+      "pickup": [
+        720
+      ]
+    },
+    "traces": [
+      {
+        "setting": {
+          "hold": "dispatch",
+          "authorized": false,
+          "wait": 0,
+          "remaining": 1
+        },
+        "active": [
+          "booked:requires:release",
+          "van:enables:release",
+          "closed:inhibits:release",
+          "release:controls:dispatch",
+          "dispatch:informs:notice",
+          "dispatch:consumes:remaining",
+          "wait:delays:pickup"
+        ],
+        "values": {
+          "booked": true,
+          "van": true,
+          "backup": false,
+          "closed": false,
+          "wait": 0,
+          "release": true,
+          "pickup": 720,
+          "dispatch": true,
+          "notice": true,
+          "remaining": 0
+        }
+      },
+      {
+        "setting": {
+          "hold": "dispatch",
+          "authorized": true,
+          "wait": 0,
+          "remaining": 1
+        },
+        "active": [
+          "booked:requires:release",
+          "van:enables:release",
+          "backup:enables:release",
+          "closed:inhibits:release",
+          "release:controls:dispatch",
+          "dispatch:informs:notice",
+          "dispatch:consumes:remaining",
+          "wait:delays:pickup"
+        ],
+        "values": {
+          "booked": true,
+          "van": true,
+          "backup": false,
+          "closed": false,
+          "wait": 0,
+          "release": true,
+          "pickup": 720,
+          "dispatch": true,
+          "notice": true,
+          "remaining": 0
+        }
+      },
+      {
+        "setting": {
+          "hold": "release",
+          "authorized": false,
+          "wait": 0,
+          "remaining": 1
+        },
+        "active": [
+          "booked:requires:release",
+          "van:enables:release",
+          "closed:inhibits:release",
+          "release:controls:dispatch",
+          "dispatch:informs:notice",
+          "release:consumes:remaining",
+          "wait:delays:pickup"
+        ],
+        "values": {
+          "booked": true,
+          "van": true,
+          "backup": false,
+          "closed": false,
+          "wait": 0,
+          "release": true,
+          "pickup": 720,
+          "dispatch": true,
+          "remaining": 0,
+          "notice": true
+        }
+      },
+      {
+        "setting": {
+          "hold": "release",
+          "authorized": true,
+          "wait": 0,
+          "remaining": 1
+        },
+        "active": [
+          "booked:requires:release",
+          "van:enables:release",
+          "backup:enables:release",
+          "closed:inhibits:release",
+          "release:controls:dispatch",
+          "dispatch:informs:notice",
+          "release:consumes:remaining",
+          "wait:delays:pickup"
+        ],
+        "values": {
+          "booked": true,
+          "van": true,
+          "backup": false,
+          "closed": false,
+          "wait": 0,
+          "release": true,
+          "pickup": 720,
+          "dispatch": true,
+          "remaining": 0,
+          "notice": true
+        }
+      }
+    ]
+  },
+  "wait range": {
+    "inputs": {
+      "hold": "dispatch",
+      "authorized": true,
+      "wait": null,
+      "remaining": 1,
+      "set": {}
+    },
+    "unresolved": {},
+    "possible": {
+      "release": [
+        true
+      ],
+      "dispatch": [
+        true
+      ],
+      "notice": [
+        true
+      ],
+      "remaining": [
+        0
+      ],
+      "pickup": [
+        720,
+        721,
+        722
+      ]
+    },
+    "traces": [
+      {
+        "setting": {
+          "hold": "dispatch",
+          "authorized": true,
+          "wait": 0,
+          "remaining": 1
+        },
+        "active": [
+          "booked:requires:release",
+          "van:enables:release",
+          "backup:enables:release",
+          "closed:inhibits:release",
+          "release:controls:dispatch",
+          "dispatch:informs:notice",
+          "dispatch:consumes:remaining",
+          "wait:delays:pickup"
+        ],
+        "values": {
+          "booked": true,
+          "van": true,
+          "backup": false,
+          "closed": false,
+          "wait": 0,
+          "release": true,
+          "pickup": 720,
+          "dispatch": true,
+          "notice": true,
+          "remaining": 0
+        }
+      },
+      {
+        "setting": {
+          "hold": "dispatch",
+          "authorized": true,
+          "wait": 1,
+          "remaining": 1
+        },
+        "active": [
+          "booked:requires:release",
+          "van:enables:release",
+          "backup:enables:release",
+          "closed:inhibits:release",
+          "release:controls:dispatch",
+          "dispatch:informs:notice",
+          "dispatch:consumes:remaining",
+          "wait:delays:pickup"
+        ],
+        "values": {
+          "booked": true,
+          "van": true,
+          "backup": false,
+          "closed": false,
+          "wait": 1,
+          "release": true,
+          "pickup": 721,
+          "dispatch": true,
+          "notice": true,
+          "remaining": 0
+        }
+      },
+      {
+        "setting": {
+          "hold": "dispatch",
+          "authorized": true,
+          "wait": 2,
+          "remaining": 1
+        },
+        "active": [
+          "booked:requires:release",
+          "van:enables:release",
+          "backup:enables:release",
+          "closed:inhibits:release",
+          "release:controls:dispatch",
+          "dispatch:informs:notice",
+          "dispatch:consumes:remaining",
+          "wait:delays:pickup"
+        ],
+        "values": {
+          "booked": true,
+          "van": true,
+          "backup": false,
+          "closed": false,
+          "wait": 2,
+          "release": true,
+          "pickup": 722,
+          "dispatch": true,
+          "notice": true,
+          "remaining": 0
+        }
+      }
+    ]
+  },
+  "slot range": {
+    "inputs": {
+      "hold": "release",
+      "authorized": true,
+      "wait": 0,
+      "remaining": null,
+      "set": {
+        "dispatch": false
+      }
+    },
+    "unresolved": {},
+    "possible": {
+      "release": [
+        true
+      ],
+      "dispatch": [
+        false
+      ],
+      "notice": [
+        false
+      ],
+      "remaining": [
+        0,
+        1
+      ],
+      "pickup": [
+        720
+      ]
+    },
+    "traces": [
+      {
+        "setting": {
+          "hold": "release",
+          "authorized": true,
+          "wait": 0,
+          "remaining": 1
+        },
+        "active": [
+          "booked:requires:release",
+          "van:enables:release",
+          "backup:enables:release",
+          "closed:inhibits:release",
+          "release:controls:dispatch",
+          "dispatch:informs:notice",
+          "release:consumes:remaining",
+          "wait:delays:pickup"
+        ],
+        "values": {
+          "booked": true,
+          "van": true,
+          "backup": false,
+          "closed": false,
+          "wait": 0,
+          "release": true,
+          "pickup": 720,
+          "dispatch": false,
+          "remaining": 0,
+          "notice": false
+        }
+      },
+      {
+        "setting": {
+          "hold": "release",
+          "authorized": true,
+          "wait": 0,
+          "remaining": 2
+        },
+        "active": [
+          "booked:requires:release",
+          "van:enables:release",
+          "backup:enables:release",
+          "closed:inhibits:release",
+          "release:controls:dispatch",
+          "dispatch:informs:notice",
+          "release:consumes:remaining",
+          "wait:delays:pickup"
+        ],
+        "values": {
+          "booked": true,
+          "van": true,
+          "backup": false,
+          "closed": false,
+          "wait": 0,
+          "release": true,
+          "pickup": 720,
+          "dispatch": false,
+          "remaining": 1,
+          "notice": false
+        }
+      }
+    ]
+  },
+  "combined": {
+    "inputs": {
+      "hold": null,
+      "authorized": null,
+      "wait": null,
+      "remaining": null,
+      "set": {
+        "van": false,
+        "backup": true,
+        "dispatch": false
+      }
+    },
+    "unresolved": {
+      "authorized": {
+        "edge": "backup:enables:release",
+        "question": "Is the backup authorized for this booking?"
+      },
+      "hold": {
+        "edge": "dispatch:consumes:remaining",
+        "question": "At which step is capacity committed?"
+      }
+    },
+    "possible": {
+      "release": [
+        false,
+        true
+      ],
+      "dispatch": [
+        false
+      ],
+      "notice": [
+        false
+      ],
+      "remaining": [
+        0,
+        1,
+        2
+      ],
+      "pickup": [
+        720,
+        721,
+        722
+      ]
+    },
+    "traces": [
+      {
+        "setting": {
+          "hold": "dispatch",
+          "authorized": false,
+          "wait": 0,
+          "remaining": 1
+        },
+        "active": [
+          "booked:requires:release",
+          "van:enables:release",
+          "closed:inhibits:release",
+          "release:controls:dispatch",
+          "dispatch:informs:notice",
+          "dispatch:consumes:remaining",
+          "wait:delays:pickup"
+        ],
+        "values": {
+          "booked": true,
+          "van": false,
+          "backup": true,
+          "closed": false,
+          "wait": 0,
+          "release": false,
+          "pickup": 720,
+          "dispatch": false,
+          "notice": false,
+          "remaining": 1
+        }
+      },
+      {
+        "setting": {
+          "hold": "dispatch",
+          "authorized": false,
+          "wait": 0,
+          "remaining": 2
+        },
+        "active": [
+          "booked:requires:release",
+          "van:enables:release",
+          "closed:inhibits:release",
+          "release:controls:dispatch",
+          "dispatch:informs:notice",
+          "dispatch:consumes:remaining",
+          "wait:delays:pickup"
+        ],
+        "values": {
+          "booked": true,
+          "van": false,
+          "backup": true,
+          "closed": false,
+          "wait": 0,
+          "release": false,
+          "pickup": 720,
+          "dispatch": false,
+          "notice": false,
+          "remaining": 2
+        }
+      },
+      {
+        "setting": {
+          "hold": "dispatch",
+          "authorized": false,
+          "wait": 1,
+          "remaining": 1
+        },
+        "active": [
+          "booked:requires:release",
+          "van:enables:release",
+          "closed:inhibits:release",
+          "release:controls:dispatch",
+          "dispatch:informs:notice",
+          "dispatch:consumes:remaining",
+          "wait:delays:pickup"
+        ],
+        "values": {
+          "booked": true,
+          "van": false,
+          "backup": true,
+          "closed": false,
+          "wait": 1,
+          "release": false,
+          "pickup": 721,
+          "dispatch": false,
+          "notice": false,
+          "remaining": 1
+        }
+      },
+      {
+        "setting": {
+          "hold": "dispatch",
+          "authorized": false,
+          "wait": 1,
+          "remaining": 2
+        },
+        "active": [
+          "booked:requires:release",
+          "van:enables:release",
+          "closed:inhibits:release",
+          "release:controls:dispatch",
+          "dispatch:informs:notice",
+          "dispatch:consumes:remaining",
+          "wait:delays:pickup"
+        ],
+        "values": {
+          "booked": true,
+          "van": false,
+          "backup": true,
+          "closed": false,
+          "wait": 1,
+          "release": false,
+          "pickup": 721,
+          "dispatch": false,
+          "notice": false,
+          "remaining": 2
+        }
+      },
+      {
+        "setting": {
+          "hold": "dispatch",
+          "authorized": false,
+          "wait": 2,
+          "remaining": 1
+        },
+        "active": [
+          "booked:requires:release",
+          "van:enables:release",
+          "closed:inhibits:release",
+          "release:controls:dispatch",
+          "dispatch:informs:notice",
+          "dispatch:consumes:remaining",
+          "wait:delays:pickup"
+        ],
+        "values": {
+          "booked": true,
+          "van": false,
+          "backup": true,
+          "closed": false,
+          "wait": 2,
+          "release": false,
+          "pickup": 722,
+          "dispatch": false,
+          "notice": false,
+          "remaining": 1
+        }
+      },
+      {
+        "setting": {
+          "hold": "dispatch",
+          "authorized": false,
+          "wait": 2,
+          "remaining": 2
+        },
+        "active": [
+          "booked:requires:release",
+          "van:enables:release",
+          "closed:inhibits:release",
+          "release:controls:dispatch",
+          "dispatch:informs:notice",
+          "dispatch:consumes:remaining",
+          "wait:delays:pickup"
+        ],
+        "values": {
+          "booked": true,
+          "van": false,
+          "backup": true,
+          "closed": false,
+          "wait": 2,
+          "release": false,
+          "pickup": 722,
+          "dispatch": false,
+          "notice": false,
+          "remaining": 2
+        }
+      },
+      {
+        "setting": {
+          "hold": "dispatch",
+          "authorized": true,
+          "wait": 0,
+          "remaining": 1
+        },
+        "active": [
+          "booked:requires:release",
+          "van:enables:release",
+          "backup:enables:release",
+          "closed:inhibits:release",
+          "release:controls:dispatch",
+          "dispatch:informs:notice",
+          "dispatch:consumes:remaining",
+          "wait:delays:pickup"
+        ],
+        "values": {
+          "booked": true,
+          "van": false,
+          "backup": true,
+          "closed": false,
+          "wait": 0,
+          "release": true,
+          "pickup": 720,
+          "dispatch": false,
+          "notice": false,
+          "remaining": 1
+        }
+      },
+      {
+        "setting": {
+          "hold": "dispatch",
+          "authorized": true,
+          "wait": 0,
+          "remaining": 2
+        },
+        "active": [
+          "booked:requires:release",
+          "van:enables:release",
+          "backup:enables:release",
+          "closed:inhibits:release",
+          "release:controls:dispatch",
+          "dispatch:informs:notice",
+          "dispatch:consumes:remaining",
+          "wait:delays:pickup"
+        ],
+        "values": {
+          "booked": true,
+          "van": false,
+          "backup": true,
+          "closed": false,
+          "wait": 0,
+          "release": true,
+          "pickup": 720,
+          "dispatch": false,
+          "notice": false,
+          "remaining": 2
+        }
+      },
+      {
+        "setting": {
+          "hold": "dispatch",
+          "authorized": true,
+          "wait": 1,
+          "remaining": 1
+        },
+        "active": [
+          "booked:requires:release",
+          "van:enables:release",
+          "backup:enables:release",
+          "closed:inhibits:release",
+          "release:controls:dispatch",
+          "dispatch:informs:notice",
+          "dispatch:consumes:remaining",
+          "wait:delays:pickup"
+        ],
+        "values": {
+          "booked": true,
+          "van": false,
+          "backup": true,
+          "closed": false,
+          "wait": 1,
+          "release": true,
+          "pickup": 721,
+          "dispatch": false,
+          "notice": false,
+          "remaining": 1
+        }
+      },
+      {
+        "setting": {
+          "hold": "dispatch",
+          "authorized": true,
+          "wait": 1,
+          "remaining": 2
+        },
+        "active": [
+          "booked:requires:release",
+          "van:enables:release",
+          "backup:enables:release",
+          "closed:inhibits:release",
+          "release:controls:dispatch",
+          "dispatch:informs:notice",
+          "dispatch:consumes:remaining",
+          "wait:delays:pickup"
+        ],
+        "values": {
+          "booked": true,
+          "van": false,
+          "backup": true,
+          "closed": false,
+          "wait": 1,
+          "release": true,
+          "pickup": 721,
+          "dispatch": false,
+          "notice": false,
+          "remaining": 2
+        }
+      },
+      {
+        "setting": {
+          "hold": "dispatch",
+          "authorized": true,
+          "wait": 2,
+          "remaining": 1
+        },
+        "active": [
+          "booked:requires:release",
+          "van:enables:release",
+          "backup:enables:release",
+          "closed:inhibits:release",
+          "release:controls:dispatch",
+          "dispatch:informs:notice",
+          "dispatch:consumes:remaining",
+          "wait:delays:pickup"
+        ],
+        "values": {
+          "booked": true,
+          "van": false,
+          "backup": true,
+          "closed": false,
+          "wait": 2,
+          "release": true,
+          "pickup": 722,
+          "dispatch": false,
+          "notice": false,
+          "remaining": 1
+        }
+      },
+      {
+        "setting": {
+          "hold": "dispatch",
+          "authorized": true,
+          "wait": 2,
+          "remaining": 2
+        },
+        "active": [
+          "booked:requires:release",
+          "van:enables:release",
+          "backup:enables:release",
+          "closed:inhibits:release",
+          "release:controls:dispatch",
+          "dispatch:informs:notice",
+          "dispatch:consumes:remaining",
+          "wait:delays:pickup"
+        ],
+        "values": {
+          "booked": true,
+          "van": false,
+          "backup": true,
+          "closed": false,
+          "wait": 2,
+          "release": true,
+          "pickup": 722,
+          "dispatch": false,
+          "notice": false,
+          "remaining": 2
+        }
+      },
+      {
+        "setting": {
+          "hold": "release",
+          "authorized": false,
+          "wait": 0,
+          "remaining": 1
+        },
+        "active": [
+          "booked:requires:release",
+          "van:enables:release",
+          "closed:inhibits:release",
+          "release:controls:dispatch",
+          "dispatch:informs:notice",
+          "release:consumes:remaining",
+          "wait:delays:pickup"
+        ],
+        "values": {
+          "booked": true,
+          "van": false,
+          "backup": true,
+          "closed": false,
+          "wait": 0,
+          "release": false,
+          "pickup": 720,
+          "dispatch": false,
+          "remaining": 1,
+          "notice": false
+        }
+      },
+      {
+        "setting": {
+          "hold": "release",
+          "authorized": false,
+          "wait": 0,
+          "remaining": 2
+        },
+        "active": [
+          "booked:requires:release",
+          "van:enables:release",
+          "closed:inhibits:release",
+          "release:controls:dispatch",
+          "dispatch:informs:notice",
+          "release:consumes:remaining",
+          "wait:delays:pickup"
+        ],
+        "values": {
+          "booked": true,
+          "van": false,
+          "backup": true,
+          "closed": false,
+          "wait": 0,
+          "release": false,
+          "pickup": 720,
+          "dispatch": false,
+          "remaining": 2,
+          "notice": false
+        }
+      },
+      {
+        "setting": {
+          "hold": "release",
+          "authorized": false,
+          "wait": 1,
+          "remaining": 1
+        },
+        "active": [
+          "booked:requires:release",
+          "van:enables:release",
+          "closed:inhibits:release",
+          "release:controls:dispatch",
+          "dispatch:informs:notice",
+          "release:consumes:remaining",
+          "wait:delays:pickup"
+        ],
+        "values": {
+          "booked": true,
+          "van": false,
+          "backup": true,
+          "closed": false,
+          "wait": 1,
+          "release": false,
+          "pickup": 721,
+          "dispatch": false,
+          "remaining": 1,
+          "notice": false
+        }
+      },
+      {
+        "setting": {
+          "hold": "release",
+          "authorized": false,
+          "wait": 1,
+          "remaining": 2
+        },
+        "active": [
+          "booked:requires:release",
+          "van:enables:release",
+          "closed:inhibits:release",
+          "release:controls:dispatch",
+          "dispatch:informs:notice",
+          "release:consumes:remaining",
+          "wait:delays:pickup"
+        ],
+        "values": {
+          "booked": true,
+          "van": false,
+          "backup": true,
+          "closed": false,
+          "wait": 1,
+          "release": false,
+          "pickup": 721,
+          "dispatch": false,
+          "remaining": 2,
+          "notice": false
+        }
+      },
+      {
+        "setting": {
+          "hold": "release",
+          "authorized": false,
+          "wait": 2,
+          "remaining": 1
+        },
+        "active": [
+          "booked:requires:release",
+          "van:enables:release",
+          "closed:inhibits:release",
+          "release:controls:dispatch",
+          "dispatch:informs:notice",
+          "release:consumes:remaining",
+          "wait:delays:pickup"
+        ],
+        "values": {
+          "booked": true,
+          "van": false,
+          "backup": true,
+          "closed": false,
+          "wait": 2,
+          "release": false,
+          "pickup": 722,
+          "dispatch": false,
+          "remaining": 1,
+          "notice": false
+        }
+      },
+      {
+        "setting": {
+          "hold": "release",
+          "authorized": false,
+          "wait": 2,
+          "remaining": 2
+        },
+        "active": [
+          "booked:requires:release",
+          "van:enables:release",
+          "closed:inhibits:release",
+          "release:controls:dispatch",
+          "dispatch:informs:notice",
+          "release:consumes:remaining",
+          "wait:delays:pickup"
+        ],
+        "values": {
+          "booked": true,
+          "van": false,
+          "backup": true,
+          "closed": false,
+          "wait": 2,
+          "release": false,
+          "pickup": 722,
+          "dispatch": false,
+          "remaining": 2,
+          "notice": false
+        }
+      },
+      {
+        "setting": {
+          "hold": "release",
+          "authorized": true,
+          "wait": 0,
+          "remaining": 1
+        },
+        "active": [
+          "booked:requires:release",
+          "van:enables:release",
+          "backup:enables:release",
+          "closed:inhibits:release",
+          "release:controls:dispatch",
+          "dispatch:informs:notice",
+          "release:consumes:remaining",
+          "wait:delays:pickup"
+        ],
+        "values": {
+          "booked": true,
+          "van": false,
+          "backup": true,
+          "closed": false,
+          "wait": 0,
+          "release": true,
+          "pickup": 720,
+          "dispatch": false,
+          "remaining": 0,
+          "notice": false
+        }
+      },
+      {
+        "setting": {
+          "hold": "release",
+          "authorized": true,
+          "wait": 0,
+          "remaining": 2
+        },
+        "active": [
+          "booked:requires:release",
+          "van:enables:release",
+          "backup:enables:release",
+          "closed:inhibits:release",
+          "release:controls:dispatch",
+          "dispatch:informs:notice",
+          "release:consumes:remaining",
+          "wait:delays:pickup"
+        ],
+        "values": {
+          "booked": true,
+          "van": false,
+          "backup": true,
+          "closed": false,
+          "wait": 0,
+          "release": true,
+          "pickup": 720,
+          "dispatch": false,
+          "remaining": 1,
+          "notice": false
+        }
+      },
+      {
+        "setting": {
+          "hold": "release",
+          "authorized": true,
+          "wait": 1,
+          "remaining": 1
+        },
+        "active": [
+          "booked:requires:release",
+          "van:enables:release",
+          "backup:enables:release",
+          "closed:inhibits:release",
+          "release:controls:dispatch",
+          "dispatch:informs:notice",
+          "release:consumes:remaining",
+          "wait:delays:pickup"
+        ],
+        "values": {
+          "booked": true,
+          "van": false,
+          "backup": true,
+          "closed": false,
+          "wait": 1,
+          "release": true,
+          "pickup": 721,
+          "dispatch": false,
+          "remaining": 0,
+          "notice": false
+        }
+      },
+      {
+        "setting": {
+          "hold": "release",
+          "authorized": true,
+          "wait": 1,
+          "remaining": 2
+        },
+        "active": [
+          "booked:requires:release",
+          "van:enables:release",
+          "backup:enables:release",
+          "closed:inhibits:release",
+          "release:controls:dispatch",
+          "dispatch:informs:notice",
+          "release:consumes:remaining",
+          "wait:delays:pickup"
+        ],
+        "values": {
+          "booked": true,
+          "van": false,
+          "backup": true,
+          "closed": false,
+          "wait": 1,
+          "release": true,
+          "pickup": 721,
+          "dispatch": false,
+          "remaining": 1,
+          "notice": false
+        }
+      },
+      {
+        "setting": {
+          "hold": "release",
+          "authorized": true,
+          "wait": 2,
+          "remaining": 1
+        },
+        "active": [
+          "booked:requires:release",
+          "van:enables:release",
+          "backup:enables:release",
+          "closed:inhibits:release",
+          "release:controls:dispatch",
+          "dispatch:informs:notice",
+          "release:consumes:remaining",
+          "wait:delays:pickup"
+        ],
+        "values": {
+          "booked": true,
+          "van": false,
+          "backup": true,
+          "closed": false,
+          "wait": 2,
+          "release": true,
+          "pickup": 722,
+          "dispatch": false,
+          "remaining": 0,
+          "notice": false
+        }
+      },
+      {
+        "setting": {
+          "hold": "release",
+          "authorized": true,
+          "wait": 2,
+          "remaining": 2
+        },
+        "active": [
+          "booked:requires:release",
+          "van:enables:release",
+          "backup:enables:release",
+          "closed:inhibits:release",
+          "release:controls:dispatch",
+          "dispatch:informs:notice",
+          "release:consumes:remaining",
+          "wait:delays:pickup"
+        ],
+        "values": {
+          "booked": true,
+          "van": false,
+          "backup": true,
+          "closed": false,
+          "wait": 2,
+          "release": true,
+          "pickup": 722,
+          "dispatch": false,
+          "remaining": 1,
+          "notice": false
+        }
+      }
+    ]
+  }
+}

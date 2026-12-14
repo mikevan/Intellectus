@@ -1,0 +1,7 @@
+{
+  "blind_slots": {"beneficial":100,"harmful":100,"uncertain":100,"conflict":100},
+  "public_options":12,
+  "public_party_outcomes":24,
+  "public_accepted_as_blind":false,
+  "altered_reference_accepted":false
+}

@@ -1,0 +1,13 @@
+{
+  "original": [1,[true],[true],[true],[0],[720]],
+  "stop at dispatch": [1,[true],[false],[false],[1],[720]],
+  "stop after hold": [1,[true],[false],[false],[0],[720]],
+  "unknown hold": [2,[true],[false],[false],[0,1],[720]],
+  "no authorization": [1,[false],[false],[false],[1],[720]],
+  "authorized backup": [1,[true],[true],[true],[0],[720]],
+  "unknown authorization": [2,[false,true],[false,true],[false,true],[0,1],[720]],
+  "primary available": [4,[true],[true],[true],[0],[720]],
+  "wait range": [3,[true],[true],[true],[0],[720,721,722]],
+  "slot range": [2,[true],[false],[false],[0,1],[720]],
+  "combined": [24,[false,true],[false],[false],[0,1,2],[720,721,722]]
+}

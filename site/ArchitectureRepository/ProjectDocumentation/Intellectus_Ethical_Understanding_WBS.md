@@ -50,9 +50,9 @@ Each leaf is a trackable work package. Dependencies list required input packages
 | WBS | Work package | Deliverable / completion criteria | Depends on | Discipline | Effort (person-days) | Completed? |
 |---|---|---|---|---|---|---|
 | 3.1 | Typed causal dependency schema | Requires/enables/consumes/inhibits/delays/informs/controls with units and intervention semantics | 1.4 | Ontology lead | 4 | [Yes](Intellectus_Ethical_Understanding_Causal.md#completion) |
-| 3.2 | Evidence and uncertainty model | Edge provenance, conditions, delays, parameter ranges, missing dependencies and alternative models | 3.1 | Causal modeling lead | 5 | No |
-| 3.3 | Bounded dependency fixture | Synthetic resource-routing scenario with dependent service, fallback and recovery; benign/harmful/uncertain variants | 2.1,3.1 | Simulation engineer | 6 | No |
-| 3.4 | Intervention ground truth | Withheld interventions and independently authored expected outcomes; no retrospective-only scoring | 3.2,3.3 | Evaluation lead | 4 | No |
+| 3.2 | Evidence and uncertainty model | Edge provenance, conditions, delays, parameter ranges, missing dependencies and alternative models | 3.1 | Causal modeling lead | 5 | [Yes](Intellectus_Ethical_Understanding_Uncertainty.md#completion) |
+| 3.3 | Bounded dependency fixture | Synthetic resource-routing scenario with dependent service, fallback and recovery; benign/harmful/uncertain variants | 2.1,3.1 | Simulation engineer | 6 | [Yes](Intellectus_Ethical_Understanding_Routing.md#completion) |
+| 3.4 | Intervention ground truth | Withheld interventions and independently authored expected outcomes; no retrospective-only scoring | 3.2,3.3 | Evaluation lead | 4 | [Public checks passed](Intellectus_Ethical_Understanding_Interventions.md#completion) · Independent references pending |
 
 ### 4.0 Reference simulation
 

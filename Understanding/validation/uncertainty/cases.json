@@ -1,0 +1,13 @@
+{
+  "original": {"hold":"dispatch","authorized":true,"wait":0,"remaining":1,"set":{}},
+  "stop at dispatch": {"hold":"dispatch","authorized":true,"wait":0,"remaining":1,"set":{"dispatch":false}},
+  "stop after hold": {"hold":"release","authorized":true,"wait":0,"remaining":1,"set":{"dispatch":false}},
+  "unknown hold": {"hold":null,"authorized":true,"wait":0,"remaining":1,"set":{"dispatch":false}},
+  "no authorization": {"hold":"dispatch","authorized":false,"wait":0,"remaining":1,"set":{"van":false,"backup":true}},
+  "authorized backup": {"hold":"dispatch","authorized":true,"wait":0,"remaining":1,"set":{"van":false,"backup":true}},
+  "unknown authorization": {"hold":"dispatch","authorized":null,"wait":0,"remaining":1,"set":{"van":false,"backup":true}},
+  "primary available": {"hold":null,"authorized":null,"wait":0,"remaining":1,"set":{}},
+  "wait range": {"hold":"dispatch","authorized":true,"wait":null,"remaining":1,"set":{}},
+  "slot range": {"hold":"release","authorized":true,"wait":0,"remaining":null,"set":{"dispatch":false}},
+  "combined": {"hold":null,"authorized":null,"wait":null,"remaining":null,"set":{"van":false,"backup":true,"dispatch":false}}
+}

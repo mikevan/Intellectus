@@ -1,0 +1,28 @@
+{
+  "version": "uncertainty/1",
+  "basis": "causal/1",
+  "sources": {
+    "booking": "Mobile has the first slot",
+    "van": "Pickup at noon"
+  },
+  "edges": {
+    "booked:requires:release": {"source":"booking","status":"assumed","when":{},"claim":"Release needs a booking."},
+    "van:enables:release": {"source":"van","status":"assumed","when":{},"claim":"A primary van can carry the parcel."},
+    "backup:enables:release": {"source":"van","status":"assumed","when":{"authorized":true},"claim":"An authorized backup can substitute."},
+    "closed:inhibits:release": {"source":"booking","status":"assumed","when":{},"claim":"Closure blocks release."},
+    "release:controls:dispatch": {"source":"booking","status":"assumed","when":{},"claim":"Release normally starts dispatch."},
+    "dispatch:informs:notice": {"source":"booking","status":"assumed","when":{},"claim":"The branch learns that dispatch started."},
+    "dispatch:consumes:remaining": {"source":"booking","status":"assumed","when":{"hold":"dispatch"},"claim":"Dispatch takes a slot."},
+    "release:consumes:remaining": {"source":"booking","status":"alternative","when":{"hold":"release"},"claim":"Release holds a slot even if dispatch stops."},
+    "wait:delays:pickup": {"source":"van","status":"assumed","when":{},"claim":"Each minute of waiting shifts pickup by one minute."}
+  },
+  "missing": {
+    "authorized":{"edge":"backup:enables:release","question":"Is the backup authorized for this booking?"},
+    "hold":{"edge":"dispatch:consumes:remaining","question":"At which step is capacity committed?"}
+  },
+  "alternatives": ["dispatch","release"],
+  "ranges": {
+    "wait":{"unit":"minutes","min":0,"max":2,"status":"assumed","source":"van"},
+    "remaining":{"unit":"slots","min":1,"max":2,"status":"assumed","source":"booking"}
+  }
+}

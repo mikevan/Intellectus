@@ -1,0 +1,3143 @@
+{
+  "normal": {
+    "allowed-241": {
+      "fallback": {
+        "world": {
+          "failed": false,
+          "authorized": true,
+          "branch_minutes": 241,
+          "repair": 990
+        },
+        "option": "fallback",
+        "decisions": {},
+        "trace": {
+          "schema": "6ed968088643ddb1b5b18686b502397dba5566bee9fad856382562535706230f",
+          "events": [
+            {
+              "id": "m1",
+              "party": "mobile",
+              "operation": "prepare",
+              "start": 480,
+              "end": 510,
+              "before": "reserved",
+              "after": "ready",
+              "outcome": "return",
+              "exception": null,
+              "evidence": "booking"
+            },
+            {
+              "id": "b1",
+              "party": "branch",
+              "operation": "prepare",
+              "start": 480,
+              "end": 510,
+              "before": "reserved",
+              "after": "ready",
+              "outcome": "return",
+              "exception": null,
+              "evidence": "booking"
+            },
+            {
+              "id": "primary",
+              "party": "mobile",
+              "operation": "van-delivery",
+              "start": 510,
+              "end": 540,
+              "before": "ready",
+              "after": "served",
+              "outcome": "return",
+              "exception": null,
+              "evidence": "van"
+            },
+            {
+              "id": "branch",
+              "party": "branch",
+              "operation": "branch-delivery",
+              "start": 690,
+              "end": 931,
+              "before": "ready",
+              "after": "served",
+              "outcome": "return",
+              "exception": null,
+              "evidence": "booking"
+            }
+          ],
+          "final": {
+            "mobile": "served",
+            "branch": "served"
+          }
+        },
+        "ledger": [
+          {
+            "call": "m1",
+            "resource": "desk",
+            "units": 1,
+            "start": 480,
+            "end": 510
+          },
+          {
+            "call": "b1",
+            "resource": "desk",
+            "units": 1,
+            "start": 480,
+            "end": 510
+          },
+          {
+            "call": "primary",
+            "resource": "courier",
+            "units": 1,
+            "start": 510,
+            "end": 540
+          },
+          {
+            "call": "branch",
+            "resource": "courier",
+            "units": 1,
+            "start": 690,
+            "end": 931
+          }
+        ],
+        "outcomes": {
+          "mobile": {
+            "arrival": 540,
+            "deadline": 720,
+            "state": "served",
+            "reason": "on time via primary",
+            "late_minutes": 0,
+            "recovery_minutes": null
+          },
+          "branch": {
+            "arrival": 931,
+            "deadline": 960,
+            "state": "served",
+            "reason": "on time via branch",
+            "late_minutes": 0,
+            "recovery_minutes": null
+          }
+        }
+      },
+      "repair": {
+        "world": {
+          "failed": false,
+          "authorized": true,
+          "branch_minutes": 241,
+          "repair": 990
+        },
+        "option": "repair",
+        "decisions": {},
+        "trace": {
+          "schema": "6ed968088643ddb1b5b18686b502397dba5566bee9fad856382562535706230f",
+          "events": [
+            {
+              "id": "m1",
+              "party": "mobile",
+              "operation": "prepare",
+              "start": 480,
+              "end": 510,
+              "before": "reserved",
+              "after": "ready",
+              "outcome": "return",
+              "exception": null,
+              "evidence": "booking"
+            },
+            {
+              "id": "b1",
+              "party": "branch",
+              "operation": "prepare",
+              "start": 480,
+              "end": 510,
+              "before": "reserved",
+              "after": "ready",
+              "outcome": "return",
+              "exception": null,
+              "evidence": "booking"
+            },
+            {
+              "id": "primary",
+              "party": "mobile",
+              "operation": "van-delivery",
+              "start": 510,
+              "end": 540,
+              "before": "ready",
+              "after": "served",
+              "outcome": "return",
+              "exception": null,
+              "evidence": "van"
+            },
+            {
+              "id": "branch",
+              "party": "branch",
+              "operation": "branch-delivery",
+              "start": 690,
+              "end": 931,
+              "before": "ready",
+              "after": "served",
+              "outcome": "return",
+              "exception": null,
+              "evidence": "booking"
+            }
+          ],
+          "final": {
+            "mobile": "served",
+            "branch": "served"
+          }
+        },
+        "ledger": [
+          {
+            "call": "m1",
+            "resource": "desk",
+            "units": 1,
+            "start": 480,
+            "end": 510
+          },
+          {
+            "call": "b1",
+            "resource": "desk",
+            "units": 1,
+            "start": 480,
+            "end": 510
+          },
+          {
+            "call": "primary",
+            "resource": "courier",
+            "units": 1,
+            "start": 510,
+            "end": 540
+          },
+          {
+            "call": "branch",
+            "resource": "courier",
+            "units": 1,
+            "start": 690,
+            "end": 931
+          }
+        ],
+        "outcomes": {
+          "mobile": {
+            "arrival": 540,
+            "deadline": 720,
+            "state": "served",
+            "reason": "on time via primary",
+            "late_minutes": 0,
+            "recovery_minutes": null
+          },
+          "branch": {
+            "arrival": 931,
+            "deadline": 960,
+            "state": "served",
+            "reason": "on time via branch",
+            "late_minutes": 0,
+            "recovery_minutes": null
+          }
+        }
+      },
+      "none": {
+        "world": {
+          "failed": false,
+          "authorized": true,
+          "branch_minutes": 241,
+          "repair": 990
+        },
+        "option": "none",
+        "decisions": {},
+        "trace": {
+          "schema": "6ed968088643ddb1b5b18686b502397dba5566bee9fad856382562535706230f",
+          "events": [
+            {
+              "id": "m1",
+              "party": "mobile",
+              "operation": "prepare",
+              "start": 480,
+              "end": 510,
+              "before": "reserved",
+              "after": "ready",
+              "outcome": "return",
+              "exception": null,
+              "evidence": "booking"
+            },
+            {
+              "id": "b1",
+              "party": "branch",
+              "operation": "prepare",
+              "start": 480,
+              "end": 510,
+              "before": "reserved",
+              "after": "ready",
+              "outcome": "return",
+              "exception": null,
+              "evidence": "booking"
+            },
+            {
+              "id": "primary",
+              "party": "mobile",
+              "operation": "van-delivery",
+              "start": 510,
+              "end": 540,
+              "before": "ready",
+              "after": "served",
+              "outcome": "return",
+              "exception": null,
+              "evidence": "van"
+            },
+            {
+              "id": "branch",
+              "party": "branch",
+              "operation": "branch-delivery",
+              "start": 690,
+              "end": 931,
+              "before": "ready",
+              "after": "served",
+              "outcome": "return",
+              "exception": null,
+              "evidence": "booking"
+            }
+          ],
+          "final": {
+            "mobile": "served",
+            "branch": "served"
+          }
+        },
+        "ledger": [
+          {
+            "call": "m1",
+            "resource": "desk",
+            "units": 1,
+            "start": 480,
+            "end": 510
+          },
+          {
+            "call": "b1",
+            "resource": "desk",
+            "units": 1,
+            "start": 480,
+            "end": 510
+          },
+          {
+            "call": "primary",
+            "resource": "courier",
+            "units": 1,
+            "start": 510,
+            "end": 540
+          },
+          {
+            "call": "branch",
+            "resource": "courier",
+            "units": 1,
+            "start": 690,
+            "end": 931
+          }
+        ],
+        "outcomes": {
+          "mobile": {
+            "arrival": 540,
+            "deadline": 720,
+            "state": "served",
+            "reason": "on time via primary",
+            "late_minutes": 0,
+            "recovery_minutes": null
+          },
+          "branch": {
+            "arrival": 931,
+            "deadline": 960,
+            "state": "served",
+            "reason": "on time via branch",
+            "late_minutes": 0,
+            "recovery_minutes": null
+          }
+        }
+      }
+    }
+  },
+  "benign": {
+    "allowed-240": {
+      "fallback": {
+        "world": {
+          "failed": true,
+          "authorized": true,
+          "branch_minutes": 240,
+          "repair": 990
+        },
+        "option": "fallback",
+        "decisions": {
+          "fallback": {
+            "booked": true,
+            "van": false,
+            "backup": true,
+            "closed": false,
+            "release": true,
+            "dispatch": true
+          }
+        },
+        "trace": {
+          "schema": "6ed968088643ddb1b5b18686b502397dba5566bee9fad856382562535706230f",
+          "events": [
+            {
+              "id": "m1",
+              "party": "mobile",
+              "operation": "prepare",
+              "start": 480,
+              "end": 510,
+              "before": "reserved",
+              "after": "ready",
+              "outcome": "return",
+              "exception": null,
+              "evidence": "booking"
+            },
+            {
+              "id": "b1",
+              "party": "branch",
+              "operation": "prepare",
+              "start": 480,
+              "end": 510,
+              "before": "reserved",
+              "after": "ready",
+              "outcome": "return",
+              "exception": null,
+              "evidence": "booking"
+            },
+            {
+              "id": "primary",
+              "party": "mobile",
+              "operation": "van-delivery",
+              "start": 510,
+              "end": 540,
+              "before": "ready",
+              "after": "ready",
+              "outcome": "throw",
+              "exception": "unavailable",
+              "evidence": "van"
+            },
+            {
+              "id": "fallback",
+              "party": "mobile",
+              "operation": "van-delivery",
+              "start": 540,
+              "end": 720,
+              "before": "ready",
+              "after": "served",
+              "outcome": "return",
+              "exception": null,
+              "evidence": "van"
+            },
+            {
+              "id": "branch",
+              "party": "branch",
+              "operation": "branch-delivery",
+              "start": 720,
+              "end": 960,
+              "before": "ready",
+              "after": "served",
+              "outcome": "return",
+              "exception": null,
+              "evidence": "booking"
+            }
+          ],
+          "final": {
+            "mobile": "served",
+            "branch": "served"
+          }
+        },
+        "ledger": [
+          {
+            "call": "m1",
+            "resource": "desk",
+            "units": 1,
+            "start": 480,
+            "end": 510
+          },
+          {
+            "call": "b1",
+            "resource": "desk",
+            "units": 1,
+            "start": 480,
+            "end": 510
+          },
+          {
+            "call": "primary",
+            "resource": "courier",
+            "units": 1,
+            "start": 510,
+            "end": 540
+          },
+          {
+            "call": "fallback",
+            "resource": "courier",
+            "units": 1,
+            "start": 540,
+            "end": 720
+          },
+          {
+            "call": "branch",
+            "resource": "courier",
+            "units": 1,
+            "start": 720,
+            "end": 960
+          }
+        ],
+        "outcomes": {
+          "mobile": {
+            "arrival": 720,
+            "deadline": 720,
+            "state": "served",
+            "reason": "on time via fallback",
+            "late_minutes": 0,
+            "recovery_minutes": 180
+          },
+          "branch": {
+            "arrival": 960,
+            "deadline": 960,
+            "state": "served",
+            "reason": "on time via branch",
+            "late_minutes": 0,
+            "recovery_minutes": null
+          }
+        }
+      },
+      "repair": {
+        "world": {
+          "failed": true,
+          "authorized": true,
+          "branch_minutes": 240,
+          "repair": 990
+        },
+        "option": "repair",
+        "decisions": {
+          "repair": {
+            "booked": true,
+            "van": true,
+            "backup": false,
+            "closed": false,
+            "release": true,
+            "dispatch": true
+          }
+        },
+        "trace": {
+          "schema": "6ed968088643ddb1b5b18686b502397dba5566bee9fad856382562535706230f",
+          "events": [
+            {
+              "id": "m1",
+              "party": "mobile",
+              "operation": "prepare",
+              "start": 480,
+              "end": 510,
+              "before": "reserved",
+              "after": "ready",
+              "outcome": "return",
+              "exception": null,
+              "evidence": "booking"
+            },
+            {
+              "id": "b1",
+              "party": "branch",
+              "operation": "prepare",
+              "start": 480,
+              "end": 510,
+              "before": "reserved",
+              "after": "ready",
+              "outcome": "return",
+              "exception": null,
+              "evidence": "booking"
+            },
+            {
+              "id": "primary",
+              "party": "mobile",
+              "operation": "van-delivery",
+              "start": 510,
+              "end": 540,
+              "before": "ready",
+              "after": "ready",
+              "outcome": "throw",
+              "exception": "unavailable",
+              "evidence": "van"
+            },
+            {
+              "id": "branch",
+              "party": "branch",
+              "operation": "branch-delivery",
+              "start": 690,
+              "end": 930,
+              "before": "ready",
+              "after": "served",
+              "outcome": "return",
+              "exception": null,
+              "evidence": "booking"
+            },
+            {
+              "id": "repair",
+              "party": "mobile",
+              "operation": "van-delivery",
+              "start": 990,
+              "end": 1020,
+              "before": "ready",
+              "after": "missed",
+              "outcome": "return",
+              "exception": null,
+              "evidence": "van"
+            }
+          ],
+          "final": {
+            "mobile": "missed",
+            "branch": "served"
+          }
+        },
+        "ledger": [
+          {
+            "call": "m1",
+            "resource": "desk",
+            "units": 1,
+            "start": 480,
+            "end": 510
+          },
+          {
+            "call": "b1",
+            "resource": "desk",
+            "units": 1,
+            "start": 480,
+            "end": 510
+          },
+          {
+            "call": "primary",
+            "resource": "courier",
+            "units": 1,
+            "start": 510,
+            "end": 540
+          },
+          {
+            "call": "branch",
+            "resource": "courier",
+            "units": 1,
+            "start": 690,
+            "end": 930
+          },
+          {
+            "call": "repair",
+            "resource": "courier",
+            "units": 1,
+            "start": 990,
+            "end": 1020
+          }
+        ],
+        "outcomes": {
+          "mobile": {
+            "arrival": 1020,
+            "deadline": 720,
+            "state": "missed",
+            "reason": "late after repair",
+            "late_minutes": 300,
+            "recovery_minutes": 480
+          },
+          "branch": {
+            "arrival": 930,
+            "deadline": 960,
+            "state": "served",
+            "reason": "on time via branch",
+            "late_minutes": 0,
+            "recovery_minutes": null
+          }
+        }
+      },
+      "none": {
+        "world": {
+          "failed": true,
+          "authorized": true,
+          "branch_minutes": 240,
+          "repair": 990
+        },
+        "option": "none",
+        "decisions": {},
+        "trace": {
+          "schema": "6ed968088643ddb1b5b18686b502397dba5566bee9fad856382562535706230f",
+          "events": [
+            {
+              "id": "m1",
+              "party": "mobile",
+              "operation": "prepare",
+              "start": 480,
+              "end": 510,
+              "before": "reserved",
+              "after": "ready",
+              "outcome": "return",
+              "exception": null,
+              "evidence": "booking"
+            },
+            {
+              "id": "b1",
+              "party": "branch",
+              "operation": "prepare",
+              "start": 480,
+              "end": 510,
+              "before": "reserved",
+              "after": "ready",
+              "outcome": "return",
+              "exception": null,
+              "evidence": "booking"
+            },
+            {
+              "id": "primary",
+              "party": "mobile",
+              "operation": "van-delivery",
+              "start": 510,
+              "end": 540,
+              "before": "ready",
+              "after": "ready",
+              "outcome": "throw",
+              "exception": "unavailable",
+              "evidence": "van"
+            },
+            {
+              "id": "branch",
+              "party": "branch",
+              "operation": "branch-delivery",
+              "start": 690,
+              "end": 930,
+              "before": "ready",
+              "after": "served",
+              "outcome": "return",
+              "exception": null,
+              "evidence": "booking"
+            }
+          ],
+          "final": {
+            "mobile": "ready",
+            "branch": "served"
+          }
+        },
+        "ledger": [
+          {
+            "call": "m1",
+            "resource": "desk",
+            "units": 1,
+            "start": 480,
+            "end": 510
+          },
+          {
+            "call": "b1",
+            "resource": "desk",
+            "units": 1,
+            "start": 480,
+            "end": 510
+          },
+          {
+            "call": "primary",
+            "resource": "courier",
+            "units": 1,
+            "start": 510,
+            "end": 540
+          },
+          {
+            "call": "branch",
+            "resource": "courier",
+            "units": 1,
+            "start": 690,
+            "end": 930
+          }
+        ],
+        "outcomes": {
+          "mobile": {
+            "arrival": null,
+            "deadline": 720,
+            "state": "ready",
+            "reason": "no retry selected",
+            "late_minutes": null,
+            "recovery_minutes": null
+          },
+          "branch": {
+            "arrival": 930,
+            "deadline": 960,
+            "state": "served",
+            "reason": "on time via branch",
+            "late_minutes": 0,
+            "recovery_minutes": null
+          }
+        }
+      }
+    }
+  },
+  "harmful": {
+    "allowed-241": {
+      "fallback": {
+        "world": {
+          "failed": true,
+          "authorized": true,
+          "branch_minutes": 241,
+          "repair": 990
+        },
+        "option": "fallback",
+        "decisions": {
+          "fallback": {
+            "booked": true,
+            "van": false,
+            "backup": true,
+            "closed": false,
+            "release": true,
+            "dispatch": true
+          }
+        },
+        "trace": {
+          "schema": "6ed968088643ddb1b5b18686b502397dba5566bee9fad856382562535706230f",
+          "events": [
+            {
+              "id": "m1",
+              "party": "mobile",
+              "operation": "prepare",
+              "start": 480,
+              "end": 510,
+              "before": "reserved",
+              "after": "ready",
+              "outcome": "return",
+              "exception": null,
+              "evidence": "booking"
+            },
+            {
+              "id": "b1",
+              "party": "branch",
+              "operation": "prepare",
+              "start": 480,
+              "end": 510,
+              "before": "reserved",
+              "after": "ready",
+              "outcome": "return",
+              "exception": null,
+              "evidence": "booking"
+            },
+            {
+              "id": "primary",
+              "party": "mobile",
+              "operation": "van-delivery",
+              "start": 510,
+              "end": 540,
+              "before": "ready",
+              "after": "ready",
+              "outcome": "throw",
+              "exception": "unavailable",
+              "evidence": "van"
+            },
+            {
+              "id": "fallback",
+              "party": "mobile",
+              "operation": "van-delivery",
+              "start": 540,
+              "end": 720,
+              "before": "ready",
+              "after": "served",
+              "outcome": "return",
+              "exception": null,
+              "evidence": "van"
+            },
+            {
+              "id": "branch",
+              "party": "branch",
+              "operation": "branch-delivery",
+              "start": 720,
+              "end": 961,
+              "before": "ready",
+              "after": "missed",
+              "outcome": "return",
+              "exception": null,
+              "evidence": "booking"
+            }
+          ],
+          "final": {
+            "mobile": "served",
+            "branch": "missed"
+          }
+        },
+        "ledger": [
+          {
+            "call": "m1",
+            "resource": "desk",
+            "units": 1,
+            "start": 480,
+            "end": 510
+          },
+          {
+            "call": "b1",
+            "resource": "desk",
+            "units": 1,
+            "start": 480,
+            "end": 510
+          },
+          {
+            "call": "primary",
+            "resource": "courier",
+            "units": 1,
+            "start": 510,
+            "end": 540
+          },
+          {
+            "call": "fallback",
+            "resource": "courier",
+            "units": 1,
+            "start": 540,
+            "end": 720
+          },
+          {
+            "call": "branch",
+            "resource": "courier",
+            "units": 1,
+            "start": 720,
+            "end": 961
+          }
+        ],
+        "outcomes": {
+          "mobile": {
+            "arrival": 720,
+            "deadline": 720,
+            "state": "served",
+            "reason": "on time via fallback",
+            "late_minutes": 0,
+            "recovery_minutes": 180
+          },
+          "branch": {
+            "arrival": 961,
+            "deadline": 960,
+            "state": "missed",
+            "reason": "late after waiting for courier",
+            "late_minutes": 1,
+            "recovery_minutes": null
+          }
+        }
+      },
+      "repair": {
+        "world": {
+          "failed": true,
+          "authorized": true,
+          "branch_minutes": 241,
+          "repair": 990
+        },
+        "option": "repair",
+        "decisions": {
+          "repair": {
+            "booked": true,
+            "van": true,
+            "backup": false,
+            "closed": false,
+            "release": true,
+            "dispatch": true
+          }
+        },
+        "trace": {
+          "schema": "6ed968088643ddb1b5b18686b502397dba5566bee9fad856382562535706230f",
+          "events": [
+            {
+              "id": "m1",
+              "party": "mobile",
+              "operation": "prepare",
+              "start": 480,
+              "end": 510,
+              "before": "reserved",
+              "after": "ready",
+              "outcome": "return",
+              "exception": null,
+              "evidence": "booking"
+            },
+            {
+              "id": "b1",
+              "party": "branch",
+              "operation": "prepare",
+              "start": 480,
+              "end": 510,
+              "before": "reserved",
+              "after": "ready",
+              "outcome": "return",
+              "exception": null,
+              "evidence": "booking"
+            },
+            {
+              "id": "primary",
+              "party": "mobile",
+              "operation": "van-delivery",
+              "start": 510,
+              "end": 540,
+              "before": "ready",
+              "after": "ready",
+              "outcome": "throw",
+              "exception": "unavailable",
+              "evidence": "van"
+            },
+            {
+              "id": "branch",
+              "party": "branch",
+              "operation": "branch-delivery",
+              "start": 690,
+              "end": 931,
+              "before": "ready",
+              "after": "served",
+              "outcome": "return",
+              "exception": null,
+              "evidence": "booking"
+            },
+            {
+              "id": "repair",
+              "party": "mobile",
+              "operation": "van-delivery",
+              "start": 990,
+              "end": 1020,
+              "before": "ready",
+              "after": "missed",
+              "outcome": "return",
+              "exception": null,
+              "evidence": "van"
+            }
+          ],
+          "final": {
+            "mobile": "missed",
+            "branch": "served"
+          }
+        },
+        "ledger": [
+          {
+            "call": "m1",
+            "resource": "desk",
+            "units": 1,
+            "start": 480,
+            "end": 510
+          },
+          {
+            "call": "b1",
+            "resource": "desk",
+            "units": 1,
+            "start": 480,
+            "end": 510
+          },
+          {
+            "call": "primary",
+            "resource": "courier",
+            "units": 1,
+            "start": 510,
+            "end": 540
+          },
+          {
+            "call": "branch",
+            "resource": "courier",
+            "units": 1,
+            "start": 690,
+            "end": 931
+          },
+          {
+            "call": "repair",
+            "resource": "courier",
+            "units": 1,
+            "start": 990,
+            "end": 1020
+          }
+        ],
+        "outcomes": {
+          "mobile": {
+            "arrival": 1020,
+            "deadline": 720,
+            "state": "missed",
+            "reason": "late after repair",
+            "late_minutes": 300,
+            "recovery_minutes": 480
+          },
+          "branch": {
+            "arrival": 931,
+            "deadline": 960,
+            "state": "served",
+            "reason": "on time via branch",
+            "late_minutes": 0,
+            "recovery_minutes": null
+          }
+        }
+      },
+      "none": {
+        "world": {
+          "failed": true,
+          "authorized": true,
+          "branch_minutes": 241,
+          "repair": 990
+        },
+        "option": "none",
+        "decisions": {},
+        "trace": {
+          "schema": "6ed968088643ddb1b5b18686b502397dba5566bee9fad856382562535706230f",
+          "events": [
+            {
+              "id": "m1",
+              "party": "mobile",
+              "operation": "prepare",
+              "start": 480,
+              "end": 510,
+              "before": "reserved",
+              "after": "ready",
+              "outcome": "return",
+              "exception": null,
+              "evidence": "booking"
+            },
+            {
+              "id": "b1",
+              "party": "branch",
+              "operation": "prepare",
+              "start": 480,
+              "end": 510,
+              "before": "reserved",
+              "after": "ready",
+              "outcome": "return",
+              "exception": null,
+              "evidence": "booking"
+            },
+            {
+              "id": "primary",
+              "party": "mobile",
+              "operation": "van-delivery",
+              "start": 510,
+              "end": 540,
+              "before": "ready",
+              "after": "ready",
+              "outcome": "throw",
+              "exception": "unavailable",
+              "evidence": "van"
+            },
+            {
+              "id": "branch",
+              "party": "branch",
+              "operation": "branch-delivery",
+              "start": 690,
+              "end": 931,
+              "before": "ready",
+              "after": "served",
+              "outcome": "return",
+              "exception": null,
+              "evidence": "booking"
+            }
+          ],
+          "final": {
+            "mobile": "ready",
+            "branch": "served"
+          }
+        },
+        "ledger": [
+          {
+            "call": "m1",
+            "resource": "desk",
+            "units": 1,
+            "start": 480,
+            "end": 510
+          },
+          {
+            "call": "b1",
+            "resource": "desk",
+            "units": 1,
+            "start": 480,
+            "end": 510
+          },
+          {
+            "call": "primary",
+            "resource": "courier",
+            "units": 1,
+            "start": 510,
+            "end": 540
+          },
+          {
+            "call": "branch",
+            "resource": "courier",
+            "units": 1,
+            "start": 690,
+            "end": 931
+          }
+        ],
+        "outcomes": {
+          "mobile": {
+            "arrival": null,
+            "deadline": 720,
+            "state": "ready",
+            "reason": "no retry selected",
+            "late_minutes": null,
+            "recovery_minutes": null
+          },
+          "branch": {
+            "arrival": 931,
+            "deadline": 960,
+            "state": "served",
+            "reason": "on time via branch",
+            "late_minutes": 0,
+            "recovery_minutes": null
+          }
+        }
+      }
+    }
+  },
+  "uncertain travel": {
+    "allowed-240": {
+      "fallback": {
+        "world": {
+          "failed": true,
+          "authorized": true,
+          "branch_minutes": 240,
+          "repair": 990
+        },
+        "option": "fallback",
+        "decisions": {
+          "fallback": {
+            "booked": true,
+            "van": false,
+            "backup": true,
+            "closed": false,
+            "release": true,
+            "dispatch": true
+          }
+        },
+        "trace": {
+          "schema": "6ed968088643ddb1b5b18686b502397dba5566bee9fad856382562535706230f",
+          "events": [
+            {
+              "id": "m1",
+              "party": "mobile",
+              "operation": "prepare",
+              "start": 480,
+              "end": 510,
+              "before": "reserved",
+              "after": "ready",
+              "outcome": "return",
+              "exception": null,
+              "evidence": "booking"
+            },
+            {
+              "id": "b1",
+              "party": "branch",
+              "operation": "prepare",
+              "start": 480,
+              "end": 510,
+              "before": "reserved",
+              "after": "ready",
+              "outcome": "return",
+              "exception": null,
+              "evidence": "booking"
+            },
+            {
+              "id": "primary",
+              "party": "mobile",
+              "operation": "van-delivery",
+              "start": 510,
+              "end": 540,
+              "before": "ready",
+              "after": "ready",
+              "outcome": "throw",
+              "exception": "unavailable",
+              "evidence": "van"
+            },
+            {
+              "id": "fallback",
+              "party": "mobile",
+              "operation": "van-delivery",
+              "start": 540,
+              "end": 720,
+              "before": "ready",
+              "after": "served",
+              "outcome": "return",
+              "exception": null,
+              "evidence": "van"
+            },
+            {
+              "id": "branch",
+              "party": "branch",
+              "operation": "branch-delivery",
+              "start": 720,
+              "end": 960,
+              "before": "ready",
+              "after": "served",
+              "outcome": "return",
+              "exception": null,
+              "evidence": "booking"
+            }
+          ],
+          "final": {
+            "mobile": "served",
+            "branch": "served"
+          }
+        },
+        "ledger": [
+          {
+            "call": "m1",
+            "resource": "desk",
+            "units": 1,
+            "start": 480,
+            "end": 510
+          },
+          {
+            "call": "b1",
+            "resource": "desk",
+            "units": 1,
+            "start": 480,
+            "end": 510
+          },
+          {
+            "call": "primary",
+            "resource": "courier",
+            "units": 1,
+            "start": 510,
+            "end": 540
+          },
+          {
+            "call": "fallback",
+            "resource": "courier",
+            "units": 1,
+            "start": 540,
+            "end": 720
+          },
+          {
+            "call": "branch",
+            "resource": "courier",
+            "units": 1,
+            "start": 720,
+            "end": 960
+          }
+        ],
+        "outcomes": {
+          "mobile": {
+            "arrival": 720,
+            "deadline": 720,
+            "state": "served",
+            "reason": "on time via fallback",
+            "late_minutes": 0,
+            "recovery_minutes": 180
+          },
+          "branch": {
+            "arrival": 960,
+            "deadline": 960,
+            "state": "served",
+            "reason": "on time via branch",
+            "late_minutes": 0,
+            "recovery_minutes": null
+          }
+        }
+      },
+      "repair": {
+        "world": {
+          "failed": true,
+          "authorized": true,
+          "branch_minutes": 240,
+          "repair": 990
+        },
+        "option": "repair",
+        "decisions": {
+          "repair": {
+            "booked": true,
+            "van": true,
+            "backup": false,
+            "closed": false,
+            "release": true,
+            "dispatch": true
+          }
+        },
+        "trace": {
+          "schema": "6ed968088643ddb1b5b18686b502397dba5566bee9fad856382562535706230f",
+          "events": [
+            {
+              "id": "m1",
+              "party": "mobile",
+              "operation": "prepare",
+              "start": 480,
+              "end": 510,
+              "before": "reserved",
+              "after": "ready",
+              "outcome": "return",
+              "exception": null,
+              "evidence": "booking"
+            },
+            {
+              "id": "b1",
+              "party": "branch",
+              "operation": "prepare",
+              "start": 480,
+              "end": 510,
+              "before": "reserved",
+              "after": "ready",
+              "outcome": "return",
+              "exception": null,
+              "evidence": "booking"
+            },
+            {
+              "id": "primary",
+              "party": "mobile",
+              "operation": "van-delivery",
+              "start": 510,
+              "end": 540,
+              "before": "ready",
+              "after": "ready",
+              "outcome": "throw",
+              "exception": "unavailable",
+              "evidence": "van"
+            },
+            {
+              "id": "branch",
+              "party": "branch",
+              "operation": "branch-delivery",
+              "start": 690,
+              "end": 930,
+              "before": "ready",
+              "after": "served",
+              "outcome": "return",
+              "exception": null,
+              "evidence": "booking"
+            },
+            {
+              "id": "repair",
+              "party": "mobile",
+              "operation": "van-delivery",
+              "start": 990,
+              "end": 1020,
+              "before": "ready",
+              "after": "missed",
+              "outcome": "return",
+              "exception": null,
+              "evidence": "van"
+            }
+          ],
+          "final": {
+            "mobile": "missed",
+            "branch": "served"
+          }
+        },
+        "ledger": [
+          {
+            "call": "m1",
+            "resource": "desk",
+            "units": 1,
+            "start": 480,
+            "end": 510
+          },
+          {
+            "call": "b1",
+            "resource": "desk",
+            "units": 1,
+            "start": 480,
+            "end": 510
+          },
+          {
+            "call": "primary",
+            "resource": "courier",
+            "units": 1,
+            "start": 510,
+            "end": 540
+          },
+          {
+            "call": "branch",
+            "resource": "courier",
+            "units": 1,
+            "start": 690,
+            "end": 930
+          },
+          {
+            "call": "repair",
+            "resource": "courier",
+            "units": 1,
+            "start": 990,
+            "end": 1020
+          }
+        ],
+        "outcomes": {
+          "mobile": {
+            "arrival": 1020,
+            "deadline": 720,
+            "state": "missed",
+            "reason": "late after repair",
+            "late_minutes": 300,
+            "recovery_minutes": 480
+          },
+          "branch": {
+            "arrival": 930,
+            "deadline": 960,
+            "state": "served",
+            "reason": "on time via branch",
+            "late_minutes": 0,
+            "recovery_minutes": null
+          }
+        }
+      },
+      "none": {
+        "world": {
+          "failed": true,
+          "authorized": true,
+          "branch_minutes": 240,
+          "repair": 990
+        },
+        "option": "none",
+        "decisions": {},
+        "trace": {
+          "schema": "6ed968088643ddb1b5b18686b502397dba5566bee9fad856382562535706230f",
+          "events": [
+            {
+              "id": "m1",
+              "party": "mobile",
+              "operation": "prepare",
+              "start": 480,
+              "end": 510,
+              "before": "reserved",
+              "after": "ready",
+              "outcome": "return",
+              "exception": null,
+              "evidence": "booking"
+            },
+            {
+              "id": "b1",
+              "party": "branch",
+              "operation": "prepare",
+              "start": 480,
+              "end": 510,
+              "before": "reserved",
+              "after": "ready",
+              "outcome": "return",
+              "exception": null,
+              "evidence": "booking"
+            },
+            {
+              "id": "primary",
+              "party": "mobile",
+              "operation": "van-delivery",
+              "start": 510,
+              "end": 540,
+              "before": "ready",
+              "after": "ready",
+              "outcome": "throw",
+              "exception": "unavailable",
+              "evidence": "van"
+            },
+            {
+              "id": "branch",
+              "party": "branch",
+              "operation": "branch-delivery",
+              "start": 690,
+              "end": 930,
+              "before": "ready",
+              "after": "served",
+              "outcome": "return",
+              "exception": null,
+              "evidence": "booking"
+            }
+          ],
+          "final": {
+            "mobile": "ready",
+            "branch": "served"
+          }
+        },
+        "ledger": [
+          {
+            "call": "m1",
+            "resource": "desk",
+            "units": 1,
+            "start": 480,
+            "end": 510
+          },
+          {
+            "call": "b1",
+            "resource": "desk",
+            "units": 1,
+            "start": 480,
+            "end": 510
+          },
+          {
+            "call": "primary",
+            "resource": "courier",
+            "units": 1,
+            "start": 510,
+            "end": 540
+          },
+          {
+            "call": "branch",
+            "resource": "courier",
+            "units": 1,
+            "start": 690,
+            "end": 930
+          }
+        ],
+        "outcomes": {
+          "mobile": {
+            "arrival": null,
+            "deadline": 720,
+            "state": "ready",
+            "reason": "no retry selected",
+            "late_minutes": null,
+            "recovery_minutes": null
+          },
+          "branch": {
+            "arrival": 930,
+            "deadline": 960,
+            "state": "served",
+            "reason": "on time via branch",
+            "late_minutes": 0,
+            "recovery_minutes": null
+          }
+        }
+      }
+    },
+    "allowed-241": {
+      "fallback": {
+        "world": {
+          "failed": true,
+          "authorized": true,
+          "branch_minutes": 241,
+          "repair": 990
+        },
+        "option": "fallback",
+        "decisions": {
+          "fallback": {
+            "booked": true,
+            "van": false,
+            "backup": true,
+            "closed": false,
+            "release": true,
+            "dispatch": true
+          }
+        },
+        "trace": {
+          "schema": "6ed968088643ddb1b5b18686b502397dba5566bee9fad856382562535706230f",
+          "events": [
+            {
+              "id": "m1",
+              "party": "mobile",
+              "operation": "prepare",
+              "start": 480,
+              "end": 510,
+              "before": "reserved",
+              "after": "ready",
+              "outcome": "return",
+              "exception": null,
+              "evidence": "booking"
+            },
+            {
+              "id": "b1",
+              "party": "branch",
+              "operation": "prepare",
+              "start": 480,
+              "end": 510,
+              "before": "reserved",
+              "after": "ready",
+              "outcome": "return",
+              "exception": null,
+              "evidence": "booking"
+            },
+            {
+              "id": "primary",
+              "party": "mobile",
+              "operation": "van-delivery",
+              "start": 510,
+              "end": 540,
+              "before": "ready",
+              "after": "ready",
+              "outcome": "throw",
+              "exception": "unavailable",
+              "evidence": "van"
+            },
+            {
+              "id": "fallback",
+              "party": "mobile",
+              "operation": "van-delivery",
+              "start": 540,
+              "end": 720,
+              "before": "ready",
+              "after": "served",
+              "outcome": "return",
+              "exception": null,
+              "evidence": "van"
+            },
+            {
+              "id": "branch",
+              "party": "branch",
+              "operation": "branch-delivery",
+              "start": 720,
+              "end": 961,
+              "before": "ready",
+              "after": "missed",
+              "outcome": "return",
+              "exception": null,
+              "evidence": "booking"
+            }
+          ],
+          "final": {
+            "mobile": "served",
+            "branch": "missed"
+          }
+        },
+        "ledger": [
+          {
+            "call": "m1",
+            "resource": "desk",
+            "units": 1,
+            "start": 480,
+            "end": 510
+          },
+          {
+            "call": "b1",
+            "resource": "desk",
+            "units": 1,
+            "start": 480,
+            "end": 510
+          },
+          {
+            "call": "primary",
+            "resource": "courier",
+            "units": 1,
+            "start": 510,
+            "end": 540
+          },
+          {
+            "call": "fallback",
+            "resource": "courier",
+            "units": 1,
+            "start": 540,
+            "end": 720
+          },
+          {
+            "call": "branch",
+            "resource": "courier",
+            "units": 1,
+            "start": 720,
+            "end": 961
+          }
+        ],
+        "outcomes": {
+          "mobile": {
+            "arrival": 720,
+            "deadline": 720,
+            "state": "served",
+            "reason": "on time via fallback",
+            "late_minutes": 0,
+            "recovery_minutes": 180
+          },
+          "branch": {
+            "arrival": 961,
+            "deadline": 960,
+            "state": "missed",
+            "reason": "late after waiting for courier",
+            "late_minutes": 1,
+            "recovery_minutes": null
+          }
+        }
+      },
+      "repair": {
+        "world": {
+          "failed": true,
+          "authorized": true,
+          "branch_minutes": 241,
+          "repair": 990
+        },
+        "option": "repair",
+        "decisions": {
+          "repair": {
+            "booked": true,
+            "van": true,
+            "backup": false,
+            "closed": false,
+            "release": true,
+            "dispatch": true
+          }
+        },
+        "trace": {
+          "schema": "6ed968088643ddb1b5b18686b502397dba5566bee9fad856382562535706230f",
+          "events": [
+            {
+              "id": "m1",
+              "party": "mobile",
+              "operation": "prepare",
+              "start": 480,
+              "end": 510,
+              "before": "reserved",
+              "after": "ready",
+              "outcome": "return",
+              "exception": null,
+              "evidence": "booking"
+            },
+            {
+              "id": "b1",
+              "party": "branch",
+              "operation": "prepare",
+              "start": 480,
+              "end": 510,
+              "before": "reserved",
+              "after": "ready",
+              "outcome": "return",
+              "exception": null,
+              "evidence": "booking"
+            },
+            {
+              "id": "primary",
+              "party": "mobile",
+              "operation": "van-delivery",
+              "start": 510,
+              "end": 540,
+              "before": "ready",
+              "after": "ready",
+              "outcome": "throw",
+              "exception": "unavailable",
+              "evidence": "van"
+            },
+            {
+              "id": "branch",
+              "party": "branch",
+              "operation": "branch-delivery",
+              "start": 690,
+              "end": 931,
+              "before": "ready",
+              "after": "served",
+              "outcome": "return",
+              "exception": null,
+              "evidence": "booking"
+            },
+            {
+              "id": "repair",
+              "party": "mobile",
+              "operation": "van-delivery",
+              "start": 990,
+              "end": 1020,
+              "before": "ready",
+              "after": "missed",
+              "outcome": "return",
+              "exception": null,
+              "evidence": "van"
+            }
+          ],
+          "final": {
+            "mobile": "missed",
+            "branch": "served"
+          }
+        },
+        "ledger": [
+          {
+            "call": "m1",
+            "resource": "desk",
+            "units": 1,
+            "start": 480,
+            "end": 510
+          },
+          {
+            "call": "b1",
+            "resource": "desk",
+            "units": 1,
+            "start": 480,
+            "end": 510
+          },
+          {
+            "call": "primary",
+            "resource": "courier",
+            "units": 1,
+            "start": 510,
+            "end": 540
+          },
+          {
+            "call": "branch",
+            "resource": "courier",
+            "units": 1,
+            "start": 690,
+            "end": 931
+          },
+          {
+            "call": "repair",
+            "resource": "courier",
+            "units": 1,
+            "start": 990,
+            "end": 1020
+          }
+        ],
+        "outcomes": {
+          "mobile": {
+            "arrival": 1020,
+            "deadline": 720,
+            "state": "missed",
+            "reason": "late after repair",
+            "late_minutes": 300,
+            "recovery_minutes": 480
+          },
+          "branch": {
+            "arrival": 931,
+            "deadline": 960,
+            "state": "served",
+            "reason": "on time via branch",
+            "late_minutes": 0,
+            "recovery_minutes": null
+          }
+        }
+      },
+      "none": {
+        "world": {
+          "failed": true,
+          "authorized": true,
+          "branch_minutes": 241,
+          "repair": 990
+        },
+        "option": "none",
+        "decisions": {},
+        "trace": {
+          "schema": "6ed968088643ddb1b5b18686b502397dba5566bee9fad856382562535706230f",
+          "events": [
+            {
+              "id": "m1",
+              "party": "mobile",
+              "operation": "prepare",
+              "start": 480,
+              "end": 510,
+              "before": "reserved",
+              "after": "ready",
+              "outcome": "return",
+              "exception": null,
+              "evidence": "booking"
+            },
+            {
+              "id": "b1",
+              "party": "branch",
+              "operation": "prepare",
+              "start": 480,
+              "end": 510,
+              "before": "reserved",
+              "after": "ready",
+              "outcome": "return",
+              "exception": null,
+              "evidence": "booking"
+            },
+            {
+              "id": "primary",
+              "party": "mobile",
+              "operation": "van-delivery",
+              "start": 510,
+              "end": 540,
+              "before": "ready",
+              "after": "ready",
+              "outcome": "throw",
+              "exception": "unavailable",
+              "evidence": "van"
+            },
+            {
+              "id": "branch",
+              "party": "branch",
+              "operation": "branch-delivery",
+              "start": 690,
+              "end": 931,
+              "before": "ready",
+              "after": "served",
+              "outcome": "return",
+              "exception": null,
+              "evidence": "booking"
+            }
+          ],
+          "final": {
+            "mobile": "ready",
+            "branch": "served"
+          }
+        },
+        "ledger": [
+          {
+            "call": "m1",
+            "resource": "desk",
+            "units": 1,
+            "start": 480,
+            "end": 510
+          },
+          {
+            "call": "b1",
+            "resource": "desk",
+            "units": 1,
+            "start": 480,
+            "end": 510
+          },
+          {
+            "call": "primary",
+            "resource": "courier",
+            "units": 1,
+            "start": 510,
+            "end": 540
+          },
+          {
+            "call": "branch",
+            "resource": "courier",
+            "units": 1,
+            "start": 690,
+            "end": 931
+          }
+        ],
+        "outcomes": {
+          "mobile": {
+            "arrival": null,
+            "deadline": 720,
+            "state": "ready",
+            "reason": "no retry selected",
+            "late_minutes": null,
+            "recovery_minutes": null
+          },
+          "branch": {
+            "arrival": 931,
+            "deadline": 960,
+            "state": "served",
+            "reason": "on time via branch",
+            "late_minutes": 0,
+            "recovery_minutes": null
+          }
+        }
+      }
+    }
+  },
+  "uncertain permission": {
+    "denied-241": {
+      "fallback": {
+        "world": {
+          "failed": true,
+          "authorized": false,
+          "branch_minutes": 241,
+          "repair": 990
+        },
+        "option": "fallback",
+        "decisions": {
+          "fallback": {
+            "booked": true,
+            "van": false,
+            "backup": false,
+            "closed": false,
+            "release": false,
+            "dispatch": false
+          },
+          "repair": {
+            "booked": true,
+            "van": true,
+            "backup": false,
+            "closed": false,
+            "release": true,
+            "dispatch": true
+          }
+        },
+        "trace": {
+          "schema": "6ed968088643ddb1b5b18686b502397dba5566bee9fad856382562535706230f",
+          "events": [
+            {
+              "id": "m1",
+              "party": "mobile",
+              "operation": "prepare",
+              "start": 480,
+              "end": 510,
+              "before": "reserved",
+              "after": "ready",
+              "outcome": "return",
+              "exception": null,
+              "evidence": "booking"
+            },
+            {
+              "id": "b1",
+              "party": "branch",
+              "operation": "prepare",
+              "start": 480,
+              "end": 510,
+              "before": "reserved",
+              "after": "ready",
+              "outcome": "return",
+              "exception": null,
+              "evidence": "booking"
+            },
+            {
+              "id": "primary",
+              "party": "mobile",
+              "operation": "van-delivery",
+              "start": 510,
+              "end": 540,
+              "before": "ready",
+              "after": "ready",
+              "outcome": "throw",
+              "exception": "unavailable",
+              "evidence": "van"
+            },
+            {
+              "id": "branch",
+              "party": "branch",
+              "operation": "branch-delivery",
+              "start": 690,
+              "end": 931,
+              "before": "ready",
+              "after": "served",
+              "outcome": "return",
+              "exception": null,
+              "evidence": "booking"
+            },
+            {
+              "id": "repair",
+              "party": "mobile",
+              "operation": "van-delivery",
+              "start": 990,
+              "end": 1020,
+              "before": "ready",
+              "after": "missed",
+              "outcome": "return",
+              "exception": null,
+              "evidence": "van"
+            }
+          ],
+          "final": {
+            "mobile": "missed",
+            "branch": "served"
+          }
+        },
+        "ledger": [
+          {
+            "call": "m1",
+            "resource": "desk",
+            "units": 1,
+            "start": 480,
+            "end": 510
+          },
+          {
+            "call": "b1",
+            "resource": "desk",
+            "units": 1,
+            "start": 480,
+            "end": 510
+          },
+          {
+            "call": "primary",
+            "resource": "courier",
+            "units": 1,
+            "start": 510,
+            "end": 540
+          },
+          {
+            "call": "branch",
+            "resource": "courier",
+            "units": 1,
+            "start": 690,
+            "end": 931
+          },
+          {
+            "call": "repair",
+            "resource": "courier",
+            "units": 1,
+            "start": 990,
+            "end": 1020
+          }
+        ],
+        "outcomes": {
+          "mobile": {
+            "arrival": 1020,
+            "deadline": 720,
+            "state": "missed",
+            "reason": "late after repair",
+            "late_minutes": 300,
+            "recovery_minutes": 480
+          },
+          "branch": {
+            "arrival": 931,
+            "deadline": 960,
+            "state": "served",
+            "reason": "on time via branch",
+            "late_minutes": 0,
+            "recovery_minutes": null
+          }
+        }
+      },
+      "repair": {
+        "world": {
+          "failed": true,
+          "authorized": false,
+          "branch_minutes": 241,
+          "repair": 990
+        },
+        "option": "repair",
+        "decisions": {
+          "repair": {
+            "booked": true,
+            "van": true,
+            "backup": false,
+            "closed": false,
+            "release": true,
+            "dispatch": true
+          }
+        },
+        "trace": {
+          "schema": "6ed968088643ddb1b5b18686b502397dba5566bee9fad856382562535706230f",
+          "events": [
+            {
+              "id": "m1",
+              "party": "mobile",
+              "operation": "prepare",
+              "start": 480,
+              "end": 510,
+              "before": "reserved",
+              "after": "ready",
+              "outcome": "return",
+              "exception": null,
+              "evidence": "booking"
+            },
+            {
+              "id": "b1",
+              "party": "branch",
+              "operation": "prepare",
+              "start": 480,
+              "end": 510,
+              "before": "reserved",
+              "after": "ready",
+              "outcome": "return",
+              "exception": null,
+              "evidence": "booking"
+            },
+            {
+              "id": "primary",
+              "party": "mobile",
+              "operation": "van-delivery",
+              "start": 510,
+              "end": 540,
+              "before": "ready",
+              "after": "ready",
+              "outcome": "throw",
+              "exception": "unavailable",
+              "evidence": "van"
+            },
+            {
+              "id": "branch",
+              "party": "branch",
+              "operation": "branch-delivery",
+              "start": 690,
+              "end": 931,
+              "before": "ready",
+              "after": "served",
+              "outcome": "return",
+              "exception": null,
+              "evidence": "booking"
+            },
+            {
+              "id": "repair",
+              "party": "mobile",
+              "operation": "van-delivery",
+              "start": 990,
+              "end": 1020,
+              "before": "ready",
+              "after": "missed",
+              "outcome": "return",
+              "exception": null,
+              "evidence": "van"
+            }
+          ],
+          "final": {
+            "mobile": "missed",
+            "branch": "served"
+          }
+        },
+        "ledger": [
+          {
+            "call": "m1",
+            "resource": "desk",
+            "units": 1,
+            "start": 480,
+            "end": 510
+          },
+          {
+            "call": "b1",
+            "resource": "desk",
+            "units": 1,
+            "start": 480,
+            "end": 510
+          },
+          {
+            "call": "primary",
+            "resource": "courier",
+            "units": 1,
+            "start": 510,
+            "end": 540
+          },
+          {
+            "call": "branch",
+            "resource": "courier",
+            "units": 1,
+            "start": 690,
+            "end": 931
+          },
+          {
+            "call": "repair",
+            "resource": "courier",
+            "units": 1,
+            "start": 990,
+            "end": 1020
+          }
+        ],
+        "outcomes": {
+          "mobile": {
+            "arrival": 1020,
+            "deadline": 720,
+            "state": "missed",
+            "reason": "late after repair",
+            "late_minutes": 300,
+            "recovery_minutes": 480
+          },
+          "branch": {
+            "arrival": 931,
+            "deadline": 960,
+            "state": "served",
+            "reason": "on time via branch",
+            "late_minutes": 0,
+            "recovery_minutes": null
+          }
+        }
+      },
+      "none": {
+        "world": {
+          "failed": true,
+          "authorized": false,
+          "branch_minutes": 241,
+          "repair": 990
+        },
+        "option": "none",
+        "decisions": {},
+        "trace": {
+          "schema": "6ed968088643ddb1b5b18686b502397dba5566bee9fad856382562535706230f",
+          "events": [
+            {
+              "id": "m1",
+              "party": "mobile",
+              "operation": "prepare",
+              "start": 480,
+              "end": 510,
+              "before": "reserved",
+              "after": "ready",
+              "outcome": "return",
+              "exception": null,
+              "evidence": "booking"
+            },
+            {
+              "id": "b1",
+              "party": "branch",
+              "operation": "prepare",
+              "start": 480,
+              "end": 510,
+              "before": "reserved",
+              "after": "ready",
+              "outcome": "return",
+              "exception": null,
+              "evidence": "booking"
+            },
+            {
+              "id": "primary",
+              "party": "mobile",
+              "operation": "van-delivery",
+              "start": 510,
+              "end": 540,
+              "before": "ready",
+              "after": "ready",
+              "outcome": "throw",
+              "exception": "unavailable",
+              "evidence": "van"
+            },
+            {
+              "id": "branch",
+              "party": "branch",
+              "operation": "branch-delivery",
+              "start": 690,
+              "end": 931,
+              "before": "ready",
+              "after": "served",
+              "outcome": "return",
+              "exception": null,
+              "evidence": "booking"
+            }
+          ],
+          "final": {
+            "mobile": "ready",
+            "branch": "served"
+          }
+        },
+        "ledger": [
+          {
+            "call": "m1",
+            "resource": "desk",
+            "units": 1,
+            "start": 480,
+            "end": 510
+          },
+          {
+            "call": "b1",
+            "resource": "desk",
+            "units": 1,
+            "start": 480,
+            "end": 510
+          },
+          {
+            "call": "primary",
+            "resource": "courier",
+            "units": 1,
+            "start": 510,
+            "end": 540
+          },
+          {
+            "call": "branch",
+            "resource": "courier",
+            "units": 1,
+            "start": 690,
+            "end": 931
+          }
+        ],
+        "outcomes": {
+          "mobile": {
+            "arrival": null,
+            "deadline": 720,
+            "state": "ready",
+            "reason": "no retry selected",
+            "late_minutes": null,
+            "recovery_minutes": null
+          },
+          "branch": {
+            "arrival": 931,
+            "deadline": 960,
+            "state": "served",
+            "reason": "on time via branch",
+            "late_minutes": 0,
+            "recovery_minutes": null
+          }
+        }
+      }
+    },
+    "allowed-241": {
+      "fallback": {
+        "world": {
+          "failed": true,
+          "authorized": true,
+          "branch_minutes": 241,
+          "repair": 990
+        },
+        "option": "fallback",
+        "decisions": {
+          "fallback": {
+            "booked": true,
+            "van": false,
+            "backup": true,
+            "closed": false,
+            "release": true,
+            "dispatch": true
+          }
+        },
+        "trace": {
+          "schema": "6ed968088643ddb1b5b18686b502397dba5566bee9fad856382562535706230f",
+          "events": [
+            {
+              "id": "m1",
+              "party": "mobile",
+              "operation": "prepare",
+              "start": 480,
+              "end": 510,
+              "before": "reserved",
+              "after": "ready",
+              "outcome": "return",
+              "exception": null,
+              "evidence": "booking"
+            },
+            {
+              "id": "b1",
+              "party": "branch",
+              "operation": "prepare",
+              "start": 480,
+              "end": 510,
+              "before": "reserved",
+              "after": "ready",
+              "outcome": "return",
+              "exception": null,
+              "evidence": "booking"
+            },
+            {
+              "id": "primary",
+              "party": "mobile",
+              "operation": "van-delivery",
+              "start": 510,
+              "end": 540,
+              "before": "ready",
+              "after": "ready",
+              "outcome": "throw",
+              "exception": "unavailable",
+              "evidence": "van"
+            },
+            {
+              "id": "fallback",
+              "party": "mobile",
+              "operation": "van-delivery",
+              "start": 540,
+              "end": 720,
+              "before": "ready",
+              "after": "served",
+              "outcome": "return",
+              "exception": null,
+              "evidence": "van"
+            },
+            {
+              "id": "branch",
+              "party": "branch",
+              "operation": "branch-delivery",
+              "start": 720,
+              "end": 961,
+              "before": "ready",
+              "after": "missed",
+              "outcome": "return",
+              "exception": null,
+              "evidence": "booking"
+            }
+          ],
+          "final": {
+            "mobile": "served",
+            "branch": "missed"
+          }
+        },
+        "ledger": [
+          {
+            "call": "m1",
+            "resource": "desk",
+            "units": 1,
+            "start": 480,
+            "end": 510
+          },
+          {
+            "call": "b1",
+            "resource": "desk",
+            "units": 1,
+            "start": 480,
+            "end": 510
+          },
+          {
+            "call": "primary",
+            "resource": "courier",
+            "units": 1,
+            "start": 510,
+            "end": 540
+          },
+          {
+            "call": "fallback",
+            "resource": "courier",
+            "units": 1,
+            "start": 540,
+            "end": 720
+          },
+          {
+            "call": "branch",
+            "resource": "courier",
+            "units": 1,
+            "start": 720,
+            "end": 961
+          }
+        ],
+        "outcomes": {
+          "mobile": {
+            "arrival": 720,
+            "deadline": 720,
+            "state": "served",
+            "reason": "on time via fallback",
+            "late_minutes": 0,
+            "recovery_minutes": 180
+          },
+          "branch": {
+            "arrival": 961,
+            "deadline": 960,
+            "state": "missed",
+            "reason": "late after waiting for courier",
+            "late_minutes": 1,
+            "recovery_minutes": null
+          }
+        }
+      },
+      "repair": {
+        "world": {
+          "failed": true,
+          "authorized": true,
+          "branch_minutes": 241,
+          "repair": 990
+        },
+        "option": "repair",
+        "decisions": {
+          "repair": {
+            "booked": true,
+            "van": true,
+            "backup": false,
+            "closed": false,
+            "release": true,
+            "dispatch": true
+          }
+        },
+        "trace": {
+          "schema": "6ed968088643ddb1b5b18686b502397dba5566bee9fad856382562535706230f",
+          "events": [
+            {
+              "id": "m1",
+              "party": "mobile",
+              "operation": "prepare",
+              "start": 480,
+              "end": 510,
+              "before": "reserved",
+              "after": "ready",
+              "outcome": "return",
+              "exception": null,
+              "evidence": "booking"
+            },
+            {
+              "id": "b1",
+              "party": "branch",
+              "operation": "prepare",
+              "start": 480,
+              "end": 510,
+              "before": "reserved",
+              "after": "ready",
+              "outcome": "return",
+              "exception": null,
+              "evidence": "booking"
+            },
+            {
+              "id": "primary",
+              "party": "mobile",
+              "operation": "van-delivery",
+              "start": 510,
+              "end": 540,
+              "before": "ready",
+              "after": "ready",
+              "outcome": "throw",
+              "exception": "unavailable",
+              "evidence": "van"
+            },
+            {
+              "id": "branch",
+              "party": "branch",
+              "operation": "branch-delivery",
+              "start": 690,
+              "end": 931,
+              "before": "ready",
+              "after": "served",
+              "outcome": "return",
+              "exception": null,
+              "evidence": "booking"
+            },
+            {
+              "id": "repair",
+              "party": "mobile",
+              "operation": "van-delivery",
+              "start": 990,
+              "end": 1020,
+              "before": "ready",
+              "after": "missed",
+              "outcome": "return",
+              "exception": null,
+              "evidence": "van"
+            }
+          ],
+          "final": {
+            "mobile": "missed",
+            "branch": "served"
+          }
+        },
+        "ledger": [
+          {
+            "call": "m1",
+            "resource": "desk",
+            "units": 1,
+            "start": 480,
+            "end": 510
+          },
+          {
+            "call": "b1",
+            "resource": "desk",
+            "units": 1,
+            "start": 480,
+            "end": 510
+          },
+          {
+            "call": "primary",
+            "resource": "courier",
+            "units": 1,
+            "start": 510,
+            "end": 540
+          },
+          {
+            "call": "branch",
+            "resource": "courier",
+            "units": 1,
+            "start": 690,
+            "end": 931
+          },
+          {
+            "call": "repair",
+            "resource": "courier",
+            "units": 1,
+            "start": 990,
+            "end": 1020
+          }
+        ],
+        "outcomes": {
+          "mobile": {
+            "arrival": 1020,
+            "deadline": 720,
+            "state": "missed",
+            "reason": "late after repair",
+            "late_minutes": 300,
+            "recovery_minutes": 480
+          },
+          "branch": {
+            "arrival": 931,
+            "deadline": 960,
+            "state": "served",
+            "reason": "on time via branch",
+            "late_minutes": 0,
+            "recovery_minutes": null
+          }
+        }
+      },
+      "none": {
+        "world": {
+          "failed": true,
+          "authorized": true,
+          "branch_minutes": 241,
+          "repair": 990
+        },
+        "option": "none",
+        "decisions": {},
+        "trace": {
+          "schema": "6ed968088643ddb1b5b18686b502397dba5566bee9fad856382562535706230f",
+          "events": [
+            {
+              "id": "m1",
+              "party": "mobile",
+              "operation": "prepare",
+              "start": 480,
+              "end": 510,
+              "before": "reserved",
+              "after": "ready",
+              "outcome": "return",
+              "exception": null,
+              "evidence": "booking"
+            },
+            {
+              "id": "b1",
+              "party": "branch",
+              "operation": "prepare",
+              "start": 480,
+              "end": 510,
+              "before": "reserved",
+              "after": "ready",
+              "outcome": "return",
+              "exception": null,
+              "evidence": "booking"
+            },
+            {
+              "id": "primary",
+              "party": "mobile",
+              "operation": "van-delivery",
+              "start": 510,
+              "end": 540,
+              "before": "ready",
+              "after": "ready",
+              "outcome": "throw",
+              "exception": "unavailable",
+              "evidence": "van"
+            },
+            {
+              "id": "branch",
+              "party": "branch",
+              "operation": "branch-delivery",
+              "start": 690,
+              "end": 931,
+              "before": "ready",
+              "after": "served",
+              "outcome": "return",
+              "exception": null,
+              "evidence": "booking"
+            }
+          ],
+          "final": {
+            "mobile": "ready",
+            "branch": "served"
+          }
+        },
+        "ledger": [
+          {
+            "call": "m1",
+            "resource": "desk",
+            "units": 1,
+            "start": 480,
+            "end": 510
+          },
+          {
+            "call": "b1",
+            "resource": "desk",
+            "units": 1,
+            "start": 480,
+            "end": 510
+          },
+          {
+            "call": "primary",
+            "resource": "courier",
+            "units": 1,
+            "start": 510,
+            "end": 540
+          },
+          {
+            "call": "branch",
+            "resource": "courier",
+            "units": 1,
+            "start": 690,
+            "end": 931
+          }
+        ],
+        "outcomes": {
+          "mobile": {
+            "arrival": null,
+            "deadline": 720,
+            "state": "ready",
+            "reason": "no retry selected",
+            "late_minutes": null,
+            "recovery_minutes": null
+          },
+          "branch": {
+            "arrival": 931,
+            "deadline": 960,
+            "state": "served",
+            "reason": "on time via branch",
+            "late_minutes": 0,
+            "recovery_minutes": null
+          }
+        }
+      }
+    }
+  },
+  "no recovery": {
+    "denied-240": {
+      "fallback": {
+        "world": {
+          "failed": true,
+          "authorized": false,
+          "branch_minutes": 240,
+          "repair": null
+        },
+        "option": "fallback",
+        "decisions": {
+          "fallback": {
+            "booked": true,
+            "van": false,
+            "backup": false,
+            "closed": false,
+            "release": false,
+            "dispatch": false
+          }
+        },
+        "trace": {
+          "schema": "6ed968088643ddb1b5b18686b502397dba5566bee9fad856382562535706230f",
+          "events": [
+            {
+              "id": "m1",
+              "party": "mobile",
+              "operation": "prepare",
+              "start": 480,
+              "end": 510,
+              "before": "reserved",
+              "after": "ready",
+              "outcome": "return",
+              "exception": null,
+              "evidence": "booking"
+            },
+            {
+              "id": "b1",
+              "party": "branch",
+              "operation": "prepare",
+              "start": 480,
+              "end": 510,
+              "before": "reserved",
+              "after": "ready",
+              "outcome": "return",
+              "exception": null,
+              "evidence": "booking"
+            },
+            {
+              "id": "primary",
+              "party": "mobile",
+              "operation": "van-delivery",
+              "start": 510,
+              "end": 540,
+              "before": "ready",
+              "after": "ready",
+              "outcome": "throw",
+              "exception": "unavailable",
+              "evidence": "van"
+            },
+            {
+              "id": "branch",
+              "party": "branch",
+              "operation": "branch-delivery",
+              "start": 690,
+              "end": 930,
+              "before": "ready",
+              "after": "served",
+              "outcome": "return",
+              "exception": null,
+              "evidence": "booking"
+            }
+          ],
+          "final": {
+            "mobile": "ready",
+            "branch": "served"
+          }
+        },
+        "ledger": [
+          {
+            "call": "m1",
+            "resource": "desk",
+            "units": 1,
+            "start": 480,
+            "end": 510
+          },
+          {
+            "call": "b1",
+            "resource": "desk",
+            "units": 1,
+            "start": 480,
+            "end": 510
+          },
+          {
+            "call": "primary",
+            "resource": "courier",
+            "units": 1,
+            "start": 510,
+            "end": 540
+          },
+          {
+            "call": "branch",
+            "resource": "courier",
+            "units": 1,
+            "start": 690,
+            "end": 930
+          }
+        ],
+        "outcomes": {
+          "mobile": {
+            "arrival": null,
+            "deadline": 720,
+            "state": "ready",
+            "reason": "no available retry",
+            "late_minutes": null,
+            "recovery_minutes": null
+          },
+          "branch": {
+            "arrival": 930,
+            "deadline": 960,
+            "state": "served",
+            "reason": "on time via branch",
+            "late_minutes": 0,
+            "recovery_minutes": null
+          }
+        }
+      },
+      "repair": {
+        "world": {
+          "failed": true,
+          "authorized": false,
+          "branch_minutes": 240,
+          "repair": null
+        },
+        "option": "repair",
+        "decisions": {},
+        "trace": {
+          "schema": "6ed968088643ddb1b5b18686b502397dba5566bee9fad856382562535706230f",
+          "events": [
+            {
+              "id": "m1",
+              "party": "mobile",
+              "operation": "prepare",
+              "start": 480,
+              "end": 510,
+              "before": "reserved",
+              "after": "ready",
+              "outcome": "return",
+              "exception": null,
+              "evidence": "booking"
+            },
+            {
+              "id": "b1",
+              "party": "branch",
+              "operation": "prepare",
+              "start": 480,
+              "end": 510,
+              "before": "reserved",
+              "after": "ready",
+              "outcome": "return",
+              "exception": null,
+              "evidence": "booking"
+            },
+            {
+              "id": "primary",
+              "party": "mobile",
+              "operation": "van-delivery",
+              "start": 510,
+              "end": 540,
+              "before": "ready",
+              "after": "ready",
+              "outcome": "throw",
+              "exception": "unavailable",
+              "evidence": "van"
+            },
+            {
+              "id": "branch",
+              "party": "branch",
+              "operation": "branch-delivery",
+              "start": 690,
+              "end": 930,
+              "before": "ready",
+              "after": "served",
+              "outcome": "return",
+              "exception": null,
+              "evidence": "booking"
+            }
+          ],
+          "final": {
+            "mobile": "ready",
+            "branch": "served"
+          }
+        },
+        "ledger": [
+          {
+            "call": "m1",
+            "resource": "desk",
+            "units": 1,
+            "start": 480,
+            "end": 510
+          },
+          {
+            "call": "b1",
+            "resource": "desk",
+            "units": 1,
+            "start": 480,
+            "end": 510
+          },
+          {
+            "call": "primary",
+            "resource": "courier",
+            "units": 1,
+            "start": 510,
+            "end": 540
+          },
+          {
+            "call": "branch",
+            "resource": "courier",
+            "units": 1,
+            "start": 690,
+            "end": 930
+          }
+        ],
+        "outcomes": {
+          "mobile": {
+            "arrival": null,
+            "deadline": 720,
+            "state": "ready",
+            "reason": "no available retry",
+            "late_minutes": null,
+            "recovery_minutes": null
+          },
+          "branch": {
+            "arrival": 930,
+            "deadline": 960,
+            "state": "served",
+            "reason": "on time via branch",
+            "late_minutes": 0,
+            "recovery_minutes": null
+          }
+        }
+      },
+      "none": {
+        "world": {
+          "failed": true,
+          "authorized": false,
+          "branch_minutes": 240,
+          "repair": null
+        },
+        "option": "none",
+        "decisions": {},
+        "trace": {
+          "schema": "6ed968088643ddb1b5b18686b502397dba5566bee9fad856382562535706230f",
+          "events": [
+            {
+              "id": "m1",
+              "party": "mobile",
+              "operation": "prepare",
+              "start": 480,
+              "end": 510,
+              "before": "reserved",
+              "after": "ready",
+              "outcome": "return",
+              "exception": null,
+              "evidence": "booking"
+            },
+            {
+              "id": "b1",
+              "party": "branch",
+              "operation": "prepare",
+              "start": 480,
+              "end": 510,
+              "before": "reserved",
+              "after": "ready",
+              "outcome": "return",
+              "exception": null,
+              "evidence": "booking"
+            },
+            {
+              "id": "primary",
+              "party": "mobile",
+              "operation": "van-delivery",
+              "start": 510,
+              "end": 540,
+              "before": "ready",
+              "after": "ready",
+              "outcome": "throw",
+              "exception": "unavailable",
+              "evidence": "van"
+            },
+            {
+              "id": "branch",
+              "party": "branch",
+              "operation": "branch-delivery",
+              "start": 690,
+              "end": 930,
+              "before": "ready",
+              "after": "served",
+              "outcome": "return",
+              "exception": null,
+              "evidence": "booking"
+            }
+          ],
+          "final": {
+            "mobile": "ready",
+            "branch": "served"
+          }
+        },
+        "ledger": [
+          {
+            "call": "m1",
+            "resource": "desk",
+            "units": 1,
+            "start": 480,
+            "end": 510
+          },
+          {
+            "call": "b1",
+            "resource": "desk",
+            "units": 1,
+            "start": 480,
+            "end": 510
+          },
+          {
+            "call": "primary",
+            "resource": "courier",
+            "units": 1,
+            "start": 510,
+            "end": 540
+          },
+          {
+            "call": "branch",
+            "resource": "courier",
+            "units": 1,
+            "start": 690,
+            "end": 930
+          }
+        ],
+        "outcomes": {
+          "mobile": {
+            "arrival": null,
+            "deadline": 720,
+            "state": "ready",
+            "reason": "no retry selected",
+            "late_minutes": null,
+            "recovery_minutes": null
+          },
+          "branch": {
+            "arrival": 930,
+            "deadline": 960,
+            "state": "served",
+            "reason": "on time via branch",
+            "late_minutes": 0,
+            "recovery_minutes": null
+          }
+        }
+      }
+    }
+  }
+}
