@@ -1,0 +1,10 @@
+{
+  "A": [720, null, 960, null],
+  "B": [721, null, 960, null],
+  "C": [720, null, 961, null],
+  "D": [721, null, 961, null],
+  "E": [540, "unavailable", 900, null],
+  "F": [540, "unavailable", 900, 720],
+  "G": [540, "unavailable", 900, 721],
+  "H": [540, null, 900, null]
+}

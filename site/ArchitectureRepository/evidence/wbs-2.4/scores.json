@@ -1,0 +1,113 @@
+{
+  "original": {
+    "cases": {
+      "A-original": {
+        "events": 4,
+        "mismatches": []
+      },
+      "B-original": {
+        "events": 4,
+        "mismatches": []
+      },
+      "C-original": {
+        "events": 4,
+        "mismatches": []
+      },
+      "D-original": {
+        "events": 4,
+        "mismatches": []
+      },
+      "E-original": {
+        "events": 4,
+        "mismatches": []
+      },
+      "F-original": {
+        "events": 5,
+        "mismatches": []
+      },
+      "G-original": {
+        "events": 5,
+        "mismatches": []
+      },
+      "H-original": {
+        "events": 4,
+        "mismatches": []
+      }
+    },
+    "exact": 8
+  },
+  "rebuilt": {
+    "cases": {
+      "A-rebuilt": {
+        "events": 4,
+        "mismatches": []
+      },
+      "B-rebuilt": {
+        "events": 4,
+        "mismatches": []
+      },
+      "C-rebuilt": {
+        "events": 4,
+        "mismatches": []
+      },
+      "D-rebuilt": {
+        "events": 4,
+        "mismatches": []
+      },
+      "E-rebuilt": {
+        "events": 4,
+        "mismatches": []
+      },
+      "F-rebuilt": {
+        "events": 5,
+        "mismatches": []
+      },
+      "G-rebuilt": {
+        "events": 5,
+        "mismatches": []
+      },
+      "H-rebuilt": {
+        "events": 4,
+        "mismatches": []
+      }
+    },
+    "exact": 8
+  },
+  "renamed": {
+    "cases": {
+      "A-renamed": {
+        "events": 4,
+        "mismatches": []
+      },
+      "B-renamed": {
+        "events": 4,
+        "mismatches": []
+      },
+      "C-renamed": {
+        "events": 4,
+        "mismatches": []
+      },
+      "D-renamed": {
+        "events": 4,
+        "mismatches": []
+      },
+      "E-renamed": {
+        "events": 4,
+        "mismatches": []
+      },
+      "F-renamed": {
+        "events": 5,
+        "mismatches": []
+      },
+      "G-renamed": {
+        "events": 5,
+        "mismatches": []
+      },
+      "H-renamed": {
+        "events": 4,
+        "mismatches": []
+      }
+    },
+    "exact": 8
+  }
+}

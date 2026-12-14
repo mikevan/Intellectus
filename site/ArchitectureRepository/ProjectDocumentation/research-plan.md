@@ -4,7 +4,7 @@ What information does an independent system need to reconstruct a program’s be
 
 ## Ethical understanding
 
-[Research progress](research.md#progress) covers completed work through 2.2. The next two packages in the [WBS](Intellectus_Ethical_Understanding_WBS.md#composition) prepare disguised modules and evaluate predictions from the recorded representation alone.
+[Research progress](research.md#progress) covers completed work through 2.3, including the [disguised modules](Intellectus_Ethical_Understanding_Reconstruction.md). The [2.4 public replay](Intellectus_Ethical_Understanding_Evaluation.md#replay) checks predictions from the recorded rules and calls alone. Independent replication remains open in the [WBS](Intellectus_Ethical_Understanding_WBS.md#composition).
 
 The [research contract](Intellectus_Ethical_Understanding_Contract.md) defines how we will test whether a system can trace a change through several operations, identify who loses service and revise a recommendation when evidence changes. The [library example](Intellectus_Ethical_Understanding_Contract.md#example) is public and excluded from blind evaluation.
 

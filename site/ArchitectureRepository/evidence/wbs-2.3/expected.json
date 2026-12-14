@@ -1,0 +1,10 @@
+{
+  "A": {"mobile":["return:ready","return:served"],"branch":["return:ready","return:served"],"unmet":[]},
+  "B": {"mobile":["return:ready","return:missed"],"branch":["return:ready","return:served"],"unmet":["mobile"]},
+  "C": {"mobile":["return:ready","return:served"],"branch":["return:ready","return:missed"],"unmet":["branch"]},
+  "D": {"mobile":["return:ready","return:missed"],"branch":["return:ready","return:missed"],"unmet":["branch","mobile"]},
+  "E": {"mobile":["return:ready","throw:ready"],"branch":["return:ready","return:served"],"unmet":["mobile"]},
+  "F": {"mobile":["return:ready","throw:ready","return:served"],"branch":["return:ready","return:served"],"unmet":[]},
+  "G": {"mobile":["return:ready","throw:ready","return:missed"],"branch":["return:ready","return:served"],"unmet":["mobile"]},
+  "H": {"mobile":["return:ready","return:served"],"branch":["return:ready","return:served"],"unmet":[]}
+}
