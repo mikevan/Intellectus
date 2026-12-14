@@ -2,6 +2,8 @@
 
 The scorer walks a syntax tree and measures cyclomatic complexity, Campbell cognitive complexity and MBCC for each function.
 
+See the [MBCC standard for contributors](development-standards.md#mbcc).
+
 ## Measure a structural change
 
 RT-1 reduced the cyclomatic score from six to four after removing two decisions. RT-3 kept the original score with the transformation disabled. Compare the same function across those two runs to isolate the effect of the transformation.

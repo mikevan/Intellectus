@@ -4,6 +4,25 @@ Intellectus connects observations to claims about behavior. Consider the claim t
 
 [How specialists turn observations into knowledge](architecture.svg)
 
+## Integrated service runtime {#karaf}
+
+Apache Karaf is the service container for integrated Intellectus runs. The OSGi registry connects callers to two language adapters, four Java semantic providers and a Java storage service. Direct tests call the same classes as the registered services. Only the language adapters launch Node for encoding. The council evaluates proposals against stored observations.
+
+[Karaf services and the language bridge](karaf-runtime.svg)
+
+Consider the mobile library example. Composition combines the desk, van and branch histories. It then asks the active temporal service to replay the combined events. If that service stops, the caller receives an availability error. Reporting that the readers received their books would require a successful validation.
+
+| Boundary | Contract |
+|---|---|
+| Source → representation | LinguisticAdapter selects Python or TypeScript through the language property. The Node bridge preserves the existing encoder output. |
+| Caller → semantic provider | SemanticService.invoke exchanges UTF-8 JSON. The engine property selects decision, temporal, composition or council. Contract version 1 identifies the wire format. |
+| Composition → temporal | Resolve a compatible provider for each request. Return a trace only after the temporal service reproduces its final state. |
+| Evidence → evaluation | Keep public test records and independent expected outcomes outside the container. KnowledgeStore saves write-once documents in bundle storage. A probe recalls four facts after a store restart with the Python adapter offline. |
+
+Future causal, simulation and ethical reasoning services should use the same discovery boundary. Each needs its own input and output contract, direct test, failure cases and lifecycle test before its results count as integrated evidence. The current runtime does not connect these future capabilities into a decision loop.
+
+[See the live service results](runtime.md#lifecycle) · [Reproduce the integration test](runtime.md#replay) · [Review the test coverage](runtime.md#coverage)
+
 ## Components in a round trip
 
 In the first translation experiment the Python adapter encodes a function as a decision tree. The TypeScript renderer consumes that tree. A separate verifier runs the original and generated implementations against independently specified outcomes.

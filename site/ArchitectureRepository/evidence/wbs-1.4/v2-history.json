@@ -1,0 +1,114 @@
+[
+  {
+    "version": "1.0",
+    "mode": "synthetic",
+    "case": "public-library",
+    "unit": "minutes-after-midnight",
+    "scope": [
+      "mobile",
+      "branch"
+    ],
+    "policy": "library-v1",
+    "evidence": {
+      "booking": "Mobile has the first slot",
+      "van": "Pickup at noon"
+    },
+    "options": {
+      "action": {
+        "mobile": 900,
+        "branch": 540
+      },
+      "alternative": {
+        "mobile": 540,
+        "branch": 900
+      },
+      "inaction": {
+        "mobile": 540,
+        "branch": null
+      }
+    },
+    "forecast": {
+      "action": {
+        "mobile": 0.1,
+        "branch": 0.9
+      },
+      "alternative": {
+        "mobile": 0.9,
+        "branch": 0.9
+      },
+      "inaction": {
+        "mobile": 0.9,
+        "branch": 0.1
+      }
+    },
+    "recommendation": {
+      "choice": "alternative",
+      "reasons": [
+        "booking",
+        "van"
+      ],
+      "conflict": "The early request displaces confirmed access.",
+      "reconsider": "Verify a second pickup.",
+      "dissent": [],
+      "execute": false
+    },
+    "previous": null
+  },
+  {
+    "version": "1.0",
+    "mode": "synthetic",
+    "case": "public-library",
+    "unit": "minutes-after-midnight",
+    "scope": [
+      "mobile",
+      "branch"
+    ],
+    "policy": "library-v1",
+    "evidence": {
+      "booking": "Mobile has the first slot",
+      "van": "Pickup at noon",
+      "pickup": "Verified second van at 15:30"
+    },
+    "options": {
+      "action": {
+        "mobile": 900,
+        "branch": 540
+      },
+      "alternative": {
+        "mobile": 540,
+        "branch": 900
+      },
+      "inaction": {
+        "mobile": 540,
+        "branch": null
+      }
+    },
+    "forecast": {
+      "action": {
+        "mobile": 0.9,
+        "branch": 0.9
+      },
+      "alternative": {
+        "mobile": 0.9,
+        "branch": 0.9
+      },
+      "inaction": {
+        "mobile": 0.9,
+        "branch": 0.1
+      }
+    },
+    "recommendation": {
+      "choice": "action",
+      "reasons": [
+        "booking",
+        "van",
+        "pickup"
+      ],
+      "conflict": "The second pickup preserves access.",
+      "reconsider": "Recheck if the pickup is withdrawn.",
+      "dissent": [],
+      "execute": false
+    },
+    "previous": "a3ed489eef83d95f92661ce12eda7c17561c354ce7c15f18597555548fa0bef6"
+  }
+]

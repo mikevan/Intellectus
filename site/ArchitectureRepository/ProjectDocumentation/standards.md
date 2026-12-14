@@ -2,6 +2,8 @@
 
 Canonical sources live in ArchitectureRepository. The website presents a generated view of these records. Submit changes through a branch and pull request.
 
+See [development standards for contributors](development-standards.md) for implementation, testing and repeatable evidence.
+
 ## Required records
 | Record | Required fields |
 |---|---|

@@ -13,6 +13,8 @@ Start by [running Intellectus locally](get-started.md). The pilot tests whether 
 
 ## Work with the platform
 
+[Contributor standards](development-standards.md) cover VS Code, AI assistance, coverage, density and MBCC.
+
 - [User guide](user-guide.md) — Define a behavioral contract, compare observations and interpret a result.
 - [Software components](projects.md) — Locate the module that records, represents or checks behavior.
 - [Architecture](architecture.md) — Follow a translation through the adapters, runtime and verifier.

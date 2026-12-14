@@ -1,0 +1,4 @@
+{
+  "deeptest.thresholds.minCoverage": 99,
+  "deeptest.thresholds.minDensityPassRate": 90
+}

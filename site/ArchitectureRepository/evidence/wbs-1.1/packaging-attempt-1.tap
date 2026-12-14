@@ -1,0 +1,985 @@
+TAP version 13
+# Subtest: channel 1, structure only: no proposal, and the reason is named
+ok 1 - channel 1, structure only: no proposal, and the reason is named
+  ---
+  duration_ms: 152.9643
+  type: 'test'
+  ...
+# Subtest: channel 2, a declared schema: the field is bridged, the operation is not
+ok 2 - channel 2, a declared schema: the field is bridged, the operation is not
+  ---
+  duration_ms: 2.8293
+  type: 'test'
+  ...
+# Subtest: channel 3, a declared field and an OBSERVED operation: similar, and short of probable
+ok 3 - channel 3, a declared field and an OBSERVED operation: similar, and short of probable
+  ---
+  duration_ms: 1.8733
+  type: 'test'
+  ...
+# Subtest: channel 3b, both correspondences DECLARED by the owner: proposed at probable, difference still shown
+ok 4 - channel 3b, both correspondences DECLARED by the owner: proposed at probable, difference still shown
+  ---
+  duration_ms: 1.3146
+  type: 'test'
+  ...
+# Subtest: the negative control: different behaviour is never proposed, whatever the evidence
+ok 5 - the negative control: different behaviour is never proposed, whatever the evidence
+  ---
+  duration_ms: 11.3458
+  type: 'test'
+  ...
+# Subtest: a proposal enters the store as INFERRED, scoped, traceable, and never verified
+ok 6 - a proposal enters the store as INFERRED, scoped, traceable, and never verified
+  ---
+  duration_ms: 7.2987
+  type: 'test'
+  ...
+# Subtest: the E2 programs contain zero opacity, so the known switch and loop gaps cannot confound the result
+ok 7 - the E2 programs contain zero opacity, so the known switch and loop gaps cannot confound the result
+  ---
+  duration_ms: 4.2229
+  type: 'test'
+  ...
+# Subtest: evidence removal: retract the declaration and the claim goes with it, in the same transaction
+ok 8 - evidence removal: retract the declaration and the claim goes with it, in the same transaction
+  ---
+  duration_ms: 4.214
+  type: 'test'
+  ...
+# Subtest: contradictory evidence: a denial is never outvoted, and both sides are reported
+ok 9 - contradictory evidence: a denial is never outvoted, and both sides are reported
+  ---
+  duration_ms: 1.6759
+  type: 'test'
+  ...
+# Subtest: a denial alone, with nothing affirming it, is also a finding and not silence
+ok 10 - a denial alone, with nothing affirming it, is also a finding and not silence
+  ---
+  duration_ms: 1.3568
+  type: 'test'
+  ...
+# Subtest: pair 1 under IR-7: the same logic differs because one calls a method and the other a function
+ok 11 - pair 1 under IR-7: the same logic differs because one calls a method and the other a function
+  ---
+  duration_ms: 62.2418
+  type: 'test'
+  ...
+# Subtest: pair 1b: the same logic converges when both call the operation the same way
+ok 12 - pair 1b: the same logic converges when both call the operation the same way
+  ---
+  duration_ms: 6.7738
+  type: 'test'
+  ...
+# Subtest: pair 2: five spellings of one constant fingerprint the same
+ok 13 - pair 2: five spellings of one constant fingerprint the same
+  ---
+  duration_ms: 2.6357
+  type: 'test'
+  ...
+# Subtest: pair 3: None against null-or-undefined, with the guard inverted
+ok 14 - pair 3: None against null-or-undefined, with the guard inverted
+  ---
+  duration_ms: 3.4694
+  type: 'test'
+  ...
+# Subtest: pair 4: nested conditional against a flat early-return chain
+ok 15 - pair 4: nested conditional against a flat early-return chain
+  ---
+  duration_ms: 1.5247
+  type: 'test'
+  ...
+# Subtest: a real difference is still a difference: 25000 against 50000
+ok 16 - a real difference is still a difference: 25000 against 50000
+  ---
+  duration_ms: 1.7208
+  type: 'test'
+  ...
+# Subtest: a different effect is a different function, whatever the control flow
+ok 17 - a different effect is a different function, whatever the control flow
+  ---
+  duration_ms: 1.1393
+  type: 'test'
+  ...
+# node:fs:440
+#     return binding.readFileUtf8(path, stringToFlags(options.flag));
+#                    ^
+# Error: ENOENT: no such file or directory, open '<extracted>\\Understanding\\docs\\p0-controls.json'
+#     at readFileSync (node:fs:440:20)
+#     at file:///<extracted>/Understanding/dist/test/e3/callsites.test.js:27:29
+#     at ModuleJob.run (node:internal/modules/esm/module_job:343:25)
+#     at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:681:26)
+#     at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5) {
+#   errno: -4058,
+#   code: 'ENOENT',
+#   syscall: 'open',
+#   path: '<extracted>\\\\Understanding\\\\docs\\\\p0-controls.json'
+# }
+# Node.js v22.23.2
+# Subtest: dist\\test\\e3\\callsites.test.js
+not ok 3 - dist\\test\\e3\\callsites.test.js
+  ---
+  duration_ms: 175.3083
+  type: 'test'
+  location: '<extracted>\\Understanding\\dist\\test\\e3\\callsites.test.js:1:1'
+  failureType: 'testCodeFailure'
+  exitCode: 1
+  signal: ~
+  error: 'test failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# Subtest: fixtures are zero-opacity, so nothing here is confounded by the known gaps
+ok 19 - fixtures are zero-opacity, so nothing here is confounded by the known gaps
+  ---
+  duration_ms: 113.0341
+  type: 'test'
+  ...
+# Subtest: prediction 1: a value crossing two boundaries is derivable, and no step is supplied by the query
+ok 20 - prediction 1: a value crossing two boundaries is derivable, and no step is supplied by the query
+  ---
+  duration_ms: 8.6817
+  type: 'test'
+  ...
+# Subtest: prediction 2: two calls to one callee stay two flows
+ok 21 - prediction 2: two calls to one callee stay two flows
+  ---
+  duration_ms: 3.6864
+  type: 'test'
+  ...
+# Subtest: prediction 3: results of different callees cannot cross
+ok 22 - prediction 3: results of different callees cannot cross
+  ---
+  duration_ms: 2.4321
+  type: 'test'
+  ...
+# Subtest: prediction 4: reversing the argument order changes what is derivable
+ok 23 - prediction 4: reversing the argument order changes what is derivable
+  ---
+  duration_ms: 3.141
+  type: 'test'
+  ...
+# Subtest: prediction 6: an unresolved callee is UNKNOWN and an ambiguous one is AMBIGUOUS, never a guess
+ok 24 - prediction 6: an unresolved callee is UNKNOWN and an ambiguous one is AMBIGUOUS, never a guess
+  ---
+  duration_ms: 39.4771
+  type: 'test'
+  ...
+# Subtest: prediction 7: a derived path names its supporting assertions, and retracting one removes the path
+ok 25 - prediction 7: a derived path names its supporting assertions, and retracting one removes the path
+  ---
+  duration_ms: 2.7461
+  type: 'test'
+  ...
+# Subtest: IR-6 was a representation version; IR-7 is an encoder change and says so
+ok 26 - IR-6 was a representation version; IR-7 is an encoder change and says so
+  ---
+  duration_ms: 1.0016
+  type: 'test'
+  ...
+# Subtest: IR-7 prediction 8: a.visit(x) and b.visit(x) keep distinct receivers despite identical operation and argument
+ok 27 - IR-7 prediction 8: a.visit(x) and b.visit(x) keep distinct receivers despite identical operation and argument
+  ---
+  duration_ms: 2.7164
+  type: 'test'
+  ...
+# Subtest: IR-7 prediction 9: visit(x) stays receiverless; no receiver is manufactured
+ok 28 - IR-7 prediction 9: visit(x) stays receiverless; no receiver is manufactured
+  ---
+  duration_ms: 17.2398
+  type: 'test'
+  ...
+# Subtest: IR-7 prediction 10: the receiver is auditable back to its source construct
+ok 29 - IR-7 prediction 10: the receiver is auditable back to its source construct
+  ---
+  duration_ms: 12.421
+  type: 'test'
+  ...
+# Subtest: IR-7 prediction 11: thing.visit(x) preserves equivalent receiver structure in both languages
+ok 30 - IR-7 prediction 11: thing.visit(x) preserves equivalent receiver structure in both languages
+  ---
+  duration_ms: 0.9264
+  type: 'test'
+  ...
+# Subtest: IR-8: a receiver produced by a bound call is joined to that call's outcome, with provenance
+ok 31 - IR-8: a receiver produced by a bound call is joined to that call's outcome, with provenance
+  ---
+  duration_ms: 37.637
+  type: 'test'
+  ...
+# Subtest: IR-8 negative control: reassignment is not ambiguity, because the IR numbers each binding
+ok 32 - IR-8 negative control: reassignment is not ambiguity, because the IR numbers each binding
+  ---
+  duration_ms: 4.0568
+  type: 'test'
+  ...
+# Subtest: IR-8: a value bound twice under one id yields no edge, because no single producer can be named
+ok 33 - IR-8: a value bound twice under one id yields no edge, because no single producer can be named
+  ---
+  duration_ms: 4.1598
+  type: 'test'
+  ...
+# Subtest: IR-8: a non-invocation producer is never converted into an invocation outcome
+ok 34 - IR-8: a non-invocation producer is never converted into an invocation outcome
+  ---
+  duration_ms: 3.0411
+  type: 'test'
+  ...
+# Subtest: the E3 path searcher is unchanged since it was frozen
+ok 35 - the E3 path searcher is unchanged since it was frozen
+  ---
+  duration_ms: 3.3516
+  type: 'test'
+  ...
+# Subtest: every unresolved invocation is classified, and the totals reconcile with ingestion
+ok 36 - every unresolved invocation is classified, and the totals reconcile with ingestion
+  ---
+  duration_ms: 232.3153
+  type: 'test'
+  ...
+# Subtest: lost flows are counted per occurrence, and every record says why it was classified
+ok 37 - lost flows are counted per occurrence, and every record says why it was classified
+  ---
+  duration_ms: 103.9272
+  type: 'test'
+  ...
+# Subtest: EXTERNAL_UNMODELED rests on declared knowledge and says so; nothing else borrows anything
+ok 38 - EXTERNAL_UNMODELED rests on declared knowledge and says so; nothing else borrows anything
+  ---
+  duration_ms: 121.9344
+  type: 'test'
+  ...
+# Subtest: an operation the corpus does not declare and the list does not contain is UNKNOWN, never guessed
+ok 39 - an operation the corpus does not declare and the list does not contain is UNKNOWN, never guessed
+  ---
+  duration_ms: 80.4389
+  type: 'test'
+  ...
+# Subtest: the ambiguous stay ambiguous: a name declared twice is never resolved to one of them
+ok 40 - the ambiguous stay ambiguous: a name declared twice is never resolved to one of them
+  ---
+  duration_ms: 15.4709
+  type: 'test'
+  ...
+# Subtest: every frozen category has a definition, and every record's category is one of them
+ok 41 - every frozen category has a definition, and every record's category is one of them
+  ---
+  duration_ms: 80.7469
+  type: 'test'
+  ...
+# Subtest: INTERNAL_NONEXECUTABLE rests on the declared class list and names it
+ok 42 - INTERNAL_NONEXECUTABLE rests on the declared class list and names it
+  ---
+  duration_ms: 85.7534
+  type: 'test'
+  ...
+# Subtest: the instrument states what it cannot measure, and does not populate those categories
+ok 43 - the instrument states what it cannot measure, and does not populate those categories
+  ---
+  duration_ms: 68.1414
+  type: 'test'
+  ...
+# Subtest: the split reduced UNKNOWN without changing any total
+ok 44 - the split reduced UNKNOWN without changing any total
+  ---
+  duration_ms: 103.242
+  type: 'test'
+  ...
+# Subtest: no relation is designated as an order relation in R-1B0
+ok 45 - no relation is designated as an order relation in R-1B0
+  ---
+  duration_ms: 1.9962
+  type: 'test'
+  ...
+# Subtest: three observable effects in one executable are three pairs, all unordered
+ok 46 - three observable effects in one executable are three pairs, all unordered
+  ---
+  duration_ms: 55.3695
+  type: 'test'
+  ...
+# Subtest: one observable effect forms no pair and raises no ORDER_UNSPECIFIED
+ok 47 - one observable effect forms no pair and raises no ORDER_UNSPECIFIED
+  ---
+  duration_ms: 5.0905
+  type: 'test'
+  ...
+# Subtest: effects in different executables never form a pair
+ok 48 - effects in different executables never form a pair
+  ---
+  duration_ms: 36.7215
+  type: 'test'
+  ...
+# Subtest: bindings, returns, and completion dependencies never enter the count
+ok 49 - bindings, returns, and completion dependencies never enter the count
+  ---
+  duration_ms: 65.6776
+  type: 'test'
+  ...
+# Subtest: the limits travel with the report
+ok 50 - the limits travel with the report
+  ---
+  duration_ms: 3.6188
+  type: 'test'
+  ...
+# Subtest: every receiver is classified into a frozen origin, and the totals reconcile
+ok 51 - every receiver is classified into a frozen origin, and the totals reconcile
+  ---
+  duration_ms: 296.5567
+  type: 'test'
+  ...
+# Subtest: the prediction: a non-zero subset of receivers has a mechanically traceable origin
+ok 52 - the prediction: a non-zero subset of receivers has a mechanically traceable origin
+  ---
+  duration_ms: 115.873
+  type: 'test'
+  ...
+# Subtest: a receiver traced to a parameter rests on the flow assertions that carried it
+ok 53 - a receiver traced to a parameter rests on the flow assertions that carried it
+  ---
+  duration_ms: 130.1276
+  type: 'test'
+  ...
+# Subtest: UNRESOLVED stays legitimate and says what the encoder recorded instead
+ok 54 - UNRESOLVED stays legitimate and says what the encoder recorded instead
+  ---
+  duration_ms: 70.8123
+  type: 'test'
+  ...
+# Subtest: the instrument states that an origin is not a type, and that module identity is unavailable
+ok 55 - the instrument states that an origin is not a type, and that module identity is unavailable
+  ---
+  duration_ms: 82.0438
+  type: 'test'
+  ...
+# Subtest: classifying origins changes nothing in the store: measurement only
+ok 56 - classifying origins changes nothing in the store: measurement only
+  ---
+  duration_ms: 67.6951
+  type: 'test'
+  ...
+# Subtest: the prediction: at least one non-parameter receiver in each corpus has an identifiable producer
+ok 57 - the prediction: at least one non-parameter receiver in each corpus has an identifiable producer
+  ---
+  duration_ms: 375.7256
+  type: 'test'
+  ...
+# Subtest: every record's outcome is one of the three, and the group totals reconcile
+ok 58 - every record's outcome is one of the three, and the group totals reconcile
+  ---
+  duration_ms: 45.8025
+  type: 'test'
+  ...
+# Subtest: a member-read producer is identified as an expression and explicitly not as an entity
+ok 59 - a member-read producer is identified as an expression and explicitly not as an entity
+  ---
+  duration_ms: 130.594
+  type: 'test'
+  ...
+# Subtest: a binding bound more than once is AMBIGUOUS, and one with no binding is UNAVAILABLE; neither is guessed
+ok 60 - a binding bound more than once is AMBIGUOUS, and one with no binding is UNAVAILABLE; neither is guessed
+  ---
+  duration_ms: 0.5026
+  type: 'test'
+  ...
+# Subtest: the instrument reads the IR rather than the store, and says why
+ok 61 - the instrument reads the IR rather than the store, and says why
+  ---
+  duration_ms: 36.1109
+  type: 'test'
+  ...
+# Subtest: every total in the graph report derives from a defined population: corpora/radon-python/src
+ok 62 - every total in the graph report derives from a defined population: corpora/radon-python/src
+  ---
+  duration_ms: 310.591
+  type: 'test'
+  ...
+# Subtest: every total in the graph report derives from a defined population: corpora/toml-python/src
+ok 63 - every total in the graph report derives from a defined population: corpora/toml-python/src
+  ---
+  duration_ms: 149.4478
+  type: 'test'
+  ...
+# Subtest: every total in the graph report derives from a defined population: corpora/ir0-typescript/src
+ok 64 - every total in the graph report derives from a defined population: corpora/ir0-typescript/src
+  ---
+  duration_ms: 163.273
+  type: 'test'
+  ...
+# Subtest: the identity that used to fail: a self-call is counted, not silently dropped
+ok 65 - the identity that used to fail: a self-call is counted, not silently dropped
+  ---
+  duration_ms: 246.579
+  type: 'test'
+  ...
+# Subtest: the two receiver populations are named separately and differ only by the merge
+ok 66 - the two receiver populations are named separately and differ only by the merge
+  ---
+  duration_ms: 124.7572
+  type: 'test'
+  ...
+# Subtest: pseudo-invocations are separated from calls, because an opaque statement is not a call
+ok 67 - pseudo-invocations are separated from calls, because an opaque statement is not a call
+  ---
+  duration_ms: 117.3193
+  type: 'test'
+  ...
+# Subtest: the checker writes nothing: measurement only
+ok 68 - the checker writes nothing: measurement only
+  ---
+  duration_ms: 227.859
+  type: 'test'
+  ...
+# Subtest: the emitter's checklist and the fact definitions travel with every report
+ok 69 - the emitter's checklist and the fact definitions travel with every report
+  ---
+  duration_ms: 93.2948
+  type: 'test'
+  ...
+# Subtest: prediction 1: no thread in the Python corpus is sufficient
+ok 70 - prediction 1: no thread in the Python corpus is sufficient
+  ---
+  duration_ms: 87.5612
+  type: 'test'
+  ...
+# Subtest: a thread with an observable effect always reports EFFECT_UNDERSPECIFIED, because the store holds only its invocation
+ok 71 - a thread with an observable effect always reports EFFECT_UNDERSPECIFIED, because the store holds only its invocation
+  ---
+  duration_ms: 12.3636
+  type: 'test'
+  ...
+# Subtest: TYPE_REQUIRED is never populated by this checker, and the limit says why
+ok 72 - TYPE_REQUIRED is never populated by this checker, and the limit says why
+  ---
+  duration_ms: 92.5414
+  type: 'test'
+  ...
+# Subtest: the qualification criteria are applied as written, and a trivial thread fails four of five
+ok 73 - the qualification criteria are applied as written, and a trivial thread fails four of five
+  ---
+  duration_ms: 3.2353
+  type: 'test'
+  ...
+# Subtest: the checker states that a thread understates the work, because it follows resolved calls only
+ok 74 - the checker states that a thread understates the work, because it follows resolved calls only
+  ---
+  duration_ms: 142.2246
+  type: 'test'
+  ...
+# Subtest: a generator's yield is value-stream emission
+ok 75 - a generator's yield is value-stream emission
+  ---
+  duration_ms: 56.4261
+  type: 'test'
+  ...
+# Subtest: a @contextmanager's yield is scoped resource handoff
+ok 76 - a @contextmanager's yield is scoped resource handoff
+  ---
+  duration_ms: 0.5887
+  type: 'test'
+  ...
+# Subtest: a dotted decorator is the same declaration
+ok 77 - a dotted decorator is the same declaration
+  ---
+  duration_ms: 0.5052
+  type: 'test'
+  ...
+# Subtest: the negative control: shape never justifies handoff, only the declaration does
+ok 78 - the negative control: shape never justifies handoff, only the declaration does
+  ---
+  duration_ms: 1.1078
+  type: 'test'
+  ...
+# Subtest: a decorator that is not contextmanager leaves the yield as emission
+ok 79 - a decorator that is not contextmanager leaves the yield as emission
+  ---
+  duration_ms: 4.0259
+  type: 'test'
+  ...
+# Subtest: the classification is evidence of a declaration, not of program semantics, and the limitation is real
+ok 80 - the classification is evidence of a declaration, not of program semantics, and the limitation is real
+  ---
+  duration_ms: 0.6863
+  type: 'test'
+  ...
+# Subtest: C-2 represents nothing: both kinds of yield are still opaque and still semantic
+ok 81 - C-2 represents nothing: both kinds of yield are still opaque and still semantic
+  ---
+  duration_ms: 1.7116
+  type: 'test'
+  ...
+# Subtest: the IR's category vocabulary carries both names, and `other` still exists for what is still not understood
+ok 82 - the IR's category vocabulary carries both names, and `other` still exists for what is still not understood
+  ---
+  duration_ms: 1.3266
+  type: 'test'
+  ...
+# Subtest: a with statement is a scoped resource, not exception handling
+ok 83 - a with statement is a scoped resource, not exception handling
+  ---
+  duration_ms: 64.2519
+  type: 'test'
+  ...
+# Subtest: async with is the same role: the category says what the construct does, not how execution proceeds
+ok 84 - async with is the same role: the category says what the construct does, not how execution proceeds
+  ---
+  duration_ms: 0.5523
+  type: 'test'
+  ...
+# Subtest: try stays exception handling
+ok 85 - try stays exception handling
+  ---
+  duration_ms: 0.4702
+  type: 'test'
+  ...
+# Subtest: the negative control: try/finally that acquires and releases by hand is not a scoped resource
+ok 86 - the negative control: try/finally that acquires and releases by hand is not a scoped resource
+  ---
+  duration_ms: 0.98
+  type: 'test'
+  ...
+# Subtest: the negative control: open and close calls in an ordinary block are calls, not a scoped resource
+ok 87 - the negative control: open and close calls in an ordinary block are calls, not a scoped resource
+  ---
+  duration_ms: 0.6755
+  type: 'test'
+  ...
+# Subtest: C-3 represents nothing: a with is still opaque, still semantic, and still counts toward opacity
+ok 88 - C-3 represents nothing: a with is still opaque, still semantic, and still counts toward opacity
+  ---
+  duration_ms: 0.5582
+  type: 'test'
+  ...
+# Subtest: the two sides of the protocol keep separate identities
+ok 89 - the two sides of the protocol keep separate identities
+  ---
+  duration_ms: 2.0011
+  type: 'test'
+  ...
+# Subtest: a nested def is local function construction
+ok 90 - a nested def is local function construction
+  ---
+  duration_ms: 32.5555
+  type: 'test'
+  ...
+# Subtest: a nested def that captures nothing is still local function construction
+ok 91 - a nested def that captures nothing is still local function construction
+  ---
+  duration_ms: 0.8667
+  type: 'test'
+  ...
+# Subtest: the negative control: a module-level def is not local function construction
+ok 92 - the negative control: a module-level def is not local function construction
+  ---
+  duration_ms: 0.5096
+  type: 'test'
+  ...
+# Subtest: the negative control: a class-body def is a method, not local function construction
+ok 93 - the negative control: a class-body def is a method, not local function construction
+  ---
+  duration_ms: 0.4303
+  type: 'test'
+  ...
+# Subtest: the negative control: a nested class is not local function construction
+ok 94 - the negative control: a nested class is not local function construction
+  ---
+  duration_ms: 0.4276
+  type: 'test'
+  ...
+# Subtest: C-4 represents nothing: the construction is still opaque, still semantic
+ok 95 - C-4 represents nothing: the construction is still opaque, still semantic
+  ---
+  duration_ms: 0.6598
+  type: 'test'
+  ...
+# Subtest: the nested function is still encoded as an executable of its own, so its body is not hidden
+ok 96 - the nested function is still encoded as an executable of its own, so its body is not hidden
+  ---
+  duration_ms: 0.7076
+  type: 'test'
+  ...
+# Subtest: control 1: a plain call statement is a represented call effect
+ok 97 - control 1: a plain call statement is a represented call effect
+  ---
+  duration_ms: 38.784
+  type: 'test'
+  ...
+# Subtest: control 2 (flipped by R-1A): a standalone awaited call keeps its call and gains its completion dependency
+ok 98 - control 2 (flipped by R-1A): a standalone awaited call keeps its call and gains its completion dependency
+  ---
+  duration_ms: 1.2686
+  type: 'test'
+  ...
+# Subtest: control 3 (superseded by R-1A): a standalone await of a non-call is represented, not opaque
+ok 99 - control 3 (superseded by R-1A): a standalone await of a non-call is represented, not opaque
+  ---
+  duration_ms: 0.4144
+  type: 'test'
+  ...
+# Subtest: control 4: Python and TypeScript agree on both standalone forms
+ok 100 - control 4: Python and TypeScript agree on both standalone forms
+  ---
+  duration_ms: 1.5877
+  type: 'test'
+  ...
+# Subtest: control 5 (flipped by R-1A): a bound await stays a binding, keeps the call, and is distinguishable
+ok 101 - control 5 (flipped by R-1A): a bound await stays a binding, keeps the call, and is distinguishable
+  ---
+  duration_ms: 1.6367
+  type: 'test'
+  ...
+# Subtest: control 6 (flipped by R-1A): a returned await stays on the return path and is distinguishable
+ok 102 - control 6 (flipped by R-1A): a returned await stays on the return path and is distinguishable
+  ---
+  duration_ms: 0.5786
+  type: 'test'
+  ...
+# Subtest: control 7: async context alone creates no completion dependency; the explicit await is the evidence
+ok 103 - control 7: async context alone creates no completion dependency; the explicit await is the evidence
+  ---
+  duration_ms: 0.6597
+  type: 'test'
+  ...
+# Subtest: C-5's closing count, as R-1A leaves it: every awaited call is still represented, and now so is each dependency
+ok 104 - C-5's closing count, as R-1A leaves it: every awaited call is still represented, and now so is each dependency
+  ---
+  duration_ms: 2.4485
+  type: 'test'
+  ...
+# Subtest: a path is stored the same way on Windows and on Linux
+ok 105 - a path is stored the same way on Windows and on Linux
+  ---
+  duration_ms: 1.0828
+  type: 'test'
+  ...
+# Subtest: numbers canonicalise across spellings
+ok 106 - numbers canonicalise across spellings
+  ---
+  duration_ms: 1.6313
+  type: 'test'
+  ...
+# Subtest: a quoted string loses its quotes and nothing else
+ok 107 - a quoted string loses its quotes and nothing else
+  ---
+  duration_ms: 0.3007
+  type: 'test'
+  ...
+# Subtest: the prediction frozen before the work: radon conceals 33 yields
+ok 108 - the prediction frozen before the work: radon conceals 33 yields
+  ---
+  duration_ms: 114.0812
+  type: 'test'
+  ...
+# Subtest: every hidden statement is counted once and carries its provenance: corpora/radon-python/src
+ok 109 - every hidden statement is counted once and carries its provenance: corpora/radon-python/src
+  ---
+  duration_ms: 51.3418
+  type: 'test'
+  ...
+# Subtest: every hidden statement is counted once and carries its provenance: corpora/toml-python/src
+ok 110 - every hidden statement is counted once and carries its provenance: corpora/toml-python/src
+  ---
+  duration_ms: 34.0371
+  type: 'test'
+  ...
+# Subtest: every hidden statement is counted once and carries its provenance: corpora/ir0-typescript/src
+ok 111 - every hidden statement is counted once and carries its provenance: corpora/ir0-typescript/src
+  ---
+  duration_ms: 82.5232
+  type: 'test'
+  ...
+# Subtest: a statement under three containers is attributed to the nearest one, and counted once
+ok 112 - a statement under three containers is attributed to the nearest one, and counted once
+  ---
+  duration_ms: 1.1971
+  type: 'test'
+  ...
+# Subtest: a statement inside a nested function is represented there, so it is not hidden
+ok 113 - a statement inside a nested function is represented there, so it is not hidden
+  ---
+  duration_ms: 0.4022
+  type: 'test'
+  ...
+# Subtest: the instrument classifies statements the way the adapters do
+ok 114 - the instrument classifies statements the way the adapters do
+  ---
+  duration_ms: 1.2662
+  type: 'test'
+  ...
+# Subtest: a hidden count is a source-statement count, and the instrument says so with its output
+ok 115 - a hidden count is a source-statement count, and the instrument says so with its output
+  ---
+  duration_ms: 58.697
+  type: 'test'
+  ...
+# Subtest: the ir0-typescript corpus matches its manifest, file for file
+ok 116 - the ir0-typescript corpus matches its manifest, file for file
+  ---
+  duration_ms: 37.8707
+  type: 'test'
+  ...
+# Subtest: the toml-python corpus matches its manifest, file for file
+ok 117 - the toml-python corpus matches its manifest, file for file
+  ---
+  duration_ms: 36.1208
+  type: 'test'
+  ...
+# Subtest: the radon-python corpus matches its manifest, file for file
+ok 118 - the radon-python corpus matches its manifest, file for file
+  ---
+  duration_ms: 36.7349
+  type: 'test'
+  ...
+# Subtest: the ir0-typescript corpus carries its provenance and its expected results
+ok 119 - the ir0-typescript corpus carries its provenance and its expected results
+  ---
+  duration_ms: 3.0203
+  type: 'test'
+  ...
+# Subtest: the toml-python corpus carries its provenance and its expected results
+ok 120 - the toml-python corpus carries its provenance and its expected results
+  ---
+  duration_ms: 3.5487
+  type: 'test'
+  ...
+# Subtest: the radon-python corpus carries its provenance and its expected results
+ok 121 - the radon-python corpus carries its provenance and its expected results
+  ---
+  duration_ms: 2.6517
+  type: 'test'
+  ...
+# Subtest: the two adapters find the same things: a method inside a class is a function in both
+ok 122 - the two adapters find the same things: a method inside a class is a function in both
+  ---
+  duration_ms: 75.7112
+  type: 'test'
+  ...
+# Subtest: a docstring is non-semantic, is excluded from the opacity denominator, and produces no effect
+ok 123 - a docstring is non-semantic, is excluded from the opacity denominator, and produces no effect
+  ---
+  duration_ms: 20.8224
+  type: 'test'
+  ...
+# Subtest: an import is metadata, and a yield is semantic and opaque
+ok 124 - an import is metadata, and a yield is semantic and opaque
+  ---
+  duration_ms: 0.8784
+  type: 'test'
+  ...
+# Subtest: every corpus row from IR-9 onward records what left the denominator
+ok 125 - every corpus row from IR-9 onward records what left the denominator
+  ---
+  duration_ms: 46.4104
+  type: 'test'
+  ...
+# Subtest: the earlier frozen encoders are kept, so an earlier result still has an encoder to belong to
+ok 126 - the earlier frozen encoders are kept, so an earlier result still has an encoder to belong to
+  ---
+  duration_ms: 63.8978
+  type: 'test'
+  ...
+# Subtest: the encoder in force is unchanged: no experimental result may come from a tuned encoder
+ok 127 - the encoder in force is unchanged: no experimental result may come from a tuned encoder
+  ---
+  duration_ms: 5.6054
+  type: 'test'
+  ...
+# Subtest: every ingested assertion is PARSED, unverified, and names the rule that produced it
+ok 128 - every ingested assertion is PARSED, unverified, and names the rule that produced it
+  ---
+  duration_ms: 78.5976
+  type: 'test'
+  ...
+# Subtest: every ingested assertion can be audited back to a source location
+ok 129 - every ingested assertion can be audited back to a source location
+  ---
+  duration_ms: 8.5341
+  type: 'test'
+  ...
+# Subtest: a call becomes an edge only when it resolves to exactly one declared name; otherwise it is reported, not guessed
+ok 130 - a call becomes an edge only when it resolves to exactly one declared name; otherwise it is reported, not guessed
+  ---
+  duration_ms: 7.1405
+  type: 'test'
+  ...
+# Subtest: ingestion writes no relation the E3 protocol forbids
+ok 131 - ingestion writes no relation the E3 protocol forbids
+  ---
+  duration_ms: 6.9733
+  type: 'test'
+  ...
+# Subtest: schema 6, and the legacy schema-5 category is readable but never emitted
+ok 132 - schema 6, and the legacy schema-5 category is readable but never emitted
+  ---
+  duration_ms: 66.6497
+  type: 'test'
+  ...
+# Subtest: all four forms carry the dependency in both languages, and the standalone forms use the scoped carrier
+ok 133 - all four forms carry the dependency in both languages, and the standalone forms use the scoped carrier
+  ---
+  duration_ms: 23.6269
+  type: 'test'
+  ...
+# Subtest: the tagged target: outcome when the awaited evaluation produces one, evaluation when it does not, never manufactured
+ok 134 - the tagged target: outcome when the awaited evaluation produces one, evaluation when it does not, never manufactured
+  ---
+  duration_ms: 1.1002
+  type: 'test'
+  ...
+# Subtest: N5 monotonicity at the projection level: strip the wrapper and the dependency, and C-5's projection is what remains
+ok 135 - N5 monotonicity at the projection level: strip the wrapper and the dependency, and C-5's projection is what remains
+  ---
+  duration_ms: 4.2328
+  type: 'test'
+  ...
+# Subtest: N5 for a call: operation, arguments, receiver, path condition and outcome unchanged, plus exactly one dependency
+ok 136 - N5 for a call: operation, arguments, receiver, path condition and outcome unchanged, plus exactly one dependency
+  ---
+  duration_ms: 1.8349
+  type: 'test'
+  ...
+# Subtest: N1: an awaited call statement is no longer identical to the unawaited one
+ok 137 - N1: an awaited call statement is no longer identical to the unawaited one
+  ---
+  duration_ms: 1.9859
+  type: 'test'
+  ...
+# Subtest: N2: a bound await is no longer identical to the unawaited binding
+ok 138 - N2: a bound await is no longer identical to the unawaited binding
+  ---
+  duration_ms: 1.3265
+  type: 'test'
+  ...
+# Subtest: N3: a returned await is no longer identical to the unawaited return
+ok 139 - N3: a returned await is no longer identical to the unawaited return
+  ---
+  duration_ms: 1.3444
+  type: 'test'
+  ...
+# Subtest: N4: async context alone changes nothing
+ok 140 - N4: async context alone changes nothing
+  ---
+  duration_ms: 15.9939
+  type: 'test'
+  ...
+# Subtest: N6: nesting is preserved, never canonicalised: await await foo() is two dependencies
+ok 141 - N6: nesting is preserved, never canonicalised: await await foo() is two dependencies
+  ---
+  duration_ms: 5.0512
+  type: 'test'
+  ...
+# Subtest: the positive control, conditional on existing IR-2 behaviour, recorded as a finding
+ok 142 - the positive control, conditional on existing IR-2 behaviour, recorded as a finding
+  ---
+  duration_ms: 1.2547
+  type: 'test'
+  ...
+# Subtest: X1 and X3: the Python asymmetry closes, and all four forms project identically across languages
+ok 143 - X1 and X3: the Python asymmetry closes, and all four forms project identically across languages
+  ---
+  duration_ms: 3.4743
+  type: 'test'
+  ...
+# Subtest: X2: the section-16 pair with an awaited publish converges because the await is represented on both sides
+ok 144 - X2: the section-16 pair with an awaited publish converges because the await is represented on both sides
+  ---
+  duration_ms: 2.679
+  type: 'test'
+  ...
+# Subtest: ir0-typescript: every await is represented, REPRESENTATION_LOSS equals the opaque semantic statements, and the legacy category is gone
+ok 145 - ir0-typescript: every await is represented, REPRESENTATION_LOSS equals the opaque semantic statements, and the legacy category is gone
+  ---
+  duration_ms: 133.3061
+  type: 'test'
+  ...
+# Subtest: assertions live inside transactions and survive a reload
+ok 146 - assertions live inside transactions and survive a reload
+  ---
+  duration_ms: 6.6023
+  type: 'test'
+  ...
+# Subtest: an uncommitted transaction is ignored on replay: the crash rule
+ok 147 - an uncommitted transaction is ignored on replay: the crash rule
+  ---
+  duration_ms: 5.5317
+  type: 'test'
+  ...
+# Subtest: supersession replaces; retraction ceases; history keeps both
+ok 148 - supersession replaces; retraction ceases; history keeps both
+  ---
+  duration_ms: 1.2141
+  type: 'test'
+  ...
+# Subtest: retracting a base fact retracts what was derived from it, in the same transaction
+ok 149 - retracting a base fact retracts what was derived from it, in the same transaction
+  ---
+  duration_ms: 0.5344
+  type: 'test'
+  ...
+# Subtest: one writer: a second begin() while one is open is refused
+ok 150 - one writer: a second begin() while one is open is refused
+  ---
+  duration_ms: 0.483
+  type: 'test'
+  ...
+# Subtest: a torn final line is discarded with its whole transaction, and the store still loads
+ok 151 - a torn final line is discarded with its whole transaction, and the store still loads
+  ---
+  duration_ms: 7.5232
+  type: 'test'
+  ...
+# Subtest: a torn line that is not the last line is corruption and is refused
+ok 152 - a torn line that is not the last line is corruption and is refused
+  ---
+  duration_ms: 3.6806
+  type: 'test'
+  ...
+# Subtest: a complete but truncated transaction (no COMMIT, clean lines) is also discarded
+ok 153 - a complete but truncated transaction (no COMMIT, clean lines) is also discarded
+  ---
+  duration_ms: 6.0393
+  type: 'test'
+  ...
+# Subtest: a store with a torn tail can be written to again, and the new transaction commits cleanly
+ok 154 - a store with a torn tail can be written to again, and the new transaction commits cleanly
+  ---
+  duration_ms: 6.8964
+  type: 'test'
+  ...
+# Subtest: a relation not in the vocabulary is unrepresentable
+ok 155 - a relation not in the vocabulary is unrepresentable
+  ---
+  duration_ms: 3.2008
+  type: 'test'
+  ...
+# Subtest: kind rules: a module cannot CALL, a test cannot SATISFY, a requirement cannot be CALLED
+ok 156 - kind rules: a module cannot CALL, a test cannot SATISFY, a requirement cannot be CALLED
+  ---
+  duration_ms: 0.5796
+  type: 'test'
+  ...
+# Subtest: required attributes: FOLLOWS needs control and within; CONSTRAINS needs a modality
+ok 157 - required attributes: FOLLOWS needs control and within; CONSTRAINS needs a modality
+  ---
+  duration_ms: 0.4407
+  type: 'test'
+  ...
+# Subtest: DECLARED needs an authority; only INFERRED carries a verification; derived needs derived_from
+ok 158 - DECLARED needs an authority; only INFERRED carries a verification; derived needs derived_from
+  ---
+  duration_ms: 0.5907
+  type: 'test'
+  ...
+# Subtest: scopes are concepts, and a root scope is not a superuser
+ok 159 - scopes are concepts, and a root scope is not a superuser
+  ---
+  duration_ms: 0.7789
+  type: 'test'
+  ...
+1..159
+# tests 159
+# suites 0
+# pass 158
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1838.8137

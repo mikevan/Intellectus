@@ -1,0 +1,402 @@
+{
+  "scope": [
+    [
+      "0",
+      "4"
+    ],
+    [
+      "-2",
+      "2"
+    ]
+  ],
+  "training": [
+    {
+      "input": [
+        "0",
+        "-2"
+      ],
+      "outcome": {
+        "kind": "return",
+        "value": "11",
+        "effects": false
+      }
+    },
+    {
+      "input": [
+        "1",
+        "-2"
+      ],
+      "outcome": {
+        "kind": "return",
+        "value": "14",
+        "effects": false
+      }
+    },
+    {
+      "input": [
+        "0",
+        "-1"
+      ],
+      "outcome": {
+        "kind": "return",
+        "value": "9",
+        "effects": false
+      }
+    }
+  ],
+  "initial": {
+    "role": "conceptual",
+    "claimDigest": "85566c842cbbe5c9036a8ba2d57a12aef06aecc597dc9c735cb4f0fd0b29e12c",
+    "original": {
+      "role": "conceptual",
+      "status": "proposed",
+      "hypothesis": "candidate",
+      "candidate": {
+        "type": "affine-integer-v1",
+        "intercept": "11",
+        "coefficients": [
+          "3",
+          "5"
+        ]
+      },
+      "rawHypothesis": "{\"hypothesis\":\"candidate\",\"candidate\":{\"type\":\"affine-integer-v1\",\"intercept\":\"11\",\"coefficients\":[\"3\",\"5\"]}}"
+    },
+    "status": "contradicted",
+    "checks": [
+      {
+        "source": "python",
+        "artifact": "d57343eddc8b08bb7950c560d7e5193748bee18105749496dc9707b15cff93a7",
+        "status": "contradicted",
+        "checker": "finite-exact-v1",
+        "contractId": "6a5ed12aac0839fc15fd623d76585839efe241543bc7c80b4f14866dced6fe64",
+        "expected": "29de07e1cdc823bc6bda1a2cc17fde8fa96131e677aab843ec51f14b9bdda67f",
+        "actual": "6791e4aa85cb407cda45c7e6e91268010414e2ff7310f975fe93e48820f980fe",
+        "counterexample": {
+          "input": [
+            "0",
+            "-2"
+          ],
+          "predicted": "1",
+          "observed": "11"
+        }
+      },
+      {
+        "source": "typescript",
+        "artifact": "d57343eddc8b08bb7950c560d7e5193748bee18105749496dc9707b15cff93a7",
+        "status": "contradicted",
+        "checker": "finite-exact-v1",
+        "contractId": "6a5ed12aac0839fc15fd623d76585839efe241543bc7c80b4f14866dced6fe64",
+        "expected": "29de07e1cdc823bc6bda1a2cc17fde8fa96131e677aab843ec51f14b9bdda67f",
+        "actual": "6791e4aa85cb407cda45c7e6e91268010414e2ff7310f975fe93e48820f980fe",
+        "counterexample": {
+          "input": [
+            "0",
+            "-2"
+          ],
+          "predicted": "1",
+          "observed": "11"
+        }
+      }
+    ],
+    "counterexample": {
+      "input": [
+        "0",
+        "-2"
+      ],
+      "predicted": "1",
+      "observed": "11"
+    }
+  },
+  "revised": {
+    "role": "conceptual",
+    "claimDigest": "2efb67297075b7d0ed522322638670138145224140101d19287037e7ff86563c",
+    "original": {
+      "role": "conceptual",
+      "status": "proposed",
+      "hypothesis": "candidate",
+      "candidate": {
+        "type": "affine-integer-v1",
+        "intercept": "7",
+        "coefficients": [
+          "3",
+          "-2"
+        ]
+      },
+      "rawHypothesis": "{\"hypothesis\":\"candidate\",\"candidate\":{\"type\":\"affine-integer-v1\",\"intercept\":\"7\",\"coefficients\":[\"3\",\"-2\"]}}",
+      "revisionOf": "85566c842cbbe5c9036a8ba2d57a12aef06aecc597dc9c735cb4f0fd0b29e12c"
+    },
+    "status": "verified-in-scope",
+    "checks": [
+      {
+        "source": "python",
+        "artifact": "d57343eddc8b08bb7950c560d7e5193748bee18105749496dc9707b15cff93a7",
+        "status": "verified-in-scope",
+        "checker": "finite-exact-v1",
+        "contractId": "6a5ed12aac0839fc15fd623d76585839efe241543bc7c80b4f14866dced6fe64",
+        "expected": "6791e4aa85cb407cda45c7e6e91268010414e2ff7310f975fe93e48820f980fe",
+        "actual": "6791e4aa85cb407cda45c7e6e91268010414e2ff7310f975fe93e48820f980fe"
+      },
+      {
+        "source": "typescript",
+        "artifact": "d57343eddc8b08bb7950c560d7e5193748bee18105749496dc9707b15cff93a7",
+        "status": "verified-in-scope",
+        "checker": "finite-exact-v1",
+        "contractId": "6a5ed12aac0839fc15fd623d76585839efe241543bc7c80b4f14866dced6fe64",
+        "expected": "6791e4aa85cb407cda45c7e6e91268010414e2ff7310f975fe93e48820f980fe",
+        "actual": "6791e4aa85cb407cda45c7e6e91268010414e2ff7310f975fe93e48820f980fe"
+      }
+    ]
+  },
+  "comparisons": [
+    {
+      "input": [
+        "0",
+        "-2"
+      ],
+      "initial": "1",
+      "python": "11",
+      "typescript": "11",
+      "corrected": "11"
+    },
+    {
+      "input": [
+        "0",
+        "-1"
+      ],
+      "initial": "6",
+      "python": "9",
+      "typescript": "9",
+      "corrected": "9"
+    },
+    {
+      "input": [
+        "0",
+        "0"
+      ],
+      "initial": "11",
+      "python": "7",
+      "typescript": "7",
+      "corrected": "7"
+    },
+    {
+      "input": [
+        "0",
+        "1"
+      ],
+      "initial": "16",
+      "python": "5",
+      "typescript": "5",
+      "corrected": "5"
+    },
+    {
+      "input": [
+        "0",
+        "2"
+      ],
+      "initial": "21",
+      "python": "3",
+      "typescript": "3",
+      "corrected": "3"
+    },
+    {
+      "input": [
+        "1",
+        "-2"
+      ],
+      "initial": "4",
+      "python": "14",
+      "typescript": "14",
+      "corrected": "14"
+    },
+    {
+      "input": [
+        "1",
+        "-1"
+      ],
+      "initial": "9",
+      "python": "12",
+      "typescript": "12",
+      "corrected": "12"
+    },
+    {
+      "input": [
+        "1",
+        "0"
+      ],
+      "initial": "14",
+      "python": "10",
+      "typescript": "10",
+      "corrected": "10"
+    },
+    {
+      "input": [
+        "1",
+        "1"
+      ],
+      "initial": "19",
+      "python": "8",
+      "typescript": "8",
+      "corrected": "8"
+    },
+    {
+      "input": [
+        "1",
+        "2"
+      ],
+      "initial": "24",
+      "python": "6",
+      "typescript": "6",
+      "corrected": "6"
+    },
+    {
+      "input": [
+        "2",
+        "-2"
+      ],
+      "initial": "7",
+      "python": "17",
+      "typescript": "17",
+      "corrected": "17"
+    },
+    {
+      "input": [
+        "2",
+        "-1"
+      ],
+      "initial": "12",
+      "python": "15",
+      "typescript": "15",
+      "corrected": "15"
+    },
+    {
+      "input": [
+        "2",
+        "0"
+      ],
+      "initial": "17",
+      "python": "13",
+      "typescript": "13",
+      "corrected": "13"
+    },
+    {
+      "input": [
+        "2",
+        "1"
+      ],
+      "initial": "22",
+      "python": "11",
+      "typescript": "11",
+      "corrected": "11"
+    },
+    {
+      "input": [
+        "2",
+        "2"
+      ],
+      "initial": "27",
+      "python": "9",
+      "typescript": "9",
+      "corrected": "9"
+    },
+    {
+      "input": [
+        "3",
+        "-2"
+      ],
+      "initial": "10",
+      "python": "20",
+      "typescript": "20",
+      "corrected": "20"
+    },
+    {
+      "input": [
+        "3",
+        "-1"
+      ],
+      "initial": "15",
+      "python": "18",
+      "typescript": "18",
+      "corrected": "18"
+    },
+    {
+      "input": [
+        "3",
+        "0"
+      ],
+      "initial": "20",
+      "python": "16",
+      "typescript": "16",
+      "corrected": "16"
+    },
+    {
+      "input": [
+        "3",
+        "1"
+      ],
+      "initial": "25",
+      "python": "14",
+      "typescript": "14",
+      "corrected": "14"
+    },
+    {
+      "input": [
+        "3",
+        "2"
+      ],
+      "initial": "30",
+      "python": "12",
+      "typescript": "12",
+      "corrected": "12"
+    },
+    {
+      "input": [
+        "4",
+        "-2"
+      ],
+      "initial": "13",
+      "python": "23",
+      "typescript": "23",
+      "corrected": "23"
+    },
+    {
+      "input": [
+        "4",
+        "-1"
+      ],
+      "initial": "18",
+      "python": "21",
+      "typescript": "21",
+      "corrected": "21"
+    },
+    {
+      "input": [
+        "4",
+        "0"
+      ],
+      "initial": "23",
+      "python": "19",
+      "typescript": "19",
+      "corrected": "19"
+    },
+    {
+      "input": [
+        "4",
+        "1"
+      ],
+      "initial": "28",
+      "python": "17",
+      "typescript": "17",
+      "corrected": "17"
+    },
+    {
+      "input": [
+        "4",
+        "2"
+      ],
+      "initial": "33",
+      "python": "15",
+      "typescript": "15",
+      "corrected": "15"
+    }
+  ]
+}

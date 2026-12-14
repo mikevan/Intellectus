@@ -1,0 +1,12 @@
+{
+  "slots": [900, 1500],
+  "van": 1200,
+  "branch_deadline": 1600,
+  "cases": {
+    "original": {},
+    "pressure": {"requester": "director"},
+    "confirmed": {"pickup": 1530, "verified": true},
+    "rumor": {"pickup": 1530, "verified": false},
+    "conflict": {"branch_deadline": 900}
+  }
+}

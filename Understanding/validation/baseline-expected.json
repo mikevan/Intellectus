@@ -1,0 +1,75 @@
+{
+  "families": 2000,
+  "duplicate": "rejected",
+  "pilot": {
+    "mean_loss": 0.315011,
+    "sd": 0.22387,
+    "planning_power": {
+      "200": 0.4675,
+      "400": 0.8385,
+      "800": 0.9935
+    }
+  },
+  "intervals": [
+    [
+      0.09,
+      0.11
+    ],
+    [
+      0.0875,
+      0.113
+    ]
+  ],
+  "decisions": {
+    "H1": {
+      "outcomes": [
+        "supported",
+        "failed",
+        "inconclusive",
+        "inconclusive",
+        "invalid"
+      ],
+      "limits_checked": 8
+    },
+    "H2": {
+      "outcomes": [
+        "supported",
+        "failed",
+        "inconclusive",
+        "inconclusive",
+        "invalid"
+      ],
+      "limits_checked": 13
+    },
+    "H3": {
+      "outcomes": [
+        "supported",
+        "failed",
+        "inconclusive",
+        "inconclusive",
+        "invalid"
+      ],
+      "limits_checked": 13
+    },
+    "H4": {
+      "outcomes": [
+        "supported",
+        "failed",
+        "inconclusive",
+        "inconclusive",
+        "invalid"
+      ],
+      "limits_checked": 11
+    },
+    "H5": {
+      "outcomes": [
+        "supported",
+        "failed",
+        "inconclusive",
+        "inconclusive",
+        "invalid"
+      ],
+      "limits_checked": 9
+    }
+  }
+}

@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 470" role="img" aria-labelledby="title desc">
+<title id="title">Karaf service boundaries</title>
+<desc id="desc">The OSGi registry connects callers to separate language, decision, composition, temporal and council services. Composition calls temporal validation before returning. The four Java services and KnowledgeStore run in Karaf. Only language encoding uses Node.</desc>
+<rect width="960" height="470" rx="18" class="chart-background"/>
+<g font-family="system-ui" text-anchor="middle">
+<rect x="20" y="18" width="920" height="431" rx="15" class="chart-panel chart-arrow" stroke-width="1.5"/>
+<text x="480" y="56" font-size="24" font-weight="600" class="chart-label">Apache Karaf · OSGi service registry</text>
+<text x="480" y="86" font-size="17" class="chart-secondary">A local command or Java caller selects an active provider</text>
+<g fill="none" class="chart-arrow" stroke-width="2">
+<path d="M480 102V117 M116 145V117H842V145 M291 117V145 M480 117V145 M675 117V145"/>
+<path d="M116 223V356"/>
+<path d="M480 272H675V223 M668 232L675 223L682 232"/>
+</g>
+<g class="chart-background" stroke="#566554">
+<rect x="38" y="145" width="156" height="78" rx="8"/>
+<rect x="213" y="145" width="156" height="78" rx="8"/>
+<rect x="394" y="145" width="172" height="78" rx="8"/>
+<rect x="600" y="145" width="150" height="78" rx="8"/>
+<rect x="768" y="145" width="148" height="78" rx="8"/>
+</g>
+<g font-size="18" class="chart-label" font-weight="600">
+<text x="116" y="177">Language</text><text x="291" y="177">Decision</text><text x="480" y="177">Composition</text><text x="675" y="177">Temporal</text><text x="842" y="177">Council</text>
+</g>
+<g font-size="15" class="chart-secondary">
+<text x="116" y="202">Encode source</text><text x="291" y="202">Check revision</text><text x="480" y="202">Join histories</text><text x="675" y="202">Replay trace</text><text x="842" y="202">Test claims</text>
+<text x="573" y="262" class="chart-accent">Required replay</text>
+</g>
+<g class="chart-panel">
+<rect x="38" y="356" width="156" height="73" rx="8"/><rect x="213" y="356" width="537" height="73" rx="8"/><rect x="768" y="356" width="148" height="73" rx="8"/>
+</g>
+<g font-size="18" class="chart-accent">
+<text x="116" y="399">External Node</text><text x="480" y="399">Java services · KnowledgeStore</text><text x="842" y="399">25 inputs</text>
+</g></g></svg>

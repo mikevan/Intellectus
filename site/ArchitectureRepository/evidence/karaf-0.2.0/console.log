@@ -1,0 +1,42 @@
+karaf.bat: KARAF_LOG doesn't exist: "<TEMP>\intellectus-_jd0_uyg\apache-karaf-4.4.13\bin\..\data\log"
+karaf.bat: Creating "<TEMP>\intellectus-_jd0_uyg\apache-karaf-4.4.13\bin\..\data\log"
+[36m        __ __                  ____      [0m
+[36m       / //_/____ __________ _/ __/      [0m
+[36m      / ,<  / __ `/ ___/ __ `/ /_        [0m
+[36m     / /| |/ /_/ / /  / /_/ / __/        [0m
+[36m    /_/ |_|\__,_/_/   \__,_/_/         [0m
+
+[1m  Apache Karaf[0m (4.4.13)
+
+Hit '[1m<tab>[0m' for a list of available commands
+and '[1m[cmd] --help[0m' for help on a specific command.
+Hit '[1m<ctrl-d>[0m' or type '[1msystem:shutdown[0m' or '[1mlogout[0m' to shutdown Karaf.
+
+[1mkaraf[0m@root()>                                                    [1mkaraf[0m@root()> [1mkaraf[0m@root()>                                                    [1mkaraf[0m@root()> [1mkaraf[0m@root()>                                                    [1mkaraf[0m@root()> [1mkaraf[0m@root()>                                                    [1mkaraf[0m@root()> [1mkaraf[0m@root()>                                                    [1mkaraf[0m@root()> karaf@root()> [1mkaraf[0m@root()>                                                    [1mkaraf[0m@root()> [1mkaraf[0m@root()>                                                    [1mkaraf[0m@root()> [1mkaraf[0m@root()>                                                    [1mkaraf[0m@root()> shell:source 'file:///<TEMP>/intellectu s-_jd0_uyg/qualification.gogo'
+Adding feature url file:///<TEMP>/intellectus-_jd0_uyg/bundles/features.xml
+ENGINES none
+INTELLECTUS_PASS adapters none
+ENGINES composition,council,decision,temporal
+INTELLECTUS_PASS adapters python,typescript
+INTELLECTUS_PASS encode python
+INTELLECTUS_PASS encode typescript
+INTELLECTUS_PERSIST_PASS learn {"concept":"C-5B7W1ye3c72M","fingerprint":"e65298394ded8fe272f143ba","threshold":100,"predicateAt100":false,"predicateAt101":true,"assertions":4} journalHash=b1363215f2631c014579c870471e035415627094c03da8ebb598fc14d1cd984c
+INTELLECTUS_PASS adapters typescript
+INTELLECTUS_PERSIST_PASS recall {"concept":"C-5B7W1ye3c72M","fingerprint":"e65298394ded8fe272f143ba","threshold":100,"predicateAt100":false,"predicateAt101":true,"assertions":4} journalHash=b1363215f2631c014579c870471e035415627094c03da8ebb598fc14d1cd984c
+INTELLECTUS_PASS adapters python,typescript
+INTELLECTUS_PERSIST_PASS compare {"concept":"C-5B7W1ye3c72M","fingerprint":"e65298394ded8fe272f143ba","threshold":100,"predicateAt100":false,"predicateAt101":true,"assertions":4} journalHash=b1363215f2631c014579c870471e035415627094c03da8ebb598fc14d1cd984c
+INTELLECTUS_PASS encode python
+REPLAY temporal 32
+REPLAY composition 27
+REPLAY council 2
+REPLAY decision 14
+ENGINES composition,council,decision
+REPLAY missing 1
+ENGINES composition,council,decision,temporal
+REPLAY restored 1
+ENGINES council,decision,temporal
+REPLAY stopped 1
+ENGINES composition,council,decision,temporal
+REPLAY restarted 1
+[1mkaraf[0m@root()>                                                    [1mkaraf[0m@root()> karaf@root()> [1mkaraf[0m@root()>                                                    [1mkaraf[0m@root()> system:shutdown -f
+[1mkaraf[0m@root()>                                                    [1mkaraf[0m@root()> karaf@root()> 

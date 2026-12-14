@@ -1,0 +1,23 @@
+{
+  "temporal": 32,
+  "decision": 14,
+  "composition": 27,
+  "council": 2,
+  "encoding_checks": 3,
+  "registry": [
+    "none",
+    "composition,council,decision,temporal",
+    "composition,council,decision",
+    "composition,council,decision,temporal",
+    "council,decision,temporal",
+    "composition,council,decision,temporal"
+  ],
+  "adapters": [
+    "none",
+    "python,typescript",
+    "typescript",
+    "python,typescript"
+  ],
+  "journal_sha256": "b1363215f2631c014579c870471e035415627094c03da8ebb598fc14d1cd984c",
+  "restart_checks": 4
+}

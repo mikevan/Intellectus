@@ -1,0 +1,20 @@
+{
+  "choices": ["alternative", "action"],
+  "linked": true,
+  "rejections": [
+    ["version","2.0","scope"],
+    ["mode","live","scope"],
+    ["unit","hours","context"],
+    ["policy","unreviewed","policy"],
+    ["options.action.mobile",540,"capacity"],
+    ["options.alternative.branch",960,"slot"],
+    ["forecast.inaction",{"branch":0.1},"parties"],
+    ["forecast.action.branch",1.1,"probability"],
+    ["recommendation.reasons",["rumor"],"reference"],
+    ["recommendation.execute",true,"execution"],
+    ["previous","unrelated","history"],
+    ["evidence.van","Pickup time overwritten","lost evidence"],
+    ["answer_key","action","fields"]
+  ],
+  "person_days":{"foundation":7,"proof_of_concept":135,"extensions":65}
+}
