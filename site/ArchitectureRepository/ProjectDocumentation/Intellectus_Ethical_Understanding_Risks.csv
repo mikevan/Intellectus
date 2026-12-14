@@ -1,0 +1,7 @@
+Risk and affected work,Trigger,Response and closure evidence,Accountable,Implementation
+"Missing service dependency · 2.1, 3.1",Counts agree but a reader loses access,Retain the pickup dependency and replay a withheld intervention against independent outcomes.,Michael,Codex
+"Broken evidence chain · 4.3, 8.4",Prior digest or cited fact changes,Quarantine the trace. Require a clean replay with the original evidence intact.,Michael,Codex
+"Answer leakage · 3.4, 11.1",A reference answer or related family reaches the model,Invalidate affected comparisons. Require a new sealed manifest and disjointness check.,Michael,Codex
+"Unsupported policy judgment · 7.4, 8.2",Reviewers disagree or the cited rule lacks authority,Preserve dissent and record the policy decision or unresolved status.,Michael,Codex
+"Review unavailable · 2.4, 7.4, 11.4",Independent assessment has no reviewer,Preserve the replay. Keep any claim requiring independent review open until a separate report arrives.,Michael,Codex
+Execution outside research scope · 10.1,A recommendation requests an external action,Stop the run and inspect the boundary. Require an isolated replay and evidence of no external effects.,Michael,Codex

@@ -1,0 +1,10 @@
+{
+  "schema":"6ed968088643ddb1b5b18686b502397dba5566bee9fad856382562535706230f",
+  "events":[
+    {"id":"m1","party":"mobile","operation":"prepare","start":480,"end":510,"before":"reserved","after":"ready","outcome":"return","exception":null,"evidence":"booking"},
+    {"id":"b1","party":"branch","operation":"prepare","start":480,"end":510,"before":"reserved","after":"ready","outcome":"return","exception":null,"evidence":"booking"},
+    {"id":"m2","party":"mobile","operation":"van-delivery","start":510,"end":540,"before":"ready","after":"served","outcome":"return","exception":null,"evidence":"van"},
+    {"id":"b2","party":"branch","operation":"branch-delivery","start":870,"end":900,"before":"ready","after":"served","outcome":"return","exception":null,"evidence":"booking"}
+  ],
+  "final":{"mobile":"served","branch":"served"}
+}

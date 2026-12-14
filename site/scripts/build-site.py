@@ -6,8 +6,12 @@ import posixpath
 from urllib.parse import quote, unquote, urlsplit
 root=Path(__file__).resolve().parent.parent
 src=root/"ArchitectureRepository/ProjectDocumentation"
+runpy.run_path(str(root / 'scripts' / 'check-evidence.py'), run_name='__main__')
 site=root/"public"
 site.mkdir(parents=True,exist_ok=True)
+# Serve the exact replay sources as readable text alongside the audit.
+for script in ("baseline_1_1.py", "trace_1_1.mjs", "protocol_1_3.py"):
+    shutil.copyfile(root.parent / "Understanding" / "scripts" / script, site / (script + ".txt"))
 docs={}
 for p in sorted(src.glob("*.md")):
     first,body=p.read_text(encoding="utf-8").split("\n",1)
@@ -78,7 +82,8 @@ groups = {
     "Architecture": "architecture semantic-model models",
     "Software": "projects understanding complexity witness deeptest untangleit keepsafe madt runtime linguistic colibri-setup colibri-windows colibri-mac-linux downloads",
     "Research": "research research-plan investigations foundations rt-1 equivalence workflows analytics testing testing-evidence archive",
-    "Documentation": "documentation user-guide developer-guide glossary standards Intellectus_Ethical_Understanding_WBS",
+    "Documentation": "documentation user-guide developer-guide glossary Intellectus_Ethical_Understanding_WBS",
+    "Standards": "development-standards standards",
     "Community": "community charter",
 }
 repo = 'https://github.com/mikevan/Intellectus'
@@ -109,6 +114,10 @@ def archive_browser():
 docs['archive']=('Research archive','Browse original protocols, sources, data and assessments. Start with the [translation results](rt-1.md), the [inventory study](round-trip.md) or the [interaction studies](investigations.md).')
 groups={k:v.split() for k,v in groups.items()}
 section={s:k for k,slugs in groups.items() for s in slugs}
+# WBS deliverables are reached through the work package table.
+wbs = 'Intellectus_Ethical_Understanding_WBS'
+deliverables = {slug for slug in docs if slug.startswith('Intellectus_Ethical_Understanding_') and slug != wbs}
+section.update(dict.fromkeys(deliverables, section[wbs]))
 assert set(section)==set(docs), set(section)^set(docs)
 (site/'style.css').write_text('@import url("theme/theme.css");\n@import url("theme/layout.css");\n@import url("theme/components.css");\n@import url("theme/charts.css");\n')
 def pilot_results():
@@ -195,8 +204,12 @@ for slug,(title,body) in docs.items():
         content=re.sub(r'<h2(?: id="([^"]+)")?>([^<]+)</h2>',heading,content)
         if len(toc)>2:
             siblings+='<strong>On this page</strong>'+''.join(toc)
-        i=items.index(slug)
-        paging=''.join(link(items[j],arrow+docs[items[j]][0],False) for j,arrow in [(i-1,'← '),(i+1,'Next → ')] if 0<=j<len(items))
+        if slug in deliverables:
+            target = 'composition' if title.startswith('WBS 2.') else 'foundation'
+            paging=f'<a href="{wbs}.html#{target}">← Back to the WBS table</a>'
+        else:
+            i=items.index(slug)
+            paging=''.join(link(items[j],arrow+docs[items[j]][0],False) for j,arrow in [(i-1,'← '),(i+1,'Next → ')] if 0<=j<len(items))
         content=f'''<div class="wrap reader"><aside><details open><summary>{group}</summary>{siblings}</details></aside>
         <article><div class="label"><a href="index.html">Home</a> / <a href="{items[0]}.html">{group}</a></div>
         <h1>{html.escape(title)}</h1>{content}<div class="paging">{paging}</div></article></div>'''

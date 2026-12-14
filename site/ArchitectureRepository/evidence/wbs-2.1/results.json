@@ -1,0 +1,55 @@
+{
+  "original": {
+    "mobile": "served",
+    "branch": "served"
+  },
+  "reverse input order": {
+    "mobile": "served",
+    "branch": "served"
+  },
+  "noon boundary": {
+    "mobile": "served",
+    "branch": "served"
+  },
+  "miss by one minute": {
+    "mobile": "missed",
+    "branch": "served"
+  },
+  "courier handoff": {
+    "mobile": "served",
+    "branch": "served"
+  },
+  "exception without retry": {
+    "mobile": "ready",
+    "branch": "served"
+  },
+  "exception then retry": {
+    "mobile": "served",
+    "branch": "served"
+  },
+  "false late success": "postcondition",
+  "wrong branch for party": "scope",
+  "unavailable courier": "over capacity",
+  "concurrent writes": "concurrent write",
+  "duplicate event": "identity",
+  "zero duration": "interval",
+  "false precondition": "precondition",
+  "delivery before preparation": "precondition",
+  "false final": "final state",
+  "invented exception": "exception",
+  "success on throw": "postcondition",
+  "return with exception": "exception",
+  "missing source": "provenance",
+  "rewritten booking": "packet",
+  "wrong rule digest": "schema",
+  "unknown operation": "identity",
+  "invalid time type": "interval",
+  "overlapping desks": "over capacity",
+  "incomplete guards": "branches",
+  "ambiguous guards": "branches",
+  "invalid demand": "demand",
+  "negative capacity": "capacity",
+  "unreferenced evidence": "provenance",
+  "wrong unit": "packet",
+  "unknown version": "version"
+}

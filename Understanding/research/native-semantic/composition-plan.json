@@ -1,0 +1,20 @@
+{
+  "contract":{
+    "schema":"6ed968088643ddb1b5b18686b502397dba5566bee9fad856382562535706230f",
+    "modules":{
+      "desk":{"a":{"party":"mobile","operation":"prepare"},"b":{"party":"branch","operation":"prepare"}},
+      "van":{"a":{"party":"mobile","operation":"van-delivery"}},
+      "branch":{"a":{"party":"branch","operation":"branch-delivery"}}
+    },
+    "links":[
+      {"producer":"desk/a","consumer":"van/a","state":"ready","outcome":"return"},
+      {"producer":"desk/b","consumer":"branch/a","state":"ready","outcome":"return"}
+    ],
+    "goals":{"mobile":"served","branch":"served"}
+  },
+  "modules":{
+    "desk":[{"id":"a","start":480,"end":510,"exception":null},{"id":"b","start":480,"end":510,"exception":null}],
+    "van":[{"id":"a","start":510,"end":540,"exception":null}],
+    "branch":[{"id":"a","start":870,"end":900,"exception":null}]
+  }
+}

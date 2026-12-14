@@ -1,0 +1,12 @@
+{
+  "version":"temporal/1", "source":"DECLARED",
+  "case":"public-library", "unit":"minutes-after-midnight",
+  "packet":"a3ed489eef83d95f92661ce12eda7c17561c354ce7c15f18597555548fa0bef6",
+  "initial":{"mobile":"reserved","branch":"reserved"},
+  "resources":{"desk":2,"courier":1},
+  "operations":{
+    "prepare":{"parties":["mobile","branch"],"pre":"reserved","uses":{"desk":1},"return":[{"through":1440,"post":"ready"}],"throw":{},"evidence":"booking"},
+    "van-delivery":{"parties":["mobile"],"pre":"ready","uses":{"courier":1},"return":[{"through":720,"post":"served"},{"through":1440,"post":"missed"}],"throw":{"unavailable":"ready"},"evidence":"van"},
+    "branch-delivery":{"parties":["branch"],"pre":"ready","uses":{"courier":1},"return":[{"through":960,"post":"served"},{"through":1440,"post":"missed"}],"throw":{"unavailable":"ready"},"evidence":"booking"}
+  }
+}

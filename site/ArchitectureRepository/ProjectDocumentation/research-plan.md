@@ -2,6 +2,14 @@
 
 What information does an independent system need to reconstruct a program’s behavior? We test this question by translating a Python program into an Intellectus representation, generating TypeScript from it and comparing both programs against the same requirements.
 
+## Ethical understanding
+
+The [research contract](Intellectus_Ethical_Understanding_Contract.md) defines how we will test whether a system can trace a change through several operations, identify who loses service and revise a recommendation when evidence changes. The [library example](Intellectus_Ethical_Understanding_Contract.md#example) is public and excluded from blind evaluation.
+
+The [evaluation and data protocol](Intellectus_Ethical_Understanding_Protocol.md) specifies how to separate related cases, compare the five hypotheses and report uncertainty.
+
+The [architecture and tracking baseline](Intellectus_Ethical_Understanding_Architecture.md) defines how recommendations preserve references to earlier decisions and how to verify the public example.
+
 ## How we test a model revision
 
 Keep the source program, input domain and acceptance cases fixed. Record the representation and generated code for each trial. A failed case may expose a missing observation, an inadequate representation or a bug in the renderer. Isolate the cause before revising the model. Use previously unseen programs to test whether the change generalizes.

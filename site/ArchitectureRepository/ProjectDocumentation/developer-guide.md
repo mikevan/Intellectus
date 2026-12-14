@@ -1,5 +1,19 @@
 # Developer guide
 
+## Development standards for contributors {#standards}
+
+Use VS Code and follow the [development standards](development-standards.md). AI assistants are allowed. Meet at least 99% line coverage and 90% test density. Keep new functions at [15 MBCC or less](development-standards.md#mbcc). Existing functions above 15 must not increase in complexity.
+
+Start with the behavior someone depends on. State what they should observe, what could go wrong and which test would catch it. For example, when the temporal service is unavailable, a caller must receive a failure and no validated plan.
+
+- Keep one implementation per runtime capability. Test those classes directly and through their registered Karaf service. Keep language tools behind adapters. Preserve independent expected results outside the service.
+- Test success, rejection and dependency failure. For persistent data, check what survives a restart and what happens on a second write.
+- Give each completed work package its own evidence and a “Run on another machine” section. List tool versions, dependencies, exact commands, expected results and how to investigate a mismatch. Keep the WBS as an index.
+- Retain the runnable source, fixtures, expected and actual outputs, logs, raw measurement traces and a hash manifest in a versioned archive. Verify a clean extraction before reporting completion. Preserve the earlier archive when evidence changes.
+- Report scope, counts and gaps alongside percentages. Inspect assertions for consequential outcomes even when coverage is high.
+
+See the [documentation and research standard](standards.md), [testing guidance](testing.md#karaf) and [worked replay](runtime.md#replay).
+
 ## Run a deterministic check
 
 Start with the [six-function comparison](equivalence.md). It requires Python and Node 22. For changes to observation or verification, run these module tests from the checkout root.
@@ -14,7 +28,17 @@ Use the [pilot runner](https://github.com/mikevan/Intellectus/blob/main/Understa
 Select a scoped issue, identify affected service contracts and add a reproducible test. Keep modules independently versioned and independently testable. Use existing PascalCase naming: Understanding, Linguistic<Language>, Lexicon<Domain> or Lexicon<Framework>. Do not invent names for reserved components.
 
 ## Karaf and OSGi services
-Document service capabilities, inputs/outputs, wiring, activation/deactivation, version compatibility and failure behavior. Verify dynamic provisioning in the real runtime rather than a direct harness alone. State the exact feature descriptors and build commands of the validated revision.
+Run `python IntellectusRuntime/test/dependencies.py` to verify or fetch pinned build inputs. Build the [integrated runtime](runtime.md#services) with `IntellectusRuntime/Build-KarafBundles.ps1`. The generated features.xml refers to the built JARs by file URI. Keep them together on the build machine. Use a clean Karaf 4.4.13 instance, set the JVM property intellectus.root to the checkout and run the following commands after substituting the printed repository URI.
+
+```
+feature:repo-add '<printed URI>'
+feature:install intellectus-runtime
+intellectus:adapters
+intellectus:engines
+intellectus:invoke council '{"candidates":[{"type":"affine-integer-v1","intercept":"7","coefficients":["3","-2"]}]}'
+```
+
+Each provider bundle imports com.intellectus.api in the range [0.3, 0.4). Register a SemanticService with engine and contract properties. The console resolves the highest-ranked compatible service. Stop and restart the actual provider bundle when testing loss of a dependency. Run `python IntellectusRuntime/test/karaf.py C:/path/to/apache-karaf-4.4.13.zip --measure` to compare the services with the original [test fixtures](runtime.md#coverage). Keep private evaluation labels out of every provider.
 
 ## Claims and data
 Preserve immutable evidence references; distinguish structural fingerprint from scoped semantic identity. Do not overwrite historical assertions when retracting a claim: append a revision. Keep lexical details separate from meaning unless they affect the contract.

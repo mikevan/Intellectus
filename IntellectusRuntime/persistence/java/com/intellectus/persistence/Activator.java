@@ -1,70 +1,78 @@
 package com.intellectus.persistence;
-import com.intellectus.api.LinguisticAdapter;
-import org.osgi.framework.*;
-import java.util.Hashtable;
-import java.nio.charset.StandardCharsets;
-import java.nio.file.*;
-import java.security.MessageDigest;
-import java.util.HexFormat;
-import java.util.concurrent.*;
-public final class Activator implements BundleActivator {
- public void start(BundleContext c){
-   Hashtable<String,Object> props=new Hashtable<>();
-   props.put("osgi.command.scope","knowledge");
-   props.put("osgi.command.function",new String[]{"learn","recall","compare"});
-   c.registerService(Object.class,new Commands(c),props);
- }
- public void stop(BundleContext c){}
- public static final class Commands{
-   private static final String SOURCE="def eligible(total):\n    if total > 100:\n        return 1\n    return 0\n";
-   private final BundleContext c;
-   Commands(BundleContext c){this.c=c;}
-   private Path journal(){return c.getDataFile("trial.ndjson").toPath();}
-   private String encode() throws Exception{
-     for(var ref:c.getServiceReferences(LinguisticAdapter.class,null)){
-       if(!"python".equals(ref.getProperty("language")))continue;
-       var service=c.getService(ref);if(service==null)continue;
-       try{return service.encode(SOURCE);}finally{c.ungetService(ref);}
-     }
-     throw new IllegalStateException("Python adapter inactive");
-   }
-   private void assertInactive() throws Exception{
-     for(var ref:c.getServiceReferences(LinguisticAdapter.class,null))
-       if("python".equals(ref.getProperty("language")))throw new IllegalStateException("Python must be inactive");
-   }
-   private String hash() throws Exception{
-     return HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(Files.readAllBytes(journal())));
-   }
-   private String process(String mode,String payload) throws Exception{
-     String root=System.getProperty("intellectus.root");
-     if(root==null)throw new IllegalStateException("Missing intellectus.root");
-     Path base=Path.of(root);
-     Files.createDirectories(journal().getParent());
-     var p=new ProcessBuilder(System.getProperty("intellectus.node","node"),base.resolve("IntellectusRuntime/persistence/journal-trial.mjs").toString(),mode,base.resolve("Understanding").toString(),journal().toString()).redirectError(ProcessBuilder.Redirect.INHERIT).start();
-     var io=Executors.newFixedThreadPool(2);
-     try{
-       var out=io.submit(()->p.getInputStream().readAllBytes());
-       var in=io.submit(()->{try(var stream=p.getOutputStream()){stream.write(payload.getBytes(StandardCharsets.UTF_8));}return null;});
-       if(!p.waitFor(30,TimeUnit.SECONDS))throw new TimeoutException("Journal operation timed out");
-       in.get(1,TimeUnit.SECONDS);
-       if(p.exitValue()!=0)throw new IllegalStateException("Journal operation failed "+p.exitValue());
-       return new String(out.get(1,TimeUnit.SECONDS),StandardCharsets.UTF_8).strip();
-     }finally{if(p.isAlive())p.destroyForcibly();io.shutdownNow();}
-   }
-   public void learn() throws Exception{
-     String result=process("learn",encode());
-     System.out.println("INTELLECTUS_PERSIST_PASS learn "+result+" journalHash="+hash());
-   }
-   public void recall() throws Exception{
-     assertInactive();String before=hash();String result=process("recall","");
-     if(!before.equals(hash()))throw new IllegalStateException("Journal changed during recall");
-     System.out.println("INTELLECTUS_PERSIST_PASS recall "+result+" journalHash="+hash());
-   }
-   public void compare() throws Exception{
-     String before=hash(),result=process("compare",encode());
-     if(!before.equals(hash()))throw new IllegalStateException("Journal changed during comparison");
-     System.out.println("INTELLECTUS_PERSIST_PASS compare "+result+" journalHash="+hash());
-   }
- }
-}
 
+import com.google.gson.*;
+import com.intellectus.api.*;
+import org.osgi.framework.*;
+import java.nio.charset.StandardCharsets;
+import java.security.MessageDigest;
+import java.util.*;
+
+public final class Activator implements BundleActivator {
+    public void start(BundleContext context) {
+        var props=new Hashtable<String,Object>();
+        props.put("osgi.command.scope","knowledge");
+        props.put("osgi.command.function",new String[]{"learn","recall","compare"});
+        context.registerService(Object.class,new Commands(context),props);
+    }
+    public void stop(BundleContext context) {}
+
+    public static final class Commands {
+        private static final String SOURCE="def eligible(total):\n    if total > 100:\n        return 1\n    return 0\n";
+        private final BundleContext context;
+
+        public Commands(BundleContext context) { this.context=context; }
+
+        private JsonObject encode() throws Exception {
+            for (var ref:context.getServiceReferences(LinguisticAdapter.class,"(language=python)")) {
+                var adapter=context.getService(ref);
+                if (adapter==null) continue;
+                try {
+                    var result=JsonParser.parseString(adapter.encode(SOURCE)).getAsJsonObject();
+                    var f=result.getAsJsonArray("executables").get(0).getAsJsonObject();
+                    if (!"eligible".equals(f.get("name").getAsString()) ||
+                            !"e65298394ded8fe272f143ba".equals(f.get("fingerprint").getAsString()))
+                        throw new IllegalStateException("Encoder mismatch");
+                    return f;
+                } finally { context.ungetService(ref); }
+            }
+            throw new IllegalStateException("Python adapter inactive");
+        }
+
+        private String facts(JsonObject f) {
+            var gt=f.getAsJsonObject("ir").getAsJsonArray("body").get(0).getAsJsonObject().getAsJsonObject("predicate");
+            if (!"GT".equals(gt.get("op").getAsString())) throw new IllegalStateException("Expected GT");
+            var le=gt.deepCopy();
+            le.addProperty("op","LE");
+            return "{\"name\":"+f.get("name")+"}\n{\"fingerprint\":"+f.get("fingerprint")+"}\n"+gt+"\n"+le+"\n";
+        }
+
+        private void run(String mode) throws Exception {
+            var ref=context.getServiceReference(KnowledgeStore.class);
+            var store=ref==null?null:context.getService(ref);
+            if (store==null) throw new IllegalStateException("Store unavailable");
+            try {
+                if (mode.equals("learn")) store.put("trial",facts(encode()));
+                if (mode.equals("recall") && !context.getServiceReferences(LinguisticAdapter.class,"(language=python)").isEmpty())
+                    throw new IllegalStateException("Python must be inactive");
+                String saved=store.read("trial");
+                if (mode.equals("compare") && !saved.equals(facts(encode()))) throw new IllegalStateException("Changed facts");
+                var lines=saved.lines().map(x->JsonParser.parseString(x).getAsJsonObject()).toList();
+                if (lines.size()!=4 || !lines.get(0).get("name").getAsString().equals("eligible")
+                        || !lines.get(1).get("fingerprint").getAsString().equals("e65298394ded8fe272f143ba"))
+                    throw new IllegalStateException("Missing facts");
+                for (int i=2;i<=3;i++) {
+                    var rule=lines.get(i);
+                    int t=rule.getAsJsonObject("right").getAsJsonObject("literal").get("value").getAsInt();
+                    if (!rule.get("op").getAsString().equals(i==2?"GT":"LE") || 100>t || 101<=t)
+                        throw new IllegalStateException("Predicate mismatch");
+                }
+                var hash=MessageDigest.getInstance("SHA-256").digest(saved.getBytes(StandardCharsets.UTF_8));
+                System.out.println("INTELLECTUS_PERSIST_PASS "+mode+" journalHash="+HexFormat.of().formatHex(hash));
+            } finally { context.ungetService(ref); }
+        }
+
+        public void learn() throws Exception { run("learn"); }
+        public void recall() throws Exception { run("recall"); }
+        public void compare() throws Exception { run("compare"); }
+    }
+}

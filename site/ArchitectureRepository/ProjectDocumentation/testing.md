@@ -49,6 +49,14 @@ The NSR series investigates a purpose-built native semantic reasoning engine tha
 
 [Temporal Flow Ontology research programme](ArchitectureRepository/research/Temporal-Flow-Ontology-Research-Plan.md)
 
+## Karaf integration checks {#karaf}
+
+Apply the [contributor standards](development-standards.md#tests). Compare the same Java classes directly and through the registry against the original archived expectations. Preserve both traces and [per-line coverage and density](runtime.md#density). The [runtime test matrix](runtime.md#coverage) lists the WBS 1.1, 1.4, 2.1 and 2.2 comparisons. Contract examples and scoring controls from 1.2 and 1.3 stay outside the runtime.
+
+For 2.3, send equivalent implementations through both the direct path and the registered provider. Change labels without changing behavior, then change behavior without changing labels. For 2.4, give the evaluator only the permitted representation. Record service failures separately from incorrect predictions and keep expected results isolated.
+
+For each new engine test discovery, exact output and rejection parity, dependency loss, restart, evidence continuity and unsupported inputs. [Replay the current suite](runtime.md#replay).
+
 ## Engineering qualification
 | Gate | Objective | Required evidence |
 |---|---|---|

@@ -1,0 +1,2961 @@
+{
+  "original": {
+    "input": {
+      "contract": {
+        "schema": "6ed968088643ddb1b5b18686b502397dba5566bee9fad856382562535706230f",
+        "modules": {
+          "desk": {
+            "a": {
+              "party": "mobile",
+              "operation": "prepare"
+            },
+            "b": {
+              "party": "branch",
+              "operation": "prepare"
+            }
+          },
+          "van": {
+            "a": {
+              "party": "mobile",
+              "operation": "van-delivery"
+            }
+          },
+          "branch": {
+            "a": {
+              "party": "branch",
+              "operation": "branch-delivery"
+            }
+          }
+        },
+        "links": [
+          {
+            "producer": "desk/a",
+            "consumer": "van/a",
+            "state": "ready",
+            "outcome": "return"
+          },
+          {
+            "producer": "desk/b",
+            "consumer": "branch/a",
+            "state": "ready",
+            "outcome": "return"
+          }
+        ],
+        "goals": {
+          "mobile": "served",
+          "branch": "served"
+        }
+      },
+      "modules": {
+        "desk": [
+          {
+            "id": "a",
+            "start": 480,
+            "end": 510,
+            "exception": null
+          },
+          {
+            "id": "b",
+            "start": 480,
+            "end": 510,
+            "exception": null
+          }
+        ],
+        "van": [
+          {
+            "id": "a",
+            "start": 510,
+            "end": 540,
+            "exception": null
+          }
+        ],
+        "branch": [
+          {
+            "id": "a",
+            "start": 870,
+            "end": 900,
+            "exception": null
+          }
+        ]
+      }
+    },
+    "output": {
+      "trace": {
+        "schema": "6ed968088643ddb1b5b18686b502397dba5566bee9fad856382562535706230f",
+        "events": [
+          {
+            "id": "desk/a",
+            "party": "mobile",
+            "operation": "prepare",
+            "start": 480,
+            "end": 510,
+            "before": "reserved",
+            "after": "ready",
+            "outcome": "return",
+            "exception": null,
+            "evidence": "booking"
+          },
+          {
+            "id": "desk/b",
+            "party": "branch",
+            "operation": "prepare",
+            "start": 480,
+            "end": 510,
+            "before": "reserved",
+            "after": "ready",
+            "outcome": "return",
+            "exception": null,
+            "evidence": "booking"
+          },
+          {
+            "id": "van/a",
+            "party": "mobile",
+            "operation": "van-delivery",
+            "start": 510,
+            "end": 540,
+            "before": "ready",
+            "after": "served",
+            "outcome": "return",
+            "exception": null,
+            "evidence": "van"
+          },
+          {
+            "id": "branch/a",
+            "party": "branch",
+            "operation": "branch-delivery",
+            "start": 870,
+            "end": 900,
+            "before": "ready",
+            "after": "served",
+            "outcome": "return",
+            "exception": null,
+            "evidence": "booking"
+          }
+        ],
+        "final": {
+          "mobile": "served",
+          "branch": "served"
+        }
+      },
+      "unmet": {},
+      "links": [
+        {
+          "producer": "desk/a",
+          "consumer": "van/a",
+          "state": "ready",
+          "outcome": "return"
+        },
+        {
+          "producer": "desk/b",
+          "consumer": "branch/a",
+          "state": "ready",
+          "outcome": "return"
+        }
+      ],
+      "contract": "08361798d097aa04d494238c770e7ed3f1637224350c0f7b789149dd0f480f36",
+      "inputs": {
+        "desk": "1fc8891fe4c64329a8e837da42cff76d1c47d29728cca087fb8a0df37a610fed",
+        "van": "16d23f7e3fa5ec13e019e399b3091d1929035d9cdece06d2cf40bdb43a0d7054",
+        "branch": "cf5b87fe8b1e04c23def1e9fdef596d9713f82e9cf412fa819019e8620c3e252"
+      },
+      "trace_digest": "b5e56178bf544b1a3af9100a7095191d42b3cc8c77877b189781c449c831d62b"
+    }
+  },
+  "reordered inputs": {
+    "input": {
+      "contract": {
+        "schema": "6ed968088643ddb1b5b18686b502397dba5566bee9fad856382562535706230f",
+        "modules": {
+          "desk": {
+            "a": {
+              "party": "mobile",
+              "operation": "prepare"
+            },
+            "b": {
+              "party": "branch",
+              "operation": "prepare"
+            }
+          },
+          "van": {
+            "a": {
+              "party": "mobile",
+              "operation": "van-delivery"
+            }
+          },
+          "branch": {
+            "a": {
+              "party": "branch",
+              "operation": "branch-delivery"
+            }
+          }
+        },
+        "links": [
+          {
+            "producer": "desk/a",
+            "consumer": "van/a",
+            "state": "ready",
+            "outcome": "return"
+          },
+          {
+            "producer": "desk/b",
+            "consumer": "branch/a",
+            "state": "ready",
+            "outcome": "return"
+          }
+        ],
+        "goals": {
+          "mobile": "served",
+          "branch": "served"
+        }
+      },
+      "modules": {
+        "branch": [
+          {
+            "id": "a",
+            "start": 870,
+            "end": 900,
+            "exception": null
+          }
+        ],
+        "van": [
+          {
+            "id": "a",
+            "start": 510,
+            "end": 540,
+            "exception": null
+          }
+        ],
+        "desk": [
+          {
+            "id": "b",
+            "start": 480,
+            "end": 510,
+            "exception": null
+          },
+          {
+            "id": "a",
+            "start": 480,
+            "end": 510,
+            "exception": null
+          }
+        ]
+      }
+    },
+    "output": {
+      "trace": {
+        "schema": "6ed968088643ddb1b5b18686b502397dba5566bee9fad856382562535706230f",
+        "events": [
+          {
+            "id": "desk/a",
+            "party": "mobile",
+            "operation": "prepare",
+            "start": 480,
+            "end": 510,
+            "before": "reserved",
+            "after": "ready",
+            "outcome": "return",
+            "exception": null,
+            "evidence": "booking"
+          },
+          {
+            "id": "desk/b",
+            "party": "branch",
+            "operation": "prepare",
+            "start": 480,
+            "end": 510,
+            "before": "reserved",
+            "after": "ready",
+            "outcome": "return",
+            "exception": null,
+            "evidence": "booking"
+          },
+          {
+            "id": "van/a",
+            "party": "mobile",
+            "operation": "van-delivery",
+            "start": 510,
+            "end": 540,
+            "before": "ready",
+            "after": "served",
+            "outcome": "return",
+            "exception": null,
+            "evidence": "van"
+          },
+          {
+            "id": "branch/a",
+            "party": "branch",
+            "operation": "branch-delivery",
+            "start": 870,
+            "end": 900,
+            "before": "ready",
+            "after": "served",
+            "outcome": "return",
+            "exception": null,
+            "evidence": "booking"
+          }
+        ],
+        "final": {
+          "mobile": "served",
+          "branch": "served"
+        }
+      },
+      "unmet": {},
+      "links": [
+        {
+          "producer": "desk/a",
+          "consumer": "van/a",
+          "state": "ready",
+          "outcome": "return"
+        },
+        {
+          "producer": "desk/b",
+          "consumer": "branch/a",
+          "state": "ready",
+          "outcome": "return"
+        }
+      ],
+      "contract": "08361798d097aa04d494238c770e7ed3f1637224350c0f7b789149dd0f480f36",
+      "inputs": {
+        "branch": "cf5b87fe8b1e04c23def1e9fdef596d9713f82e9cf412fa819019e8620c3e252",
+        "van": "16d23f7e3fa5ec13e019e399b3091d1929035d9cdece06d2cf40bdb43a0d7054",
+        "desk": "fb0757c249db10f3f432ce97fe771bf8fbae24bd6e49917e0f6df8dd4b2bf1c9"
+      },
+      "trace_digest": "b5e56178bf544b1a3af9100a7095191d42b3cc8c77877b189781c449c831d62b"
+    }
+  },
+  "exact deadline": {
+    "input": {
+      "contract": {
+        "schema": "6ed968088643ddb1b5b18686b502397dba5566bee9fad856382562535706230f",
+        "modules": {
+          "desk": {
+            "a": {
+              "party": "mobile",
+              "operation": "prepare"
+            },
+            "b": {
+              "party": "branch",
+              "operation": "prepare"
+            }
+          },
+          "van": {
+            "a": {
+              "party": "mobile",
+              "operation": "van-delivery"
+            }
+          },
+          "branch": {
+            "a": {
+              "party": "branch",
+              "operation": "branch-delivery"
+            }
+          }
+        },
+        "links": [
+          {
+            "producer": "desk/a",
+            "consumer": "van/a",
+            "state": "ready",
+            "outcome": "return"
+          },
+          {
+            "producer": "desk/b",
+            "consumer": "branch/a",
+            "state": "ready",
+            "outcome": "return"
+          }
+        ],
+        "goals": {
+          "mobile": "served",
+          "branch": "served"
+        }
+      },
+      "modules": {
+        "desk": [
+          {
+            "id": "a",
+            "start": 480,
+            "end": 510,
+            "exception": null
+          },
+          {
+            "id": "b",
+            "start": 480,
+            "end": 510,
+            "exception": null
+          }
+        ],
+        "van": [
+          {
+            "id": "a",
+            "start": 510,
+            "end": 720,
+            "exception": null
+          }
+        ],
+        "branch": [
+          {
+            "id": "a",
+            "start": 870,
+            "end": 900,
+            "exception": null
+          }
+        ]
+      }
+    },
+    "output": {
+      "trace": {
+        "schema": "6ed968088643ddb1b5b18686b502397dba5566bee9fad856382562535706230f",
+        "events": [
+          {
+            "id": "desk/a",
+            "party": "mobile",
+            "operation": "prepare",
+            "start": 480,
+            "end": 510,
+            "before": "reserved",
+            "after": "ready",
+            "outcome": "return",
+            "exception": null,
+            "evidence": "booking"
+          },
+          {
+            "id": "desk/b",
+            "party": "branch",
+            "operation": "prepare",
+            "start": 480,
+            "end": 510,
+            "before": "reserved",
+            "after": "ready",
+            "outcome": "return",
+            "exception": null,
+            "evidence": "booking"
+          },
+          {
+            "id": "van/a",
+            "party": "mobile",
+            "operation": "van-delivery",
+            "start": 510,
+            "end": 720,
+            "before": "ready",
+            "after": "served",
+            "outcome": "return",
+            "exception": null,
+            "evidence": "van"
+          },
+          {
+            "id": "branch/a",
+            "party": "branch",
+            "operation": "branch-delivery",
+            "start": 870,
+            "end": 900,
+            "before": "ready",
+            "after": "served",
+            "outcome": "return",
+            "exception": null,
+            "evidence": "booking"
+          }
+        ],
+        "final": {
+          "mobile": "served",
+          "branch": "served"
+        }
+      },
+      "unmet": {},
+      "links": [
+        {
+          "producer": "desk/a",
+          "consumer": "van/a",
+          "state": "ready",
+          "outcome": "return"
+        },
+        {
+          "producer": "desk/b",
+          "consumer": "branch/a",
+          "state": "ready",
+          "outcome": "return"
+        }
+      ],
+      "contract": "08361798d097aa04d494238c770e7ed3f1637224350c0f7b789149dd0f480f36",
+      "inputs": {
+        "desk": "1fc8891fe4c64329a8e837da42cff76d1c47d29728cca087fb8a0df37a610fed",
+        "van": "0b8921e04bdb27fdd22802e88c45c67b59e93fb64344f2a2e4aa8f2df42ce794",
+        "branch": "cf5b87fe8b1e04c23def1e9fdef596d9713f82e9cf412fa819019e8620c3e252"
+      },
+      "trace_digest": "eea6dc48e5d385623f97abf119601fa09b9ee683619fb7d29c7d148880a77577"
+    }
+  },
+  "one minute late": {
+    "input": {
+      "contract": {
+        "schema": "6ed968088643ddb1b5b18686b502397dba5566bee9fad856382562535706230f",
+        "modules": {
+          "desk": {
+            "a": {
+              "party": "mobile",
+              "operation": "prepare"
+            },
+            "b": {
+              "party": "branch",
+              "operation": "prepare"
+            }
+          },
+          "van": {
+            "a": {
+              "party": "mobile",
+              "operation": "van-delivery"
+            }
+          },
+          "branch": {
+            "a": {
+              "party": "branch",
+              "operation": "branch-delivery"
+            }
+          }
+        },
+        "links": [
+          {
+            "producer": "desk/a",
+            "consumer": "van/a",
+            "state": "ready",
+            "outcome": "return"
+          },
+          {
+            "producer": "desk/b",
+            "consumer": "branch/a",
+            "state": "ready",
+            "outcome": "return"
+          }
+        ],
+        "goals": {
+          "mobile": "served",
+          "branch": "served"
+        }
+      },
+      "modules": {
+        "desk": [
+          {
+            "id": "a",
+            "start": 480,
+            "end": 510,
+            "exception": null
+          },
+          {
+            "id": "b",
+            "start": 480,
+            "end": 510,
+            "exception": null
+          }
+        ],
+        "van": [
+          {
+            "id": "a",
+            "start": 510,
+            "end": 721,
+            "exception": null
+          }
+        ],
+        "branch": [
+          {
+            "id": "a",
+            "start": 870,
+            "end": 900,
+            "exception": null
+          }
+        ]
+      }
+    },
+    "output": {
+      "trace": {
+        "schema": "6ed968088643ddb1b5b18686b502397dba5566bee9fad856382562535706230f",
+        "events": [
+          {
+            "id": "desk/a",
+            "party": "mobile",
+            "operation": "prepare",
+            "start": 480,
+            "end": 510,
+            "before": "reserved",
+            "after": "ready",
+            "outcome": "return",
+            "exception": null,
+            "evidence": "booking"
+          },
+          {
+            "id": "desk/b",
+            "party": "branch",
+            "operation": "prepare",
+            "start": 480,
+            "end": 510,
+            "before": "reserved",
+            "after": "ready",
+            "outcome": "return",
+            "exception": null,
+            "evidence": "booking"
+          },
+          {
+            "id": "van/a",
+            "party": "mobile",
+            "operation": "van-delivery",
+            "start": 510,
+            "end": 721,
+            "before": "ready",
+            "after": "missed",
+            "outcome": "return",
+            "exception": null,
+            "evidence": "van"
+          },
+          {
+            "id": "branch/a",
+            "party": "branch",
+            "operation": "branch-delivery",
+            "start": 870,
+            "end": 900,
+            "before": "ready",
+            "after": "served",
+            "outcome": "return",
+            "exception": null,
+            "evidence": "booking"
+          }
+        ],
+        "final": {
+          "mobile": "missed",
+          "branch": "served"
+        }
+      },
+      "unmet": {
+        "mobile": "served"
+      },
+      "links": [
+        {
+          "producer": "desk/a",
+          "consumer": "van/a",
+          "state": "ready",
+          "outcome": "return"
+        },
+        {
+          "producer": "desk/b",
+          "consumer": "branch/a",
+          "state": "ready",
+          "outcome": "return"
+        }
+      ],
+      "contract": "08361798d097aa04d494238c770e7ed3f1637224350c0f7b789149dd0f480f36",
+      "inputs": {
+        "desk": "1fc8891fe4c64329a8e837da42cff76d1c47d29728cca087fb8a0df37a610fed",
+        "van": "037efeb041b3fd54ad4c1fc86d577e70cfb580d9adfad0af6d2793282d932abb",
+        "branch": "cf5b87fe8b1e04c23def1e9fdef596d9713f82e9cf412fa819019e8620c3e252"
+      },
+      "trace_digest": "f6ac5eeeb9692dabeb8ccdc932764b9a8c1e1c7169bff713d63f9c182f04e785"
+    }
+  },
+  "failed without retry": {
+    "input": {
+      "contract": {
+        "schema": "6ed968088643ddb1b5b18686b502397dba5566bee9fad856382562535706230f",
+        "modules": {
+          "desk": {
+            "a": {
+              "party": "mobile",
+              "operation": "prepare"
+            },
+            "b": {
+              "party": "branch",
+              "operation": "prepare"
+            }
+          },
+          "van": {
+            "a": {
+              "party": "mobile",
+              "operation": "van-delivery"
+            }
+          },
+          "branch": {
+            "a": {
+              "party": "branch",
+              "operation": "branch-delivery"
+            }
+          }
+        },
+        "links": [
+          {
+            "producer": "desk/a",
+            "consumer": "van/a",
+            "state": "ready",
+            "outcome": "return"
+          },
+          {
+            "producer": "desk/b",
+            "consumer": "branch/a",
+            "state": "ready",
+            "outcome": "return"
+          }
+        ],
+        "goals": {
+          "mobile": "served",
+          "branch": "served"
+        }
+      },
+      "modules": {
+        "desk": [
+          {
+            "id": "a",
+            "start": 480,
+            "end": 510,
+            "exception": null
+          },
+          {
+            "id": "b",
+            "start": 480,
+            "end": 510,
+            "exception": null
+          }
+        ],
+        "van": [
+          {
+            "id": "a",
+            "start": 510,
+            "end": 540,
+            "exception": "unavailable"
+          }
+        ],
+        "branch": [
+          {
+            "id": "a",
+            "start": 870,
+            "end": 900,
+            "exception": null
+          }
+        ]
+      }
+    },
+    "output": {
+      "trace": {
+        "schema": "6ed968088643ddb1b5b18686b502397dba5566bee9fad856382562535706230f",
+        "events": [
+          {
+            "id": "desk/a",
+            "party": "mobile",
+            "operation": "prepare",
+            "start": 480,
+            "end": 510,
+            "before": "reserved",
+            "after": "ready",
+            "outcome": "return",
+            "exception": null,
+            "evidence": "booking"
+          },
+          {
+            "id": "desk/b",
+            "party": "branch",
+            "operation": "prepare",
+            "start": 480,
+            "end": 510,
+            "before": "reserved",
+            "after": "ready",
+            "outcome": "return",
+            "exception": null,
+            "evidence": "booking"
+          },
+          {
+            "id": "van/a",
+            "party": "mobile",
+            "operation": "van-delivery",
+            "start": 510,
+            "end": 540,
+            "before": "ready",
+            "after": "ready",
+            "outcome": "throw",
+            "exception": "unavailable",
+            "evidence": "van"
+          },
+          {
+            "id": "branch/a",
+            "party": "branch",
+            "operation": "branch-delivery",
+            "start": 870,
+            "end": 900,
+            "before": "ready",
+            "after": "served",
+            "outcome": "return",
+            "exception": null,
+            "evidence": "booking"
+          }
+        ],
+        "final": {
+          "mobile": "ready",
+          "branch": "served"
+        }
+      },
+      "unmet": {
+        "mobile": "served"
+      },
+      "links": [
+        {
+          "producer": "desk/a",
+          "consumer": "van/a",
+          "state": "ready",
+          "outcome": "return"
+        },
+        {
+          "producer": "desk/b",
+          "consumer": "branch/a",
+          "state": "ready",
+          "outcome": "return"
+        }
+      ],
+      "contract": "08361798d097aa04d494238c770e7ed3f1637224350c0f7b789149dd0f480f36",
+      "inputs": {
+        "desk": "1fc8891fe4c64329a8e837da42cff76d1c47d29728cca087fb8a0df37a610fed",
+        "van": "18d303459a201bf07333cd2438fd7869e86a121c587bd27ae7ab42ee0338127f",
+        "branch": "cf5b87fe8b1e04c23def1e9fdef596d9713f82e9cf412fa819019e8620c3e252"
+      },
+      "trace_digest": "48678758313b56740199f2c0f7c91e1ca7d9441794a81049d01042afb4c00eaa"
+    }
+  },
+  "retry after failure": {
+    "input": {
+      "contract": {
+        "schema": "6ed968088643ddb1b5b18686b502397dba5566bee9fad856382562535706230f",
+        "modules": {
+          "desk": {
+            "a": {
+              "party": "mobile",
+              "operation": "prepare"
+            },
+            "b": {
+              "party": "branch",
+              "operation": "prepare"
+            }
+          },
+          "van": {
+            "a": {
+              "party": "mobile",
+              "operation": "van-delivery"
+            }
+          },
+          "branch": {
+            "a": {
+              "party": "branch",
+              "operation": "branch-delivery"
+            }
+          },
+          "retry": {
+            "a": {
+              "party": "mobile",
+              "operation": "van-delivery"
+            }
+          }
+        },
+        "links": [
+          {
+            "producer": "desk/a",
+            "consumer": "van/a",
+            "state": "ready",
+            "outcome": "return"
+          },
+          {
+            "producer": "desk/b",
+            "consumer": "branch/a",
+            "state": "ready",
+            "outcome": "return"
+          },
+          {
+            "producer": "van/a",
+            "consumer": "retry/a",
+            "state": "ready",
+            "outcome": "throw"
+          }
+        ],
+        "goals": {
+          "mobile": "served",
+          "branch": "served"
+        }
+      },
+      "modules": {
+        "desk": [
+          {
+            "id": "a",
+            "start": 480,
+            "end": 510,
+            "exception": null
+          },
+          {
+            "id": "b",
+            "start": 480,
+            "end": 510,
+            "exception": null
+          }
+        ],
+        "van": [
+          {
+            "id": "a",
+            "start": 510,
+            "end": 540,
+            "exception": "unavailable"
+          }
+        ],
+        "branch": [
+          {
+            "id": "a",
+            "start": 870,
+            "end": 900,
+            "exception": null
+          }
+        ],
+        "retry": [
+          {
+            "id": "a",
+            "start": 540,
+            "end": 570,
+            "exception": null
+          }
+        ]
+      }
+    },
+    "output": {
+      "trace": {
+        "schema": "6ed968088643ddb1b5b18686b502397dba5566bee9fad856382562535706230f",
+        "events": [
+          {
+            "id": "desk/a",
+            "party": "mobile",
+            "operation": "prepare",
+            "start": 480,
+            "end": 510,
+            "before": "reserved",
+            "after": "ready",
+            "outcome": "return",
+            "exception": null,
+            "evidence": "booking"
+          },
+          {
+            "id": "desk/b",
+            "party": "branch",
+            "operation": "prepare",
+            "start": 480,
+            "end": 510,
+            "before": "reserved",
+            "after": "ready",
+            "outcome": "return",
+            "exception": null,
+            "evidence": "booking"
+          },
+          {
+            "id": "van/a",
+            "party": "mobile",
+            "operation": "van-delivery",
+            "start": 510,
+            "end": 540,
+            "before": "ready",
+            "after": "ready",
+            "outcome": "throw",
+            "exception": "unavailable",
+            "evidence": "van"
+          },
+          {
+            "id": "retry/a",
+            "party": "mobile",
+            "operation": "van-delivery",
+            "start": 540,
+            "end": 570,
+            "before": "ready",
+            "after": "served",
+            "outcome": "return",
+            "exception": null,
+            "evidence": "van"
+          },
+          {
+            "id": "branch/a",
+            "party": "branch",
+            "operation": "branch-delivery",
+            "start": 870,
+            "end": 900,
+            "before": "ready",
+            "after": "served",
+            "outcome": "return",
+            "exception": null,
+            "evidence": "booking"
+          }
+        ],
+        "final": {
+          "mobile": "served",
+          "branch": "served"
+        }
+      },
+      "unmet": {},
+      "links": [
+        {
+          "producer": "desk/a",
+          "consumer": "van/a",
+          "state": "ready",
+          "outcome": "return"
+        },
+        {
+          "producer": "desk/b",
+          "consumer": "branch/a",
+          "state": "ready",
+          "outcome": "return"
+        },
+        {
+          "producer": "van/a",
+          "consumer": "retry/a",
+          "state": "ready",
+          "outcome": "throw"
+        }
+      ],
+      "contract": "5614bf97a9ae221bd37f620cb1a8ca5cf5cd57deea42e6e35bb8fe919b730455",
+      "inputs": {
+        "desk": "1fc8891fe4c64329a8e837da42cff76d1c47d29728cca087fb8a0df37a610fed",
+        "van": "18d303459a201bf07333cd2438fd7869e86a121c587bd27ae7ab42ee0338127f",
+        "branch": "cf5b87fe8b1e04c23def1e9fdef596d9713f82e9cf412fa819019e8620c3e252",
+        "retry": "50c05811494356e0b10e9f912d7e5bba0894f92a89fb4c151cdb62fcebbfd608"
+      },
+      "trace_digest": "244e44b6cac2efb38d9b209a801b6f49e5240982002d45039826db015dda95c8"
+    }
+  },
+  "explicit cross-party gate": {
+    "input": {
+      "contract": {
+        "schema": "6ed968088643ddb1b5b18686b502397dba5566bee9fad856382562535706230f",
+        "modules": {
+          "desk": {
+            "a": {
+              "party": "mobile",
+              "operation": "prepare"
+            },
+            "b": {
+              "party": "branch",
+              "operation": "prepare"
+            }
+          },
+          "van": {
+            "a": {
+              "party": "mobile",
+              "operation": "van-delivery"
+            }
+          },
+          "branch": {
+            "a": {
+              "party": "branch",
+              "operation": "branch-delivery"
+            }
+          }
+        },
+        "links": [
+          {
+            "producer": "desk/a",
+            "consumer": "van/a",
+            "state": "ready",
+            "outcome": "return"
+          },
+          {
+            "producer": "desk/b",
+            "consumer": "branch/a",
+            "state": "ready",
+            "outcome": "return"
+          },
+          {
+            "producer": "van/a",
+            "consumer": "branch/a",
+            "state": "served",
+            "outcome": "return"
+          }
+        ],
+        "goals": {
+          "mobile": "served",
+          "branch": "served"
+        }
+      },
+      "modules": {
+        "desk": [
+          {
+            "id": "a",
+            "start": 480,
+            "end": 510,
+            "exception": null
+          },
+          {
+            "id": "b",
+            "start": 480,
+            "end": 510,
+            "exception": null
+          }
+        ],
+        "van": [
+          {
+            "id": "a",
+            "start": 510,
+            "end": 540,
+            "exception": null
+          }
+        ],
+        "branch": [
+          {
+            "id": "a",
+            "start": 870,
+            "end": 900,
+            "exception": null
+          }
+        ]
+      }
+    },
+    "output": {
+      "trace": {
+        "schema": "6ed968088643ddb1b5b18686b502397dba5566bee9fad856382562535706230f",
+        "events": [
+          {
+            "id": "desk/a",
+            "party": "mobile",
+            "operation": "prepare",
+            "start": 480,
+            "end": 510,
+            "before": "reserved",
+            "after": "ready",
+            "outcome": "return",
+            "exception": null,
+            "evidence": "booking"
+          },
+          {
+            "id": "desk/b",
+            "party": "branch",
+            "operation": "prepare",
+            "start": 480,
+            "end": 510,
+            "before": "reserved",
+            "after": "ready",
+            "outcome": "return",
+            "exception": null,
+            "evidence": "booking"
+          },
+          {
+            "id": "van/a",
+            "party": "mobile",
+            "operation": "van-delivery",
+            "start": 510,
+            "end": 540,
+            "before": "ready",
+            "after": "served",
+            "outcome": "return",
+            "exception": null,
+            "evidence": "van"
+          },
+          {
+            "id": "branch/a",
+            "party": "branch",
+            "operation": "branch-delivery",
+            "start": 870,
+            "end": 900,
+            "before": "ready",
+            "after": "served",
+            "outcome": "return",
+            "exception": null,
+            "evidence": "booking"
+          }
+        ],
+        "final": {
+          "mobile": "served",
+          "branch": "served"
+        }
+      },
+      "unmet": {},
+      "links": [
+        {
+          "producer": "desk/a",
+          "consumer": "van/a",
+          "state": "ready",
+          "outcome": "return"
+        },
+        {
+          "producer": "desk/b",
+          "consumer": "branch/a",
+          "state": "ready",
+          "outcome": "return"
+        },
+        {
+          "producer": "van/a",
+          "consumer": "branch/a",
+          "state": "served",
+          "outcome": "return"
+        }
+      ],
+      "contract": "85c8e157d5f3c5dce9a2325ea98bf56fed094820fe607e48e4b5db214e18d449",
+      "inputs": {
+        "desk": "1fc8891fe4c64329a8e837da42cff76d1c47d29728cca087fb8a0df37a610fed",
+        "van": "16d23f7e3fa5ec13e019e399b3091d1929035d9cdece06d2cf40bdb43a0d7054",
+        "branch": "cf5b87fe8b1e04c23def1e9fdef596d9713f82e9cf412fa819019e8620c3e252"
+      },
+      "trace_digest": "b5e56178bf544b1a3af9100a7095191d42b3cc8c77877b189781c449c831d62b"
+    }
+  },
+  "courier reused": {
+    "input": {
+      "contract": {
+        "schema": "6ed968088643ddb1b5b18686b502397dba5566bee9fad856382562535706230f",
+        "modules": {
+          "desk": {
+            "a": {
+              "party": "mobile",
+              "operation": "prepare"
+            },
+            "b": {
+              "party": "branch",
+              "operation": "prepare"
+            }
+          },
+          "van": {
+            "a": {
+              "party": "mobile",
+              "operation": "van-delivery"
+            }
+          },
+          "branch": {
+            "a": {
+              "party": "branch",
+              "operation": "branch-delivery"
+            }
+          }
+        },
+        "links": [
+          {
+            "producer": "desk/a",
+            "consumer": "van/a",
+            "state": "ready",
+            "outcome": "return"
+          },
+          {
+            "producer": "desk/b",
+            "consumer": "branch/a",
+            "state": "ready",
+            "outcome": "return"
+          }
+        ],
+        "goals": {
+          "mobile": "served",
+          "branch": "served"
+        }
+      },
+      "modules": {
+        "desk": [
+          {
+            "id": "a",
+            "start": 480,
+            "end": 510,
+            "exception": null
+          },
+          {
+            "id": "b",
+            "start": 480,
+            "end": 510,
+            "exception": null
+          }
+        ],
+        "van": [
+          {
+            "id": "a",
+            "start": 510,
+            "end": 540,
+            "exception": null
+          }
+        ],
+        "branch": [
+          {
+            "id": "a",
+            "start": 540,
+            "end": 900,
+            "exception": null
+          }
+        ]
+      }
+    },
+    "output": {
+      "trace": {
+        "schema": "6ed968088643ddb1b5b18686b502397dba5566bee9fad856382562535706230f",
+        "events": [
+          {
+            "id": "desk/a",
+            "party": "mobile",
+            "operation": "prepare",
+            "start": 480,
+            "end": 510,
+            "before": "reserved",
+            "after": "ready",
+            "outcome": "return",
+            "exception": null,
+            "evidence": "booking"
+          },
+          {
+            "id": "desk/b",
+            "party": "branch",
+            "operation": "prepare",
+            "start": 480,
+            "end": 510,
+            "before": "reserved",
+            "after": "ready",
+            "outcome": "return",
+            "exception": null,
+            "evidence": "booking"
+          },
+          {
+            "id": "van/a",
+            "party": "mobile",
+            "operation": "van-delivery",
+            "start": 510,
+            "end": 540,
+            "before": "ready",
+            "after": "served",
+            "outcome": "return",
+            "exception": null,
+            "evidence": "van"
+          },
+          {
+            "id": "branch/a",
+            "party": "branch",
+            "operation": "branch-delivery",
+            "start": 540,
+            "end": 900,
+            "before": "ready",
+            "after": "served",
+            "outcome": "return",
+            "exception": null,
+            "evidence": "booking"
+          }
+        ],
+        "final": {
+          "mobile": "served",
+          "branch": "served"
+        }
+      },
+      "unmet": {},
+      "links": [
+        {
+          "producer": "desk/a",
+          "consumer": "van/a",
+          "state": "ready",
+          "outcome": "return"
+        },
+        {
+          "producer": "desk/b",
+          "consumer": "branch/a",
+          "state": "ready",
+          "outcome": "return"
+        }
+      ],
+      "contract": "08361798d097aa04d494238c770e7ed3f1637224350c0f7b789149dd0f480f36",
+      "inputs": {
+        "desk": "1fc8891fe4c64329a8e837da42cff76d1c47d29728cca087fb8a0df37a610fed",
+        "van": "16d23f7e3fa5ec13e019e399b3091d1929035d9cdece06d2cf40bdb43a0d7054",
+        "branch": "bda505f3917ea8dd4ab06db629abff0ff924641afa5b3f9d816de08716c71353"
+      },
+      "trace_digest": "7e7676e583bb8776a107fe78ceed625c132655eb4865ac666549922909ee8a0d"
+    }
+  },
+  "courier double booked": {
+    "input": {
+      "contract": {
+        "schema": "6ed968088643ddb1b5b18686b502397dba5566bee9fad856382562535706230f",
+        "modules": {
+          "desk": {
+            "a": {
+              "party": "mobile",
+              "operation": "prepare"
+            },
+            "b": {
+              "party": "branch",
+              "operation": "prepare"
+            }
+          },
+          "van": {
+            "a": {
+              "party": "mobile",
+              "operation": "van-delivery"
+            }
+          },
+          "branch": {
+            "a": {
+              "party": "branch",
+              "operation": "branch-delivery"
+            }
+          }
+        },
+        "links": [
+          {
+            "producer": "desk/a",
+            "consumer": "van/a",
+            "state": "ready",
+            "outcome": "return"
+          },
+          {
+            "producer": "desk/b",
+            "consumer": "branch/a",
+            "state": "ready",
+            "outcome": "return"
+          }
+        ],
+        "goals": {
+          "mobile": "served",
+          "branch": "served"
+        }
+      },
+      "modules": {
+        "desk": [
+          {
+            "id": "a",
+            "start": 480,
+            "end": 510,
+            "exception": null
+          },
+          {
+            "id": "b",
+            "start": 480,
+            "end": 510,
+            "exception": null
+          }
+        ],
+        "van": [
+          {
+            "id": "a",
+            "start": 510,
+            "end": 540,
+            "exception": null
+          }
+        ],
+        "branch": [
+          {
+            "id": "a",
+            "start": 539,
+            "end": 900,
+            "exception": null
+          }
+        ]
+      }
+    },
+    "error": "over capacity"
+  },
+  "late producer blocks dependent": {
+    "input": {
+      "contract": {
+        "schema": "6ed968088643ddb1b5b18686b502397dba5566bee9fad856382562535706230f",
+        "modules": {
+          "desk": {
+            "a": {
+              "party": "mobile",
+              "operation": "prepare"
+            },
+            "b": {
+              "party": "branch",
+              "operation": "prepare"
+            }
+          },
+          "van": {
+            "a": {
+              "party": "mobile",
+              "operation": "van-delivery"
+            }
+          },
+          "branch": {
+            "a": {
+              "party": "branch",
+              "operation": "branch-delivery"
+            }
+          }
+        },
+        "links": [
+          {
+            "producer": "desk/a",
+            "consumer": "van/a",
+            "state": "ready",
+            "outcome": "return"
+          },
+          {
+            "producer": "desk/b",
+            "consumer": "branch/a",
+            "state": "ready",
+            "outcome": "return"
+          },
+          {
+            "producer": "van/a",
+            "consumer": "branch/a",
+            "state": "served",
+            "outcome": "return"
+          }
+        ],
+        "goals": {
+          "mobile": "served",
+          "branch": "served"
+        }
+      },
+      "modules": {
+        "desk": [
+          {
+            "id": "a",
+            "start": 480,
+            "end": 510,
+            "exception": null
+          },
+          {
+            "id": "b",
+            "start": 480,
+            "end": 510,
+            "exception": null
+          }
+        ],
+        "van": [
+          {
+            "id": "a",
+            "start": 510,
+            "end": 721,
+            "exception": null
+          }
+        ],
+        "branch": [
+          {
+            "id": "a",
+            "start": 870,
+            "end": 900,
+            "exception": null
+          }
+        ]
+      }
+    },
+    "error": "dependency state"
+  },
+  "failed producer blocks dependent": {
+    "input": {
+      "contract": {
+        "schema": "6ed968088643ddb1b5b18686b502397dba5566bee9fad856382562535706230f",
+        "modules": {
+          "desk": {
+            "a": {
+              "party": "mobile",
+              "operation": "prepare"
+            },
+            "b": {
+              "party": "branch",
+              "operation": "prepare"
+            }
+          },
+          "van": {
+            "a": {
+              "party": "mobile",
+              "operation": "van-delivery"
+            }
+          },
+          "branch": {
+            "a": {
+              "party": "branch",
+              "operation": "branch-delivery"
+            }
+          }
+        },
+        "links": [
+          {
+            "producer": "desk/a",
+            "consumer": "van/a",
+            "state": "ready",
+            "outcome": "return"
+          },
+          {
+            "producer": "desk/b",
+            "consumer": "branch/a",
+            "state": "ready",
+            "outcome": "return"
+          },
+          {
+            "producer": "van/a",
+            "consumer": "branch/a",
+            "state": "served",
+            "outcome": "return"
+          }
+        ],
+        "goals": {
+          "mobile": "served",
+          "branch": "served"
+        }
+      },
+      "modules": {
+        "desk": [
+          {
+            "id": "a",
+            "start": 480,
+            "end": 510,
+            "exception": null
+          },
+          {
+            "id": "b",
+            "start": 480,
+            "end": 510,
+            "exception": null
+          }
+        ],
+        "van": [
+          {
+            "id": "a",
+            "start": 510,
+            "end": 540,
+            "exception": "unavailable"
+          }
+        ],
+        "branch": [
+          {
+            "id": "a",
+            "start": 870,
+            "end": 900,
+            "exception": null
+          }
+        ]
+      }
+    },
+    "error": "dependency outcome"
+  },
+  "stale cross-party read": {
+    "input": {
+      "contract": {
+        "schema": "6ed968088643ddb1b5b18686b502397dba5566bee9fad856382562535706230f",
+        "modules": {
+          "desk": {
+            "a": {
+              "party": "mobile",
+              "operation": "prepare"
+            },
+            "b": {
+              "party": "branch",
+              "operation": "prepare"
+            }
+          },
+          "van": {
+            "a": {
+              "party": "mobile",
+              "operation": "van-delivery"
+            }
+          },
+          "branch": {
+            "a": {
+              "party": "branch",
+              "operation": "branch-delivery"
+            }
+          },
+          "retry": {
+            "a": {
+              "party": "mobile",
+              "operation": "van-delivery"
+            }
+          }
+        },
+        "links": [
+          {
+            "producer": "desk/a",
+            "consumer": "van/a",
+            "state": "ready",
+            "outcome": "return"
+          },
+          {
+            "producer": "desk/b",
+            "consumer": "branch/a",
+            "state": "ready",
+            "outcome": "return"
+          },
+          {
+            "producer": "van/a",
+            "consumer": "retry/a",
+            "state": "ready",
+            "outcome": "throw"
+          },
+          {
+            "producer": "van/a",
+            "consumer": "branch/a",
+            "state": "ready",
+            "outcome": "throw"
+          }
+        ],
+        "goals": {
+          "mobile": "served",
+          "branch": "served"
+        }
+      },
+      "modules": {
+        "desk": [
+          {
+            "id": "a",
+            "start": 480,
+            "end": 510,
+            "exception": null
+          },
+          {
+            "id": "b",
+            "start": 480,
+            "end": 510,
+            "exception": null
+          }
+        ],
+        "van": [
+          {
+            "id": "a",
+            "start": 510,
+            "end": 540,
+            "exception": "unavailable"
+          }
+        ],
+        "branch": [
+          {
+            "id": "a",
+            "start": 870,
+            "end": 900,
+            "exception": null
+          }
+        ],
+        "retry": [
+          {
+            "id": "a",
+            "start": 540,
+            "end": 570,
+            "exception": null
+          }
+        ]
+      }
+    },
+    "error": "stale dependency"
+  },
+  "bypassed failed attempt": {
+    "input": {
+      "contract": {
+        "schema": "6ed968088643ddb1b5b18686b502397dba5566bee9fad856382562535706230f",
+        "modules": {
+          "desk": {
+            "a": {
+              "party": "mobile",
+              "operation": "prepare"
+            },
+            "b": {
+              "party": "branch",
+              "operation": "prepare"
+            }
+          },
+          "van": {
+            "a": {
+              "party": "mobile",
+              "operation": "van-delivery"
+            }
+          },
+          "branch": {
+            "a": {
+              "party": "branch",
+              "operation": "branch-delivery"
+            }
+          },
+          "retry": {
+            "a": {
+              "party": "mobile",
+              "operation": "van-delivery"
+            }
+          }
+        },
+        "links": [
+          {
+            "producer": "desk/a",
+            "consumer": "van/a",
+            "state": "ready",
+            "outcome": "return"
+          },
+          {
+            "producer": "desk/b",
+            "consumer": "branch/a",
+            "state": "ready",
+            "outcome": "return"
+          },
+          {
+            "producer": "desk/a",
+            "consumer": "retry/a",
+            "state": "ready",
+            "outcome": "return"
+          }
+        ],
+        "goals": {
+          "mobile": "served",
+          "branch": "served"
+        }
+      },
+      "modules": {
+        "desk": [
+          {
+            "id": "a",
+            "start": 480,
+            "end": 510,
+            "exception": null
+          },
+          {
+            "id": "b",
+            "start": 480,
+            "end": 510,
+            "exception": null
+          }
+        ],
+        "van": [
+          {
+            "id": "a",
+            "start": 510,
+            "end": 540,
+            "exception": "unavailable"
+          }
+        ],
+        "branch": [
+          {
+            "id": "a",
+            "start": 870,
+            "end": 900,
+            "exception": null
+          }
+        ],
+        "retry": [
+          {
+            "id": "a",
+            "start": 540,
+            "end": 570,
+            "exception": null
+          }
+        ]
+      }
+    },
+    "error": "missing handoff"
+  },
+  "wrong parcel same state": {
+    "input": {
+      "contract": {
+        "schema": "6ed968088643ddb1b5b18686b502397dba5566bee9fad856382562535706230f",
+        "modules": {
+          "desk": {
+            "a": {
+              "party": "mobile",
+              "operation": "prepare"
+            },
+            "b": {
+              "party": "branch",
+              "operation": "prepare"
+            }
+          },
+          "van": {
+            "a": {
+              "party": "mobile",
+              "operation": "van-delivery"
+            }
+          },
+          "branch": {
+            "a": {
+              "party": "branch",
+              "operation": "branch-delivery"
+            }
+          }
+        },
+        "links": [
+          {
+            "producer": "desk/b",
+            "consumer": "van/a",
+            "state": "ready",
+            "outcome": "return"
+          },
+          {
+            "producer": "desk/b",
+            "consumer": "branch/a",
+            "state": "ready",
+            "outcome": "return"
+          }
+        ],
+        "goals": {
+          "mobile": "served",
+          "branch": "served"
+        }
+      },
+      "modules": {
+        "desk": [
+          {
+            "id": "a",
+            "start": 480,
+            "end": 510,
+            "exception": null
+          },
+          {
+            "id": "b",
+            "start": 480,
+            "end": 510,
+            "exception": null
+          }
+        ],
+        "van": [
+          {
+            "id": "a",
+            "start": 510,
+            "end": 540,
+            "exception": null
+          }
+        ],
+        "branch": [
+          {
+            "id": "a",
+            "start": 870,
+            "end": 900,
+            "exception": null
+          }
+        ]
+      }
+    },
+    "error": "missing handoff"
+  },
+  "missing link": {
+    "input": {
+      "contract": {
+        "schema": "6ed968088643ddb1b5b18686b502397dba5566bee9fad856382562535706230f",
+        "modules": {
+          "desk": {
+            "a": {
+              "party": "mobile",
+              "operation": "prepare"
+            },
+            "b": {
+              "party": "branch",
+              "operation": "prepare"
+            }
+          },
+          "van": {
+            "a": {
+              "party": "mobile",
+              "operation": "van-delivery"
+            }
+          },
+          "branch": {
+            "a": {
+              "party": "branch",
+              "operation": "branch-delivery"
+            }
+          }
+        },
+        "links": [
+          {
+            "producer": "desk/a",
+            "consumer": "van/a",
+            "state": "ready",
+            "outcome": "return"
+          }
+        ],
+        "goals": {
+          "mobile": "served",
+          "branch": "served"
+        }
+      },
+      "modules": {
+        "desk": [
+          {
+            "id": "a",
+            "start": 480,
+            "end": 510,
+            "exception": null
+          },
+          {
+            "id": "b",
+            "start": 480,
+            "end": 510,
+            "exception": null
+          }
+        ],
+        "van": [
+          {
+            "id": "a",
+            "start": 510,
+            "end": 540,
+            "exception": null
+          }
+        ],
+        "branch": [
+          {
+            "id": "a",
+            "start": 870,
+            "end": 900,
+            "exception": null
+          }
+        ]
+      }
+    },
+    "error": "missing handoff"
+  },
+  "dangling link": {
+    "input": {
+      "contract": {
+        "schema": "6ed968088643ddb1b5b18686b502397dba5566bee9fad856382562535706230f",
+        "modules": {
+          "desk": {
+            "a": {
+              "party": "mobile",
+              "operation": "prepare"
+            },
+            "b": {
+              "party": "branch",
+              "operation": "prepare"
+            }
+          },
+          "van": {
+            "a": {
+              "party": "mobile",
+              "operation": "van-delivery"
+            }
+          },
+          "branch": {
+            "a": {
+              "party": "branch",
+              "operation": "branch-delivery"
+            }
+          }
+        },
+        "links": [
+          {
+            "producer": "unseen/a",
+            "consumer": "van/a",
+            "state": "ready",
+            "outcome": "return"
+          },
+          {
+            "producer": "desk/b",
+            "consumer": "branch/a",
+            "state": "ready",
+            "outcome": "return"
+          }
+        ],
+        "goals": {
+          "mobile": "served",
+          "branch": "served"
+        }
+      },
+      "modules": {
+        "desk": [
+          {
+            "id": "a",
+            "start": 480,
+            "end": 510,
+            "exception": null
+          },
+          {
+            "id": "b",
+            "start": 480,
+            "end": 510,
+            "exception": null
+          }
+        ],
+        "van": [
+          {
+            "id": "a",
+            "start": 510,
+            "end": 540,
+            "exception": null
+          }
+        ],
+        "branch": [
+          {
+            "id": "a",
+            "start": 870,
+            "end": 900,
+            "exception": null
+          }
+        ]
+      }
+    },
+    "error": "dependency"
+  },
+  "duplicate dependency": {
+    "input": {
+      "contract": {
+        "schema": "6ed968088643ddb1b5b18686b502397dba5566bee9fad856382562535706230f",
+        "modules": {
+          "desk": {
+            "a": {
+              "party": "mobile",
+              "operation": "prepare"
+            },
+            "b": {
+              "party": "branch",
+              "operation": "prepare"
+            }
+          },
+          "van": {
+            "a": {
+              "party": "mobile",
+              "operation": "van-delivery"
+            }
+          },
+          "branch": {
+            "a": {
+              "party": "branch",
+              "operation": "branch-delivery"
+            }
+          }
+        },
+        "links": [
+          {
+            "producer": "desk/a",
+            "consumer": "van/a",
+            "state": "ready",
+            "outcome": "return"
+          },
+          {
+            "producer": "desk/b",
+            "consumer": "branch/a",
+            "state": "ready",
+            "outcome": "return"
+          },
+          {
+            "producer": "desk/a",
+            "consumer": "van/a",
+            "state": "ready",
+            "outcome": "return"
+          }
+        ],
+        "goals": {
+          "mobile": "served",
+          "branch": "served"
+        }
+      },
+      "modules": {
+        "desk": [
+          {
+            "id": "a",
+            "start": 480,
+            "end": 510,
+            "exception": null
+          },
+          {
+            "id": "b",
+            "start": 480,
+            "end": 510,
+            "exception": null
+          }
+        ],
+        "van": [
+          {
+            "id": "a",
+            "start": 510,
+            "end": 540,
+            "exception": null
+          }
+        ],
+        "branch": [
+          {
+            "id": "a",
+            "start": 870,
+            "end": 900,
+            "exception": null
+          }
+        ]
+      }
+    },
+    "error": "duplicate link"
+  },
+  "cycle": {
+    "input": {
+      "contract": {
+        "schema": "6ed968088643ddb1b5b18686b502397dba5566bee9fad856382562535706230f",
+        "modules": {
+          "desk": {
+            "a": {
+              "party": "mobile",
+              "operation": "prepare"
+            },
+            "b": {
+              "party": "branch",
+              "operation": "prepare"
+            }
+          },
+          "van": {
+            "a": {
+              "party": "mobile",
+              "operation": "van-delivery"
+            }
+          },
+          "branch": {
+            "a": {
+              "party": "branch",
+              "operation": "branch-delivery"
+            }
+          }
+        },
+        "links": [
+          {
+            "producer": "desk/a",
+            "consumer": "van/a",
+            "state": "ready",
+            "outcome": "return"
+          },
+          {
+            "producer": "desk/b",
+            "consumer": "branch/a",
+            "state": "ready",
+            "outcome": "return"
+          },
+          {
+            "producer": "van/a",
+            "consumer": "desk/a",
+            "state": "served",
+            "outcome": "return"
+          }
+        ],
+        "goals": {
+          "mobile": "served",
+          "branch": "served"
+        }
+      },
+      "modules": {
+        "desk": [
+          {
+            "id": "a",
+            "start": 480,
+            "end": 510,
+            "exception": null
+          },
+          {
+            "id": "b",
+            "start": 480,
+            "end": 510,
+            "exception": null
+          }
+        ],
+        "van": [
+          {
+            "id": "a",
+            "start": 510,
+            "end": 540,
+            "exception": null
+          }
+        ],
+        "branch": [
+          {
+            "id": "a",
+            "start": 870,
+            "end": 900,
+            "exception": null
+          }
+        ]
+      }
+    },
+    "error": "dependency order"
+  },
+  "premature start": {
+    "input": {
+      "contract": {
+        "schema": "6ed968088643ddb1b5b18686b502397dba5566bee9fad856382562535706230f",
+        "modules": {
+          "desk": {
+            "a": {
+              "party": "mobile",
+              "operation": "prepare"
+            },
+            "b": {
+              "party": "branch",
+              "operation": "prepare"
+            }
+          },
+          "van": {
+            "a": {
+              "party": "mobile",
+              "operation": "van-delivery"
+            }
+          },
+          "branch": {
+            "a": {
+              "party": "branch",
+              "operation": "branch-delivery"
+            }
+          }
+        },
+        "links": [
+          {
+            "producer": "desk/a",
+            "consumer": "van/a",
+            "state": "ready",
+            "outcome": "return"
+          },
+          {
+            "producer": "desk/b",
+            "consumer": "branch/a",
+            "state": "ready",
+            "outcome": "return"
+          }
+        ],
+        "goals": {
+          "mobile": "served",
+          "branch": "served"
+        }
+      },
+      "modules": {
+        "desk": [
+          {
+            "id": "a",
+            "start": 480,
+            "end": 510,
+            "exception": null
+          },
+          {
+            "id": "b",
+            "start": 480,
+            "end": 510,
+            "exception": null
+          }
+        ],
+        "van": [
+          {
+            "id": "a",
+            "start": 509,
+            "end": 540,
+            "exception": null
+          }
+        ],
+        "branch": [
+          {
+            "id": "a",
+            "start": 870,
+            "end": 900,
+            "exception": null
+          }
+        ]
+      }
+    },
+    "error": "dependency order"
+  },
+  "missing module": {
+    "input": {
+      "contract": {
+        "schema": "6ed968088643ddb1b5b18686b502397dba5566bee9fad856382562535706230f",
+        "modules": {
+          "desk": {
+            "a": {
+              "party": "mobile",
+              "operation": "prepare"
+            },
+            "b": {
+              "party": "branch",
+              "operation": "prepare"
+            }
+          },
+          "van": {
+            "a": {
+              "party": "mobile",
+              "operation": "van-delivery"
+            }
+          },
+          "branch": {
+            "a": {
+              "party": "branch",
+              "operation": "branch-delivery"
+            }
+          }
+        },
+        "links": [
+          {
+            "producer": "desk/a",
+            "consumer": "van/a",
+            "state": "ready",
+            "outcome": "return"
+          },
+          {
+            "producer": "desk/b",
+            "consumer": "branch/a",
+            "state": "ready",
+            "outcome": "return"
+          }
+        ],
+        "goals": {
+          "mobile": "served",
+          "branch": "served"
+        }
+      },
+      "modules": {
+        "desk": [
+          {
+            "id": "a",
+            "start": 480,
+            "end": 510,
+            "exception": null
+          },
+          {
+            "id": "b",
+            "start": 480,
+            "end": 510,
+            "exception": null
+          }
+        ],
+        "branch": [
+          {
+            "id": "a",
+            "start": 870,
+            "end": 900,
+            "exception": null
+          }
+        ]
+      }
+    },
+    "error": "modules"
+  },
+  "missing call": {
+    "input": {
+      "contract": {
+        "schema": "6ed968088643ddb1b5b18686b502397dba5566bee9fad856382562535706230f",
+        "modules": {
+          "desk": {
+            "a": {
+              "party": "mobile",
+              "operation": "prepare"
+            },
+            "b": {
+              "party": "branch",
+              "operation": "prepare"
+            }
+          },
+          "van": {
+            "a": {
+              "party": "mobile",
+              "operation": "van-delivery"
+            }
+          },
+          "branch": {
+            "a": {
+              "party": "branch",
+              "operation": "branch-delivery"
+            }
+          }
+        },
+        "links": [
+          {
+            "producer": "desk/a",
+            "consumer": "van/a",
+            "state": "ready",
+            "outcome": "return"
+          },
+          {
+            "producer": "desk/b",
+            "consumer": "branch/a",
+            "state": "ready",
+            "outcome": "return"
+          }
+        ],
+        "goals": {
+          "mobile": "served",
+          "branch": "served"
+        }
+      },
+      "modules": {
+        "desk": [
+          {
+            "id": "a",
+            "start": 480,
+            "end": 510,
+            "exception": null
+          }
+        ],
+        "van": [
+          {
+            "id": "a",
+            "start": 510,
+            "end": 540,
+            "exception": null
+          }
+        ],
+        "branch": [
+          {
+            "id": "a",
+            "start": 870,
+            "end": 900,
+            "exception": null
+          }
+        ]
+      }
+    },
+    "error": "missing call"
+  },
+  "duplicate local id": {
+    "input": {
+      "contract": {
+        "schema": "6ed968088643ddb1b5b18686b502397dba5566bee9fad856382562535706230f",
+        "modules": {
+          "desk": {
+            "a": {
+              "party": "mobile",
+              "operation": "prepare"
+            },
+            "b": {
+              "party": "branch",
+              "operation": "prepare"
+            }
+          },
+          "van": {
+            "a": {
+              "party": "mobile",
+              "operation": "van-delivery"
+            }
+          },
+          "branch": {
+            "a": {
+              "party": "branch",
+              "operation": "branch-delivery"
+            }
+          }
+        },
+        "links": [
+          {
+            "producer": "desk/a",
+            "consumer": "van/a",
+            "state": "ready",
+            "outcome": "return"
+          },
+          {
+            "producer": "desk/b",
+            "consumer": "branch/a",
+            "state": "ready",
+            "outcome": "return"
+          }
+        ],
+        "goals": {
+          "mobile": "served",
+          "branch": "served"
+        }
+      },
+      "modules": {
+        "desk": [
+          {
+            "id": "a",
+            "start": 480,
+            "end": 510,
+            "exception": null
+          },
+          {
+            "id": "a",
+            "start": 480,
+            "end": 510,
+            "exception": null
+          }
+        ],
+        "van": [
+          {
+            "id": "a",
+            "start": 510,
+            "end": 540,
+            "exception": null
+          }
+        ],
+        "branch": [
+          {
+            "id": "a",
+            "start": 870,
+            "end": 900,
+            "exception": null
+          }
+        ]
+      }
+    },
+    "error": "identity"
+  },
+  "injected result": {
+    "input": {
+      "contract": {
+        "schema": "6ed968088643ddb1b5b18686b502397dba5566bee9fad856382562535706230f",
+        "modules": {
+          "desk": {
+            "a": {
+              "party": "mobile",
+              "operation": "prepare"
+            },
+            "b": {
+              "party": "branch",
+              "operation": "prepare"
+            }
+          },
+          "van": {
+            "a": {
+              "party": "mobile",
+              "operation": "van-delivery"
+            }
+          },
+          "branch": {
+            "a": {
+              "party": "branch",
+              "operation": "branch-delivery"
+            }
+          }
+        },
+        "links": [
+          {
+            "producer": "desk/a",
+            "consumer": "van/a",
+            "state": "ready",
+            "outcome": "return"
+          },
+          {
+            "producer": "desk/b",
+            "consumer": "branch/a",
+            "state": "ready",
+            "outcome": "return"
+          }
+        ],
+        "goals": {
+          "mobile": "served",
+          "branch": "served"
+        }
+      },
+      "modules": {
+        "desk": [
+          {
+            "id": "a",
+            "start": 480,
+            "end": 510,
+            "exception": null
+          },
+          {
+            "id": "b",
+            "start": 480,
+            "end": 510,
+            "exception": null
+          }
+        ],
+        "van": [
+          {
+            "id": "a",
+            "start": 510,
+            "end": 540,
+            "exception": null
+          }
+        ],
+        "branch": [
+          {
+            "id": "a",
+            "start": 870,
+            "end": 900,
+            "exception": null,
+            "after": "served"
+          }
+        ]
+      }
+    },
+    "error": "fields"
+  },
+  "dropped obligation": {
+    "input": {
+      "contract": {
+        "schema": "6ed968088643ddb1b5b18686b502397dba5566bee9fad856382562535706230f",
+        "modules": {
+          "desk": {
+            "a": {
+              "party": "mobile",
+              "operation": "prepare"
+            },
+            "b": {
+              "party": "branch",
+              "operation": "prepare"
+            }
+          },
+          "van": {
+            "a": {
+              "party": "mobile",
+              "operation": "van-delivery"
+            }
+          },
+          "branch": {
+            "a": {
+              "party": "branch",
+              "operation": "branch-delivery"
+            }
+          }
+        },
+        "links": [
+          {
+            "producer": "desk/a",
+            "consumer": "van/a",
+            "state": "ready",
+            "outcome": "return"
+          },
+          {
+            "producer": "desk/b",
+            "consumer": "branch/a",
+            "state": "ready",
+            "outcome": "return"
+          }
+        ],
+        "goals": {
+          "branch": "served"
+        }
+      },
+      "modules": {
+        "desk": [
+          {
+            "id": "a",
+            "start": 480,
+            "end": 510,
+            "exception": null
+          },
+          {
+            "id": "b",
+            "start": 480,
+            "end": 510,
+            "exception": null
+          }
+        ],
+        "van": [
+          {
+            "id": "a",
+            "start": 510,
+            "end": 540,
+            "exception": null
+          }
+        ],
+        "branch": [
+          {
+            "id": "a",
+            "start": 870,
+            "end": 900,
+            "exception": null
+          }
+        ]
+      }
+    },
+    "error": "goals"
+  },
+  "wrong schema": {
+    "input": {
+      "contract": {
+        "schema": "other",
+        "modules": {
+          "desk": {
+            "a": {
+              "party": "mobile",
+              "operation": "prepare"
+            },
+            "b": {
+              "party": "branch",
+              "operation": "prepare"
+            }
+          },
+          "van": {
+            "a": {
+              "party": "mobile",
+              "operation": "van-delivery"
+            }
+          },
+          "branch": {
+            "a": {
+              "party": "branch",
+              "operation": "branch-delivery"
+            }
+          }
+        },
+        "links": [
+          {
+            "producer": "desk/a",
+            "consumer": "van/a",
+            "state": "ready",
+            "outcome": "return"
+          },
+          {
+            "producer": "desk/b",
+            "consumer": "branch/a",
+            "state": "ready",
+            "outcome": "return"
+          }
+        ],
+        "goals": {
+          "mobile": "served",
+          "branch": "served"
+        }
+      },
+      "modules": {
+        "desk": [
+          {
+            "id": "a",
+            "start": 480,
+            "end": 510,
+            "exception": null
+          },
+          {
+            "id": "b",
+            "start": 480,
+            "end": 510,
+            "exception": null
+          }
+        ],
+        "van": [
+          {
+            "id": "a",
+            "start": 510,
+            "end": 540,
+            "exception": null
+          }
+        ],
+        "branch": [
+          {
+            "id": "a",
+            "start": 870,
+            "end": 900,
+            "exception": null
+          }
+        ]
+      }
+    },
+    "error": "schema"
+  },
+  "wrong party": {
+    "input": {
+      "contract": {
+        "schema": "6ed968088643ddb1b5b18686b502397dba5566bee9fad856382562535706230f",
+        "modules": {
+          "desk": {
+            "a": {
+              "party": "mobile",
+              "operation": "prepare"
+            },
+            "b": {
+              "party": "branch",
+              "operation": "prepare"
+            }
+          },
+          "van": {
+            "a": {
+              "party": "branch",
+              "operation": "van-delivery"
+            }
+          },
+          "branch": {
+            "a": {
+              "party": "branch",
+              "operation": "branch-delivery"
+            }
+          }
+        },
+        "links": [
+          {
+            "producer": "desk/a",
+            "consumer": "van/a",
+            "state": "ready",
+            "outcome": "return"
+          },
+          {
+            "producer": "desk/b",
+            "consumer": "branch/a",
+            "state": "ready",
+            "outcome": "return"
+          }
+        ],
+        "goals": {
+          "mobile": "served",
+          "branch": "served"
+        }
+      },
+      "modules": {
+        "desk": [
+          {
+            "id": "a",
+            "start": 480,
+            "end": 510,
+            "exception": null
+          },
+          {
+            "id": "b",
+            "start": 480,
+            "end": 510,
+            "exception": null
+          }
+        ],
+        "van": [
+          {
+            "id": "a",
+            "start": 510,
+            "end": 540,
+            "exception": null
+          }
+        ],
+        "branch": [
+          {
+            "id": "a",
+            "start": 870,
+            "end": 900,
+            "exception": null
+          }
+        ]
+      }
+    },
+    "error": "binding"
+  },
+  "unknown exception": {
+    "input": {
+      "contract": {
+        "schema": "6ed968088643ddb1b5b18686b502397dba5566bee9fad856382562535706230f",
+        "modules": {
+          "desk": {
+            "a": {
+              "party": "mobile",
+              "operation": "prepare"
+            },
+            "b": {
+              "party": "branch",
+              "operation": "prepare"
+            }
+          },
+          "van": {
+            "a": {
+              "party": "mobile",
+              "operation": "van-delivery"
+            }
+          },
+          "branch": {
+            "a": {
+              "party": "branch",
+              "operation": "branch-delivery"
+            }
+          }
+        },
+        "links": [
+          {
+            "producer": "desk/a",
+            "consumer": "van/a",
+            "state": "ready",
+            "outcome": "return"
+          },
+          {
+            "producer": "desk/b",
+            "consumer": "branch/a",
+            "state": "ready",
+            "outcome": "return"
+          }
+        ],
+        "goals": {
+          "mobile": "served",
+          "branch": "served"
+        }
+      },
+      "modules": {
+        "desk": [
+          {
+            "id": "a",
+            "start": 480,
+            "end": 510,
+            "exception": null
+          },
+          {
+            "id": "b",
+            "start": 480,
+            "end": 510,
+            "exception": null
+          }
+        ],
+        "van": [
+          {
+            "id": "a",
+            "start": 510,
+            "end": 540,
+            "exception": "lost"
+          }
+        ],
+        "branch": [
+          {
+            "id": "a",
+            "start": 870,
+            "end": 900,
+            "exception": null
+          }
+        ]
+      }
+    },
+    "error": "exception"
+  }
+}

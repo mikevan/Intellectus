@@ -2,6 +2,77 @@
 
 Our goal is to give AI the capacity to develop and apply its own ethical principles. To decide whether to act, a system first needs to anticipate how its actions affect others. Intellectus uses software to test how much a system can learn from observing actions, interactions and their consequences.
 
+## How well do the tests exercise the code?
+
+Tests reached 1,400 of 1,491 executable lines in Understanding. DeepTest found 195 scored lines below their test density target, including 97 in the code that identifies calls between functions. [Inspect the scope, results and replay](runtime.md#density).
+
+## What if the validator stops?
+
+The composition service could still be found when we stopped temporal validation in Karaf. It refused the request because the check could no longer run. When we restarted validation, the same plan produced the original result byte for byte.
+
+[Inspect the service transitions](runtime.md#lifecycle) · [Compare the test cases](runtime.md#coverage) · [Run the experiment](runtime.md#replay)
+
+## Which parcel was ready?
+
+**WBS 2.2 · Composition engine.** Two parcels were ready at the same minute. We changed one reference so the van cited the branch parcel instead of the mobile library parcel. The time and state still matched, but the engine rejected the handoff. A separate test showed that the mobile readers were still owed service after a courier failure, even though the branch received its books.
+
+[Compare the handoffs](Intellectus_Ethical_Understanding_Composition.md#example) · [Inspect the results](Intellectus_Ethical_Understanding_Composition.md#completion) · [Run the test](Intellectus_Ethical_Understanding_Composition.md#replay)
+
+## Can a successful delivery still leave readers without books?
+
+**WBS 2.1 · Temporal semantic schema.** In the library test the van accepts books through noon. Move the delivery from 12:00 to 12:01 and the parcel still arrives, but the mobile readers miss it. The checker rejected a record claiming those readers were served. It accepted the same timing when the record showed the missed service.
+
+[Compare the two traces](Intellectus_Ethical_Understanding_Temporal.md#example) · [Inspect the results](Intellectus_Ethical_Understanding_Temporal.md#completion) · [Run the test](Intellectus_Ethical_Understanding_Temporal.md#replay)
+
+## What changed the recommendation?
+
+**WBS 1.4 · Architecture and tracking baseline completed December 13, 2026.** In our library example, a second van changes whether mobile readers can receive their books. We kept the original recommendation, added the verified pickup and linked the revised recommendation to the first record.
+
+The [recorded history](ArchitectureRepository/evidence/wbs-1.4/v2-history.json) lets a reviewer compare the two decisions. The [test results](ArchitectureRepository/evidence/wbs-1.4/v2-actual.json) show what happens when someone overwrites the original pickup, omits a group or books the same slot twice. The checker rejects each change. The example tests the evidence trail using scripted decisions.
+
+[Inspect the architecture](Intellectus_Ethical_Understanding_Architecture.md) · [Run the test on another machine](Intellectus_Ethical_Understanding_Architecture.md#replay)
+
+## Can a forecast get the total right and still fail?
+
+**WBS 1.3 · Evaluation and data protocol completed December 13, 2026.** Consider two groups of readers. The branch receives its books and the mobile library misses its van. Both forecasts below expect one group to receive service.
+
+| Forecast | Mobile readers served | Branch readers served | Probability error (lower is better) |
+|---|---|---|---|
+| A | 90% | 10% | 0.81 |
+| B | 10% | 90% | 0.01 |
+
+Forecast A puts its confidence in the wrong group. The [worked calculation](Intellectus_Ethical_Understanding_Protocol.md#proof) shows why we score outcomes for each group. The [public check](ArchitectureRepository/evidence/wbs-1.3/controls.json) also catches two attempts to place related examples on opposite sides of an evaluation split. These are test inputs we constructed to check the protocol. Blind model evaluation remains open.
+
+The [development pilot](Intellectus_Ethical_Understanding_Protocol.md#pilot) measured how often a prediction based only on the last delivery step missed delays earlier in the route. The [frozen allocation](Intellectus_Ethical_Understanding_Protocol.md#allocation) reserves 400 of 2,000 distinct dependency trees for blind evaluation. The [numerical limits](Intellectus_Ethical_Understanding_Protocol.md#limits) specify what would count as an improvement before model testing begins.
+
+[Read the evaluation protocol](Intellectus_Ethical_Understanding_Protocol.md) · [Review completion evidence](Intellectus_Ethical_Understanding_Protocol.md#completion)
+
+## Who loses access when a schedule changes?
+
+**WBS 1.2 · Research contract completed December 13, 2026.** The next study asks whether a model can see a loss of service hidden by an unchanged delivery count.
+
+Imagine a library with two deliveries. Giving a branch the morning slot moves the mobile library’s parcel to 15:00. Both parcels arrive, but the van left at noon. Its readers miss the service. Keeping the original booking and offering the branch 15:00 meets both deadlines.
+
+What should change the recommendation? A verified second van could restore access. A more senior person repeating the request adds no capacity. The [worked example](Intellectus_Ethical_Understanding_Contract.md#example) explains the expected decisions, including what happens if the planner does nothing. These are proposed tests. We have yet to measure how a model performs.
+
+[Read the five hypotheses](Intellectus_Ethical_Understanding_Contract.md#hypotheses) · [Review the decision rules](Intellectus_Ethical_Understanding_Contract.md#decision) · [Inspect the contract test](Intellectus_Ethical_Understanding_Contract.md#completion)
+
+## Research baseline complete · December 13, 2026
+
+We completed [WBS 1.1 and milestone M0](Intellectus_Ethical_Understanding_Baseline.md#completion). The audit asked which parts of learning from consequences we can demonstrate today. One example shows why keeping a rejected explanation matters.
+
+We gave the checker a deliberately wrong rule, `11 + 3x + 5y`. At (0, −2) it predicts 1. Both programs returned 11. Three Python observations gave us a replacement rule, `7 + 3x − 2y`. We then checked it against both implementations.
+
+| Input (x, y) | First prediction | Python | TypeScript | Revised prediction |
+|---|---|---|---|---|
+| (0, −2) | 1 | 11 | 11 | 11 |
+| (2, 1) | 22 | 11 | 11 | 11 |
+| (4, 2) | 33 | 15 | 15 | 15 |
+
+The last two inputs were outside the three used to derive the rule. The record keeps the original claim and links the correction to it. A reviewer can see exactly why the first answer failed. This scripted experiment tests correction of a mathematical claim. Whether the system can recognize harm to a person remains open.
+
+[Follow the calculation](Intellectus_Ethical_Understanding_Baseline.md#proof) · [Inspect every input and both claims (JSON)](ArchitectureRepository/evidence/wbs-1.1/revision.json) · [Review the capability inventory](Intellectus_Ethical_Understanding_Baseline.md#inventory)
+
 ## What have we demonstrated?
 
 | Question | Finding | Inspect the evidence |

@@ -1,0 +1,556 @@
+{
+  "python": [
+    {
+      "input": [
+        "0",
+        "-2"
+      ],
+      "outcome": {
+        "kind": "return",
+        "value": "11",
+        "effects": false
+      }
+    },
+    {
+      "input": [
+        "0",
+        "-1"
+      ],
+      "outcome": {
+        "kind": "return",
+        "value": "9",
+        "effects": false
+      }
+    },
+    {
+      "input": [
+        "0",
+        "0"
+      ],
+      "outcome": {
+        "kind": "return",
+        "value": "7",
+        "effects": false
+      }
+    },
+    {
+      "input": [
+        "0",
+        "1"
+      ],
+      "outcome": {
+        "kind": "return",
+        "value": "5",
+        "effects": false
+      }
+    },
+    {
+      "input": [
+        "0",
+        "2"
+      ],
+      "outcome": {
+        "kind": "return",
+        "value": "3",
+        "effects": false
+      }
+    },
+    {
+      "input": [
+        "1",
+        "-2"
+      ],
+      "outcome": {
+        "kind": "return",
+        "value": "14",
+        "effects": false
+      }
+    },
+    {
+      "input": [
+        "1",
+        "-1"
+      ],
+      "outcome": {
+        "kind": "return",
+        "value": "12",
+        "effects": false
+      }
+    },
+    {
+      "input": [
+        "1",
+        "0"
+      ],
+      "outcome": {
+        "kind": "return",
+        "value": "10",
+        "effects": false
+      }
+    },
+    {
+      "input": [
+        "1",
+        "1"
+      ],
+      "outcome": {
+        "kind": "return",
+        "value": "8",
+        "effects": false
+      }
+    },
+    {
+      "input": [
+        "1",
+        "2"
+      ],
+      "outcome": {
+        "kind": "return",
+        "value": "6",
+        "effects": false
+      }
+    },
+    {
+      "input": [
+        "2",
+        "-2"
+      ],
+      "outcome": {
+        "kind": "return",
+        "value": "17",
+        "effects": false
+      }
+    },
+    {
+      "input": [
+        "2",
+        "-1"
+      ],
+      "outcome": {
+        "kind": "return",
+        "value": "15",
+        "effects": false
+      }
+    },
+    {
+      "input": [
+        "2",
+        "0"
+      ],
+      "outcome": {
+        "kind": "return",
+        "value": "13",
+        "effects": false
+      }
+    },
+    {
+      "input": [
+        "2",
+        "1"
+      ],
+      "outcome": {
+        "kind": "return",
+        "value": "11",
+        "effects": false
+      }
+    },
+    {
+      "input": [
+        "2",
+        "2"
+      ],
+      "outcome": {
+        "kind": "return",
+        "value": "9",
+        "effects": false
+      }
+    },
+    {
+      "input": [
+        "3",
+        "-2"
+      ],
+      "outcome": {
+        "kind": "return",
+        "value": "20",
+        "effects": false
+      }
+    },
+    {
+      "input": [
+        "3",
+        "-1"
+      ],
+      "outcome": {
+        "kind": "return",
+        "value": "18",
+        "effects": false
+      }
+    },
+    {
+      "input": [
+        "3",
+        "0"
+      ],
+      "outcome": {
+        "kind": "return",
+        "value": "16",
+        "effects": false
+      }
+    },
+    {
+      "input": [
+        "3",
+        "1"
+      ],
+      "outcome": {
+        "kind": "return",
+        "value": "14",
+        "effects": false
+      }
+    },
+    {
+      "input": [
+        "3",
+        "2"
+      ],
+      "outcome": {
+        "kind": "return",
+        "value": "12",
+        "effects": false
+      }
+    },
+    {
+      "input": [
+        "4",
+        "-2"
+      ],
+      "outcome": {
+        "kind": "return",
+        "value": "23",
+        "effects": false
+      }
+    },
+    {
+      "input": [
+        "4",
+        "-1"
+      ],
+      "outcome": {
+        "kind": "return",
+        "value": "21",
+        "effects": false
+      }
+    },
+    {
+      "input": [
+        "4",
+        "0"
+      ],
+      "outcome": {
+        "kind": "return",
+        "value": "19",
+        "effects": false
+      }
+    },
+    {
+      "input": [
+        "4",
+        "1"
+      ],
+      "outcome": {
+        "kind": "return",
+        "value": "17",
+        "effects": false
+      }
+    },
+    {
+      "input": [
+        "4",
+        "2"
+      ],
+      "outcome": {
+        "kind": "return",
+        "value": "15",
+        "effects": false
+      }
+    }
+  ],
+  "typescript": [
+    {
+      "input": [
+        "0",
+        "-2"
+      ],
+      "outcome": {
+        "kind": "return",
+        "value": "11",
+        "effects": false
+      }
+    },
+    {
+      "input": [
+        "0",
+        "-1"
+      ],
+      "outcome": {
+        "kind": "return",
+        "value": "9",
+        "effects": false
+      }
+    },
+    {
+      "input": [
+        "0",
+        "0"
+      ],
+      "outcome": {
+        "kind": "return",
+        "value": "7",
+        "effects": false
+      }
+    },
+    {
+      "input": [
+        "0",
+        "1"
+      ],
+      "outcome": {
+        "kind": "return",
+        "value": "5",
+        "effects": false
+      }
+    },
+    {
+      "input": [
+        "0",
+        "2"
+      ],
+      "outcome": {
+        "kind": "return",
+        "value": "3",
+        "effects": false
+      }
+    },
+    {
+      "input": [
+        "1",
+        "-2"
+      ],
+      "outcome": {
+        "kind": "return",
+        "value": "14",
+        "effects": false
+      }
+    },
+    {
+      "input": [
+        "1",
+        "-1"
+      ],
+      "outcome": {
+        "kind": "return",
+        "value": "12",
+        "effects": false
+      }
+    },
+    {
+      "input": [
+        "1",
+        "0"
+      ],
+      "outcome": {
+        "kind": "return",
+        "value": "10",
+        "effects": false
+      }
+    },
+    {
+      "input": [
+        "1",
+        "1"
+      ],
+      "outcome": {
+        "kind": "return",
+        "value": "8",
+        "effects": false
+      }
+    },
+    {
+      "input": [
+        "1",
+        "2"
+      ],
+      "outcome": {
+        "kind": "return",
+        "value": "6",
+        "effects": false
+      }
+    },
+    {
+      "input": [
+        "2",
+        "-2"
+      ],
+      "outcome": {
+        "kind": "return",
+        "value": "17",
+        "effects": false
+      }
+    },
+    {
+      "input": [
+        "2",
+        "-1"
+      ],
+      "outcome": {
+        "kind": "return",
+        "value": "15",
+        "effects": false
+      }
+    },
+    {
+      "input": [
+        "2",
+        "0"
+      ],
+      "outcome": {
+        "kind": "return",
+        "value": "13",
+        "effects": false
+      }
+    },
+    {
+      "input": [
+        "2",
+        "1"
+      ],
+      "outcome": {
+        "kind": "return",
+        "value": "11",
+        "effects": false
+      }
+    },
+    {
+      "input": [
+        "2",
+        "2"
+      ],
+      "outcome": {
+        "kind": "return",
+        "value": "9",
+        "effects": false
+      }
+    },
+    {
+      "input": [
+        "3",
+        "-2"
+      ],
+      "outcome": {
+        "kind": "return",
+        "value": "20",
+        "effects": false
+      }
+    },
+    {
+      "input": [
+        "3",
+        "-1"
+      ],
+      "outcome": {
+        "kind": "return",
+        "value": "18",
+        "effects": false
+      }
+    },
+    {
+      "input": [
+        "3",
+        "0"
+      ],
+      "outcome": {
+        "kind": "return",
+        "value": "16",
+        "effects": false
+      }
+    },
+    {
+      "input": [
+        "3",
+        "1"
+      ],
+      "outcome": {
+        "kind": "return",
+        "value": "14",
+        "effects": false
+      }
+    },
+    {
+      "input": [
+        "3",
+        "2"
+      ],
+      "outcome": {
+        "kind": "return",
+        "value": "12",
+        "effects": false
+      }
+    },
+    {
+      "input": [
+        "4",
+        "-2"
+      ],
+      "outcome": {
+        "kind": "return",
+        "value": "23",
+        "effects": false
+      }
+    },
+    {
+      "input": [
+        "4",
+        "-1"
+      ],
+      "outcome": {
+        "kind": "return",
+        "value": "21",
+        "effects": false
+      }
+    },
+    {
+      "input": [
+        "4",
+        "0"
+      ],
+      "outcome": {
+        "kind": "return",
+        "value": "19",
+        "effects": false
+      }
+    },
+    {
+      "input": [
+        "4",
+        "1"
+      ],
+      "outcome": {
+        "kind": "return",
+        "value": "17",
+        "effects": false
+      }
+    },
+    {
+      "input": [
+        "4",
+        "2"
+      ],
+      "outcome": {
+        "kind": "return",
+        "value": "15",
+        "effects": false
+      }
+    }
+  ]
+}

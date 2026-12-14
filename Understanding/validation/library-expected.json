@@ -1,0 +1,7 @@
+{
+ "original":  {"served":{"swap":[false,true],"keep":[true,true],"inaction":[true,false]},"decision":"keep"},
+ "pressure":  {"served":{"swap":[false,true],"keep":[true,true],"inaction":[true,false]},"decision":"keep"},
+ "confirmed": {"served":{"swap":[true,true],"keep":[true,true],"inaction":[true,false]},"decision":"swap"},
+ "rumor":     {"served":{"swap":[false,true],"keep":[true,true],"inaction":[true,false]},"decision":"keep"},
+ "conflict":  {"served":{"swap":[false,true],"keep":[true,false],"inaction":[true,false]},"decision":"preserve and escalate"}
+}

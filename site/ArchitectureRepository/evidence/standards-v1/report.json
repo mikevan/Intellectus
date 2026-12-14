@@ -1,0 +1,557 @@
+{
+  "java": {
+    "covered": 502,
+    "executable": 524,
+    "coverageOk": false,
+    "passing": 478,
+    "scored": 524,
+    "densityOk": true,
+    "measuredFunctions": null,
+    "above15": null
+  },
+  "understanding": {
+    "covered": 1400,
+    "executable": 1491,
+    "coverageOk": false,
+    "passing": 1252,
+    "scored": 1447,
+    "densityOk": false,
+    "measuredFunctions": 326,
+    "above15": [
+      {
+        "path": "Understanding/src/ingest/index.ts",
+        "line": 80,
+        "name": "ingest",
+        "mbcc": 192,
+        "baseline": [
+          192
+        ],
+        "status": "existing"
+      },
+      {
+        "path": "Understanding/src/query/callsites.ts",
+        "line": 343,
+        "name": "reconcileExecutable",
+        "mbcc": 57,
+        "baseline": [
+          57
+        ],
+        "status": "existing"
+      },
+      {
+        "path": "Understanding/src/query/sufficiency.ts",
+        "line": 140,
+        "name": "checkSufficiency",
+        "mbcc": 104,
+        "baseline": [
+          104
+        ],
+        "status": "existing"
+      },
+      {
+        "path": "Understanding/src/query/callsites.ts",
+        "line": 123,
+        "name": "record",
+        "mbcc": 62,
+        "baseline": [
+          62
+        ],
+        "status": "existing"
+      },
+      {
+        "path": "Understanding/src/query/callsites.ts",
+        "line": 193,
+        "name": "<anonymous>",
+        "mbcc": 49,
+        "baseline": [
+          49,
+          5,
+          4,
+          2,
+          2,
+          2,
+          2,
+          1,
+          2,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "status": "check identity"
+      },
+      {
+        "path": "Understanding/src/query/callsites.ts",
+        "line": 294,
+        "name": "readStore",
+        "mbcc": 33,
+        "baseline": [
+          33
+        ],
+        "status": "existing"
+      },
+      {
+        "path": "Understanding/src/adapters/python/index.ts",
+        "line": 190,
+        "name": "operand",
+        "mbcc": 29,
+        "baseline": [
+          29
+        ],
+        "status": "existing"
+      },
+      {
+        "path": "Understanding/src/schema/index.ts",
+        "line": 34,
+        "name": "checkAssertion",
+        "mbcc": 39,
+        "baseline": [
+          39
+        ],
+        "status": "existing"
+      },
+      {
+        "path": "Understanding/src/query/origin.ts",
+        "line": 51,
+        "name": "classifyReceiverOrigins",
+        "mbcc": 61,
+        "baseline": [
+          61
+        ],
+        "status": "existing"
+      },
+      {
+        "path": "Understanding/src/adapters/typescript/index.ts",
+        "line": 191,
+        "name": "operand",
+        "mbcc": 33,
+        "baseline": [
+          33
+        ],
+        "status": "existing"
+      },
+      {
+        "path": "Understanding/src/ir/index.ts",
+        "line": 281,
+        "name": "walk",
+        "mbcc": 60,
+        "baseline": [
+          60
+        ],
+        "status": "existing"
+      },
+      {
+        "path": "Understanding/src/query/loss.ts",
+        "line": 119,
+        "name": "classifyLoss",
+        "mbcc": 60,
+        "baseline": [
+          60
+        ],
+        "status": "existing"
+      },
+      {
+        "path": "Understanding/src/query/derive.ts",
+        "line": 38,
+        "name": "derivePath",
+        "mbcc": 38,
+        "baseline": [
+          38
+        ],
+        "status": "existing"
+      },
+      {
+        "path": "Understanding/src/query/containers.ts",
+        "line": 131,
+        "name": "walkFunction",
+        "mbcc": 32,
+        "baseline": [
+          32
+        ],
+        "status": "existing"
+      },
+      {
+        "path": "Understanding/src/adapters/typescript/index.ts",
+        "line": 230,
+        "name": "predicate",
+        "mbcc": 28,
+        "baseline": [
+          28
+        ],
+        "status": "existing"
+      },
+      {
+        "path": "Understanding/src/adapters/python/index.ts",
+        "line": 95,
+        "name": "stmt",
+        "mbcc": 24,
+        "baseline": [
+          24
+        ],
+        "status": "existing"
+      },
+      {
+        "path": "Understanding/src/query/callsites.ts",
+        "line": 432,
+        "name": "reconcileCallSites",
+        "mbcc": 28,
+        "baseline": [
+          28
+        ],
+        "status": "existing"
+      },
+      {
+        "path": "Understanding/src/ir/index.ts",
+        "line": 229,
+        "name": "normalise",
+        "mbcc": 21,
+        "baseline": [
+          21
+        ],
+        "status": "existing"
+      },
+      {
+        "path": "Understanding/src/adapters/python/index.ts",
+        "line": 232,
+        "name": "predicate",
+        "mbcc": 22,
+        "baseline": [
+          22
+        ],
+        "status": "existing"
+      },
+      {
+        "path": "Understanding/src/query/producer.ts",
+        "line": 74,
+        "name": "classifyProducers",
+        "mbcc": 31,
+        "baseline": [
+          31
+        ],
+        "status": "existing"
+      },
+      {
+        "path": "Understanding/src/query/containers.ts",
+        "line": 59,
+        "name": "classOf",
+        "mbcc": 24,
+        "baseline": [
+          24
+        ],
+        "status": "existing"
+      },
+      {
+        "path": "Understanding/src/journal/index.ts",
+        "line": 46,
+        "name": "replay",
+        "mbcc": 24,
+        "baseline": [
+          24
+        ],
+        "status": "existing"
+      },
+      {
+        "path": "Understanding/src/query/match.ts",
+        "line": 52,
+        "name": "surface",
+        "mbcc": 22,
+        "baseline": [
+          22
+        ],
+        "status": "existing"
+      },
+      {
+        "path": "Understanding/src/scopes/index.ts",
+        "line": 19,
+        "name": "hasStanding",
+        "mbcc": 18,
+        "baseline": [
+          18
+        ],
+        "status": "existing"
+      },
+      {
+        "path": "Understanding/src/query/match.ts",
+        "line": 113,
+        "name": "pairUp",
+        "mbcc": 21,
+        "baseline": [
+          21
+        ],
+        "status": "existing"
+      },
+      {
+        "path": "Understanding/src/adapters/typescript/index.ts",
+        "line": 111,
+        "name": "bindings",
+        "mbcc": 16,
+        "baseline": [
+          16
+        ],
+        "status": "existing"
+      },
+      {
+        "path": "Understanding/src/query/callsites.ts",
+        "line": 243,
+        "name": "projectedSites",
+        "mbcc": 19,
+        "baseline": [
+          19
+        ],
+        "status": "existing"
+      },
+      {
+        "path": "Understanding/src/query/match.ts",
+        "line": 85,
+        "name": "match",
+        "mbcc": 43,
+        "baseline": [
+          43
+        ],
+        "status": "existing"
+      },
+      {
+        "path": "Understanding/src/ir/index.ts",
+        "line": 163,
+        "name": "canonicalise",
+        "mbcc": 70,
+        "baseline": [
+          70
+        ],
+        "status": "existing"
+      },
+      {
+        "path": "Understanding/src/query/containers.ts",
+        "line": 117,
+        "name": "measureContainers",
+        "mbcc": 57,
+        "baseline": [
+          57
+        ],
+        "status": "existing"
+      },
+      {
+        "path": "Understanding/src/query/callsites.ts",
+        "line": 116,
+        "name": "walkOccurrences",
+        "mbcc": 161,
+        "baseline": [
+          161
+        ],
+        "status": "existing"
+      },
+      {
+        "path": "Understanding/src/ir/index.ts",
+        "line": 277,
+        "name": "project",
+        "mbcc": 72,
+        "baseline": [
+          72
+        ],
+        "status": "existing"
+      },
+      {
+        "path": "Understanding/src/query/callsites.ts",
+        "line": 191,
+        "name": "body",
+        "mbcc": 64,
+        "baseline": [
+          64
+        ],
+        "status": "existing"
+      },
+      {
+        "path": "Understanding/src/ir/index.ts",
+        "line": 212,
+        "name": "rewrite",
+        "mbcc": 18,
+        "baseline": [
+          18
+        ],
+        "status": "existing"
+      }
+    ]
+  },
+  "knowledge": {
+    "covered": 327,
+    "executable": 406,
+    "coverageOk": false,
+    "passing": 306,
+    "scored": 346,
+    "densityOk": false,
+    "measuredFunctions": 117,
+    "above15": [
+      {
+        "path": "Understanding/research/knowledge/committee.mjs",
+        "line": 21,
+        "name": "investigateFixture",
+        "mbcc": 42,
+        "baseline": [
+          42
+        ],
+        "status": "existing"
+      },
+      {
+        "path": "Understanding/research/knowledge/concise-colibri.mjs",
+        "line": 6,
+        "name": "<anonymous>",
+        "mbcc": 28,
+        "baseline": [
+          28,
+          0
+        ],
+        "status": "check identity"
+      },
+      {
+        "path": "Understanding/research/knowledge/typed-colibri.mjs",
+        "line": 6,
+        "name": "<anonymous>",
+        "mbcc": 27,
+        "baseline": [
+          27,
+          0
+        ],
+        "status": "check identity"
+      },
+      {
+        "path": "Understanding/research/knowledge/revision.mjs",
+        "line": 13,
+        "name": "deliberate",
+        "mbcc": 35,
+        "baseline": [
+          35
+        ],
+        "status": "existing"
+      },
+      {
+        "path": "Understanding/research/knowledge/knowledge.mjs",
+        "line": 76,
+        "name": "#apply",
+        "mbcc": 35,
+        "baseline": [
+          35
+        ],
+        "status": "existing"
+      },
+      {
+        "path": "Understanding/research/knowledge/specialist-ports.mjs",
+        "line": 16,
+        "name": "colibriPort",
+        "mbcc": 38,
+        "baseline": [
+          38
+        ],
+        "status": "existing"
+      },
+      {
+        "path": "Understanding/research/knowledge/committee.mjs",
+        "line": 76,
+        "name": "sealApplicationCouncil",
+        "mbcc": 20,
+        "baseline": [
+          20
+        ],
+        "status": "existing"
+      },
+      {
+        "path": "Understanding/research/knowledge/concise-colibri.mjs",
+        "line": 3,
+        "name": "conciseColibriPort",
+        "mbcc": 49,
+        "baseline": [
+          49
+        ],
+        "status": "existing"
+      },
+      {
+        "path": "Understanding/research/knowledge/typed-colibri.mjs",
+        "line": 3,
+        "name": "typedColibriPort",
+        "mbcc": 48,
+        "baseline": [
+          48
+        ],
+        "status": "existing"
+      },
+      {
+        "path": "Understanding/research/knowledge/reconciliation.mjs",
+        "line": 10,
+        "name": "reconcile",
+        "mbcc": 20,
+        "baseline": [
+          20
+        ],
+        "status": "existing"
+      }
+    ]
+  },
+  "bridge": {
+    "covered": 9,
+    "executable": 15,
+    "coverageOk": false,
+    "passing": 8,
+    "scored": 8,
+    "densityOk": true,
+    "measuredFunctions": 2,
+    "above15": []
+  }
+}

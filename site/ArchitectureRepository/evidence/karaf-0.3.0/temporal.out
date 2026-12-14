@@ -1,0 +1,32 @@
+OK {"mobile":"served","branch":"served"}
+OK {"mobile":"served","branch":"served"}
+OK {"mobile":"served","branch":"served"}
+OK {"mobile":"missed","branch":"served"}
+OK {"mobile":"served","branch":"served"}
+OK {"mobile":"ready","branch":"served"}
+OK {"mobile":"served","branch":"served"}
+REJECT postcondition
+REJECT scope
+REJECT over capacity
+REJECT concurrent write
+REJECT identity
+REJECT interval
+REJECT precondition
+REJECT precondition
+REJECT final state
+REJECT exception
+REJECT postcondition
+REJECT exception
+REJECT provenance
+REJECT packet
+REJECT schema
+REJECT identity
+REJECT interval
+REJECT over capacity
+REJECT branches
+REJECT branches
+REJECT demand
+REJECT capacity
+REJECT provenance
+REJECT packet
+REJECT version

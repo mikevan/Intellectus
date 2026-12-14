@@ -2,6 +2,8 @@
 
 DeepTest runs tests and reports which lines they cover. A developer can find missed paths and add cases for them.
 
+[Inspect the Intellectus field test](runtime.md#density) for a Witness run on JavaScript and TypeScript and an experimental JaCoCo adapter for Java.
+
 ## Find gaps in a test suite
 
 For a rejected reservation, check whether the tests execute the error branch. Then inspect the assertions. A test that checks only the error message can miss an order incorrectly written to the ledger.

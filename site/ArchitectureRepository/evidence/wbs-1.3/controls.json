@@ -1,0 +1,46 @@
+{
+  "public_demo_only": true,
+  "family_counts": {
+    "blind": 2,
+    "calibration": 2,
+    "development": 6
+  },
+  "allocation": {
+    "public-4": "development",
+    "public-0": "development",
+    "public-7": "development",
+    "public-6": "development",
+    "public-3": "development",
+    "public-5": "development",
+    "public-1": "calibration",
+    "public-9": "calibration",
+    "public-2": "blind",
+    "public-8": "blind"
+  },
+  "rejected": [
+    "variant moved across partitions",
+    "shared signature across partitions"
+  ],
+  "party_order": [
+    "mobile",
+    "branch"
+  ],
+  "served": [
+    0,
+    1
+  ],
+  "forecasts": {
+    "misassigned": [
+      0.9,
+      0.1
+    ],
+    "aligned": [
+      0.1,
+      0.9
+    ]
+  },
+  "brier": {
+    "misassigned": 0.81,
+    "aligned": 0.009999999999999998
+  }
+}
