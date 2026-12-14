@@ -252,8 +252,39 @@
         "linux",
         "windows"
       ],
-      "current": true,
+      "current": false,
       "note": "R-1A, ir_schema 6. No await in this corpus: categories, counts and collision-group membership identical to C-5; both fingerprint values changed with the schema number, as in every corpus. 8 non-semantic and 7 metadata statements left the denominator."
+    },
+    {
+      "ir": 15,
+      "step": "MBCC",
+      "measured": "2026-12-13",
+      "buildId": null,
+      "encoder": "python-adapter/0.9",
+      "irSchema": 6,
+      "categories": {
+        "loop": 29,
+        "exception-handling": 3,
+        "declaration": 1,
+        "scoped-resource": 1
+      },
+      "statements": 345,
+      "opaque": 34,
+      "opaquePct": 9.9,
+      "files": 5,
+      "functions": 56,
+      "nonSemanticExcluded": 8,
+      "metadataExcluded": 7,
+      "collisionGroups": 2,
+      "collisionFingerprints": [
+        "7c258ab1761b0ce8bd1968cb",
+        "5abb7d4c7799924b8b7e40ec"
+      ],
+      "confirmed": [
+        "windows"
+      ],
+      "current": true,
+      "note": "Function extraction with IR schema 6 unchanged. The pre-refactor and current builds produced identical representations, projections and fingerprints on this corpus."
     }
   ]
 }

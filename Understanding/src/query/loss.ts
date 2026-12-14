@@ -120,74 +120,46 @@ export function classifyLoss(j: Journal): LossReport {
   const live = j.liveAssertions();
   const invocations = live.filter((a) => a.relation === "HAS_INVOCATION");
   const invokes = new Set(live.filter((a) => a.relation === "INVOKES").map((a) => a.subject));
-  const declaredNames = new Set<string>();
-  const nameCount = new Map<string, number>();
-  for (const a of live) {
-    if (a.relation !== "RENDERS_AS") continue;
-    const o = a.object as { type?: string; value?: unknown };
-    if (o?.type !== "identifier" || typeof o.value !== "string") continue;
-    declaredNames.add(o.value);
-    nameCount.set(o.value, (nameCount.get(o.value) ?? 0) + 1);
-  }
+  const { declaredNames, nameCount } = declarations(live);
 
   const empty = () => ({ occurrences: 0, arguments: 0, lostFlows: 0, operations: [] as string[] });
   const byCategory: LossReport["byCategory"] = {
-    REPRESENTATION_LOSS: empty(), EXTERNAL_UNMODELED: empty(), INTERNAL_UNRESOLVED: empty(),
-    INTERNAL_AMBIGUOUS: empty(), INTERNAL_NONEXECUTABLE: empty(), RECEIVER_UNRESOLVED: empty(),
-    DYNAMIC: empty(), UNKNOWN: empty(),
+    REPRESENTATION_LOSS: empty(),
+    EXTERNAL_UNMODELED: empty(),
+    INTERNAL_UNRESOLVED: empty(),
+    INTERNAL_AMBIGUOUS: empty(),
+    INTERNAL_NONEXECUTABLE: empty(),
+    RECEIVER_UNRESOLVED: empty(),
+    DYNAMIC: empty(),
+    UNKNOWN: empty(),
   };
   const records: LossRecord[] = [];
 
   for (const inv of invocations) {
     const id = inv.object as ConceptId;
-    if (invokes.has(id)) continue;                    // resolved; nothing was lost
+    if (invokes.has(id)) continue; // resolved; nothing was lost
     const operation = String((inv.evidence as { operation?: string }).operation ?? "");
-    const allArgs = live.filter((a) => a.relation === "HAS_ARGUMENT" && a.subject === id);
-    const receiverArg = allArgs.find((a) => a.attributes?.role === "receiver");
-    const args = allArgs.filter((a) => a.attributes?.role !== "receiver");
-    const argFrom = new Set(args.map((a) => String(a.attributes?.from ?? "")));
+    const { receiverArg, args, argFrom } = argumentsOf(live, id);
 
-    let category: LossCategory;
-    let because: string;
-    let restsOn: string | undefined;
-    if (operation.startsWith("opaque:")) {
-      category = "REPRESENTATION_LOSS";
-      because = `The call sat inside a construct the IR could not represent (${operation.slice("opaque:".length)}), so the operation and its arguments were lost before resolution could be attempted.`;
-    } else if ((nameCount.get(operation) ?? 0) > 1) {
-      category = "INTERNAL_AMBIGUOUS";
-      because = `${nameCount.get(operation)} functions in this corpus are named ${operation}, and the store will not choose between them.`;
-    } else if (declaredNames.has(operation)) {
-      category = "INTERNAL_UNRESOLVED";
-      because = `A function named ${operation} is declared in this corpus, and the call was not joined to it.`;
-    } else if (receiverArg) {
-      // IR-7: the call names an operation on an entity. Whether that entity is of the corpus or of the runtime is
-      // not knowable without type flow, which this round does not have, so the loss is attributed to the receiver
-      // rather than guessed into EXTERNAL_UNMODELED by the operation's name.
-      category = "RECEIVER_UNRESOLVED";
-      because = `${operation} is called on an entity whose identity or type is not represented, so there is no target to resolve however the operation is named.`;
-    } else if (EXTERNAL.has(operation)) {
-      category = "EXTERNAL_UNMODELED";
-      because = `${operation} is a method of a built-in type rather than a function of this corpus, so there is nothing in the corpus to resolve it to.`;
-      restsOn = EXTERNAL_KNOWLEDGE.source;
-    } else if (DECLARED_CLASSES.names.includes(operation)) {
-      category = "INTERNAL_NONEXECUTABLE";
-      because = `${operation} is a class declared in this corpus; a class is not an executable in the store, so a constructor call has no callable target to resolve to.`;
-      restsOn = DECLARED_CLASSES.source;
-    } else if (argFrom.has("computed") && operation === "") {
-      category = "DYNAMIC";
-      because = "The callee itself came from a value, so no static target exists.";
-    } else {
-      category = "UNKNOWN";
-      because = `${operation} names nothing in this corpus and is not in the declared list of built-in operations, so it cannot be classified on the evidence available.`;
-    }
+    const { category, because, restsOn } = explainLoss(operation, declaredNames, nameCount, !!receiverArg, argFrom);
 
-    const lostFlows = args.length + 1;               // one flow per argument, plus the callee's return to the outcome
+    const lostFlows = args.length + 1; // one flow per argument, plus the callee's return to the outcome
     const bucket = byCategory[category];
     bucket.occurrences++;
     bucket.arguments += args.length;
     bucket.lostFlows += lostFlows;
     if (!bucket.operations.includes(operation)) bucket.operations.push(operation);
-    records.push({ category, operation, caller: inv.subject, invocation: id, arguments: args.length, outcome: 1, lostFlows, because, restsOn });
+    records.push({
+      category,
+      operation,
+      caller: inv.subject,
+      invocation: id,
+      arguments: args.length,
+      outcome: 1,
+      lostFlows,
+      because,
+      restsOn,
+    });
   }
 
   return {
@@ -204,4 +176,92 @@ export function classifyLoss(j: Journal): LossReport {
       "REPRESENTATION_LOSS exposes zero arguments by construction, so its full cost is not measurable by this instrument.",
     ],
   };
+}
+
+function declarations(live: ReturnType<Journal["liveAssertions"]>) {
+  const declaredNames = new Set<string>();
+  const nameCount = new Map<string, number>();
+  for (const a of live) {
+    if (a.relation !== "RENDERS_AS") continue;
+    const o = a.object as { type?: string; value?: unknown };
+    if (o?.type !== "identifier" || typeof o.value !== "string") continue;
+    declaredNames.add(o.value);
+    nameCount.set(o.value, (nameCount.get(o.value) ?? 0) + 1);
+  }
+  return { declaredNames, nameCount };
+}
+
+function argumentsOf(live: ReturnType<Journal["liveAssertions"]>, id: ConceptId) {
+  const allArgs = live.filter((a) => a.relation === "HAS_ARGUMENT" && a.subject === id);
+  const receiverArg = allArgs.find((a) => a.attributes?.role === "receiver");
+  const args = allArgs.filter((a) => a.attributes?.role !== "receiver");
+  const argFrom = new Set(args.map((a) => String(a.attributes?.from ?? "")));
+  return { receiverArg, args, argFrom };
+}
+
+function explainLoss(
+  operation: string,
+  declaredNames: Set<string>,
+  nameCount: Map<string, number>,
+  receiverArg: boolean,
+  argFrom: Set<string>
+): Pick<LossRecord, "category" | "because" | "restsOn"> {
+  if (operation.startsWith("opaque:")) {
+    return {
+      category: "REPRESENTATION_LOSS",
+      because: `The call sat inside a construct the IR could not represent (${operation.slice("opaque:".length)}), so the operation and its arguments were lost before resolution could be attempted.`,
+      restsOn: undefined,
+    };
+  }
+  if ((nameCount.get(operation) ?? 0) > 1) {
+    return {
+      category: "INTERNAL_AMBIGUOUS",
+      because: `${nameCount.get(operation)} functions in this corpus are named ${operation}, and the store will not choose between them.`,
+      restsOn: undefined,
+    };
+  }
+  if (declaredNames.has(operation)) {
+    return {
+      category: "INTERNAL_UNRESOLVED",
+      because: `A function named ${operation} is declared in this corpus, and the call was not joined to it.`,
+      restsOn: undefined,
+    };
+  }
+  if (receiverArg) {
+    // IR-7: the call names an operation on an entity. Whether that entity is of the corpus or of the runtime is
+    // not knowable without type flow, which this round does not have, so the loss is attributed to the receiver
+    // rather than guessed into EXTERNAL_UNMODELED by the operation's name.
+    return {
+      category: "RECEIVER_UNRESOLVED",
+      because: `${operation} is called on an entity whose identity or type is not represented, so there is no target to resolve however the operation is named.`,
+      restsOn: undefined,
+    };
+  }
+  if (EXTERNAL.has(operation)) {
+    return {
+      category: "EXTERNAL_UNMODELED",
+      because: `${operation} is a method of a built-in type rather than a function of this corpus, so there is nothing in the corpus to resolve it to.`,
+      restsOn: EXTERNAL_KNOWLEDGE.source,
+    };
+  }
+  if (DECLARED_CLASSES.names.includes(operation)) {
+    return {
+      category: "INTERNAL_NONEXECUTABLE",
+      because: `${operation} is a class declared in this corpus; a class is not an executable in the store, so a constructor call has no callable target to resolve to.`,
+      restsOn: DECLARED_CLASSES.source,
+    };
+  }
+  if (argFrom.has("computed") && operation === "") {
+    return {
+      category: "DYNAMIC",
+      because: "The callee itself came from a value, so no static target exists.",
+      restsOn: undefined,
+    };
+  } else {
+    return {
+      category: "UNKNOWN",
+      because: `${operation} names nothing in this corpus and is not in the declared list of built-in operations, so it cannot be classified on the evidence available.`,
+      restsOn: undefined,
+    };
+  }
 }

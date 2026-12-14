@@ -257,8 +257,47 @@
         "linux",
         "windows"
       ],
-      "current": true,
+      "current": false,
       "note": "R-1A, ir_schema 6: the IR gained the `awaited` expression modifier and the `evaluate` carrier. This corpus contains no await, so every category, count and collision-group MEMBERSHIP is identical to the C-5 row. Every fingerprint VALUE changed because the schema number is hashed into the fingerprint; that is a property of the fingerprint, not a change in any function's semantics, and the frozen prediction that only await-bearing functions would move was wrong for that reason (see the log). 126 non-semantic and 2 metadata statements left the denominator."
+    },
+    {
+      "ir": 15,
+      "step": "MBCC",
+      "measured": "2026-12-13",
+      "buildId": null,
+      "encoder": "python-adapter/0.9",
+      "irSchema": 6,
+      "categories": {
+        "loop": 35,
+        "value-stream-emission": 20,
+        "exception-handling": 10,
+        "scoped-resource": 7,
+        "local-function-construction": 6,
+        "scoped-resource-handoff": 3
+      },
+      "statements": 435,
+      "opaque": 81,
+      "opaquePct": 18.6,
+      "files": 12,
+      "functions": 137,
+      "nonSemanticExcluded": 126,
+      "metadataExcluded": 2,
+      "collisionGroups": 8,
+      "collisionFingerprints": [
+        "6a113d93d87f7902781d593b",
+        "6557aeaa75206efcc59cdcb4",
+        "8d7d3d88639451014825c469",
+        "2a00c64ee50ee1fc9c7925c9",
+        "9b2d0a6b6892174c32333efe",
+        "0e01dc43e3e1948863de8a3a",
+        "490d18f9eca666656b4ff42a",
+        "e854c578870ee9b3e62f8ff6"
+      ],
+      "confirmed": [
+        "windows"
+      ],
+      "current": true,
+      "note": "Function extraction with IR schema 6 unchanged. The pre-refactor and current builds produced identical representations, projections and fingerprints on this corpus."
     }
   ]
 }

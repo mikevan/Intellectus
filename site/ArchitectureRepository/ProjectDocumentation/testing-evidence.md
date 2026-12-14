@@ -2,6 +2,10 @@
 
 Intellectus maintains an inspectable record of hypotheses, protocols, observed behavior, negative results and independent assessments. Select an experiment below to access its evidence directly. A completed inference request is not equivalent to scientific qualification; the recorded findings distinguish those outcomes.
 
+## Current validation records
+
+Start with the [experiment validation priorities](research.md#priorities). The [library studies](research.md#progress) link to individual inputs, decisions and replays. The [engineering evidence](runtime.md#density) covers four components. Its [replay archive](runtime.md#replay) retains both builds’ behavioral outputs, tests and per-line attribution.
+
 ## Integrated semantic orchestration
 
 Witness-first integration of actual structural, temporal, native verification and seven council roles. Test the complete platform before ablations. [Integrated research protocol](ArchitectureRepository/research/Integrated-Semantic-Orchestration.md).
@@ -20,7 +24,7 @@ The hierarchy retains evidence, primitives, individual flows, temporal relations
 
 ## Planned research — Native Semantic Reasoning (NSR)
 
-The NSR series investigates a purpose-built native semantic reasoning engine that works directly on a compact temporal graph. Qwen remains an acquisition specialist and comparison baseline. The MacBook Pro is the primary development platform. All formal NSR experiments are planned.
+The NSR series investigates a purpose-built native semantic reasoning engine that works directly on a compact temporal graph. Qwen remains an acquisition specialist and comparison baseline. The planned NSR experiments use MacBook Pro hardware. [VS Code](development-standards.md) is the intended development environment. All formal NSR experiments are planned.
 
 | Experiment | Research question | Proposed acceptance evidence | Status |
 |---|---|---|---|
@@ -71,7 +75,7 @@ The NSR series investigates a purpose-built native semantic reasoning engine tha
 | Original consolidation | [Request](ArchitectureRepository/research/Controlled-Inventory/A3/Run-01/06-Consolidation/Request.json) | [Partial SSE](ArchitectureRepository/research/Controlled-Inventory/A3/Run-01/06-Consolidation/Raw.sse) | [Incomplete response](ArchitectureRepository/research/Controlled-Inventory/A3/Run-01/06-Consolidation/Response.json) |
 | Consolidation recovery | [Request](ArchitectureRepository/research/Controlled-Inventory/A3/Recovery-01/Request.json) | [SSE](ArchitectureRepository/research/Controlled-Inventory/A3/Recovery-01/Raw.sse) | [Knowledge](ArchitectureRepository/research/Controlled-Inventory/A3/Recovery-01/Acquired-Knowledge.json) |
 
-## Earlier experimental evidence
+## Earlier experimental evidence {#earlier}
 
 | Research series | Direct findings and evidence |
 |---|---|

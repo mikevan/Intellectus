@@ -8,6 +8,8 @@ import static com.intellectus.semantic.Json.*;
 
 /** Check proposed rules against the immutable two-language observation set from 1.1. */
 final class Council {
+    private Council() {}
+
     private static final String CONTRACT = "6a5ed12aac0839fc15fd623d76585839efe241543bc7c80b4f14866dced6fe64";
     private static final String SOURCE = "d57343eddc8b08bb7950c560d7e5193748bee18105749496dc9707b15cff93a7";
 

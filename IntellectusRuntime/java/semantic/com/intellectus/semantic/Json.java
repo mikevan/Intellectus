@@ -9,6 +9,8 @@ import java.security.NoSuchAlgorithmException;
 import java.util.*;
 
 final class Json {
+    private Json() {}
+
     static final Gson GSON = new GsonBuilder().disableHtmlEscaping().serializeNulls()
             .setStrictness(Strictness.STRICT).create();
 

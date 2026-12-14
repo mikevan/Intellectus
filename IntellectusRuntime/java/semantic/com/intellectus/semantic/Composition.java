@@ -7,6 +7,8 @@ import static com.intellectus.semantic.Json.*;
 import static com.intellectus.semantic.Temporal.time;
 
 final class Composition {
+    private Composition() {}
+
     private record Link(String producer,String consumer) {}
 
     private static Map<String,JsonObject> bind(Temporal model,JsonObject declarations,JsonObject modules) {

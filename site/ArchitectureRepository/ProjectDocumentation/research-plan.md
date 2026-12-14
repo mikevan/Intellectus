@@ -4,6 +4,8 @@ What information does an independent system need to reconstruct a program’s be
 
 ## Ethical understanding
 
+[Research progress](research.md#progress) covers completed work through 2.2. The next two packages in the [WBS](Intellectus_Ethical_Understanding_WBS.md#composition) prepare disguised modules and evaluate predictions from the recorded representation alone.
+
 The [research contract](Intellectus_Ethical_Understanding_Contract.md) defines how we will test whether a system can trace a change through several operations, identify who loses service and revise a recommendation when evidence changes. The [library example](Intellectus_Ethical_Understanding_Contract.md#example) is public and excluded from blind evaluation.
 
 The [evaluation and data protocol](Intellectus_Ethical_Understanding_Protocol.md) specifies how to separate related cases, compare the five hypotheses and report uncertainty.
@@ -42,7 +44,7 @@ The hierarchy retains evidence, primitives, individual flows, temporal relations
 
 ## New research direction — Native Semantic Reasoning (NSR)
 
-The NSR series investigates a purpose-built native semantic reasoning engine that works directly on a compact temporal graph. Qwen remains an acquisition specialist and comparison baseline. The MacBook Pro is the primary development platform. All formal NSR experiments are planned.
+The NSR series investigates a purpose-built native semantic reasoning engine that works directly on a compact temporal graph. Qwen remains an acquisition specialist and comparison baseline. The planned NSR experiments use MacBook Pro hardware. [VS Code](development-standards.md) is the intended development environment. All formal NSR experiments are planned.
 
 | Experiment | Research question | Proposed acceptance evidence | Status |
 |---|---|---|---|
@@ -59,7 +61,7 @@ The NSR series investigates a purpose-built native semantic reasoning engine tha
 
 ## Next research programme — Temporal Flow Ontology (TFO)
 
-The planned TFO series investigates whether a temporal state-transition graph can preserve and transfer evidence-qualified understanding of individual flows and their collective mission. MVS is the first AI articulation target; Controlled Inventory is a subsequent qualification target. Historical results remain unchanged. The optimized MacBook Pro is the primary development and experimental platform.
+The planned TFO series investigates whether a temporal state-transition graph can preserve and transfer evidence-qualified understanding of individual flows and their collective mission. MVS is the first AI articulation target; Controlled Inventory is a subsequent qualification target. Historical results remain unchanged. The planned TFO experiments use MacBook Pro hardware.
 
 | Experiment | Research question | Proposed method / acceptance evidence | Status |
 |---|---|---|---|

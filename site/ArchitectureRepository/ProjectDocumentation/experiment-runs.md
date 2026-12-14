@@ -4,6 +4,8 @@ Start with the [fresh-machine installation and portability guide](portability.md
 
 Complete the [experiment environment setup](experiment-setup.md) once. Then open the experiment's own run instructions.
 
+[Start with the contributor priorities](research.md#priorities). Use the [recorded runs](#recorded) and [evidence index](testing-evidence.md) to check completed experiments. Planned protocols have no completed result to reproduce.
+
 ## Integrated semantic orchestration
 
 Witness-first integration of actual structural, temporal, native verification and seven council roles. Test the complete platform before ablations. [Integrated research protocol](ArchitectureRepository/research/Integrated-Semantic-Orchestration.md).
@@ -22,7 +24,7 @@ The hierarchy retains evidence, primitives, individual flows, temporal relations
 
 ## Planned NSR research
 
-The NSR series investigates a purpose-built native semantic reasoning engine that works directly on a compact temporal graph. Qwen remains an acquisition specialist and comparison baseline. The MacBook Pro is the primary development platform. All formal NSR experiments are planned.
+The NSR series investigates a purpose-built native semantic reasoning engine that works directly on a compact temporal graph. Qwen remains an acquisition specialist and comparison baseline. The planned NSR experiments use MacBook Pro hardware. [VS Code](development-standards.md) is the intended development environment. All formal NSR experiments are planned.
 
 | Experiment | Research question | Proposed acceptance evidence | Status |
 |---|---|---|---|
@@ -53,8 +55,10 @@ Formal protocols and run instructions are pending; prototype engineering tests a
 
 [Temporal Flow Ontology research programme](ArchitectureRepository/research/Temporal-Flow-Ontology-Research-Plan.md) — run instructions and frozen protocols are pending.
 
-## Historical and existing run instructions
+## Historical and existing run instructions {#recorded}
 
+- [Library experiments and work package replays](research.md#progress)
+- [Runtime and behavioral comparison](runtime.md#replay)
 - [RT-1](https://github.com/mikevan/Intellectus/blob/main/site/ArchitectureRepository/experiments/RT-1/Run.md)
 - [RT-2](https://github.com/mikevan/Intellectus/blob/main/site/ArchitectureRepository/experiments/RT-2/Run.md)
 - [RT-3](https://github.com/mikevan/Intellectus/blob/main/site/ArchitectureRepository/experiments/RT-3/Run.md)

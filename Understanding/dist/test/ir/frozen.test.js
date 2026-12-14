@@ -1,7 +1,7 @@
 // The encoder in force is frozen, so that no experimental result can be the product of an encoder tuned to produce
 // it. IR-4 was frozen while E2-cross was first run; IR-5 replaced it on 2026-09-14 by a deliberate act, recorded in
 // docs/experiment-log.md, and E2-cross was re-run against it. frozen-ir4/ is kept as the encoder that E2's first
-// result belongs to. This test fails if any live encoder file differs from its frozen IR-5 copy.
+// result belongs to. This test fails if any live encoder file differs from its current frozen copy.
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
@@ -11,9 +11,9 @@ import { createHash } from "node:crypto";
 // shared language-neutral classification and changed both adapters, so all three files are frozen at C-5.
 // R-1A changed all three: the IR gained a representation, and both adapters produce it.
 const PAIRS = [
-    ["src/ir/index.ts", "frozen-r1a/ir-index.ts"],
-    ["src/adapters/python/index.ts", "frozen-r1a/python-index.ts"],
-    ["src/adapters/typescript/index.ts", "frozen-r1a/typescript-index.ts"],
+    ["src/ir/index.ts", "frozen-mbcc/ir-index.ts"],
+    ["src/adapters/python/index.ts", "frozen-mbcc/python-index.ts"],
+    ["src/adapters/typescript/index.ts", "frozen-mbcc/typescript-index.ts"],
 ];
 const digest = (p) => createHash("sha256").update(readFileSync(p)).digest("hex").slice(0, 16);
 test("the earlier frozen encoders are kept, so an earlier result still has an encoder to belong to", () => {
@@ -46,7 +46,7 @@ test("the earlier frozen encoders are kept, so an earlier result still has an en
     // Until C-5 the live TypeScript adapter matched frozen-ir9 byte for byte; C-5 moved it to 0.4 and it is checked
     // against frozen-c5 by the PAIRS test above.
 });
-test("the encoder in force is unchanged: no experimental result may come from a tuned encoder", () => {
+test("the MBCC encoder snapshot is unchanged: no experimental result may come from a tuned encoder", () => {
     for (const [live, frozen] of PAIRS)
         assert.equal(digest(live), digest(frozen), `${live} differs from its frozen copy ${frozen}. If the change is intended, it is a new encoder version: copy the files to frozen-ir<n>, point this test at it, append a row to every corpus, and re-run E2-cross against it.`);
 });

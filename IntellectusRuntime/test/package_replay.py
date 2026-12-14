@@ -8,9 +8,9 @@ from hashlib import sha256
 root = Path(__file__).resolve().parents[2]
 run = Path(sys.argv[1]).resolve()
 evidence = root/"site/ArchitectureRepository/evidence"
-dest = evidence/"karaf-0.3.0"
-if len(sys.argv)>2:
-    dest=Path(sys.argv[2])
+if len(sys.argv)!=4:
+    raise SystemExit("Usage: package_replay.py KARAF_RUN DESTINATION COMPARISON_RUN")
+dest = Path(sys.argv[2])
 dest.mkdir(exist_ok=True,parents=True)
 files = {}
 
@@ -32,12 +32,29 @@ for pattern in [".vscode/settings.json","IntellectusRuntime/java/**/*.java", "In
                 "DeepTest/src/engine/density.ts","DeepTest/src/engine/types.ts","DeepTest/src/languages/typescript/structure.ts",
                 "complexity/src/*.ts","Witness/src/instrument.ts","Witness/hooks/witness.cjs",
                 "Understanding/package*.json","Understanding/dist/src/**/*.js",
-                "Understanding/research/knowledge/*.mjs","Understanding/research/knowledge/fixtures/observe.*",
+                "Understanding/research/knowledge/*.mjs","Understanding/research/knowledge/pilot.*",
+                "Understanding/scripts/compare*mbcc*","Understanding/dist/scripts/measure.js","Understanding/tsconfig.json",
+                "Understanding/scripts/*.ts","Understanding/scripts/baseline_1_1.py",
+                "Understanding/research/weekend-spikes/flow_experience.py",
+                "Understanding/research/weekend-spikes/test_flow_experience.py",
+                "Understanding/research/native-semantic/compile_graph.py",
+                "Understanding/research/native-semantic/test_compiler.py",
+                "Understanding/research/native-semantic/fixtures/bounded-inventory.json","Understanding/docs/experiment-log.md",
+                "site/ArchitectureRepository/evidence/karaf-0.3.0/runtime-0.3.0.zip","Understanding/research/knowledge/fixtures/observe.*",
                 "site/ArchitectureRepository/evidence/wbs-1.1/revision.json",
                 "site/ArchitectureRepository/evidence/wbs-1.4/wbs-1.4-v2.zip",
                 "site/ArchitectureRepository/evidence/wbs-2.1/wbs-2.1-v1.zip",
                 "site/ArchitectureRepository/evidence/wbs-2.2/wbs-2.2-v1.zip"]:
     add(pattern)
+
+comparison = Path(sys.argv[3])
+for name in ["current.json","original.json"]:
+    files["recorded/comparison/"+name]=(comparison/name).read_bytes()
+if files["recorded/comparison/current.json"] != files["recorded/comparison/original.json"]:
+    raise ValueError("Behavioral comparison mismatch")
+for log in (root/".intellectus-local/mbcc-logs").iterdir():
+    if log.suffix in (".tap",".txt",".log"):
+        files["recorded/suites/"+log.name]=log.read_bytes()
 
 for pattern in ["per-test/*.exec","karaf.exec","bundles/**/*.class","witness-*/*.trace.json"]:
     for p in run.glob(pattern):
@@ -64,12 +81,26 @@ for name,value in json.loads(Path("manifest.json").read_bytes()).items():
         raise SystemExit("File changed: "+name)
 print("Archive inputs verified")
 if len(sys.argv)>1:
+    subprocess.run(["node","node_modules/typescript/bin/tsc"],cwd="Understanding",check=True)
+    subprocess.run([sys.executable,"-B","Understanding/scripts/compare_mbcc.py","recorded/comparison"],check=True)
+    subprocess.run([sys.executable,"-B","Understanding/scripts/baseline_1_1.py"],check=True)
+    for corpus in ["ir0-typescript","radon-python","toml-python"]:
+        result=subprocess.check_output(["node","dist/scripts/measure.js","corpora/"+corpus+"/src"],cwd="Understanding")
+        if b"reproduces " not in result:
+            raise SystemExit("Corpus mismatch: "+corpus)
     subprocess.run([sys.executable,"IntellectusRuntime/test/karaf.py",sys.argv[1],"--measure"],check=True)
 '''
 files["manifest.json"]=json.dumps({k:sha256(v).hexdigest() for k,v in files.items()},indent=2).encode()
-with zipfile.ZipFile(dest/"runtime-0.3.0.zip","x",zipfile.ZIP_DEFLATED) as z:
+with zipfile.ZipFile(dest/"runtime-validation-v1.zip","x",zipfile.ZIP_DEFLATED) as z:
     for name,data in files.items():
         z.writestr(name,data)
-for name in ["coverage.json","results.json","console.log","missing.out","restored.out","composition.out","composition.in","temporal.out","decision.out","council.out"]:
+summary = {}
+for scope in ["java","understanding","knowledge","bridge"]:
+    report = json.loads(files["recorded/"+scope+".json"])
+    metrics = report["summary"]
+    summary[scope] = {k:metrics[k] for k in ["coveredLines","executableLines","coveragePercent","scoredLines","densityPassRate","coverageOk","densityPassRateOk"]}
+    summary[scope]["passingLines"] = sum(f["passingLines"] for f in report["files"])
+(dest/"coverage.json").write_text(json.dumps(summary,indent=2),encoding="utf8")
+for name in ["results.json","console.log","missing.out","restored.out","composition.out","composition.in","temporal.out","decision.out","council.out"]:
     (dest/name).write_bytes(files["recorded/"+name])
-print(sha256((dest/"runtime-0.3.0.zip").read_bytes()).hexdigest())
+print(sha256((dest/"runtime-validation-v1.zip").read_bytes()).hexdigest())

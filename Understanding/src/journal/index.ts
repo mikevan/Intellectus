@@ -44,27 +44,23 @@ export class Journal {
    * append across a process, OS, or power failure. A torn line anywhere but the tail is corruption, not a crash, and
    * is refused. */
   private replay(text: string): void {
-    const raw = text.split("\n").filter((l) => l.length > 0);
-    const events: Event[] = [];
-    let torn = false;
-    for (let i = 0; i < raw.length; i++) {
-      let e: Event;
-      try { e = JSON.parse(raw[i]) as Event; }
-      catch {
-        if (i === raw.length - 1) { torn = true; break; } // the tail: a crash mid-append
-        throw new JournalError(`Journal line ${i + 1} is not valid JSON and is not the last line: the journal is corrupt, not torn.`);
-      }
-      if (typeof (e as { kind?: unknown }).kind !== "string") {
-        if (i === raw.length - 1) { torn = true; break; }
-        throw new JournalError(`Journal line ${i + 1} is not an event.`);
-      }
-      events.push(e);
-    }
+    const { events, torn } = parseEvents(text);
     this.tornTail = torn;
-    let pending: Event[] = []; let inTx = false;
+    let pending: Event[] = [];
+    let inTx = false;
     for (const e of events) {
-      if (e.kind === "BEGIN") { pending = []; inTx = true; continue; }
-      if (e.kind === "COMMIT") { for (const p of pending) this.apply(p); pending = []; inTx = false; this.txSeq = Math.max(this.txSeq, e.tx); continue; }
+      if (e.kind === "BEGIN") {
+        pending = [];
+        inTx = true;
+        continue;
+      }
+      if (e.kind === "COMMIT") {
+        for (const p of pending) this.apply(p);
+        pending = [];
+        inTx = false;
+        this.txSeq = Math.max(this.txSeq, e.tx);
+        continue;
+      }
       if (!inTx) throw new JournalError(`Event outside a transaction at sequence ${"id" in e ? e.id : "?"}.`);
       pending.push(e);
     }
@@ -72,7 +68,9 @@ export class Journal {
   }
 
   /** True when the last line of the journal was incomplete on load, so a transaction was discarded. */
-  get hadTornTail(): boolean { return this.tornTail; }
+  get hadTornTail(): boolean {
+    return this.tornTail;
+  }
 
   private apply(e: Event): void {
     this.all.push(e);
@@ -81,7 +79,11 @@ export class Journal {
     else if (e.kind === "ASSERT") {
       if (e.supersedes !== undefined) this.live.delete(e.supersedes);
       this.live.set(e.id, e);
-      for (const d of e.derived_from ?? []) { let s = this.dependents.get(d); if (!s) this.dependents.set(d, (s = new Set())); s.add(e.id); }
+      for (const d of e.derived_from ?? []) {
+        let s = this.dependents.get(d);
+        if (!s) this.dependents.set(d, (s = new Set()));
+        s.add(e.id);
+      }
     } else if (e.kind === "RETRACT") this.live.delete(e.target);
   }
 
@@ -111,9 +113,21 @@ export class Journal {
   assert(a: AssertionInput): number {
     const t = this.inTx();
     checkAssertion(a, this.lookup);
-    if (a.supersedes !== undefined && !this.live.has(a.supersedes) && !t.events.some((e) => e.kind === "ASSERT" && e.id === a.supersedes))
+    if (
+      a.supersedes !== undefined &&
+      !this.live.has(a.supersedes) &&
+      !t.events.some((e) => e.kind === "ASSERT" && e.id === a.supersedes)
+    )
       throw new JournalError(`Cannot supersede ${a.supersedes}: it is not live.`);
-    const e: AssertEvent = { ...a, verification: a.verification ?? "NONE", kind: "ASSERT", id: ++this.seq, tx: t.tx, schema: SCHEMA_VERSION, at: now() };
+    const e: AssertEvent = {
+      ...a,
+      verification: a.verification ?? "NONE",
+      kind: "ASSERT",
+      id: ++this.seq,
+      tx: t.tx,
+      schema: SCHEMA_VERSION,
+      at: now(),
+    };
     t.events.push(e);
     return e.id;
   }
@@ -125,7 +139,15 @@ export class Journal {
     const done: number[] = [];
     const visit = (id: number) => {
       for (const d of this.dependents.get(id) ?? []) if (this.live.has(d) && !done.includes(d)) visit(d);
-      t.events.push({ kind: "RETRACT", id: ++this.seq, tx: t.tx, schema: SCHEMA_VERSION, at: now(), target: id, reason: done.length ? { ...reason, evidence: { ...(reason.evidence ?? {}), invalidatedBy: target } } : reason });
+      t.events.push({
+        kind: "RETRACT",
+        id: ++this.seq,
+        tx: t.tx,
+        schema: SCHEMA_VERSION,
+        at: now(),
+        target: id,
+        reason: done.length ? { ...reason, evidence: { ...(reason.evidence ?? {}), invalidatedBy: target } } : reason,
+      });
       done.push(id);
     };
     visit(target);
@@ -141,15 +163,56 @@ export class Journal {
     this.open = undefined;
   }
 
-  abort(): void { this.open = undefined; }
+  abort(): void {
+    this.open = undefined;
+  }
 
   // ---- the projection ----
-  getConcept(id: ConceptId): Concept | undefined { return this.concepts.get(id); }
-  liveAssertions(): readonly AssertEvent[] { return [...this.live.values()]; }
-  about(id: ConceptId): readonly AssertEvent[] { return this.liveAssertions().filter((a) => a.subject === id || a.object === id); }
-  history(): readonly Event[] { return this.all; }
-  get sequence(): number { return this.seq; }
+  getConcept(id: ConceptId): Concept | undefined {
+    return this.concepts.get(id);
+  }
+  liveAssertions(): readonly AssertEvent[] {
+    return [...this.live.values()];
+  }
+  about(id: ConceptId): readonly AssertEvent[] {
+    return this.liveAssertions().filter((a) => a.subject === id || a.object === id);
+  }
+  history(): readonly Event[] {
+    return this.all;
+  }
+  get sequence(): number {
+    return this.seq;
+  }
 }
 
 export function literal(type: string, value: unknown): Literal { return { type, value }; }
 function now(): string { return new Date().toISOString(); }
+
+function parseEvents(text: string) {
+  const raw = text.split("\n").filter((l) => l.length > 0);
+  const events: Event[] = [];
+  let torn = false;
+  for (let i = 0; i < raw.length; i++) {
+    let e: Event;
+    try {
+      e = JSON.parse(raw[i]) as Event;
+    } catch {
+      if (i === raw.length - 1) {
+        torn = true;
+        break;
+      } // the tail: a crash mid-append
+      throw new JournalError(
+        `Journal line ${i + 1} is not valid JSON and is not the last line: the journal is corrupt, not torn.`
+      );
+    }
+    if (typeof (e as { kind?: unknown }).kind !== "string") {
+      if (i === raw.length - 1) {
+        torn = true;
+        break;
+      }
+      throw new JournalError(`Journal line ${i + 1} is not an event.`);
+    }
+    events.push(e);
+  }
+  return { events, torn };
+}

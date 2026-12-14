@@ -2,6 +2,8 @@
 
 [Experimental testing evidence](testing-evidence.md) — direct access to protocols, recorded checks, raw outputs and independent assessments.
 
+Follow the [experiment validation priorities](research.md#priorities) before improving the core. The [engineering replay](runtime.md#replay) checks code behavior independently of the scientific findings.
+
 ## Integrated semantic orchestration
 
 Witness-first integration of actual structural, temporal, native verification and seven council roles. Test the complete platform before ablations. [Integrated research protocol](ArchitectureRepository/research/Integrated-Semantic-Orchestration.md).
@@ -20,7 +22,7 @@ The hierarchy retains evidence, primitives, individual flows, temporal relations
 
 ## Native Semantic Reasoning experiments
 
-The NSR series investigates a purpose-built native semantic reasoning engine that works directly on a compact temporal graph. Qwen remains an acquisition specialist and comparison baseline. The MacBook Pro is the primary development platform. All formal NSR experiments are planned.
+The NSR series investigates a purpose-built native semantic reasoning engine that works directly on a compact temporal graph. Qwen remains an acquisition specialist and comparison baseline. The planned NSR experiments use MacBook Pro hardware. [VS Code](development-standards.md) is the intended development environment. All formal NSR experiments are planned.
 
 | Experiment | Research question | Proposed acceptance evidence | Status |
 |---|---|---|---|

@@ -136,85 +136,10 @@ function readCounts(body, counts = new Map()) {
  * first because sharing is part of the meaning, the second because a dead binding is a fact about the code. A call
  * is never inlined, because moving an effect moves when it happens. */
 export function canonicalise(fn) {
-    const counts = readCounts(fn.body);
-    const inlinable = new Map();
-    const collect = (body) => {
-        for (const s of body) {
-            if (s.kind === "bind" && counts.get(s.id) === 1 && s.expr.kind !== "call" && s.expr.kind !== "unknown" && s.expr.kind !== "awaited")
-                inlinable.set(s.id, s.expr);
-            else if (s.kind === "branch") {
-                collect(s.then);
-                collect(s.else);
-            }
-        }
-    };
-    collect(fn.body);
+    const inlinable = inlineCandidates(fn);
     if (inlinable.size === 0)
         return fn;
-    const asOperand = (e) => {
-        if (e.kind === "operand")
-            return e.operand;
-        if (e.kind === "member")
-            return { kind: "read", object: e.object, property: e.property };
-        if (e.kind === "arith" || e.kind === "index" || e.kind === "test" || e.kind === "choose")
-            return { kind: "computed", expr: e };
-        return undefined;
-    };
-    const sub = (o) => {
-        if (!o)
-            return o;
-        if (o.kind === "value") {
-            const e = inlinable.get(o.id);
-            const as = e && asOperand(e);
-            return as ? sub(as) : o;
-        }
-        if (o.kind === "negated")
-            return { kind: "negated", operand: sub(o.operand) };
-        if (o.kind === "read")
-            return { kind: "read", object: sub(o.object), property: o.property };
-        if (o.kind === "computed")
-            return { kind: "computed", expr: subExprShallow(o.expr) };
-        return o;
-    };
-    const subExprShallow = (e) => subExpr(e);
-    const subPred = (p) => {
-        switch (p.kind) {
-            case "compare": return { ...p, left: sub(p.left), right: sub(p.right) };
-            case "absent":
-            case "truthy": return { ...p, operand: sub(p.operand) };
-            case "and":
-            case "or": return { ...p, operands: p.operands.map(subPred) };
-            case "not": return { kind: "not", operand: subPred(p.operand) };
-            default: return p;
-        }
-    };
-    const subExpr = (e) => {
-        switch (e.kind) {
-            case "operand": return { kind: "operand", operand: sub(e.operand) };
-            case "call": return { ...e, args: e.args.map((a) => sub(a)), receiver: e.receiver ? sub(e.receiver) : undefined };
-            case "member": return { ...e, object: sub(e.object) };
-            case "index": return { ...e, object: sub(e.object), at: sub(e.at) };
-            case "arith": return { ...e, left: sub(e.left), right: sub(e.right) };
-            case "test": return { kind: "test", predicate: subPred(e.predicate) };
-            case "choose": return { kind: "choose", predicate: subPred(e.predicate), whenTrue: sub(e.whenTrue), whenFalse: sub(e.whenFalse) };
-            case "awaited": return { kind: "awaited", of: subExpr(e.of) };
-            default: return e;
-        }
-    };
-    const rewrite = (body) => body.flatMap((s) => {
-        if (s.kind === "bind")
-            return inlinable.has(s.id) && asOperand(s.expr) ? [] : [{ ...s, expr: subExpr(s.expr) }];
-        if (s.kind === "branch")
-            return [{ kind: "branch", predicate: subPred(s.predicate), then: rewrite(s.then), else: rewrite(s.else) }];
-        if (s.kind === "return" || s.kind === "throw")
-            return [{ ...s, value: sub(s.value) }];
-        if (s.kind === "effect")
-            return [{ kind: "effect", effect: { ...s.effect, args: s.effect.args.map((a) => sub(a)) } }];
-        if (s.kind === "evaluate")
-            return [{ kind: "evaluate", expr: subExpr(s.expr) }];
-        return [s];
-    });
-    return { inputs: fn.inputs, body: rewrite(fn.body) };
+    return { inputs: fn.inputs, body: new InlineBindings(inlinable).rewrite(fn.body) };
 }
 // ---- normalisation ----
 const FLIP = { EQ: "NE", NE: "EQ", GT: "LE", LE: "GT", GE: "LT", LT: "GE" };
@@ -222,25 +147,21 @@ const MIRROR = { EQ: "EQ", NE: "NE", GT: "LT", LT: "GT", GE: "LE", LE: "GE" };
 /** Push negations to the atoms and put inputs on the left of comparisons. */
 export function normalise(p, negate = false) {
     switch (p.kind) {
-        case "not": return normalise(p.operand, !negate);
+        case "not":
+            return normalise(p.operand, !negate);
         case "and":
         case "or": {
-            const kind = negate ? (p.kind === "and" ? "or" : "and") : p.kind;
-            const operands = p.operands.flatMap((o) => { const n = normalise(o, negate); return n.kind === kind ? n.operands : [n]; });
-            operands.sort((a, b) => key(a).localeCompare(key(b)));
-            return operands.length === 1 ? operands[0] : { kind, operands };
+            return normaliseGroup(p, negate);
         }
         case "compare": {
-            let { op, left, right } = p;
-            if (left.kind === "literal" && right.kind !== "literal") {
-                [left, right] = [right, left];
-                op = MIRROR[op];
-            }
-            return { kind: "compare", op: negate ? FLIP[op] : op, left, right };
+            return normaliseComparison(p, negate);
         }
-        case "absent": return { ...p, negated: negate ? !p.negated : p.negated };
-        case "truthy": return { ...p, negated: negate ? !p.negated : p.negated };
-        case "opaque": return p; // an unrepresented condition cannot be negated meaningfully; the category is what is known
+        case "absent":
+            return { ...p, negated: negate ? !p.negated : p.negated };
+        case "truthy":
+            return { ...p, negated: negate ? !p.negated : p.negated };
+        case "opaque":
+            return p; // an unrepresented condition cannot be negated meaningfully; the category is what is known
     }
 }
 function key(x) { return JSON.stringify(x); }
@@ -256,59 +177,9 @@ export function unwrapAwaited(e) {
 }
 export function project(input) {
     const fn = canonicalise(input);
-    const outcomes = [];
-    let ordinal = 0; // the walk order of statements: formatting-invariant provenance for an await point
-    const walk = (stmts, path) => {
-        let live = path; // conditions accumulated by early returns above
-        for (const s of stmts) {
-            ordinal++;
-            if (s.kind === "branch") {
-                const t = [...live, s.predicate];
-                const e = [...live, { kind: "not", operand: s.predicate }];
-                walk(s.then, t);
-                walk(s.else, e);
-                // if the then-branch always exits, the rest of the sequence runs under the negation (the early-return shape)
-                if (alwaysExits(s.then) && !alwaysExits(s.else))
-                    live = e;
-                else if (alwaysExits(s.else) && !alwaysExits(s.then))
-                    live = t;
-                else if (alwaysExits(s.then) && alwaysExits(s.else))
-                    return;
-            }
-            else if (s.kind === "return" || s.kind === "throw") {
-                outcomes.push({ under: cond(live), what: { kind: s.kind, value: s.value } });
-                // R-1A: an await inside the returned value is a completion dependency of the return.
-                if (s.value?.kind === "computed")
-                    dependencies(s.value.expr, cond(live), s.kind, ordinal, outcomes);
-                return;
-            }
-            else if (s.kind === "bind") {
-                // A binding is part of the data flow, and a call inside it is still an effect the reader must account for.
-                // the effect half of a bound call must carry the same receiver as the binding half, or ingestion sees two
-                // different call sites where the source has one. Found by the receiver count after IR-7.
-                // R-1A: the call's outcome is emitted exactly as before whether or not the binding awaits it (monotonicity);
-                // the dependency is a separate outcome that references it.
-                const { inner } = unwrapAwaited(s.expr);
-                if (inner.kind === "call")
-                    outcomes.push({ under: cond(live), what: { kind: "CALL_EXTERNAL", operation: inner.operation, args: inner.args, receiver: inner.receiver } });
-                outcomes.push({ under: cond(live), what: { kind: "bind", id: s.id, expr: s.expr } });
-                dependencies(s.expr, cond(live), "bind", ordinal, outcomes);
-            }
-            else if (s.kind === "effect")
-                outcomes.push({ under: cond(live), what: s.effect });
-            else if (s.kind === "evaluate") {
-                // R-1A: a standalone awaited expression. Its inner call, if any, is the same CALL_EXTERNAL outcome a plain
-                // call statement produces (monotonicity); a non-call operand gets no manufactured outcome.
-                const { inner } = unwrapAwaited(s.expr);
-                if (inner.kind === "call")
-                    outcomes.push({ under: cond(live), what: { kind: "CALL_EXTERNAL", operation: inner.operation, args: inner.args, receiver: inner.receiver } });
-                dependencies(s.expr, cond(live), "evaluate", ordinal, outcomes);
-            }
-            else if (s.kind === "opaque" && s.statementClass === "SEMANTIC")
-                outcomes.push({ under: cond(live), what: { kind: "CALL_EXTERNAL", operation: `opaque:${s.category}`, args: [] } });
-        }
-    };
-    walk(fn.body, []);
+    const projection = new ProjectionWalk();
+    projection.walk(fn.body, []);
+    const { outcomes } = projection;
     outcomes.sort((a, b) => key(a).localeCompare(key(b)));
     return { inputs: fn.inputs, outcomes };
 }
@@ -366,4 +237,195 @@ export function canonString(text) { return { type: "string", value: text.replace
 /** A path literal is stored one way on every platform: forward slashes, no drive letter case surprises, no leading "./". */
 export function canonPath(p) {
     return p.replace(/\\/g, "/").replace(/^\.\//, "").replace(/^([A-Za-z]):\//, (_m, d) => `${d.toUpperCase()}:/`);
+}
+function inlineCandidates(fn) {
+    const counts = readCounts(fn.body);
+    const inlinable = new Map();
+    const collect = (body) => {
+        for (const s of body) {
+            if (s.kind === "bind" &&
+                counts.get(s.id) === 1 &&
+                s.expr.kind !== "call" &&
+                s.expr.kind !== "unknown" &&
+                s.expr.kind !== "awaited")
+                inlinable.set(s.id, s.expr);
+            else if (s.kind === "branch") {
+                collect(s.then);
+                collect(s.else);
+            }
+        }
+    };
+    collect(fn.body);
+    return inlinable;
+}
+const asOperand = (e) => {
+    if (e.kind === "operand")
+        return e.operand;
+    if (e.kind === "member")
+        return { kind: "read", object: e.object, property: e.property };
+    if (e.kind === "arith" || e.kind === "index" || e.kind === "test" || e.kind === "choose")
+        return { kind: "computed", expr: e };
+    return undefined;
+};
+class InlineBindings {
+    inlinable;
+    constructor(inlinable) {
+        this.inlinable = inlinable;
+    }
+    sub(o) {
+        if (!o)
+            return o;
+        if (o.kind === "value") {
+            const e = this.inlinable.get(o.id);
+            const as = e && asOperand(e);
+            return as ? this.sub(as) : o;
+        }
+        if (o.kind === "negated")
+            return { kind: "negated", operand: this.sub(o.operand) };
+        if (o.kind === "read")
+            return { kind: "read", object: this.sub(o.object), property: o.property };
+        if (o.kind === "computed")
+            return { kind: "computed", expr: this.subExpr(o.expr) };
+        return o;
+    }
+    subPred(p) {
+        switch (p.kind) {
+            case "compare":
+                return { ...p, left: this.sub(p.left), right: this.sub(p.right) };
+            case "absent":
+            case "truthy":
+                return { ...p, operand: this.sub(p.operand) };
+            case "and":
+            case "or":
+                return { ...p, operands: p.operands.map((o) => this.subPred(o)) };
+            case "not":
+                return { kind: "not", operand: this.subPred(p.operand) };
+            default:
+                return p;
+        }
+    }
+    subExpr(e) {
+        switch (e.kind) {
+            case "operand":
+                return { kind: "operand", operand: this.sub(e.operand) };
+            case "call":
+                return { ...e, args: e.args.map((a) => this.sub(a)), receiver: e.receiver ? this.sub(e.receiver) : undefined };
+            case "member":
+                return { ...e, object: this.sub(e.object) };
+            case "index":
+                return { ...e, object: this.sub(e.object), at: this.sub(e.at) };
+            case "arith":
+                return { ...e, left: this.sub(e.left), right: this.sub(e.right) };
+            case "test":
+                return { kind: "test", predicate: this.subPred(e.predicate) };
+            case "choose":
+                return {
+                    kind: "choose",
+                    predicate: this.subPred(e.predicate),
+                    whenTrue: this.sub(e.whenTrue),
+                    whenFalse: this.sub(e.whenFalse),
+                };
+            case "awaited":
+                return { kind: "awaited", of: this.subExpr(e.of) };
+            default:
+                return e;
+        }
+    }
+    rewrite(body) {
+        return body.flatMap((s) => this.statement(s));
+    }
+    statement(s) {
+        if (s.kind === "bind")
+            return this.inlinable.has(s.id) && asOperand(s.expr) ? [] : [{ ...s, expr: this.subExpr(s.expr) }];
+        if (s.kind === "branch")
+            return [
+                { kind: "branch", predicate: this.subPred(s.predicate), then: this.rewrite(s.then), else: this.rewrite(s.else) },
+            ];
+        if (s.kind === "return" || s.kind === "throw")
+            return [{ ...s, value: this.sub(s.value) }];
+        if (s.kind === "effect")
+            return [{ kind: "effect", effect: { ...s.effect, args: s.effect.args.map((a) => this.sub(a)) } }];
+        if (s.kind === "evaluate")
+            return [{ kind: "evaluate", expr: this.subExpr(s.expr) }];
+        return [s];
+    }
+}
+function normaliseGroup(p, negate) {
+    const kind = negate ? (p.kind === "and" ? "or" : "and") : p.kind;
+    const operands = p.operands.flatMap((o) => {
+        const n = normalise(o, negate);
+        return n.kind === kind ? n.operands : [n];
+    });
+    operands.sort((a, b) => key(a).localeCompare(key(b)));
+    return operands.length === 1 ? operands[0] : { kind, operands };
+}
+function normaliseComparison(p, negate) {
+    let { op, left, right } = p;
+    if (left.kind === "literal" && right.kind !== "literal") {
+        [left, right] = [right, left];
+        op = MIRROR[op];
+    }
+    return { kind: "compare", op: negate ? FLIP[op] : op, left, right };
+}
+class ProjectionWalk {
+    outcomes = [];
+    ordinal = 0; // the walk order of statements: formatting-invariant provenance for an await point
+    walk(stmts, path) {
+        let live = path;
+        for (const s of stmts) {
+            this.ordinal++;
+            if (s.kind === "branch") {
+                const remaining = this.branch(s, live);
+                if (!remaining)
+                    return;
+                live = remaining;
+            }
+            else {
+                this.record(s, cond(live));
+                if (s.kind === "return" || s.kind === "throw")
+                    return;
+            }
+        }
+    }
+    branch(s, live) {
+        const yes = [...live, s.predicate];
+        const no = [...live, { kind: "not", operand: s.predicate }];
+        this.walk(s.then, yes);
+        this.walk(s.else, no);
+        const exitsThen = alwaysExits(s.then);
+        const exitsElse = alwaysExits(s.else);
+        if (exitsThen)
+            return exitsElse ? undefined : no;
+        return exitsElse ? yes : live;
+    }
+    record(s, under) {
+        const { outcomes, ordinal } = this;
+        switch (s.kind) {
+            case "return":
+            case "throw":
+                outcomes.push({ under, what: { kind: s.kind, value: s.value } });
+                if (s.value?.kind === "computed")
+                    dependencies(s.value.expr, under, s.kind, ordinal, outcomes);
+                break;
+            case "bind":
+            case "evaluate": {
+                const { inner } = unwrapAwaited(s.expr);
+                if (inner.kind === "call")
+                    outcomes.push({
+                        under,
+                        what: { kind: "CALL_EXTERNAL", operation: inner.operation, args: inner.args, receiver: inner.receiver },
+                    });
+                if (s.kind === "bind")
+                    outcomes.push({ under, what: { kind: "bind", id: s.id, expr: s.expr } });
+                dependencies(s.expr, under, s.kind, ordinal, outcomes);
+                break;
+            }
+            case "effect":
+                outcomes.push({ under, what: s.effect });
+                break;
+            case "opaque":
+                if (s.statementClass === "SEMANTIC")
+                    outcomes.push({ under, what: { kind: "CALL_EXTERNAL", operation: `opaque:${s.category}`, args: [] } });
+        }
+    }
 }

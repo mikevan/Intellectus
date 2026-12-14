@@ -59,11 +59,14 @@ python -B IntellectusRuntime/portability/reproduce-application.py KeepSafe .inte
 
 ## Optional Karaf and archived rounds
 
-Install Apache Karaf 4.4.13 and a JDK if reproducing an OSGi lifecycle. Use the OSGi API JAR from the distribution or the corresponding org.osgi:osgi.core 8.0.0 artifact. Bundle compilation uses javac and jar from JAVA_HOME or from the selected Java installation on PATH. Build the current bundles with:
+Install Apache Karaf 4.4.13 and a JDK if reproducing an OSGi lifecycle. Use the OSGi API JAR from the distribution or the corresponding org.osgi:osgi.core 8.0.0 artifact. Bundle compilation uses javac and jar from JAVA_HOME or from the selected Java installation on PATH. For the current services, set JAVA_HOME to a JDK 17 installation. Verify the pinned dependencies and build the bundles from the repository root.
 
 ~~~powershell
+python -B IntellectusRuntime/test/dependencies.py
 pwsh -NoProfile -File ./IntellectusRuntime/Build-KarafBundles.ps1 -OsgiJar <osgi-api-jar>
 ~~~
+
+For an independent validation run, use the [Windows replay archive](runtime.md#replay). It includes a separate reference build.
 
 Use explicit dependencies for historical RT-2 through RT-4 lifecycle replay. Supply the archived historical features.xml with its RT2 bundles and compatible experiment configuration. If the features file embeds old file URIs, regenerate or relocate those references in a separate copy. The current bundles have different feature and service names and cannot substitute for historical rt2 features. The monorepo does not contain those historical Java bundle sources or the full historical Karaf configurations.
 
