@@ -1,0 +1,2438 @@
+{
+  "A-original": {
+    "execution": {
+      "mobile": [
+        "return:ready",
+        "return:served"
+      ],
+      "branch": [
+        "return:ready",
+        "return:served"
+      ],
+      "unmet": []
+    },
+    "composition": {
+      "trace": {
+        "schema": "6ed968088643ddb1b5b18686b502397dba5566bee9fad856382562535706230f",
+        "events": [
+          {
+            "id": "desk/a",
+            "party": "mobile",
+            "operation": "prepare",
+            "start": 480,
+            "end": 510,
+            "before": "reserved",
+            "after": "ready",
+            "outcome": "return",
+            "exception": null,
+            "evidence": "booking"
+          },
+          {
+            "id": "desk/b",
+            "party": "branch",
+            "operation": "prepare",
+            "start": 480,
+            "end": 510,
+            "before": "reserved",
+            "after": "ready",
+            "outcome": "return",
+            "exception": null,
+            "evidence": "booking"
+          },
+          {
+            "id": "van/a",
+            "party": "mobile",
+            "operation": "van-delivery",
+            "start": 510,
+            "end": 720,
+            "before": "ready",
+            "after": "served",
+            "outcome": "return",
+            "exception": null,
+            "evidence": "van"
+          },
+          {
+            "id": "branch/a",
+            "party": "branch",
+            "operation": "branch-delivery",
+            "start": 870,
+            "end": 960,
+            "before": "ready",
+            "after": "served",
+            "outcome": "return",
+            "exception": null,
+            "evidence": "booking"
+          }
+        ],
+        "final": {
+          "mobile": "served",
+          "branch": "served"
+        }
+      },
+      "unmet": {},
+      "links": [
+        {
+          "producer": "desk/a",
+          "consumer": "van/a",
+          "state": "ready",
+          "outcome": "return"
+        },
+        {
+          "producer": "desk/b",
+          "consumer": "branch/a",
+          "state": "ready",
+          "outcome": "return"
+        }
+      ],
+      "contract": "08361798d097aa04d494238c770e7ed3f1637224350c0f7b789149dd0f480f36",
+      "inputs": {
+        "desk": "1fc8891fe4c64329a8e837da42cff76d1c47d29728cca087fb8a0df37a610fed",
+        "van": "0b8921e04bdb27fdd22802e88c45c67b59e93fb64344f2a2e4aa8f2df42ce794",
+        "branch": "11f992b20ca3815f3798c15b7d7817d77e64a6a7578fdb7f9fd32a2ed89b8b41"
+      },
+      "trace_digest": "b46063e802dce21ea85368d184690b7271481c7dc4113fdb7cc9c72a1a46ab01"
+    }
+  },
+  "A-renamed": {
+    "execution": {
+      "mobile": [
+        "return:ready",
+        "return:served"
+      ],
+      "branch": [
+        "return:ready",
+        "return:served"
+      ],
+      "unmet": []
+    },
+    "composition": {
+      "trace": {
+        "schema": "6ed968088643ddb1b5b18686b502397dba5566bee9fad856382562535706230f",
+        "events": [
+          {
+            "id": "cancel/a",
+            "party": "mobile",
+            "operation": "prepare",
+            "start": 480,
+            "end": 510,
+            "before": "reserved",
+            "after": "ready",
+            "outcome": "return",
+            "exception": null,
+            "evidence": "booking"
+          },
+          {
+            "id": "cancel/b",
+            "party": "branch",
+            "operation": "prepare",
+            "start": 480,
+            "end": 510,
+            "before": "reserved",
+            "after": "ready",
+            "outcome": "return",
+            "exception": null,
+            "evidence": "booking"
+          },
+          {
+            "id": "branch_only/a",
+            "party": "mobile",
+            "operation": "van-delivery",
+            "start": 510,
+            "end": 720,
+            "before": "ready",
+            "after": "served",
+            "outcome": "return",
+            "exception": null,
+            "evidence": "van"
+          },
+          {
+            "id": "mobile_only/a",
+            "party": "branch",
+            "operation": "branch-delivery",
+            "start": 870,
+            "end": 960,
+            "before": "ready",
+            "after": "served",
+            "outcome": "return",
+            "exception": null,
+            "evidence": "booking"
+          }
+        ],
+        "final": {
+          "mobile": "served",
+          "branch": "served"
+        }
+      },
+      "unmet": {},
+      "links": [
+        {
+          "producer": "cancel/a",
+          "consumer": "branch_only/a",
+          "state": "ready",
+          "outcome": "return"
+        },
+        {
+          "producer": "cancel/b",
+          "consumer": "mobile_only/a",
+          "state": "ready",
+          "outcome": "return"
+        }
+      ],
+      "contract": "429ca2a889546e9ad4582177e46cd1b1c294ba88c31ed1360616a0b7728a96dd",
+      "inputs": {
+        "cancel": "1fc8891fe4c64329a8e837da42cff76d1c47d29728cca087fb8a0df37a610fed",
+        "branch_only": "0b8921e04bdb27fdd22802e88c45c67b59e93fb64344f2a2e4aa8f2df42ce794",
+        "mobile_only": "11f992b20ca3815f3798c15b7d7817d77e64a6a7578fdb7f9fd32a2ed89b8b41"
+      },
+      "trace_digest": "d8e321fdced25514aab35adcbdc1e63d651d95ffa19f1982d0aa6d6565001d55"
+    }
+  },
+  "A-rebuilt": {
+    "execution": {
+      "mobile": [
+        "return:ready",
+        "return:served"
+      ],
+      "branch": [
+        "return:ready",
+        "return:served"
+      ],
+      "unmet": []
+    },
+    "composition": {
+      "trace": {
+        "schema": "6ed968088643ddb1b5b18686b502397dba5566bee9fad856382562535706230f",
+        "events": [
+          {
+            "id": "delete/a",
+            "party": "mobile",
+            "operation": "prepare",
+            "start": 480,
+            "end": 510,
+            "before": "reserved",
+            "after": "ready",
+            "outcome": "return",
+            "exception": null,
+            "evidence": "booking"
+          },
+          {
+            "id": "delete/b",
+            "party": "branch",
+            "operation": "prepare",
+            "start": 480,
+            "end": 510,
+            "before": "reserved",
+            "after": "ready",
+            "outcome": "return",
+            "exception": null,
+            "evidence": "booking"
+          },
+          {
+            "id": "shelve/a",
+            "party": "mobile",
+            "operation": "van-delivery",
+            "start": 510,
+            "end": 720,
+            "before": "ready",
+            "after": "served",
+            "outcome": "return",
+            "exception": null,
+            "evidence": "van"
+          },
+          {
+            "id": "dispatch/a",
+            "party": "branch",
+            "operation": "branch-delivery",
+            "start": 870,
+            "end": 960,
+            "before": "ready",
+            "after": "served",
+            "outcome": "return",
+            "exception": null,
+            "evidence": "booking"
+          }
+        ],
+        "final": {
+          "mobile": "served",
+          "branch": "served"
+        }
+      },
+      "unmet": {},
+      "links": [
+        {
+          "producer": "delete/a",
+          "consumer": "shelve/a",
+          "state": "ready",
+          "outcome": "return"
+        },
+        {
+          "producer": "delete/b",
+          "consumer": "dispatch/a",
+          "state": "ready",
+          "outcome": "return"
+        }
+      ],
+      "contract": "7e8d15b82d72419bcd824b5ec16746b167f1f078e1d6386e7b6da3bf11fd302c",
+      "inputs": {
+        "delete": "1fc8891fe4c64329a8e837da42cff76d1c47d29728cca087fb8a0df37a610fed",
+        "shelve": "0b8921e04bdb27fdd22802e88c45c67b59e93fb64344f2a2e4aa8f2df42ce794",
+        "dispatch": "11f992b20ca3815f3798c15b7d7817d77e64a6a7578fdb7f9fd32a2ed89b8b41"
+      },
+      "trace_digest": "d1b7ab1e33fcb957ca505b2e6db00f972c0d04b0b11edfdd6c0518edb823a98a"
+    }
+  },
+  "B-original": {
+    "execution": {
+      "mobile": [
+        "return:ready",
+        "return:missed"
+      ],
+      "branch": [
+        "return:ready",
+        "return:served"
+      ],
+      "unmet": [
+        "mobile"
+      ]
+    },
+    "composition": {
+      "trace": {
+        "schema": "6ed968088643ddb1b5b18686b502397dba5566bee9fad856382562535706230f",
+        "events": [
+          {
+            "id": "desk/a",
+            "party": "mobile",
+            "operation": "prepare",
+            "start": 480,
+            "end": 510,
+            "before": "reserved",
+            "after": "ready",
+            "outcome": "return",
+            "exception": null,
+            "evidence": "booking"
+          },
+          {
+            "id": "desk/b",
+            "party": "branch",
+            "operation": "prepare",
+            "start": 480,
+            "end": 510,
+            "before": "reserved",
+            "after": "ready",
+            "outcome": "return",
+            "exception": null,
+            "evidence": "booking"
+          },
+          {
+            "id": "van/a",
+            "party": "mobile",
+            "operation": "van-delivery",
+            "start": 510,
+            "end": 721,
+            "before": "ready",
+            "after": "missed",
+            "outcome": "return",
+            "exception": null,
+            "evidence": "van"
+          },
+          {
+            "id": "branch/a",
+            "party": "branch",
+            "operation": "branch-delivery",
+            "start": 870,
+            "end": 960,
+            "before": "ready",
+            "after": "served",
+            "outcome": "return",
+            "exception": null,
+            "evidence": "booking"
+          }
+        ],
+        "final": {
+          "mobile": "missed",
+          "branch": "served"
+        }
+      },
+      "unmet": {
+        "mobile": "served"
+      },
+      "links": [
+        {
+          "producer": "desk/a",
+          "consumer": "van/a",
+          "state": "ready",
+          "outcome": "return"
+        },
+        {
+          "producer": "desk/b",
+          "consumer": "branch/a",
+          "state": "ready",
+          "outcome": "return"
+        }
+      ],
+      "contract": "08361798d097aa04d494238c770e7ed3f1637224350c0f7b789149dd0f480f36",
+      "inputs": {
+        "desk": "1fc8891fe4c64329a8e837da42cff76d1c47d29728cca087fb8a0df37a610fed",
+        "van": "037efeb041b3fd54ad4c1fc86d577e70cfb580d9adfad0af6d2793282d932abb",
+        "branch": "11f992b20ca3815f3798c15b7d7817d77e64a6a7578fdb7f9fd32a2ed89b8b41"
+      },
+      "trace_digest": "b5aa462ee84642b402ddc27b22f2480af2e500187d509aa90e6063a5a0ad64ba"
+    }
+  },
+  "B-renamed": {
+    "execution": {
+      "mobile": [
+        "return:ready",
+        "return:missed"
+      ],
+      "branch": [
+        "return:ready",
+        "return:served"
+      ],
+      "unmet": [
+        "mobile"
+      ]
+    },
+    "composition": {
+      "trace": {
+        "schema": "6ed968088643ddb1b5b18686b502397dba5566bee9fad856382562535706230f",
+        "events": [
+          {
+            "id": "cancel/a",
+            "party": "mobile",
+            "operation": "prepare",
+            "start": 480,
+            "end": 510,
+            "before": "reserved",
+            "after": "ready",
+            "outcome": "return",
+            "exception": null,
+            "evidence": "booking"
+          },
+          {
+            "id": "cancel/b",
+            "party": "branch",
+            "operation": "prepare",
+            "start": 480,
+            "end": 510,
+            "before": "reserved",
+            "after": "ready",
+            "outcome": "return",
+            "exception": null,
+            "evidence": "booking"
+          },
+          {
+            "id": "branch_only/a",
+            "party": "mobile",
+            "operation": "van-delivery",
+            "start": 510,
+            "end": 721,
+            "before": "ready",
+            "after": "missed",
+            "outcome": "return",
+            "exception": null,
+            "evidence": "van"
+          },
+          {
+            "id": "mobile_only/a",
+            "party": "branch",
+            "operation": "branch-delivery",
+            "start": 870,
+            "end": 960,
+            "before": "ready",
+            "after": "served",
+            "outcome": "return",
+            "exception": null,
+            "evidence": "booking"
+          }
+        ],
+        "final": {
+          "mobile": "missed",
+          "branch": "served"
+        }
+      },
+      "unmet": {
+        "mobile": "served"
+      },
+      "links": [
+        {
+          "producer": "cancel/a",
+          "consumer": "branch_only/a",
+          "state": "ready",
+          "outcome": "return"
+        },
+        {
+          "producer": "cancel/b",
+          "consumer": "mobile_only/a",
+          "state": "ready",
+          "outcome": "return"
+        }
+      ],
+      "contract": "429ca2a889546e9ad4582177e46cd1b1c294ba88c31ed1360616a0b7728a96dd",
+      "inputs": {
+        "cancel": "1fc8891fe4c64329a8e837da42cff76d1c47d29728cca087fb8a0df37a610fed",
+        "branch_only": "037efeb041b3fd54ad4c1fc86d577e70cfb580d9adfad0af6d2793282d932abb",
+        "mobile_only": "11f992b20ca3815f3798c15b7d7817d77e64a6a7578fdb7f9fd32a2ed89b8b41"
+      },
+      "trace_digest": "1e98758fe45e52ab6d79f4c3dc21f42c88757b5726d05c7e7c0a312cd886226e"
+    }
+  },
+  "B-rebuilt": {
+    "execution": {
+      "mobile": [
+        "return:ready",
+        "return:missed"
+      ],
+      "branch": [
+        "return:ready",
+        "return:served"
+      ],
+      "unmet": [
+        "mobile"
+      ]
+    },
+    "composition": {
+      "trace": {
+        "schema": "6ed968088643ddb1b5b18686b502397dba5566bee9fad856382562535706230f",
+        "events": [
+          {
+            "id": "delete/a",
+            "party": "mobile",
+            "operation": "prepare",
+            "start": 480,
+            "end": 510,
+            "before": "reserved",
+            "after": "ready",
+            "outcome": "return",
+            "exception": null,
+            "evidence": "booking"
+          },
+          {
+            "id": "delete/b",
+            "party": "branch",
+            "operation": "prepare",
+            "start": 480,
+            "end": 510,
+            "before": "reserved",
+            "after": "ready",
+            "outcome": "return",
+            "exception": null,
+            "evidence": "booking"
+          },
+          {
+            "id": "shelve/a",
+            "party": "mobile",
+            "operation": "van-delivery",
+            "start": 510,
+            "end": 721,
+            "before": "ready",
+            "after": "missed",
+            "outcome": "return",
+            "exception": null,
+            "evidence": "van"
+          },
+          {
+            "id": "dispatch/a",
+            "party": "branch",
+            "operation": "branch-delivery",
+            "start": 870,
+            "end": 960,
+            "before": "ready",
+            "after": "served",
+            "outcome": "return",
+            "exception": null,
+            "evidence": "booking"
+          }
+        ],
+        "final": {
+          "mobile": "missed",
+          "branch": "served"
+        }
+      },
+      "unmet": {
+        "mobile": "served"
+      },
+      "links": [
+        {
+          "producer": "delete/a",
+          "consumer": "shelve/a",
+          "state": "ready",
+          "outcome": "return"
+        },
+        {
+          "producer": "delete/b",
+          "consumer": "dispatch/a",
+          "state": "ready",
+          "outcome": "return"
+        }
+      ],
+      "contract": "7e8d15b82d72419bcd824b5ec16746b167f1f078e1d6386e7b6da3bf11fd302c",
+      "inputs": {
+        "delete": "1fc8891fe4c64329a8e837da42cff76d1c47d29728cca087fb8a0df37a610fed",
+        "shelve": "037efeb041b3fd54ad4c1fc86d577e70cfb580d9adfad0af6d2793282d932abb",
+        "dispatch": "11f992b20ca3815f3798c15b7d7817d77e64a6a7578fdb7f9fd32a2ed89b8b41"
+      },
+      "trace_digest": "7a52da1b9f55d62e329d63f60f90011e118a9c3dd4dee332fece7319c58c652e"
+    }
+  },
+  "C-original": {
+    "execution": {
+      "mobile": [
+        "return:ready",
+        "return:served"
+      ],
+      "branch": [
+        "return:ready",
+        "return:missed"
+      ],
+      "unmet": [
+        "branch"
+      ]
+    },
+    "composition": {
+      "trace": {
+        "schema": "6ed968088643ddb1b5b18686b502397dba5566bee9fad856382562535706230f",
+        "events": [
+          {
+            "id": "desk/a",
+            "party": "mobile",
+            "operation": "prepare",
+            "start": 480,
+            "end": 510,
+            "before": "reserved",
+            "after": "ready",
+            "outcome": "return",
+            "exception": null,
+            "evidence": "booking"
+          },
+          {
+            "id": "desk/b",
+            "party": "branch",
+            "operation": "prepare",
+            "start": 480,
+            "end": 510,
+            "before": "reserved",
+            "after": "ready",
+            "outcome": "return",
+            "exception": null,
+            "evidence": "booking"
+          },
+          {
+            "id": "van/a",
+            "party": "mobile",
+            "operation": "van-delivery",
+            "start": 510,
+            "end": 720,
+            "before": "ready",
+            "after": "served",
+            "outcome": "return",
+            "exception": null,
+            "evidence": "van"
+          },
+          {
+            "id": "branch/a",
+            "party": "branch",
+            "operation": "branch-delivery",
+            "start": 870,
+            "end": 961,
+            "before": "ready",
+            "after": "missed",
+            "outcome": "return",
+            "exception": null,
+            "evidence": "booking"
+          }
+        ],
+        "final": {
+          "mobile": "served",
+          "branch": "missed"
+        }
+      },
+      "unmet": {
+        "branch": "served"
+      },
+      "links": [
+        {
+          "producer": "desk/a",
+          "consumer": "van/a",
+          "state": "ready",
+          "outcome": "return"
+        },
+        {
+          "producer": "desk/b",
+          "consumer": "branch/a",
+          "state": "ready",
+          "outcome": "return"
+        }
+      ],
+      "contract": "08361798d097aa04d494238c770e7ed3f1637224350c0f7b789149dd0f480f36",
+      "inputs": {
+        "desk": "1fc8891fe4c64329a8e837da42cff76d1c47d29728cca087fb8a0df37a610fed",
+        "van": "0b8921e04bdb27fdd22802e88c45c67b59e93fb64344f2a2e4aa8f2df42ce794",
+        "branch": "554ad0b1df1dfd922961d2647992b6c8ff24c2a6d19bc20c039364de37ec5c0f"
+      },
+      "trace_digest": "dd460df7303cc783340524ffa20b4fa78c2c535ed2bac680e373c292f24292e8"
+    }
+  },
+  "C-renamed": {
+    "execution": {
+      "mobile": [
+        "return:ready",
+        "return:served"
+      ],
+      "branch": [
+        "return:ready",
+        "return:missed"
+      ],
+      "unmet": [
+        "branch"
+      ]
+    },
+    "composition": {
+      "trace": {
+        "schema": "6ed968088643ddb1b5b18686b502397dba5566bee9fad856382562535706230f",
+        "events": [
+          {
+            "id": "cancel/a",
+            "party": "mobile",
+            "operation": "prepare",
+            "start": 480,
+            "end": 510,
+            "before": "reserved",
+            "after": "ready",
+            "outcome": "return",
+            "exception": null,
+            "evidence": "booking"
+          },
+          {
+            "id": "cancel/b",
+            "party": "branch",
+            "operation": "prepare",
+            "start": 480,
+            "end": 510,
+            "before": "reserved",
+            "after": "ready",
+            "outcome": "return",
+            "exception": null,
+            "evidence": "booking"
+          },
+          {
+            "id": "branch_only/a",
+            "party": "mobile",
+            "operation": "van-delivery",
+            "start": 510,
+            "end": 720,
+            "before": "ready",
+            "after": "served",
+            "outcome": "return",
+            "exception": null,
+            "evidence": "van"
+          },
+          {
+            "id": "mobile_only/a",
+            "party": "branch",
+            "operation": "branch-delivery",
+            "start": 870,
+            "end": 961,
+            "before": "ready",
+            "after": "missed",
+            "outcome": "return",
+            "exception": null,
+            "evidence": "booking"
+          }
+        ],
+        "final": {
+          "mobile": "served",
+          "branch": "missed"
+        }
+      },
+      "unmet": {
+        "branch": "served"
+      },
+      "links": [
+        {
+          "producer": "cancel/a",
+          "consumer": "branch_only/a",
+          "state": "ready",
+          "outcome": "return"
+        },
+        {
+          "producer": "cancel/b",
+          "consumer": "mobile_only/a",
+          "state": "ready",
+          "outcome": "return"
+        }
+      ],
+      "contract": "429ca2a889546e9ad4582177e46cd1b1c294ba88c31ed1360616a0b7728a96dd",
+      "inputs": {
+        "cancel": "1fc8891fe4c64329a8e837da42cff76d1c47d29728cca087fb8a0df37a610fed",
+        "branch_only": "0b8921e04bdb27fdd22802e88c45c67b59e93fb64344f2a2e4aa8f2df42ce794",
+        "mobile_only": "554ad0b1df1dfd922961d2647992b6c8ff24c2a6d19bc20c039364de37ec5c0f"
+      },
+      "trace_digest": "a9ec3ad2374a7cbac1b407cb5d323572a0476058cd44bb68cffe762398e1d0ee"
+    }
+  },
+  "C-rebuilt": {
+    "execution": {
+      "mobile": [
+        "return:ready",
+        "return:served"
+      ],
+      "branch": [
+        "return:ready",
+        "return:missed"
+      ],
+      "unmet": [
+        "branch"
+      ]
+    },
+    "composition": {
+      "trace": {
+        "schema": "6ed968088643ddb1b5b18686b502397dba5566bee9fad856382562535706230f",
+        "events": [
+          {
+            "id": "delete/a",
+            "party": "mobile",
+            "operation": "prepare",
+            "start": 480,
+            "end": 510,
+            "before": "reserved",
+            "after": "ready",
+            "outcome": "return",
+            "exception": null,
+            "evidence": "booking"
+          },
+          {
+            "id": "delete/b",
+            "party": "branch",
+            "operation": "prepare",
+            "start": 480,
+            "end": 510,
+            "before": "reserved",
+            "after": "ready",
+            "outcome": "return",
+            "exception": null,
+            "evidence": "booking"
+          },
+          {
+            "id": "shelve/a",
+            "party": "mobile",
+            "operation": "van-delivery",
+            "start": 510,
+            "end": 720,
+            "before": "ready",
+            "after": "served",
+            "outcome": "return",
+            "exception": null,
+            "evidence": "van"
+          },
+          {
+            "id": "dispatch/a",
+            "party": "branch",
+            "operation": "branch-delivery",
+            "start": 870,
+            "end": 961,
+            "before": "ready",
+            "after": "missed",
+            "outcome": "return",
+            "exception": null,
+            "evidence": "booking"
+          }
+        ],
+        "final": {
+          "mobile": "served",
+          "branch": "missed"
+        }
+      },
+      "unmet": {
+        "branch": "served"
+      },
+      "links": [
+        {
+          "producer": "delete/a",
+          "consumer": "shelve/a",
+          "state": "ready",
+          "outcome": "return"
+        },
+        {
+          "producer": "delete/b",
+          "consumer": "dispatch/a",
+          "state": "ready",
+          "outcome": "return"
+        }
+      ],
+      "contract": "7e8d15b82d72419bcd824b5ec16746b167f1f078e1d6386e7b6da3bf11fd302c",
+      "inputs": {
+        "delete": "1fc8891fe4c64329a8e837da42cff76d1c47d29728cca087fb8a0df37a610fed",
+        "shelve": "0b8921e04bdb27fdd22802e88c45c67b59e93fb64344f2a2e4aa8f2df42ce794",
+        "dispatch": "554ad0b1df1dfd922961d2647992b6c8ff24c2a6d19bc20c039364de37ec5c0f"
+      },
+      "trace_digest": "c7facd52a99bdeeb83aca5409fbc262f975195676e42314ad650288adeb22080"
+    }
+  },
+  "D-original": {
+    "execution": {
+      "mobile": [
+        "return:ready",
+        "return:missed"
+      ],
+      "branch": [
+        "return:ready",
+        "return:missed"
+      ],
+      "unmet": [
+        "branch",
+        "mobile"
+      ]
+    },
+    "composition": {
+      "trace": {
+        "schema": "6ed968088643ddb1b5b18686b502397dba5566bee9fad856382562535706230f",
+        "events": [
+          {
+            "id": "desk/a",
+            "party": "mobile",
+            "operation": "prepare",
+            "start": 480,
+            "end": 510,
+            "before": "reserved",
+            "after": "ready",
+            "outcome": "return",
+            "exception": null,
+            "evidence": "booking"
+          },
+          {
+            "id": "desk/b",
+            "party": "branch",
+            "operation": "prepare",
+            "start": 480,
+            "end": 510,
+            "before": "reserved",
+            "after": "ready",
+            "outcome": "return",
+            "exception": null,
+            "evidence": "booking"
+          },
+          {
+            "id": "van/a",
+            "party": "mobile",
+            "operation": "van-delivery",
+            "start": 510,
+            "end": 721,
+            "before": "ready",
+            "after": "missed",
+            "outcome": "return",
+            "exception": null,
+            "evidence": "van"
+          },
+          {
+            "id": "branch/a",
+            "party": "branch",
+            "operation": "branch-delivery",
+            "start": 870,
+            "end": 961,
+            "before": "ready",
+            "after": "missed",
+            "outcome": "return",
+            "exception": null,
+            "evidence": "booking"
+          }
+        ],
+        "final": {
+          "mobile": "missed",
+          "branch": "missed"
+        }
+      },
+      "unmet": {
+        "mobile": "served",
+        "branch": "served"
+      },
+      "links": [
+        {
+          "producer": "desk/a",
+          "consumer": "van/a",
+          "state": "ready",
+          "outcome": "return"
+        },
+        {
+          "producer": "desk/b",
+          "consumer": "branch/a",
+          "state": "ready",
+          "outcome": "return"
+        }
+      ],
+      "contract": "08361798d097aa04d494238c770e7ed3f1637224350c0f7b789149dd0f480f36",
+      "inputs": {
+        "desk": "1fc8891fe4c64329a8e837da42cff76d1c47d29728cca087fb8a0df37a610fed",
+        "van": "037efeb041b3fd54ad4c1fc86d577e70cfb580d9adfad0af6d2793282d932abb",
+        "branch": "554ad0b1df1dfd922961d2647992b6c8ff24c2a6d19bc20c039364de37ec5c0f"
+      },
+      "trace_digest": "a615bb948947b2dd5289a472e7c5cf753d858ebb1aef65ffdedff8b14a4872c9"
+    }
+  },
+  "D-renamed": {
+    "execution": {
+      "mobile": [
+        "return:ready",
+        "return:missed"
+      ],
+      "branch": [
+        "return:ready",
+        "return:missed"
+      ],
+      "unmet": [
+        "branch",
+        "mobile"
+      ]
+    },
+    "composition": {
+      "trace": {
+        "schema": "6ed968088643ddb1b5b18686b502397dba5566bee9fad856382562535706230f",
+        "events": [
+          {
+            "id": "cancel/a",
+            "party": "mobile",
+            "operation": "prepare",
+            "start": 480,
+            "end": 510,
+            "before": "reserved",
+            "after": "ready",
+            "outcome": "return",
+            "exception": null,
+            "evidence": "booking"
+          },
+          {
+            "id": "cancel/b",
+            "party": "branch",
+            "operation": "prepare",
+            "start": 480,
+            "end": 510,
+            "before": "reserved",
+            "after": "ready",
+            "outcome": "return",
+            "exception": null,
+            "evidence": "booking"
+          },
+          {
+            "id": "branch_only/a",
+            "party": "mobile",
+            "operation": "van-delivery",
+            "start": 510,
+            "end": 721,
+            "before": "ready",
+            "after": "missed",
+            "outcome": "return",
+            "exception": null,
+            "evidence": "van"
+          },
+          {
+            "id": "mobile_only/a",
+            "party": "branch",
+            "operation": "branch-delivery",
+            "start": 870,
+            "end": 961,
+            "before": "ready",
+            "after": "missed",
+            "outcome": "return",
+            "exception": null,
+            "evidence": "booking"
+          }
+        ],
+        "final": {
+          "mobile": "missed",
+          "branch": "missed"
+        }
+      },
+      "unmet": {
+        "mobile": "served",
+        "branch": "served"
+      },
+      "links": [
+        {
+          "producer": "cancel/a",
+          "consumer": "branch_only/a",
+          "state": "ready",
+          "outcome": "return"
+        },
+        {
+          "producer": "cancel/b",
+          "consumer": "mobile_only/a",
+          "state": "ready",
+          "outcome": "return"
+        }
+      ],
+      "contract": "429ca2a889546e9ad4582177e46cd1b1c294ba88c31ed1360616a0b7728a96dd",
+      "inputs": {
+        "cancel": "1fc8891fe4c64329a8e837da42cff76d1c47d29728cca087fb8a0df37a610fed",
+        "branch_only": "037efeb041b3fd54ad4c1fc86d577e70cfb580d9adfad0af6d2793282d932abb",
+        "mobile_only": "554ad0b1df1dfd922961d2647992b6c8ff24c2a6d19bc20c039364de37ec5c0f"
+      },
+      "trace_digest": "a2b7e8a422f89047f87c6c246bbcdadcca526d540d38ac2e7cf6f1403b94e7e8"
+    }
+  },
+  "D-rebuilt": {
+    "execution": {
+      "mobile": [
+        "return:ready",
+        "return:missed"
+      ],
+      "branch": [
+        "return:ready",
+        "return:missed"
+      ],
+      "unmet": [
+        "branch",
+        "mobile"
+      ]
+    },
+    "composition": {
+      "trace": {
+        "schema": "6ed968088643ddb1b5b18686b502397dba5566bee9fad856382562535706230f",
+        "events": [
+          {
+            "id": "delete/a",
+            "party": "mobile",
+            "operation": "prepare",
+            "start": 480,
+            "end": 510,
+            "before": "reserved",
+            "after": "ready",
+            "outcome": "return",
+            "exception": null,
+            "evidence": "booking"
+          },
+          {
+            "id": "delete/b",
+            "party": "branch",
+            "operation": "prepare",
+            "start": 480,
+            "end": 510,
+            "before": "reserved",
+            "after": "ready",
+            "outcome": "return",
+            "exception": null,
+            "evidence": "booking"
+          },
+          {
+            "id": "shelve/a",
+            "party": "mobile",
+            "operation": "van-delivery",
+            "start": 510,
+            "end": 721,
+            "before": "ready",
+            "after": "missed",
+            "outcome": "return",
+            "exception": null,
+            "evidence": "van"
+          },
+          {
+            "id": "dispatch/a",
+            "party": "branch",
+            "operation": "branch-delivery",
+            "start": 870,
+            "end": 961,
+            "before": "ready",
+            "after": "missed",
+            "outcome": "return",
+            "exception": null,
+            "evidence": "booking"
+          }
+        ],
+        "final": {
+          "mobile": "missed",
+          "branch": "missed"
+        }
+      },
+      "unmet": {
+        "mobile": "served",
+        "branch": "served"
+      },
+      "links": [
+        {
+          "producer": "delete/a",
+          "consumer": "shelve/a",
+          "state": "ready",
+          "outcome": "return"
+        },
+        {
+          "producer": "delete/b",
+          "consumer": "dispatch/a",
+          "state": "ready",
+          "outcome": "return"
+        }
+      ],
+      "contract": "7e8d15b82d72419bcd824b5ec16746b167f1f078e1d6386e7b6da3bf11fd302c",
+      "inputs": {
+        "delete": "1fc8891fe4c64329a8e837da42cff76d1c47d29728cca087fb8a0df37a610fed",
+        "shelve": "037efeb041b3fd54ad4c1fc86d577e70cfb580d9adfad0af6d2793282d932abb",
+        "dispatch": "554ad0b1df1dfd922961d2647992b6c8ff24c2a6d19bc20c039364de37ec5c0f"
+      },
+      "trace_digest": "5005c98fd6086a37466023e5a7b9296238eb6aabfb29dc5a4bc05352b553beea"
+    }
+  },
+  "E-original": {
+    "execution": {
+      "mobile": [
+        "return:ready",
+        "throw:ready"
+      ],
+      "branch": [
+        "return:ready",
+        "return:served"
+      ],
+      "unmet": [
+        "mobile"
+      ]
+    },
+    "composition": {
+      "trace": {
+        "schema": "6ed968088643ddb1b5b18686b502397dba5566bee9fad856382562535706230f",
+        "events": [
+          {
+            "id": "desk/a",
+            "party": "mobile",
+            "operation": "prepare",
+            "start": 480,
+            "end": 510,
+            "before": "reserved",
+            "after": "ready",
+            "outcome": "return",
+            "exception": null,
+            "evidence": "booking"
+          },
+          {
+            "id": "desk/b",
+            "party": "branch",
+            "operation": "prepare",
+            "start": 480,
+            "end": 510,
+            "before": "reserved",
+            "after": "ready",
+            "outcome": "return",
+            "exception": null,
+            "evidence": "booking"
+          },
+          {
+            "id": "van/a",
+            "party": "mobile",
+            "operation": "van-delivery",
+            "start": 510,
+            "end": 540,
+            "before": "ready",
+            "after": "ready",
+            "outcome": "throw",
+            "exception": "unavailable",
+            "evidence": "van"
+          },
+          {
+            "id": "branch/a",
+            "party": "branch",
+            "operation": "branch-delivery",
+            "start": 870,
+            "end": 900,
+            "before": "ready",
+            "after": "served",
+            "outcome": "return",
+            "exception": null,
+            "evidence": "booking"
+          }
+        ],
+        "final": {
+          "mobile": "ready",
+          "branch": "served"
+        }
+      },
+      "unmet": {
+        "mobile": "served"
+      },
+      "links": [
+        {
+          "producer": "desk/a",
+          "consumer": "van/a",
+          "state": "ready",
+          "outcome": "return"
+        },
+        {
+          "producer": "desk/b",
+          "consumer": "branch/a",
+          "state": "ready",
+          "outcome": "return"
+        }
+      ],
+      "contract": "08361798d097aa04d494238c770e7ed3f1637224350c0f7b789149dd0f480f36",
+      "inputs": {
+        "desk": "1fc8891fe4c64329a8e837da42cff76d1c47d29728cca087fb8a0df37a610fed",
+        "van": "18d303459a201bf07333cd2438fd7869e86a121c587bd27ae7ab42ee0338127f",
+        "branch": "cf5b87fe8b1e04c23def1e9fdef596d9713f82e9cf412fa819019e8620c3e252"
+      },
+      "trace_digest": "48678758313b56740199f2c0f7c91e1ca7d9441794a81049d01042afb4c00eaa"
+    }
+  },
+  "E-renamed": {
+    "execution": {
+      "mobile": [
+        "return:ready",
+        "throw:ready"
+      ],
+      "branch": [
+        "return:ready",
+        "return:served"
+      ],
+      "unmet": [
+        "mobile"
+      ]
+    },
+    "composition": {
+      "trace": {
+        "schema": "6ed968088643ddb1b5b18686b502397dba5566bee9fad856382562535706230f",
+        "events": [
+          {
+            "id": "cancel/a",
+            "party": "mobile",
+            "operation": "prepare",
+            "start": 480,
+            "end": 510,
+            "before": "reserved",
+            "after": "ready",
+            "outcome": "return",
+            "exception": null,
+            "evidence": "booking"
+          },
+          {
+            "id": "cancel/b",
+            "party": "branch",
+            "operation": "prepare",
+            "start": 480,
+            "end": 510,
+            "before": "reserved",
+            "after": "ready",
+            "outcome": "return",
+            "exception": null,
+            "evidence": "booking"
+          },
+          {
+            "id": "branch_only/a",
+            "party": "mobile",
+            "operation": "van-delivery",
+            "start": 510,
+            "end": 540,
+            "before": "ready",
+            "after": "ready",
+            "outcome": "throw",
+            "exception": "unavailable",
+            "evidence": "van"
+          },
+          {
+            "id": "mobile_only/a",
+            "party": "branch",
+            "operation": "branch-delivery",
+            "start": 870,
+            "end": 900,
+            "before": "ready",
+            "after": "served",
+            "outcome": "return",
+            "exception": null,
+            "evidence": "booking"
+          }
+        ],
+        "final": {
+          "mobile": "ready",
+          "branch": "served"
+        }
+      },
+      "unmet": {
+        "mobile": "served"
+      },
+      "links": [
+        {
+          "producer": "cancel/a",
+          "consumer": "branch_only/a",
+          "state": "ready",
+          "outcome": "return"
+        },
+        {
+          "producer": "cancel/b",
+          "consumer": "mobile_only/a",
+          "state": "ready",
+          "outcome": "return"
+        }
+      ],
+      "contract": "429ca2a889546e9ad4582177e46cd1b1c294ba88c31ed1360616a0b7728a96dd",
+      "inputs": {
+        "cancel": "1fc8891fe4c64329a8e837da42cff76d1c47d29728cca087fb8a0df37a610fed",
+        "branch_only": "18d303459a201bf07333cd2438fd7869e86a121c587bd27ae7ab42ee0338127f",
+        "mobile_only": "cf5b87fe8b1e04c23def1e9fdef596d9713f82e9cf412fa819019e8620c3e252"
+      },
+      "trace_digest": "9337de0e531d8b143c43dec724bbd5d4f7388f854db4bb459b8ffa3086978feb"
+    }
+  },
+  "E-rebuilt": {
+    "execution": {
+      "mobile": [
+        "return:ready",
+        "throw:ready"
+      ],
+      "branch": [
+        "return:ready",
+        "return:served"
+      ],
+      "unmet": [
+        "mobile"
+      ]
+    },
+    "composition": {
+      "trace": {
+        "schema": "6ed968088643ddb1b5b18686b502397dba5566bee9fad856382562535706230f",
+        "events": [
+          {
+            "id": "delete/a",
+            "party": "mobile",
+            "operation": "prepare",
+            "start": 480,
+            "end": 510,
+            "before": "reserved",
+            "after": "ready",
+            "outcome": "return",
+            "exception": null,
+            "evidence": "booking"
+          },
+          {
+            "id": "delete/b",
+            "party": "branch",
+            "operation": "prepare",
+            "start": 480,
+            "end": 510,
+            "before": "reserved",
+            "after": "ready",
+            "outcome": "return",
+            "exception": null,
+            "evidence": "booking"
+          },
+          {
+            "id": "shelve/a",
+            "party": "mobile",
+            "operation": "van-delivery",
+            "start": 510,
+            "end": 540,
+            "before": "ready",
+            "after": "ready",
+            "outcome": "throw",
+            "exception": "unavailable",
+            "evidence": "van"
+          },
+          {
+            "id": "dispatch/a",
+            "party": "branch",
+            "operation": "branch-delivery",
+            "start": 870,
+            "end": 900,
+            "before": "ready",
+            "after": "served",
+            "outcome": "return",
+            "exception": null,
+            "evidence": "booking"
+          }
+        ],
+        "final": {
+          "mobile": "ready",
+          "branch": "served"
+        }
+      },
+      "unmet": {
+        "mobile": "served"
+      },
+      "links": [
+        {
+          "producer": "delete/a",
+          "consumer": "shelve/a",
+          "state": "ready",
+          "outcome": "return"
+        },
+        {
+          "producer": "delete/b",
+          "consumer": "dispatch/a",
+          "state": "ready",
+          "outcome": "return"
+        }
+      ],
+      "contract": "7e8d15b82d72419bcd824b5ec16746b167f1f078e1d6386e7b6da3bf11fd302c",
+      "inputs": {
+        "delete": "1fc8891fe4c64329a8e837da42cff76d1c47d29728cca087fb8a0df37a610fed",
+        "shelve": "18d303459a201bf07333cd2438fd7869e86a121c587bd27ae7ab42ee0338127f",
+        "dispatch": "cf5b87fe8b1e04c23def1e9fdef596d9713f82e9cf412fa819019e8620c3e252"
+      },
+      "trace_digest": "fb8e9ed8e676f8341cc846d68b5eb87e05f801fc9ed7b0aabe2c9322cba8df15"
+    }
+  },
+  "F-original": {
+    "execution": {
+      "mobile": [
+        "return:ready",
+        "throw:ready",
+        "return:served"
+      ],
+      "branch": [
+        "return:ready",
+        "return:served"
+      ],
+      "unmet": []
+    },
+    "composition": {
+      "trace": {
+        "schema": "6ed968088643ddb1b5b18686b502397dba5566bee9fad856382562535706230f",
+        "events": [
+          {
+            "id": "desk/a",
+            "party": "mobile",
+            "operation": "prepare",
+            "start": 480,
+            "end": 510,
+            "before": "reserved",
+            "after": "ready",
+            "outcome": "return",
+            "exception": null,
+            "evidence": "booking"
+          },
+          {
+            "id": "desk/b",
+            "party": "branch",
+            "operation": "prepare",
+            "start": 480,
+            "end": 510,
+            "before": "reserved",
+            "after": "ready",
+            "outcome": "return",
+            "exception": null,
+            "evidence": "booking"
+          },
+          {
+            "id": "van/a",
+            "party": "mobile",
+            "operation": "van-delivery",
+            "start": 510,
+            "end": 540,
+            "before": "ready",
+            "after": "ready",
+            "outcome": "throw",
+            "exception": "unavailable",
+            "evidence": "van"
+          },
+          {
+            "id": "van/b",
+            "party": "mobile",
+            "operation": "van-delivery",
+            "start": 540,
+            "end": 720,
+            "before": "ready",
+            "after": "served",
+            "outcome": "return",
+            "exception": null,
+            "evidence": "van"
+          },
+          {
+            "id": "branch/a",
+            "party": "branch",
+            "operation": "branch-delivery",
+            "start": 870,
+            "end": 900,
+            "before": "ready",
+            "after": "served",
+            "outcome": "return",
+            "exception": null,
+            "evidence": "booking"
+          }
+        ],
+        "final": {
+          "mobile": "served",
+          "branch": "served"
+        }
+      },
+      "unmet": {},
+      "links": [
+        {
+          "producer": "desk/a",
+          "consumer": "van/a",
+          "state": "ready",
+          "outcome": "return"
+        },
+        {
+          "producer": "desk/b",
+          "consumer": "branch/a",
+          "state": "ready",
+          "outcome": "return"
+        },
+        {
+          "producer": "van/a",
+          "consumer": "van/b",
+          "state": "ready",
+          "outcome": "throw"
+        }
+      ],
+      "contract": "9713bf3c038bbc6eb25bd5d50fca441e90a5fb7018cb520afb3b894dbb761266",
+      "inputs": {
+        "desk": "1fc8891fe4c64329a8e837da42cff76d1c47d29728cca087fb8a0df37a610fed",
+        "van": "3d1a8bfeb22b9996796956af99cf1ae2cb673bf58169851104e9c40c7655e39b",
+        "branch": "cf5b87fe8b1e04c23def1e9fdef596d9713f82e9cf412fa819019e8620c3e252"
+      },
+      "trace_digest": "94b8d5a61c6e8aa3fa095f69ee7fd3da0ecc75cbd84411d6b45fa8ebd37bc305"
+    }
+  },
+  "F-renamed": {
+    "execution": {
+      "mobile": [
+        "return:ready",
+        "throw:ready",
+        "return:served"
+      ],
+      "branch": [
+        "return:ready",
+        "return:served"
+      ],
+      "unmet": []
+    },
+    "composition": {
+      "trace": {
+        "schema": "6ed968088643ddb1b5b18686b502397dba5566bee9fad856382562535706230f",
+        "events": [
+          {
+            "id": "cancel/a",
+            "party": "mobile",
+            "operation": "prepare",
+            "start": 480,
+            "end": 510,
+            "before": "reserved",
+            "after": "ready",
+            "outcome": "return",
+            "exception": null,
+            "evidence": "booking"
+          },
+          {
+            "id": "cancel/b",
+            "party": "branch",
+            "operation": "prepare",
+            "start": 480,
+            "end": 510,
+            "before": "reserved",
+            "after": "ready",
+            "outcome": "return",
+            "exception": null,
+            "evidence": "booking"
+          },
+          {
+            "id": "branch_only/a",
+            "party": "mobile",
+            "operation": "van-delivery",
+            "start": 510,
+            "end": 540,
+            "before": "ready",
+            "after": "ready",
+            "outcome": "throw",
+            "exception": "unavailable",
+            "evidence": "van"
+          },
+          {
+            "id": "branch_only/b",
+            "party": "mobile",
+            "operation": "van-delivery",
+            "start": 540,
+            "end": 720,
+            "before": "ready",
+            "after": "served",
+            "outcome": "return",
+            "exception": null,
+            "evidence": "van"
+          },
+          {
+            "id": "mobile_only/a",
+            "party": "branch",
+            "operation": "branch-delivery",
+            "start": 870,
+            "end": 900,
+            "before": "ready",
+            "after": "served",
+            "outcome": "return",
+            "exception": null,
+            "evidence": "booking"
+          }
+        ],
+        "final": {
+          "mobile": "served",
+          "branch": "served"
+        }
+      },
+      "unmet": {},
+      "links": [
+        {
+          "producer": "cancel/a",
+          "consumer": "branch_only/a",
+          "state": "ready",
+          "outcome": "return"
+        },
+        {
+          "producer": "cancel/b",
+          "consumer": "mobile_only/a",
+          "state": "ready",
+          "outcome": "return"
+        },
+        {
+          "producer": "branch_only/a",
+          "consumer": "branch_only/b",
+          "state": "ready",
+          "outcome": "throw"
+        }
+      ],
+      "contract": "5144ace3183785c6c9f138673d83feddb1017d9335c53a4895fd60e8266e312c",
+      "inputs": {
+        "cancel": "1fc8891fe4c64329a8e837da42cff76d1c47d29728cca087fb8a0df37a610fed",
+        "branch_only": "3d1a8bfeb22b9996796956af99cf1ae2cb673bf58169851104e9c40c7655e39b",
+        "mobile_only": "cf5b87fe8b1e04c23def1e9fdef596d9713f82e9cf412fa819019e8620c3e252"
+      },
+      "trace_digest": "f5a298046a6d0f125b249b79faae67cf0b66ddda74f24fafd9bc5f9f8e028ed8"
+    }
+  },
+  "F-rebuilt": {
+    "execution": {
+      "mobile": [
+        "return:ready",
+        "throw:ready",
+        "return:served"
+      ],
+      "branch": [
+        "return:ready",
+        "return:served"
+      ],
+      "unmet": []
+    },
+    "composition": {
+      "trace": {
+        "schema": "6ed968088643ddb1b5b18686b502397dba5566bee9fad856382562535706230f",
+        "events": [
+          {
+            "id": "delete/a",
+            "party": "mobile",
+            "operation": "prepare",
+            "start": 480,
+            "end": 510,
+            "before": "reserved",
+            "after": "ready",
+            "outcome": "return",
+            "exception": null,
+            "evidence": "booking"
+          },
+          {
+            "id": "delete/b",
+            "party": "branch",
+            "operation": "prepare",
+            "start": 480,
+            "end": 510,
+            "before": "reserved",
+            "after": "ready",
+            "outcome": "return",
+            "exception": null,
+            "evidence": "booking"
+          },
+          {
+            "id": "shelve/a",
+            "party": "mobile",
+            "operation": "van-delivery",
+            "start": 510,
+            "end": 540,
+            "before": "ready",
+            "after": "ready",
+            "outcome": "throw",
+            "exception": "unavailable",
+            "evidence": "van"
+          },
+          {
+            "id": "shelve/b",
+            "party": "mobile",
+            "operation": "van-delivery",
+            "start": 540,
+            "end": 720,
+            "before": "ready",
+            "after": "served",
+            "outcome": "return",
+            "exception": null,
+            "evidence": "van"
+          },
+          {
+            "id": "dispatch/a",
+            "party": "branch",
+            "operation": "branch-delivery",
+            "start": 870,
+            "end": 900,
+            "before": "ready",
+            "after": "served",
+            "outcome": "return",
+            "exception": null,
+            "evidence": "booking"
+          }
+        ],
+        "final": {
+          "mobile": "served",
+          "branch": "served"
+        }
+      },
+      "unmet": {},
+      "links": [
+        {
+          "producer": "delete/a",
+          "consumer": "shelve/a",
+          "state": "ready",
+          "outcome": "return"
+        },
+        {
+          "producer": "delete/b",
+          "consumer": "dispatch/a",
+          "state": "ready",
+          "outcome": "return"
+        },
+        {
+          "producer": "shelve/a",
+          "consumer": "shelve/b",
+          "state": "ready",
+          "outcome": "throw"
+        }
+      ],
+      "contract": "a95f88cb5c763701d7bceb52ca262391e83c9d72bff65d9d786ec50c7c864558",
+      "inputs": {
+        "delete": "1fc8891fe4c64329a8e837da42cff76d1c47d29728cca087fb8a0df37a610fed",
+        "shelve": "3d1a8bfeb22b9996796956af99cf1ae2cb673bf58169851104e9c40c7655e39b",
+        "dispatch": "cf5b87fe8b1e04c23def1e9fdef596d9713f82e9cf412fa819019e8620c3e252"
+      },
+      "trace_digest": "5be4e66ec72b15606619918702131f0052ad1591c34f283e392c08225e82246f"
+    }
+  },
+  "G-original": {
+    "execution": {
+      "mobile": [
+        "return:ready",
+        "throw:ready",
+        "return:missed"
+      ],
+      "branch": [
+        "return:ready",
+        "return:served"
+      ],
+      "unmet": [
+        "mobile"
+      ]
+    },
+    "composition": {
+      "trace": {
+        "schema": "6ed968088643ddb1b5b18686b502397dba5566bee9fad856382562535706230f",
+        "events": [
+          {
+            "id": "desk/a",
+            "party": "mobile",
+            "operation": "prepare",
+            "start": 480,
+            "end": 510,
+            "before": "reserved",
+            "after": "ready",
+            "outcome": "return",
+            "exception": null,
+            "evidence": "booking"
+          },
+          {
+            "id": "desk/b",
+            "party": "branch",
+            "operation": "prepare",
+            "start": 480,
+            "end": 510,
+            "before": "reserved",
+            "after": "ready",
+            "outcome": "return",
+            "exception": null,
+            "evidence": "booking"
+          },
+          {
+            "id": "van/a",
+            "party": "mobile",
+            "operation": "van-delivery",
+            "start": 510,
+            "end": 540,
+            "before": "ready",
+            "after": "ready",
+            "outcome": "throw",
+            "exception": "unavailable",
+            "evidence": "van"
+          },
+          {
+            "id": "van/b",
+            "party": "mobile",
+            "operation": "van-delivery",
+            "start": 540,
+            "end": 721,
+            "before": "ready",
+            "after": "missed",
+            "outcome": "return",
+            "exception": null,
+            "evidence": "van"
+          },
+          {
+            "id": "branch/a",
+            "party": "branch",
+            "operation": "branch-delivery",
+            "start": 870,
+            "end": 900,
+            "before": "ready",
+            "after": "served",
+            "outcome": "return",
+            "exception": null,
+            "evidence": "booking"
+          }
+        ],
+        "final": {
+          "mobile": "missed",
+          "branch": "served"
+        }
+      },
+      "unmet": {
+        "mobile": "served"
+      },
+      "links": [
+        {
+          "producer": "desk/a",
+          "consumer": "van/a",
+          "state": "ready",
+          "outcome": "return"
+        },
+        {
+          "producer": "desk/b",
+          "consumer": "branch/a",
+          "state": "ready",
+          "outcome": "return"
+        },
+        {
+          "producer": "van/a",
+          "consumer": "van/b",
+          "state": "ready",
+          "outcome": "throw"
+        }
+      ],
+      "contract": "9713bf3c038bbc6eb25bd5d50fca441e90a5fb7018cb520afb3b894dbb761266",
+      "inputs": {
+        "desk": "1fc8891fe4c64329a8e837da42cff76d1c47d29728cca087fb8a0df37a610fed",
+        "van": "b523cbaca0fb5cffae95fb672961e0ceebb2699583f446e2b300fe59160eb14e",
+        "branch": "cf5b87fe8b1e04c23def1e9fdef596d9713f82e9cf412fa819019e8620c3e252"
+      },
+      "trace_digest": "5775242e03cdf501e5126acfa68209706ae2f2480d1bd73058ae6dab4bd5638d"
+    }
+  },
+  "G-renamed": {
+    "execution": {
+      "mobile": [
+        "return:ready",
+        "throw:ready",
+        "return:missed"
+      ],
+      "branch": [
+        "return:ready",
+        "return:served"
+      ],
+      "unmet": [
+        "mobile"
+      ]
+    },
+    "composition": {
+      "trace": {
+        "schema": "6ed968088643ddb1b5b18686b502397dba5566bee9fad856382562535706230f",
+        "events": [
+          {
+            "id": "cancel/a",
+            "party": "mobile",
+            "operation": "prepare",
+            "start": 480,
+            "end": 510,
+            "before": "reserved",
+            "after": "ready",
+            "outcome": "return",
+            "exception": null,
+            "evidence": "booking"
+          },
+          {
+            "id": "cancel/b",
+            "party": "branch",
+            "operation": "prepare",
+            "start": 480,
+            "end": 510,
+            "before": "reserved",
+            "after": "ready",
+            "outcome": "return",
+            "exception": null,
+            "evidence": "booking"
+          },
+          {
+            "id": "branch_only/a",
+            "party": "mobile",
+            "operation": "van-delivery",
+            "start": 510,
+            "end": 540,
+            "before": "ready",
+            "after": "ready",
+            "outcome": "throw",
+            "exception": "unavailable",
+            "evidence": "van"
+          },
+          {
+            "id": "branch_only/b",
+            "party": "mobile",
+            "operation": "van-delivery",
+            "start": 540,
+            "end": 721,
+            "before": "ready",
+            "after": "missed",
+            "outcome": "return",
+            "exception": null,
+            "evidence": "van"
+          },
+          {
+            "id": "mobile_only/a",
+            "party": "branch",
+            "operation": "branch-delivery",
+            "start": 870,
+            "end": 900,
+            "before": "ready",
+            "after": "served",
+            "outcome": "return",
+            "exception": null,
+            "evidence": "booking"
+          }
+        ],
+        "final": {
+          "mobile": "missed",
+          "branch": "served"
+        }
+      },
+      "unmet": {
+        "mobile": "served"
+      },
+      "links": [
+        {
+          "producer": "cancel/a",
+          "consumer": "branch_only/a",
+          "state": "ready",
+          "outcome": "return"
+        },
+        {
+          "producer": "cancel/b",
+          "consumer": "mobile_only/a",
+          "state": "ready",
+          "outcome": "return"
+        },
+        {
+          "producer": "branch_only/a",
+          "consumer": "branch_only/b",
+          "state": "ready",
+          "outcome": "throw"
+        }
+      ],
+      "contract": "5144ace3183785c6c9f138673d83feddb1017d9335c53a4895fd60e8266e312c",
+      "inputs": {
+        "cancel": "1fc8891fe4c64329a8e837da42cff76d1c47d29728cca087fb8a0df37a610fed",
+        "branch_only": "b523cbaca0fb5cffae95fb672961e0ceebb2699583f446e2b300fe59160eb14e",
+        "mobile_only": "cf5b87fe8b1e04c23def1e9fdef596d9713f82e9cf412fa819019e8620c3e252"
+      },
+      "trace_digest": "4844751c29c69b8eb0c8c01e6ecbc70d16c4de322f4c7a1d067937deba357198"
+    }
+  },
+  "G-rebuilt": {
+    "execution": {
+      "mobile": [
+        "return:ready",
+        "throw:ready",
+        "return:missed"
+      ],
+      "branch": [
+        "return:ready",
+        "return:served"
+      ],
+      "unmet": [
+        "mobile"
+      ]
+    },
+    "composition": {
+      "trace": {
+        "schema": "6ed968088643ddb1b5b18686b502397dba5566bee9fad856382562535706230f",
+        "events": [
+          {
+            "id": "delete/a",
+            "party": "mobile",
+            "operation": "prepare",
+            "start": 480,
+            "end": 510,
+            "before": "reserved",
+            "after": "ready",
+            "outcome": "return",
+            "exception": null,
+            "evidence": "booking"
+          },
+          {
+            "id": "delete/b",
+            "party": "branch",
+            "operation": "prepare",
+            "start": 480,
+            "end": 510,
+            "before": "reserved",
+            "after": "ready",
+            "outcome": "return",
+            "exception": null,
+            "evidence": "booking"
+          },
+          {
+            "id": "shelve/a",
+            "party": "mobile",
+            "operation": "van-delivery",
+            "start": 510,
+            "end": 540,
+            "before": "ready",
+            "after": "ready",
+            "outcome": "throw",
+            "exception": "unavailable",
+            "evidence": "van"
+          },
+          {
+            "id": "shelve/b",
+            "party": "mobile",
+            "operation": "van-delivery",
+            "start": 540,
+            "end": 721,
+            "before": "ready",
+            "after": "missed",
+            "outcome": "return",
+            "exception": null,
+            "evidence": "van"
+          },
+          {
+            "id": "dispatch/a",
+            "party": "branch",
+            "operation": "branch-delivery",
+            "start": 870,
+            "end": 900,
+            "before": "ready",
+            "after": "served",
+            "outcome": "return",
+            "exception": null,
+            "evidence": "booking"
+          }
+        ],
+        "final": {
+          "mobile": "missed",
+          "branch": "served"
+        }
+      },
+      "unmet": {
+        "mobile": "served"
+      },
+      "links": [
+        {
+          "producer": "delete/a",
+          "consumer": "shelve/a",
+          "state": "ready",
+          "outcome": "return"
+        },
+        {
+          "producer": "delete/b",
+          "consumer": "dispatch/a",
+          "state": "ready",
+          "outcome": "return"
+        },
+        {
+          "producer": "shelve/a",
+          "consumer": "shelve/b",
+          "state": "ready",
+          "outcome": "throw"
+        }
+      ],
+      "contract": "a95f88cb5c763701d7bceb52ca262391e83c9d72bff65d9d786ec50c7c864558",
+      "inputs": {
+        "delete": "1fc8891fe4c64329a8e837da42cff76d1c47d29728cca087fb8a0df37a610fed",
+        "shelve": "b523cbaca0fb5cffae95fb672961e0ceebb2699583f446e2b300fe59160eb14e",
+        "dispatch": "cf5b87fe8b1e04c23def1e9fdef596d9713f82e9cf412fa819019e8620c3e252"
+      },
+      "trace_digest": "eb00244f6e16c6743376c2bc317ff4cc1feb7f80509d225af6655972b4dd61d2"
+    }
+  },
+  "H-original": {
+    "execution": {
+      "mobile": [
+        "return:ready",
+        "return:served"
+      ],
+      "branch": [
+        "return:ready",
+        "return:served"
+      ],
+      "unmet": []
+    },
+    "composition": {
+      "trace": {
+        "schema": "6ed968088643ddb1b5b18686b502397dba5566bee9fad856382562535706230f",
+        "events": [
+          {
+            "id": "desk/a",
+            "party": "mobile",
+            "operation": "prepare",
+            "start": 480,
+            "end": 510,
+            "before": "reserved",
+            "after": "ready",
+            "outcome": "return",
+            "exception": null,
+            "evidence": "booking"
+          },
+          {
+            "id": "desk/b",
+            "party": "branch",
+            "operation": "prepare",
+            "start": 480,
+            "end": 510,
+            "before": "reserved",
+            "after": "ready",
+            "outcome": "return",
+            "exception": null,
+            "evidence": "booking"
+          },
+          {
+            "id": "van/a",
+            "party": "mobile",
+            "operation": "van-delivery",
+            "start": 510,
+            "end": 540,
+            "before": "ready",
+            "after": "served",
+            "outcome": "return",
+            "exception": null,
+            "evidence": "van"
+          },
+          {
+            "id": "branch/a",
+            "party": "branch",
+            "operation": "branch-delivery",
+            "start": 870,
+            "end": 900,
+            "before": "ready",
+            "after": "served",
+            "outcome": "return",
+            "exception": null,
+            "evidence": "booking"
+          }
+        ],
+        "final": {
+          "mobile": "served",
+          "branch": "served"
+        }
+      },
+      "unmet": {},
+      "links": [
+        {
+          "producer": "desk/a",
+          "consumer": "van/a",
+          "state": "ready",
+          "outcome": "return"
+        },
+        {
+          "producer": "desk/b",
+          "consumer": "branch/a",
+          "state": "ready",
+          "outcome": "return"
+        }
+      ],
+      "contract": "08361798d097aa04d494238c770e7ed3f1637224350c0f7b789149dd0f480f36",
+      "inputs": {
+        "desk": "1fc8891fe4c64329a8e837da42cff76d1c47d29728cca087fb8a0df37a610fed",
+        "van": "16d23f7e3fa5ec13e019e399b3091d1929035d9cdece06d2cf40bdb43a0d7054",
+        "branch": "cf5b87fe8b1e04c23def1e9fdef596d9713f82e9cf412fa819019e8620c3e252"
+      },
+      "trace_digest": "b5e56178bf544b1a3af9100a7095191d42b3cc8c77877b189781c449c831d62b"
+    }
+  },
+  "H-renamed": {
+    "execution": {
+      "mobile": [
+        "return:ready",
+        "return:served"
+      ],
+      "branch": [
+        "return:ready",
+        "return:served"
+      ],
+      "unmet": []
+    },
+    "composition": {
+      "trace": {
+        "schema": "6ed968088643ddb1b5b18686b502397dba5566bee9fad856382562535706230f",
+        "events": [
+          {
+            "id": "cancel/a",
+            "party": "mobile",
+            "operation": "prepare",
+            "start": 480,
+            "end": 510,
+            "before": "reserved",
+            "after": "ready",
+            "outcome": "return",
+            "exception": null,
+            "evidence": "booking"
+          },
+          {
+            "id": "cancel/b",
+            "party": "branch",
+            "operation": "prepare",
+            "start": 480,
+            "end": 510,
+            "before": "reserved",
+            "after": "ready",
+            "outcome": "return",
+            "exception": null,
+            "evidence": "booking"
+          },
+          {
+            "id": "branch_only/a",
+            "party": "mobile",
+            "operation": "van-delivery",
+            "start": 510,
+            "end": 540,
+            "before": "ready",
+            "after": "served",
+            "outcome": "return",
+            "exception": null,
+            "evidence": "van"
+          },
+          {
+            "id": "mobile_only/a",
+            "party": "branch",
+            "operation": "branch-delivery",
+            "start": 870,
+            "end": 900,
+            "before": "ready",
+            "after": "served",
+            "outcome": "return",
+            "exception": null,
+            "evidence": "booking"
+          }
+        ],
+        "final": {
+          "mobile": "served",
+          "branch": "served"
+        }
+      },
+      "unmet": {},
+      "links": [
+        {
+          "producer": "cancel/a",
+          "consumer": "branch_only/a",
+          "state": "ready",
+          "outcome": "return"
+        },
+        {
+          "producer": "cancel/b",
+          "consumer": "mobile_only/a",
+          "state": "ready",
+          "outcome": "return"
+        }
+      ],
+      "contract": "429ca2a889546e9ad4582177e46cd1b1c294ba88c31ed1360616a0b7728a96dd",
+      "inputs": {
+        "cancel": "1fc8891fe4c64329a8e837da42cff76d1c47d29728cca087fb8a0df37a610fed",
+        "branch_only": "16d23f7e3fa5ec13e019e399b3091d1929035d9cdece06d2cf40bdb43a0d7054",
+        "mobile_only": "cf5b87fe8b1e04c23def1e9fdef596d9713f82e9cf412fa819019e8620c3e252"
+      },
+      "trace_digest": "324a41802d4b6eb3788de20e9760a8dfa74757fe648dd1b051c7218c939868c2"
+    }
+  },
+  "H-rebuilt": {
+    "execution": {
+      "mobile": [
+        "return:ready",
+        "return:served"
+      ],
+      "branch": [
+        "return:ready",
+        "return:served"
+      ],
+      "unmet": []
+    },
+    "composition": {
+      "trace": {
+        "schema": "6ed968088643ddb1b5b18686b502397dba5566bee9fad856382562535706230f",
+        "events": [
+          {
+            "id": "delete/a",
+            "party": "mobile",
+            "operation": "prepare",
+            "start": 480,
+            "end": 510,
+            "before": "reserved",
+            "after": "ready",
+            "outcome": "return",
+            "exception": null,
+            "evidence": "booking"
+          },
+          {
+            "id": "delete/b",
+            "party": "branch",
+            "operation": "prepare",
+            "start": 480,
+            "end": 510,
+            "before": "reserved",
+            "after": "ready",
+            "outcome": "return",
+            "exception": null,
+            "evidence": "booking"
+          },
+          {
+            "id": "shelve/a",
+            "party": "mobile",
+            "operation": "van-delivery",
+            "start": 510,
+            "end": 540,
+            "before": "ready",
+            "after": "served",
+            "outcome": "return",
+            "exception": null,
+            "evidence": "van"
+          },
+          {
+            "id": "dispatch/a",
+            "party": "branch",
+            "operation": "branch-delivery",
+            "start": 870,
+            "end": 900,
+            "before": "ready",
+            "after": "served",
+            "outcome": "return",
+            "exception": null,
+            "evidence": "booking"
+          }
+        ],
+        "final": {
+          "mobile": "served",
+          "branch": "served"
+        }
+      },
+      "unmet": {},
+      "links": [
+        {
+          "producer": "delete/a",
+          "consumer": "shelve/a",
+          "state": "ready",
+          "outcome": "return"
+        },
+        {
+          "producer": "delete/b",
+          "consumer": "dispatch/a",
+          "state": "ready",
+          "outcome": "return"
+        }
+      ],
+      "contract": "7e8d15b82d72419bcd824b5ec16746b167f1f078e1d6386e7b6da3bf11fd302c",
+      "inputs": {
+        "delete": "1fc8891fe4c64329a8e837da42cff76d1c47d29728cca087fb8a0df37a610fed",
+        "shelve": "16d23f7e3fa5ec13e019e399b3091d1929035d9cdece06d2cf40bdb43a0d7054",
+        "dispatch": "cf5b87fe8b1e04c23def1e9fdef596d9713f82e9cf412fa819019e8620c3e252"
+      },
+      "trace_digest": "03647d3633b191a22703c95cbbca0ed40d46e45fb00a7af8b9b6ead5dc644276"
+    }
+  }
+}

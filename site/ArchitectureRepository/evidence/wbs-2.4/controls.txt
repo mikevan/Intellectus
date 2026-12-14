@@ -1,0 +1,12 @@
+test_changed_cutoff (__main__.Behavior.test_changed_cutoff) ... ok
+test_courier_overlap (__main__.Behavior.test_courier_overlap) ... ok
+test_exception (__main__.Behavior.test_exception) ... ok
+test_injected_answer (__main__.Behavior.test_injected_answer) ... ok
+test_invented_transition (__main__.Behavior.test_invented_transition) ... ok
+test_missing_plan (__main__.Behavior.test_missing_plan) ... ok
+test_modified_prediction (__main__.Behavior.test_modified_prediction) ... ok
+test_order_and_opaque_id (__main__.Behavior.test_order_and_opaque_id) ... ok
+test_right_final_wrong_history (__main__.Behavior.test_right_final_wrong_history) ... ok
+test_stale_handoff (__main__.Behavior.test_stale_handoff) ... ok
+test_wrong_outcome (__main__.Behavior.test_wrong_outcome) ... ok
+

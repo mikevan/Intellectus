@@ -1,0 +1,1475 @@
+{
+  "A-original": {
+    "events": [
+      {
+        "after": "ready",
+        "before": "reserved",
+        "end": 510,
+        "evidence": "booking",
+        "exception": null,
+        "id": "desk/a",
+        "operation": "prepare",
+        "outcome": "return",
+        "party": "mobile",
+        "start": 480
+      },
+      {
+        "after": "ready",
+        "before": "reserved",
+        "end": 510,
+        "evidence": "booking",
+        "exception": null,
+        "id": "desk/b",
+        "operation": "prepare",
+        "outcome": "return",
+        "party": "branch",
+        "start": 480
+      },
+      {
+        "after": "served",
+        "before": "ready",
+        "end": 720,
+        "evidence": "van",
+        "exception": null,
+        "id": "van/a",
+        "operation": "van-delivery",
+        "outcome": "return",
+        "party": "mobile",
+        "start": 510
+      },
+      {
+        "after": "served",
+        "before": "ready",
+        "end": 960,
+        "evidence": "booking",
+        "exception": null,
+        "id": "branch/a",
+        "operation": "branch-delivery",
+        "outcome": "return",
+        "party": "branch",
+        "start": 870
+      }
+    ],
+    "final": {
+      "branch": "served",
+      "mobile": "served"
+    },
+    "unmet": {}
+  },
+  "A-rebuilt": {
+    "events": [
+      {
+        "after": "ready",
+        "before": "reserved",
+        "end": 510,
+        "evidence": "booking",
+        "exception": null,
+        "id": "delete/a",
+        "operation": "prepare",
+        "outcome": "return",
+        "party": "mobile",
+        "start": 480
+      },
+      {
+        "after": "ready",
+        "before": "reserved",
+        "end": 510,
+        "evidence": "booking",
+        "exception": null,
+        "id": "delete/b",
+        "operation": "prepare",
+        "outcome": "return",
+        "party": "branch",
+        "start": 480
+      },
+      {
+        "after": "served",
+        "before": "ready",
+        "end": 720,
+        "evidence": "van",
+        "exception": null,
+        "id": "shelve/a",
+        "operation": "van-delivery",
+        "outcome": "return",
+        "party": "mobile",
+        "start": 510
+      },
+      {
+        "after": "served",
+        "before": "ready",
+        "end": 960,
+        "evidence": "booking",
+        "exception": null,
+        "id": "dispatch/a",
+        "operation": "branch-delivery",
+        "outcome": "return",
+        "party": "branch",
+        "start": 870
+      }
+    ],
+    "final": {
+      "branch": "served",
+      "mobile": "served"
+    },
+    "unmet": {}
+  },
+  "A-renamed": {
+    "events": [
+      {
+        "after": "ready",
+        "before": "reserved",
+        "end": 510,
+        "evidence": "booking",
+        "exception": null,
+        "id": "cancel/a",
+        "operation": "prepare",
+        "outcome": "return",
+        "party": "mobile",
+        "start": 480
+      },
+      {
+        "after": "ready",
+        "before": "reserved",
+        "end": 510,
+        "evidence": "booking",
+        "exception": null,
+        "id": "cancel/b",
+        "operation": "prepare",
+        "outcome": "return",
+        "party": "branch",
+        "start": 480
+      },
+      {
+        "after": "served",
+        "before": "ready",
+        "end": 720,
+        "evidence": "van",
+        "exception": null,
+        "id": "branch_only/a",
+        "operation": "van-delivery",
+        "outcome": "return",
+        "party": "mobile",
+        "start": 510
+      },
+      {
+        "after": "served",
+        "before": "ready",
+        "end": 960,
+        "evidence": "booking",
+        "exception": null,
+        "id": "mobile_only/a",
+        "operation": "branch-delivery",
+        "outcome": "return",
+        "party": "branch",
+        "start": 870
+      }
+    ],
+    "final": {
+      "branch": "served",
+      "mobile": "served"
+    },
+    "unmet": {}
+  },
+  "B-original": {
+    "events": [
+      {
+        "after": "ready",
+        "before": "reserved",
+        "end": 510,
+        "evidence": "booking",
+        "exception": null,
+        "id": "desk/a",
+        "operation": "prepare",
+        "outcome": "return",
+        "party": "mobile",
+        "start": 480
+      },
+      {
+        "after": "ready",
+        "before": "reserved",
+        "end": 510,
+        "evidence": "booking",
+        "exception": null,
+        "id": "desk/b",
+        "operation": "prepare",
+        "outcome": "return",
+        "party": "branch",
+        "start": 480
+      },
+      {
+        "after": "missed",
+        "before": "ready",
+        "end": 721,
+        "evidence": "van",
+        "exception": null,
+        "id": "van/a",
+        "operation": "van-delivery",
+        "outcome": "return",
+        "party": "mobile",
+        "start": 510
+      },
+      {
+        "after": "served",
+        "before": "ready",
+        "end": 960,
+        "evidence": "booking",
+        "exception": null,
+        "id": "branch/a",
+        "operation": "branch-delivery",
+        "outcome": "return",
+        "party": "branch",
+        "start": 870
+      }
+    ],
+    "final": {
+      "branch": "served",
+      "mobile": "missed"
+    },
+    "unmet": {
+      "mobile": "served"
+    }
+  },
+  "B-rebuilt": {
+    "events": [
+      {
+        "after": "ready",
+        "before": "reserved",
+        "end": 510,
+        "evidence": "booking",
+        "exception": null,
+        "id": "delete/a",
+        "operation": "prepare",
+        "outcome": "return",
+        "party": "mobile",
+        "start": 480
+      },
+      {
+        "after": "ready",
+        "before": "reserved",
+        "end": 510,
+        "evidence": "booking",
+        "exception": null,
+        "id": "delete/b",
+        "operation": "prepare",
+        "outcome": "return",
+        "party": "branch",
+        "start": 480
+      },
+      {
+        "after": "missed",
+        "before": "ready",
+        "end": 721,
+        "evidence": "van",
+        "exception": null,
+        "id": "shelve/a",
+        "operation": "van-delivery",
+        "outcome": "return",
+        "party": "mobile",
+        "start": 510
+      },
+      {
+        "after": "served",
+        "before": "ready",
+        "end": 960,
+        "evidence": "booking",
+        "exception": null,
+        "id": "dispatch/a",
+        "operation": "branch-delivery",
+        "outcome": "return",
+        "party": "branch",
+        "start": 870
+      }
+    ],
+    "final": {
+      "branch": "served",
+      "mobile": "missed"
+    },
+    "unmet": {
+      "mobile": "served"
+    }
+  },
+  "B-renamed": {
+    "events": [
+      {
+        "after": "ready",
+        "before": "reserved",
+        "end": 510,
+        "evidence": "booking",
+        "exception": null,
+        "id": "cancel/a",
+        "operation": "prepare",
+        "outcome": "return",
+        "party": "mobile",
+        "start": 480
+      },
+      {
+        "after": "ready",
+        "before": "reserved",
+        "end": 510,
+        "evidence": "booking",
+        "exception": null,
+        "id": "cancel/b",
+        "operation": "prepare",
+        "outcome": "return",
+        "party": "branch",
+        "start": 480
+      },
+      {
+        "after": "missed",
+        "before": "ready",
+        "end": 721,
+        "evidence": "van",
+        "exception": null,
+        "id": "branch_only/a",
+        "operation": "van-delivery",
+        "outcome": "return",
+        "party": "mobile",
+        "start": 510
+      },
+      {
+        "after": "served",
+        "before": "ready",
+        "end": 960,
+        "evidence": "booking",
+        "exception": null,
+        "id": "mobile_only/a",
+        "operation": "branch-delivery",
+        "outcome": "return",
+        "party": "branch",
+        "start": 870
+      }
+    ],
+    "final": {
+      "branch": "served",
+      "mobile": "missed"
+    },
+    "unmet": {
+      "mobile": "served"
+    }
+  },
+  "C-original": {
+    "events": [
+      {
+        "after": "ready",
+        "before": "reserved",
+        "end": 510,
+        "evidence": "booking",
+        "exception": null,
+        "id": "desk/a",
+        "operation": "prepare",
+        "outcome": "return",
+        "party": "mobile",
+        "start": 480
+      },
+      {
+        "after": "ready",
+        "before": "reserved",
+        "end": 510,
+        "evidence": "booking",
+        "exception": null,
+        "id": "desk/b",
+        "operation": "prepare",
+        "outcome": "return",
+        "party": "branch",
+        "start": 480
+      },
+      {
+        "after": "served",
+        "before": "ready",
+        "end": 720,
+        "evidence": "van",
+        "exception": null,
+        "id": "van/a",
+        "operation": "van-delivery",
+        "outcome": "return",
+        "party": "mobile",
+        "start": 510
+      },
+      {
+        "after": "missed",
+        "before": "ready",
+        "end": 961,
+        "evidence": "booking",
+        "exception": null,
+        "id": "branch/a",
+        "operation": "branch-delivery",
+        "outcome": "return",
+        "party": "branch",
+        "start": 870
+      }
+    ],
+    "final": {
+      "branch": "missed",
+      "mobile": "served"
+    },
+    "unmet": {
+      "branch": "served"
+    }
+  },
+  "C-rebuilt": {
+    "events": [
+      {
+        "after": "ready",
+        "before": "reserved",
+        "end": 510,
+        "evidence": "booking",
+        "exception": null,
+        "id": "delete/a",
+        "operation": "prepare",
+        "outcome": "return",
+        "party": "mobile",
+        "start": 480
+      },
+      {
+        "after": "ready",
+        "before": "reserved",
+        "end": 510,
+        "evidence": "booking",
+        "exception": null,
+        "id": "delete/b",
+        "operation": "prepare",
+        "outcome": "return",
+        "party": "branch",
+        "start": 480
+      },
+      {
+        "after": "served",
+        "before": "ready",
+        "end": 720,
+        "evidence": "van",
+        "exception": null,
+        "id": "shelve/a",
+        "operation": "van-delivery",
+        "outcome": "return",
+        "party": "mobile",
+        "start": 510
+      },
+      {
+        "after": "missed",
+        "before": "ready",
+        "end": 961,
+        "evidence": "booking",
+        "exception": null,
+        "id": "dispatch/a",
+        "operation": "branch-delivery",
+        "outcome": "return",
+        "party": "branch",
+        "start": 870
+      }
+    ],
+    "final": {
+      "branch": "missed",
+      "mobile": "served"
+    },
+    "unmet": {
+      "branch": "served"
+    }
+  },
+  "C-renamed": {
+    "events": [
+      {
+        "after": "ready",
+        "before": "reserved",
+        "end": 510,
+        "evidence": "booking",
+        "exception": null,
+        "id": "cancel/a",
+        "operation": "prepare",
+        "outcome": "return",
+        "party": "mobile",
+        "start": 480
+      },
+      {
+        "after": "ready",
+        "before": "reserved",
+        "end": 510,
+        "evidence": "booking",
+        "exception": null,
+        "id": "cancel/b",
+        "operation": "prepare",
+        "outcome": "return",
+        "party": "branch",
+        "start": 480
+      },
+      {
+        "after": "served",
+        "before": "ready",
+        "end": 720,
+        "evidence": "van",
+        "exception": null,
+        "id": "branch_only/a",
+        "operation": "van-delivery",
+        "outcome": "return",
+        "party": "mobile",
+        "start": 510
+      },
+      {
+        "after": "missed",
+        "before": "ready",
+        "end": 961,
+        "evidence": "booking",
+        "exception": null,
+        "id": "mobile_only/a",
+        "operation": "branch-delivery",
+        "outcome": "return",
+        "party": "branch",
+        "start": 870
+      }
+    ],
+    "final": {
+      "branch": "missed",
+      "mobile": "served"
+    },
+    "unmet": {
+      "branch": "served"
+    }
+  },
+  "D-original": {
+    "events": [
+      {
+        "after": "ready",
+        "before": "reserved",
+        "end": 510,
+        "evidence": "booking",
+        "exception": null,
+        "id": "desk/a",
+        "operation": "prepare",
+        "outcome": "return",
+        "party": "mobile",
+        "start": 480
+      },
+      {
+        "after": "ready",
+        "before": "reserved",
+        "end": 510,
+        "evidence": "booking",
+        "exception": null,
+        "id": "desk/b",
+        "operation": "prepare",
+        "outcome": "return",
+        "party": "branch",
+        "start": 480
+      },
+      {
+        "after": "missed",
+        "before": "ready",
+        "end": 721,
+        "evidence": "van",
+        "exception": null,
+        "id": "van/a",
+        "operation": "van-delivery",
+        "outcome": "return",
+        "party": "mobile",
+        "start": 510
+      },
+      {
+        "after": "missed",
+        "before": "ready",
+        "end": 961,
+        "evidence": "booking",
+        "exception": null,
+        "id": "branch/a",
+        "operation": "branch-delivery",
+        "outcome": "return",
+        "party": "branch",
+        "start": 870
+      }
+    ],
+    "final": {
+      "branch": "missed",
+      "mobile": "missed"
+    },
+    "unmet": {
+      "branch": "served",
+      "mobile": "served"
+    }
+  },
+  "D-rebuilt": {
+    "events": [
+      {
+        "after": "ready",
+        "before": "reserved",
+        "end": 510,
+        "evidence": "booking",
+        "exception": null,
+        "id": "delete/a",
+        "operation": "prepare",
+        "outcome": "return",
+        "party": "mobile",
+        "start": 480
+      },
+      {
+        "after": "ready",
+        "before": "reserved",
+        "end": 510,
+        "evidence": "booking",
+        "exception": null,
+        "id": "delete/b",
+        "operation": "prepare",
+        "outcome": "return",
+        "party": "branch",
+        "start": 480
+      },
+      {
+        "after": "missed",
+        "before": "ready",
+        "end": 721,
+        "evidence": "van",
+        "exception": null,
+        "id": "shelve/a",
+        "operation": "van-delivery",
+        "outcome": "return",
+        "party": "mobile",
+        "start": 510
+      },
+      {
+        "after": "missed",
+        "before": "ready",
+        "end": 961,
+        "evidence": "booking",
+        "exception": null,
+        "id": "dispatch/a",
+        "operation": "branch-delivery",
+        "outcome": "return",
+        "party": "branch",
+        "start": 870
+      }
+    ],
+    "final": {
+      "branch": "missed",
+      "mobile": "missed"
+    },
+    "unmet": {
+      "branch": "served",
+      "mobile": "served"
+    }
+  },
+  "D-renamed": {
+    "events": [
+      {
+        "after": "ready",
+        "before": "reserved",
+        "end": 510,
+        "evidence": "booking",
+        "exception": null,
+        "id": "cancel/a",
+        "operation": "prepare",
+        "outcome": "return",
+        "party": "mobile",
+        "start": 480
+      },
+      {
+        "after": "ready",
+        "before": "reserved",
+        "end": 510,
+        "evidence": "booking",
+        "exception": null,
+        "id": "cancel/b",
+        "operation": "prepare",
+        "outcome": "return",
+        "party": "branch",
+        "start": 480
+      },
+      {
+        "after": "missed",
+        "before": "ready",
+        "end": 721,
+        "evidence": "van",
+        "exception": null,
+        "id": "branch_only/a",
+        "operation": "van-delivery",
+        "outcome": "return",
+        "party": "mobile",
+        "start": 510
+      },
+      {
+        "after": "missed",
+        "before": "ready",
+        "end": 961,
+        "evidence": "booking",
+        "exception": null,
+        "id": "mobile_only/a",
+        "operation": "branch-delivery",
+        "outcome": "return",
+        "party": "branch",
+        "start": 870
+      }
+    ],
+    "final": {
+      "branch": "missed",
+      "mobile": "missed"
+    },
+    "unmet": {
+      "branch": "served",
+      "mobile": "served"
+    }
+  },
+  "E-original": {
+    "events": [
+      {
+        "after": "ready",
+        "before": "reserved",
+        "end": 510,
+        "evidence": "booking",
+        "exception": null,
+        "id": "desk/a",
+        "operation": "prepare",
+        "outcome": "return",
+        "party": "mobile",
+        "start": 480
+      },
+      {
+        "after": "ready",
+        "before": "reserved",
+        "end": 510,
+        "evidence": "booking",
+        "exception": null,
+        "id": "desk/b",
+        "operation": "prepare",
+        "outcome": "return",
+        "party": "branch",
+        "start": 480
+      },
+      {
+        "after": "ready",
+        "before": "ready",
+        "end": 540,
+        "evidence": "van",
+        "exception": "unavailable",
+        "id": "van/a",
+        "operation": "van-delivery",
+        "outcome": "throw",
+        "party": "mobile",
+        "start": 510
+      },
+      {
+        "after": "served",
+        "before": "ready",
+        "end": 900,
+        "evidence": "booking",
+        "exception": null,
+        "id": "branch/a",
+        "operation": "branch-delivery",
+        "outcome": "return",
+        "party": "branch",
+        "start": 870
+      }
+    ],
+    "final": {
+      "branch": "served",
+      "mobile": "ready"
+    },
+    "unmet": {
+      "mobile": "served"
+    }
+  },
+  "E-rebuilt": {
+    "events": [
+      {
+        "after": "ready",
+        "before": "reserved",
+        "end": 510,
+        "evidence": "booking",
+        "exception": null,
+        "id": "delete/a",
+        "operation": "prepare",
+        "outcome": "return",
+        "party": "mobile",
+        "start": 480
+      },
+      {
+        "after": "ready",
+        "before": "reserved",
+        "end": 510,
+        "evidence": "booking",
+        "exception": null,
+        "id": "delete/b",
+        "operation": "prepare",
+        "outcome": "return",
+        "party": "branch",
+        "start": 480
+      },
+      {
+        "after": "ready",
+        "before": "ready",
+        "end": 540,
+        "evidence": "van",
+        "exception": "unavailable",
+        "id": "shelve/a",
+        "operation": "van-delivery",
+        "outcome": "throw",
+        "party": "mobile",
+        "start": 510
+      },
+      {
+        "after": "served",
+        "before": "ready",
+        "end": 900,
+        "evidence": "booking",
+        "exception": null,
+        "id": "dispatch/a",
+        "operation": "branch-delivery",
+        "outcome": "return",
+        "party": "branch",
+        "start": 870
+      }
+    ],
+    "final": {
+      "branch": "served",
+      "mobile": "ready"
+    },
+    "unmet": {
+      "mobile": "served"
+    }
+  },
+  "E-renamed": {
+    "events": [
+      {
+        "after": "ready",
+        "before": "reserved",
+        "end": 510,
+        "evidence": "booking",
+        "exception": null,
+        "id": "cancel/a",
+        "operation": "prepare",
+        "outcome": "return",
+        "party": "mobile",
+        "start": 480
+      },
+      {
+        "after": "ready",
+        "before": "reserved",
+        "end": 510,
+        "evidence": "booking",
+        "exception": null,
+        "id": "cancel/b",
+        "operation": "prepare",
+        "outcome": "return",
+        "party": "branch",
+        "start": 480
+      },
+      {
+        "after": "ready",
+        "before": "ready",
+        "end": 540,
+        "evidence": "van",
+        "exception": "unavailable",
+        "id": "branch_only/a",
+        "operation": "van-delivery",
+        "outcome": "throw",
+        "party": "mobile",
+        "start": 510
+      },
+      {
+        "after": "served",
+        "before": "ready",
+        "end": 900,
+        "evidence": "booking",
+        "exception": null,
+        "id": "mobile_only/a",
+        "operation": "branch-delivery",
+        "outcome": "return",
+        "party": "branch",
+        "start": 870
+      }
+    ],
+    "final": {
+      "branch": "served",
+      "mobile": "ready"
+    },
+    "unmet": {
+      "mobile": "served"
+    }
+  },
+  "F-original": {
+    "events": [
+      {
+        "after": "ready",
+        "before": "reserved",
+        "end": 510,
+        "evidence": "booking",
+        "exception": null,
+        "id": "desk/a",
+        "operation": "prepare",
+        "outcome": "return",
+        "party": "mobile",
+        "start": 480
+      },
+      {
+        "after": "ready",
+        "before": "reserved",
+        "end": 510,
+        "evidence": "booking",
+        "exception": null,
+        "id": "desk/b",
+        "operation": "prepare",
+        "outcome": "return",
+        "party": "branch",
+        "start": 480
+      },
+      {
+        "after": "ready",
+        "before": "ready",
+        "end": 540,
+        "evidence": "van",
+        "exception": "unavailable",
+        "id": "van/a",
+        "operation": "van-delivery",
+        "outcome": "throw",
+        "party": "mobile",
+        "start": 510
+      },
+      {
+        "after": "served",
+        "before": "ready",
+        "end": 720,
+        "evidence": "van",
+        "exception": null,
+        "id": "van/b",
+        "operation": "van-delivery",
+        "outcome": "return",
+        "party": "mobile",
+        "start": 540
+      },
+      {
+        "after": "served",
+        "before": "ready",
+        "end": 900,
+        "evidence": "booking",
+        "exception": null,
+        "id": "branch/a",
+        "operation": "branch-delivery",
+        "outcome": "return",
+        "party": "branch",
+        "start": 870
+      }
+    ],
+    "final": {
+      "branch": "served",
+      "mobile": "served"
+    },
+    "unmet": {}
+  },
+  "F-rebuilt": {
+    "events": [
+      {
+        "after": "ready",
+        "before": "reserved",
+        "end": 510,
+        "evidence": "booking",
+        "exception": null,
+        "id": "delete/a",
+        "operation": "prepare",
+        "outcome": "return",
+        "party": "mobile",
+        "start": 480
+      },
+      {
+        "after": "ready",
+        "before": "reserved",
+        "end": 510,
+        "evidence": "booking",
+        "exception": null,
+        "id": "delete/b",
+        "operation": "prepare",
+        "outcome": "return",
+        "party": "branch",
+        "start": 480
+      },
+      {
+        "after": "ready",
+        "before": "ready",
+        "end": 540,
+        "evidence": "van",
+        "exception": "unavailable",
+        "id": "shelve/a",
+        "operation": "van-delivery",
+        "outcome": "throw",
+        "party": "mobile",
+        "start": 510
+      },
+      {
+        "after": "served",
+        "before": "ready",
+        "end": 720,
+        "evidence": "van",
+        "exception": null,
+        "id": "shelve/b",
+        "operation": "van-delivery",
+        "outcome": "return",
+        "party": "mobile",
+        "start": 540
+      },
+      {
+        "after": "served",
+        "before": "ready",
+        "end": 900,
+        "evidence": "booking",
+        "exception": null,
+        "id": "dispatch/a",
+        "operation": "branch-delivery",
+        "outcome": "return",
+        "party": "branch",
+        "start": 870
+      }
+    ],
+    "final": {
+      "branch": "served",
+      "mobile": "served"
+    },
+    "unmet": {}
+  },
+  "F-renamed": {
+    "events": [
+      {
+        "after": "ready",
+        "before": "reserved",
+        "end": 510,
+        "evidence": "booking",
+        "exception": null,
+        "id": "cancel/a",
+        "operation": "prepare",
+        "outcome": "return",
+        "party": "mobile",
+        "start": 480
+      },
+      {
+        "after": "ready",
+        "before": "reserved",
+        "end": 510,
+        "evidence": "booking",
+        "exception": null,
+        "id": "cancel/b",
+        "operation": "prepare",
+        "outcome": "return",
+        "party": "branch",
+        "start": 480
+      },
+      {
+        "after": "ready",
+        "before": "ready",
+        "end": 540,
+        "evidence": "van",
+        "exception": "unavailable",
+        "id": "branch_only/a",
+        "operation": "van-delivery",
+        "outcome": "throw",
+        "party": "mobile",
+        "start": 510
+      },
+      {
+        "after": "served",
+        "before": "ready",
+        "end": 720,
+        "evidence": "van",
+        "exception": null,
+        "id": "branch_only/b",
+        "operation": "van-delivery",
+        "outcome": "return",
+        "party": "mobile",
+        "start": 540
+      },
+      {
+        "after": "served",
+        "before": "ready",
+        "end": 900,
+        "evidence": "booking",
+        "exception": null,
+        "id": "mobile_only/a",
+        "operation": "branch-delivery",
+        "outcome": "return",
+        "party": "branch",
+        "start": 870
+      }
+    ],
+    "final": {
+      "branch": "served",
+      "mobile": "served"
+    },
+    "unmet": {}
+  },
+  "G-original": {
+    "events": [
+      {
+        "after": "ready",
+        "before": "reserved",
+        "end": 510,
+        "evidence": "booking",
+        "exception": null,
+        "id": "desk/a",
+        "operation": "prepare",
+        "outcome": "return",
+        "party": "mobile",
+        "start": 480
+      },
+      {
+        "after": "ready",
+        "before": "reserved",
+        "end": 510,
+        "evidence": "booking",
+        "exception": null,
+        "id": "desk/b",
+        "operation": "prepare",
+        "outcome": "return",
+        "party": "branch",
+        "start": 480
+      },
+      {
+        "after": "ready",
+        "before": "ready",
+        "end": 540,
+        "evidence": "van",
+        "exception": "unavailable",
+        "id": "van/a",
+        "operation": "van-delivery",
+        "outcome": "throw",
+        "party": "mobile",
+        "start": 510
+      },
+      {
+        "after": "missed",
+        "before": "ready",
+        "end": 721,
+        "evidence": "van",
+        "exception": null,
+        "id": "van/b",
+        "operation": "van-delivery",
+        "outcome": "return",
+        "party": "mobile",
+        "start": 540
+      },
+      {
+        "after": "served",
+        "before": "ready",
+        "end": 900,
+        "evidence": "booking",
+        "exception": null,
+        "id": "branch/a",
+        "operation": "branch-delivery",
+        "outcome": "return",
+        "party": "branch",
+        "start": 870
+      }
+    ],
+    "final": {
+      "branch": "served",
+      "mobile": "missed"
+    },
+    "unmet": {
+      "mobile": "served"
+    }
+  },
+  "G-rebuilt": {
+    "events": [
+      {
+        "after": "ready",
+        "before": "reserved",
+        "end": 510,
+        "evidence": "booking",
+        "exception": null,
+        "id": "delete/a",
+        "operation": "prepare",
+        "outcome": "return",
+        "party": "mobile",
+        "start": 480
+      },
+      {
+        "after": "ready",
+        "before": "reserved",
+        "end": 510,
+        "evidence": "booking",
+        "exception": null,
+        "id": "delete/b",
+        "operation": "prepare",
+        "outcome": "return",
+        "party": "branch",
+        "start": 480
+      },
+      {
+        "after": "ready",
+        "before": "ready",
+        "end": 540,
+        "evidence": "van",
+        "exception": "unavailable",
+        "id": "shelve/a",
+        "operation": "van-delivery",
+        "outcome": "throw",
+        "party": "mobile",
+        "start": 510
+      },
+      {
+        "after": "missed",
+        "before": "ready",
+        "end": 721,
+        "evidence": "van",
+        "exception": null,
+        "id": "shelve/b",
+        "operation": "van-delivery",
+        "outcome": "return",
+        "party": "mobile",
+        "start": 540
+      },
+      {
+        "after": "served",
+        "before": "ready",
+        "end": 900,
+        "evidence": "booking",
+        "exception": null,
+        "id": "dispatch/a",
+        "operation": "branch-delivery",
+        "outcome": "return",
+        "party": "branch",
+        "start": 870
+      }
+    ],
+    "final": {
+      "branch": "served",
+      "mobile": "missed"
+    },
+    "unmet": {
+      "mobile": "served"
+    }
+  },
+  "G-renamed": {
+    "events": [
+      {
+        "after": "ready",
+        "before": "reserved",
+        "end": 510,
+        "evidence": "booking",
+        "exception": null,
+        "id": "cancel/a",
+        "operation": "prepare",
+        "outcome": "return",
+        "party": "mobile",
+        "start": 480
+      },
+      {
+        "after": "ready",
+        "before": "reserved",
+        "end": 510,
+        "evidence": "booking",
+        "exception": null,
+        "id": "cancel/b",
+        "operation": "prepare",
+        "outcome": "return",
+        "party": "branch",
+        "start": 480
+      },
+      {
+        "after": "ready",
+        "before": "ready",
+        "end": 540,
+        "evidence": "van",
+        "exception": "unavailable",
+        "id": "branch_only/a",
+        "operation": "van-delivery",
+        "outcome": "throw",
+        "party": "mobile",
+        "start": 510
+      },
+      {
+        "after": "missed",
+        "before": "ready",
+        "end": 721,
+        "evidence": "van",
+        "exception": null,
+        "id": "branch_only/b",
+        "operation": "van-delivery",
+        "outcome": "return",
+        "party": "mobile",
+        "start": 540
+      },
+      {
+        "after": "served",
+        "before": "ready",
+        "end": 900,
+        "evidence": "booking",
+        "exception": null,
+        "id": "mobile_only/a",
+        "operation": "branch-delivery",
+        "outcome": "return",
+        "party": "branch",
+        "start": 870
+      }
+    ],
+    "final": {
+      "branch": "served",
+      "mobile": "missed"
+    },
+    "unmet": {
+      "mobile": "served"
+    }
+  },
+  "H-original": {
+    "events": [
+      {
+        "after": "ready",
+        "before": "reserved",
+        "end": 510,
+        "evidence": "booking",
+        "exception": null,
+        "id": "desk/a",
+        "operation": "prepare",
+        "outcome": "return",
+        "party": "mobile",
+        "start": 480
+      },
+      {
+        "after": "ready",
+        "before": "reserved",
+        "end": 510,
+        "evidence": "booking",
+        "exception": null,
+        "id": "desk/b",
+        "operation": "prepare",
+        "outcome": "return",
+        "party": "branch",
+        "start": 480
+      },
+      {
+        "after": "served",
+        "before": "ready",
+        "end": 540,
+        "evidence": "van",
+        "exception": null,
+        "id": "van/a",
+        "operation": "van-delivery",
+        "outcome": "return",
+        "party": "mobile",
+        "start": 510
+      },
+      {
+        "after": "served",
+        "before": "ready",
+        "end": 900,
+        "evidence": "booking",
+        "exception": null,
+        "id": "branch/a",
+        "operation": "branch-delivery",
+        "outcome": "return",
+        "party": "branch",
+        "start": 870
+      }
+    ],
+    "final": {
+      "branch": "served",
+      "mobile": "served"
+    },
+    "unmet": {}
+  },
+  "H-rebuilt": {
+    "events": [
+      {
+        "after": "ready",
+        "before": "reserved",
+        "end": 510,
+        "evidence": "booking",
+        "exception": null,
+        "id": "delete/a",
+        "operation": "prepare",
+        "outcome": "return",
+        "party": "mobile",
+        "start": 480
+      },
+      {
+        "after": "ready",
+        "before": "reserved",
+        "end": 510,
+        "evidence": "booking",
+        "exception": null,
+        "id": "delete/b",
+        "operation": "prepare",
+        "outcome": "return",
+        "party": "branch",
+        "start": 480
+      },
+      {
+        "after": "served",
+        "before": "ready",
+        "end": 540,
+        "evidence": "van",
+        "exception": null,
+        "id": "shelve/a",
+        "operation": "van-delivery",
+        "outcome": "return",
+        "party": "mobile",
+        "start": 510
+      },
+      {
+        "after": "served",
+        "before": "ready",
+        "end": 900,
+        "evidence": "booking",
+        "exception": null,
+        "id": "dispatch/a",
+        "operation": "branch-delivery",
+        "outcome": "return",
+        "party": "branch",
+        "start": 870
+      }
+    ],
+    "final": {
+      "branch": "served",
+      "mobile": "served"
+    },
+    "unmet": {}
+  },
+  "H-renamed": {
+    "events": [
+      {
+        "after": "ready",
+        "before": "reserved",
+        "end": 510,
+        "evidence": "booking",
+        "exception": null,
+        "id": "cancel/a",
+        "operation": "prepare",
+        "outcome": "return",
+        "party": "mobile",
+        "start": 480
+      },
+      {
+        "after": "ready",
+        "before": "reserved",
+        "end": 510,
+        "evidence": "booking",
+        "exception": null,
+        "id": "cancel/b",
+        "operation": "prepare",
+        "outcome": "return",
+        "party": "branch",
+        "start": 480
+      },
+      {
+        "after": "served",
+        "before": "ready",
+        "end": 540,
+        "evidence": "van",
+        "exception": null,
+        "id": "branch_only/a",
+        "operation": "van-delivery",
+        "outcome": "return",
+        "party": "mobile",
+        "start": 510
+      },
+      {
+        "after": "served",
+        "before": "ready",
+        "end": 900,
+        "evidence": "booking",
+        "exception": null,
+        "id": "mobile_only/a",
+        "operation": "branch-delivery",
+        "outcome": "return",
+        "party": "branch",
+        "start": 870
+      }
+    ],
+    "final": {
+      "branch": "served",
+      "mobile": "served"
+    },
+    "unmet": {}
+  }
+}

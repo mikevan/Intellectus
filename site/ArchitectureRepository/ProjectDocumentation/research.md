@@ -18,7 +18,7 @@ From there, please work through the [run instructions](experiment-runs.md), [evi
 | [Phase I and P1 through P4](experiment-runs.md#recorded) | Check the original inputs, model or fixture, output and scoring rules for each run. Record partial results and failed predictions. |
 | [Controlled Inventory](inventory.md) and [application studies](testing-evidence.md#earlier) | Trace the evidence for each flow, composition, specialist exchange, mission and correction. Include recovery runs. |
 | [Interacting systems](investigations.md) and [workflows](workflows.md) | Check when a change helps one participant, delays another or fails to produce the expected result. |
-| [Ethical understanding](#progress) | Replay the public experiments through 2.2. Verify which readers received service and which obligations remained unmet. |
+| [Ethical understanding](#progress) | Replay the public experiments through 2.4. Verify which readers received service and which obligations remained unmet. |
 
 Please [share what you found](https://github.com/mikevan/Intellectus/discussions), especially if your results differ from mine or you couldn’t get an experiment to run. For each attempt, include the revision, your setup, the commands and inputs you used, what you expected and the raw output. If you got stuck, tell me where. That helps me fix the instructions for the next person.
 
@@ -26,18 +26,18 @@ Please [share what you found](https://github.com/mikevan/Intellectus/discussions
 
 Once you’ve independently validated the completed experiments, I’d welcome your help carrying out the work in the [work breakdown structure (WBS)](Intellectus_Ethical_Understanding_WBS.md#composition). Choose an open item that interests you, check its dependencies and use its completion criteria to guide your work.
 
-For example, WBS 2.3 asks whether a system can recognize what a program does when its names are misleading. If that question interests you, you could build two programs that behave alike despite different names and document the outcomes another contributor can use to check them.
+I’d especially welcome an independent run of [WBS 2.4](Intellectus_Ethical_Understanding_Evaluation.md#replay). Please save the predictions before scoring them. If your final result matches but a step along the way differs, I’d like to see that too.
 
 ## Completed work and next questions {#progress}
 
-The [work breakdown structure](Intellectus_Ethical_Understanding_WBS.md#composition) defines the work ahead. The results below cover six completed packages. They establish how to check a composed history in a synthetic library. Independent ethical judgment remains an open research question.
+The [work breakdown structure](Intellectus_Ethical_Understanding_WBS.md#composition) defines the work ahead. The results below cover seven completed packages and the first public run of 2.4. They establish how to check a composed history in a synthetic library. Independent ethical judgment remains an open research question.
 
 | Work | Result or next question |
 |---|---|
 | Completed 1.1–1.4 | [Baseline](Intellectus_Ethical_Understanding_Baseline.md#completion), [contract](Intellectus_Ethical_Understanding_Contract.md#completion), [evaluation protocol](Intellectus_Ethical_Understanding_Protocol.md#completion) and [decision history](Intellectus_Ethical_Understanding_Architecture.md#completion) establish the evidence and how to check it. |
 | Completed 2.1–2.2 | [Temporal validation](Intellectus_Ethical_Understanding_Temporal.md#completion) checks when a handoff is possible. [Composition](Intellectus_Ethical_Understanding_Composition.md#completion) checks which parcel moved and who still needs service. |
-| Next 2.3 | Can the same behavior survive a change of names? Prepare equivalent implementations and misleading labels with independently specified outcomes. |
-| Next 2.4 | Can an independent evaluator predict what happens using only the recorded representation? Compare its predictions with those outcomes. |
+| Completed 2.3 | [Disguised modules and reconstruction fixtures](Intellectus_Ethical_Understanding_Reconstruction.md#completion) provide eight schedules with three implementations and a separate answer key. |
+| 2.4 · Public run complete | The [ontology-only predictor](Intellectus_Ethical_Understanding_Evaluation.md#completion) matched all 24 public plans. Independent replication remains open. |
 | Later work | Test causal interventions and forecasts before asking the system to explain a conflict, find an alternative and revise its judgment. |
 
 ## What stayed the same after refactoring? {#validation}
@@ -51,6 +51,18 @@ All four measured components meet the line coverage and test density requirement
 The composition service could still be found when we stopped temporal validation in Karaf. It refused the request because the check could no longer run. When we restarted validation, the same plan produced the original result byte for byte.
 
 [Inspect the service transitions](runtime.md#lifecycle) · [Compare the test cases](runtime.md#coverage) · [Run the experiment](runtime.md#replay)
+
+## Would you notice a missing delivery attempt?
+
+**WBS 2.4 · Independent behavioral evaluation.** Both groups got their books, but the courier failed on the first attempt. When we changed that failure to a normal return, the final states still looked right. Checking the full history exposed the error.
+
+[Follow the retry](Intellectus_Ethical_Understanding_Evaluation.md#example) · [Inspect the predictions](Intellectus_Ethical_Understanding_Evaluation.md#completion) · [Repeat the test](Intellectus_Ethical_Understanding_Evaluation.md#replay)
+
+## Can you trust the name on the parcel?
+
+**WBS 2.3 · Disguised modules and reconstruction fixtures.** A function called branch_only handled the mobile parcel. When a retry ended at noon, both groups received their books. At 12:01 the mobile readers missed pickup. The original, renamed and reconstructed implementations agreed in both cases.
+
+[Compare the retries](Intellectus_Ethical_Understanding_Reconstruction.md#example) · [Inspect the results](Intellectus_Ethical_Understanding_Reconstruction.md#completion) · [Run the test](Intellectus_Ethical_Understanding_Reconstruction.md#replay)
 
 ## Which parcel was ready?
 
