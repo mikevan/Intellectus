@@ -11,7 +11,7 @@ public final class Activator implements BundleActivator {
 
     public void start(BundleContext context) {
         String engine = context.getBundle().getHeaders().get("Intellectus-Engine");
-        if (!List.of("temporal", "composition", "council", "decision").contains(engine))
+        if (!List.of("temporal","composition","decision","council","causal").contains(engine))
             throw new IllegalArgumentException("Unknown engine");
         Hashtable<String,Object> props = new Hashtable<>();
         props.put("engine", engine);

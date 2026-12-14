@@ -6,7 +6,7 @@ Intellectus connects observations to claims about behavior. Consider the claim t
 
 ## Integrated service runtime {#karaf}
 
-Apache Karaf is the service container for integrated Intellectus runs. The OSGi registry connects callers to two language adapters, four Java semantic providers and a Java storage service. Direct tests call the same classes as the registered services. Only the language adapters launch Node for encoding. The council evaluates proposals against stored observations.
+Apache Karaf is the service container for integrated Intellectus runs. The OSGi registry connects callers to two language adapters, five Java semantic providers and a Java storage service. Direct tests call the same classes as the registered services. Only the language adapters launch Node for encoding. The council evaluates proposals against stored observations.
 
 [Karaf services and the language bridge](karaf-runtime.svg)
 
@@ -15,13 +15,28 @@ Consider the mobile library example. Composition combines the desk, van and bran
 | Boundary | Contract |
 |---|---|
 | Source → representation | LinguisticAdapter selects Python or TypeScript through the language property. The Node bridge preserves the existing encoder output. |
-| Caller → semantic provider | SemanticService.invoke exchanges UTF-8 JSON. The engine property selects decision, temporal, composition or council. Contract version 1 identifies the wire format. |
+| Caller → semantic provider | SemanticService.invoke exchanges UTF-8 JSON. The engine property selects decision, temporal, composition, causal or council. Contract version 1 identifies the wire format. |
 | Composition → temporal | Resolve a compatible provider for each request. Return a trace only after the temporal service reproduces its final state. |
+| Causal evaluation | Select engine causal with contract 1. The evaluate operation applies typed changes to a causal/1 graph. The explore operation enumerates uncertainty/1 settings and returns joint traces, active edges and unresolved questions. The public profile caps enumeration at 10,000 combinations. |
 | Evidence → evaluation | Keep public test records and independent expected outcomes outside the container. KnowledgeStore saves write-once documents in bundle storage. A probe recalls four facts after a store restart with the Python adapter offline. |
 
-Future causal, simulation and ethical reasoning services should use the same discovery boundary. Each needs its own input and output contract, direct test, failure cases and lifecycle test before its results count as integrated evidence. The current runtime does not connect these future capabilities into a decision loop.
+Future simulation and ethical reasoning services should use the same discovery boundary. Each needs its own input and output contract, direct test, failure cases and lifecycle test before its results count as integrated evidence. The current runtime does not connect these future capabilities into a decision loop.
 
 [See the live service results](runtime.md#lifecycle) · [Reproduce the integration test](runtime.md#replay) · [Review the test coverage](runtime.md#coverage)
+
+## Runtime changes after the library experiments {#proposal}
+
+**Accepted design.** [Validation failure and corrective actions](ArchitectureRepository/architecture/Karaf-Validation-Gap.md) records the gap in the original tests. In the [shared courier experiment](Intellectus_Ethical_Understanding_Routing.md#example), two choices each met one deadline. The mobile readers missed service under one choice and the branch readers under the other. The [direct and live checks](runtime.md#coverage) now compare histories and outcomes for each group.
+
+| Runtime change | Observed result |
+|---|---|
+| Replay the [disguised plans](Intellectus_Ethical_Understanding_Reconstruction.md#completion) through composition and the [courier histories](Intellectus_Ethical_Understanding_Routing.md#completion) through temporal | Both execution paths matched 24 composition plans and 24 courier histories. Accepting a history checks its validity. Choosing a route is a separate capability. |
+| Add one Java causal provider | Changing a [notice](Intellectus_Ethical_Understanding_Causal.md#example) leaves the slot occupied. Stopping dispatch frees it under the original rule. |
+| Evaluate [alternative dependency rules](Intellectus_Ethical_Understanding_Uncertainty.md#example) with the same provider | The branch has zero or one free slot depending on when the hold takes effect. |
+
+Keep the [independent answer checks](Intellectus_Ethical_Understanding_Interventions.md#limits) outside the runtime. The public checks establish how the evidence is handled. The withheld outcomes are still outstanding.
+
+[Read the approved interfaces, tests and implementation order in ADR 002](ArchitectureRepository/architecture/ADR-002-Karaf-Experiment-Integration.md)
 
 ## Components in a round trip
 

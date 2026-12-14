@@ -1,6 +1,6 @@
-# Intellectus Runtime 0.3.0
+# Intellectus Runtime 0.3.1
 
-Karaf hosts the integrated runtime. The OSGi API exports LinguisticAdapter and SemanticService. Language providers use the language property. Semantic providers use contract=1 and engine=decision, temporal, composition or council. Each service is a separate bundle. The KnowledgeStore service stores write-once documents in its bundle data directory. The optional journal probe is a test fixture.
+Karaf hosts the integrated runtime. The OSGi API exports LinguisticAdapter and SemanticService. Language providers use the language property. Semantic providers use contract=1 and engine=decision, temporal, composition, causal or council. Each service is a separate bundle. The KnowledgeStore service stores write-once documents in its bundle data directory. The optional journal probe is a test fixture.
 
 ## Build and install
 
@@ -24,7 +24,7 @@ intellectus:engines
 intellectus:invoke council '{"candidates":[{"type":"affine-integer-v1","intercept":"7","coefficients":["3","-2"]}]}'
 ~~~
 
-For individual installation use intellectus-python, intellectus-typescript, intellectus-temporal, intellectus-decision, intellectus-composition and intellectus-council. Install temporal before invoking composition. Stop a specific bundle with bundle:stop intellectus.temporal and restore it with bundle:start intellectus.temporal. The aggregate feature can keep dependencies installed. A registered composition provider rejects calls without its temporal dependency. Never interpret registration as a health check.
+For individual installation use intellectus-python, intellectus-typescript, intellectus-temporal, intellectus-decision, intellectus-composition, intellectus-causal and intellectus-council. Install temporal before invoking composition. Stop a specific bundle with bundle:stop intellectus.temporal and restore it with bundle:start intellectus.temporal. The aggregate feature can keep dependencies installed. A registered composition provider rejects calls without its temporal dependency. Never interpret registration as a health check.
 
 ## Request contract
 
@@ -35,9 +35,16 @@ Pass one UTF-8 JSON object to SemanticService.invoke. The registry selects the h
 | decision | original and revision WBS 1.4 library packets | linked flag and both choices |
 | temporal | schema, trace, packet from WBS 2.1 | final state by party |
 | composition | schema, contract, modules, packet from WBS 2.2 | composed trace, unmet goals, links and hashes after temporal replay |
+| causal | operation, model (causal/1), original packet, and either intervention for evaluate or evidence (uncertainty/1) and case for explore | packet and model digests, units, values and active edges for evaluate, or joint traces, possible outputs and unresolved questions for explore |
 | council | candidates array of 1–6 affine-integer-v1 proposals | initial assessment and any revisions on the fixed 25-input domain |
 
-Domain rejections raise IllegalArgumentException. A missing provider is an infrastructure failure. The four semantic services execute in Java. Composition submits its generated trace once to the active temporal service and compares the returned state before releasing a result. The council checks supplied candidates against 25 archived observations. It cannot make new observations or contact a model.
+Domain rejections raise IllegalArgumentException. A missing provider is an infrastructure failure. The five semantic services execute in Java. Composition submits its generated trace once to the active temporal service and compares the returned state before releasing a result. The council checks supplied candidates against 25 archived observations. It cannot make new observations or contact a model.
+
+## Causal requests
+
+Use the public library profile and the original decision packet. The evaluate operation takes a map from node ID to unit and value. Overriding notice changes an observation. Overriding dispatch also changes the slot balance. The explore operation accepts hold, authorized, wait, remaining and set. A null dimension expands its declared options while an absent field fails. Enumeration is capped at 10,000 combinations and produces no probabilities. Read each joint trace before combining results.
+
+The replay inventory maps each line of causal.in to the corresponding result in causal.out. Direct Java outputs are in causal.direct.json. Requests use only public inputs. Keep independent answers and scoring outside Karaf. The 3.3 checks validate schedules and dispatch decisions supplied by the fixture. The Java service does not select a route.
 
 ## Replay and measure on another machine
 

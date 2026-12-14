@@ -53,11 +53,18 @@ def fixtures():
 
 def write_inputs(work, fixtures):
     for engine,(cases,expected) in fixtures.items():
+        if list(cases) != list(expected): raise ValueError(engine+" ordering")
         (work/f"{engine}.in").write_text("".join(json.dumps(case)+"\n" for case in cases.values()),encoding="utf8")
         (work/f"{engine}.expected.json").write_text(json.dumps(expected,indent=2),encoding="utf8")
     original=(work/"composition.in").read_text().splitlines()[0]+"\n"
     for name in ("missing","restored","stopped","restarted"):
         (work/f"{name}.in").write_text(original,encoding="utf8")
+
+
+    first=(work/"causal.in").read_bytes().splitlines(keepends=True)[0]
+    for name in ("absent","back"):
+        (work/f"{name}.in").write_bytes(first)
+    (work/"independent.in").write_text(original,encoding="utf8")
 
 
 def commands(work, bundles):
@@ -78,6 +85,10 @@ def commands(work, bundles):
         "bundle:start intellectus.linguistic.python","intellectus:assertAdapters python,typescript","knowledge:compare",encode[0],
         "intellectus:replay temporal temporal","intellectus:replay composition composition",
         "intellectus:replay council council","intellectus:replay decision decision",
+        "intellectus:replay causal causal",
+        "bundle:stop intellectus.causal","intellectus:engines","intellectus:replay causal absent",
+        "intellectus:replay composition independent",
+        "bundle:start intellectus.causal","intellectus:engines","intellectus:replay causal back",
         "bundle:stop intellectus.temporal","intellectus:engines","intellectus:replay composition missing",
         "bundle:start intellectus.temporal","intellectus:engines","intellectus:replay composition restored",
         "bundle:stop intellectus.composition","intellectus:engines","intellectus:replay composition stopped",
@@ -129,9 +140,13 @@ def check(work,cases):
         require((work/f"{test}.out").read_text().strip()=="UNAVAILABLE "+reason, test)
     for test in ["restored","restarted"]:
         require((work/f"{test}.out").read_bytes()==(work/"composition.out").read_bytes().splitlines(keepends=True)[0],test)
-    all_engines="composition,council,decision,temporal"
+    require((work/"absent.out").read_text().strip()=="UNAVAILABLE Inactive service: causal","causal absent")
+    for test,engine in [("back","causal"),("independent","composition")]:
+        require((work/f"{test}.out").read_bytes()==(work/f"{engine}.out").read_bytes().splitlines(keepends=True)[0],test)
+    old="composition,council,decision,temporal"
+    all_engines="causal,"+old
     engines=re.findall(r"ENGINES ([a-z,]+)",log)
-    require(engines==["none",all_engines,"composition,council,decision",all_engines,"council,decision,temporal",all_engines],str(engines))
+    require(engines==["none",all_engines,old,all_engines,"causal,composition,council,decision",all_engines,"causal,council,decision,temporal",all_engines],str(engines))
     adapters=re.findall(r"INTELLECTUS_PASS adapters ([a-z,]+)",log)
     require(adapters==["none","python,typescript","typescript","python,typescript"],str(adapters))
     require(re.findall(r"INTELLECTUS_PASS encode ([a-z]+)",log)==["python","typescript","python"],"encoder parity")
@@ -140,7 +155,7 @@ def check(work,cases):
     journals=list((work/"apache-karaf-4.4.13/data").rglob("trial.ndjson"))
     require(len(journals)==1 and sha256(journals[0].read_bytes()).hexdigest()==hashes[0],"stored journal")
     (work/"trial.ndjson").write_bytes(journals[0].read_bytes())
-    summary.update(encoding_checks=3,registry=engines,adapters=adapters,journal_sha256=hashes[0],restart_checks=4)
+    summary.update(encoding_checks=3,registry=engines,adapters=adapters,journal_sha256=hashes[0],restart_checks=6)
     (work/"results.json").write_text(json.dumps(summary,indent=2),encoding="utf8")
     print("PASS",summary)
 
@@ -167,15 +182,21 @@ def main():
     if not args.bundles:
         subprocess.run(["pwsh","-NoProfile","-File",RUNTIME/"Build-KarafBundles.ps1",
                         "-OsgiJar",home/"lib/boot/osgi.core-8.0.0.jar","-OutputDirectory",bundles],check=True)
-    cases=fixtures()
+    import experiments
+    cases=experiments.extend(EVIDENCE, fixtures())
+    index=dict(archives=experiments.PINS,cases={k:list(v[0]) for k,v in cases.items()})
+    (work/'inventory.json').write_text(json.dumps(index,indent=2),encoding='utf8')
     write_inputs(work,cases)
     launch(work,home,bundles)
     check(work,cases)
     if args.measure:
         subprocess.run([sys.executable,"-B",RUNTIME/"test/measure.py",work],check=True)
+        for engine, (_, expected) in cases.items():
+            if read(work/(engine+'.direct.json')) != expected:
+                raise ValueError('Direct results: '+engine)
         recorded = ROOT/"recorded/coverage.json"
         if recorded.exists():
-            for key in ["coverage","java-lines","tests","understanding","knowledge","bridge","java"]:
+            for key in ["inventory","results","coverage","java-lines","tests","understanding","knowledge","bridge","java"]:
                 if read(work/(key+".json"))!=read(recorded.parent/(key+".json")):
                     raise ValueError("Replay differs: "+key)
             print("Matched recorded coverage and per-line test attribution")

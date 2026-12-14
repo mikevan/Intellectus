@@ -17,7 +17,7 @@ final class Decision {
         return obj("choices",List.of(first,next),"linked",true);
     }
 
-    private static String validate(JsonObject record,JsonObject prior) {
+    static String validate(JsonObject record,JsonObject prior) {
         fields(record,"version mode case unit scope policy evidence options forecast recommendation previous");
         check(str(record,"version").equals("1.0") && str(record,"mode").equals("synthetic"),"scope");
         check(str(record,"case").equals("public-library") &&
