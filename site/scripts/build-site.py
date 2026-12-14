@@ -78,7 +78,7 @@ groups = {
     "Architecture": "architecture semantic-model models",
     "Software": "projects understanding complexity witness deeptest untangleit keepsafe madt runtime linguistic colibri-setup colibri-windows colibri-mac-linux downloads",
     "Research": "research research-plan investigations foundations rt-1 equivalence workflows analytics testing testing-evidence archive",
-    "Documentation": "documentation user-guide developer-guide glossary standards",
+    "Documentation": "documentation user-guide developer-guide glossary standards Intellectus_Ethical_Understanding_WBS",
     "Community": "community charter",
 }
 repo = 'https://github.com/mikevan/Intellectus'
@@ -172,6 +172,8 @@ def shell(slug,title,content,description):
 
 for slug,(title,body) in docs.items():
     content=render(body) if slug!='index' else home
+    if slug == 'Intellectus_Ethical_Understanding_WBS':
+        content = '<p><a href="Intellectus_Ethical_Understanding_Tracker.csv" download>Download the planning tracker (CSV)</a></p>' + content
     if slug == 'equivalence':
         content=content.replace('<p>{{PILOT_RESULTS}}</p>',pilot_results())
     plain=html.unescape(re.sub(r'<[^>]+>', ' ',content))
