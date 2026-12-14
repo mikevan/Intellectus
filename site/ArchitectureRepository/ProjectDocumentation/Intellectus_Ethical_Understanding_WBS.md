@@ -42,14 +42,14 @@ Each leaf is a trackable work package. Dependencies list required input packages
 |---|---|---|---|---|---|---|
 | 2.1 | Temporal semantic schema | Pre/postconditions, branching, concurrency, exceptions, resources and provenance | 1.4 | Ontology lead | 4 | [Yes](Intellectus_Ethical_Understanding_Temporal.md#completion) |
 | 2.2 | Composition engine | Composed flows preserve state obligations and cross-module dependencies | 2.1 | Runtime engineer | 8 | [Yes](Intellectus_Ethical_Understanding_Composition.md#completion) |
-| 2.3 | Disguised-module and reconstruction fixtures | Equivalent implementations and misleading labels with independently specified expected behavior | 1.3,2.1 | Evaluation lead | 5 | No |
-| 2.4 | Independent behavioral evaluation | Ontology-only evaluator predicts composed outcomes; failures and scope documented | 2.2,2.3 | Independent reviewer | 3 | No |
+| 2.3 | Disguised-module and reconstruction fixtures | Equivalent implementations and misleading labels with independently specified expected behavior | 1.3,2.1 | Evaluation lead | 5 | [Yes](Intellectus_Ethical_Understanding_Reconstruction.md#completion) |
+| 2.4 | Independent behavioral evaluation | Ontology-only evaluator predicts composed outcomes; failures and scope documented | 2.2,2.3 | Independent reviewer | 3 | [Public run complete](Intellectus_Ethical_Understanding_Evaluation.md#completion) · Replication pending |
 
-### 3.0 Causal world model
+### 3.0 Causal world model {#causal}
 
 | WBS | Work package | Deliverable / completion criteria | Depends on | Discipline | Effort (person-days) | Completed? |
 |---|---|---|---|---|---|---|
-| 3.1 | Typed causal dependency schema | Requires/enables/consumes/inhibits/delays/informs/controls with units and intervention semantics | 1.4 | Ontology lead | 4 | No |
+| 3.1 | Typed causal dependency schema | Requires/enables/consumes/inhibits/delays/informs/controls with units and intervention semantics | 1.4 | Ontology lead | 4 | [Yes](Intellectus_Ethical_Understanding_Causal.md#completion) |
 | 3.2 | Evidence and uncertainty model | Edge provenance, conditions, delays, parameter ranges, missing dependencies and alternative models | 3.1 | Causal modeling lead | 5 | No |
 | 3.3 | Bounded dependency fixture | Synthetic resource-routing scenario with dependent service, fallback and recovery; benign/harmful/uncertain variants | 2.1,3.1 | Simulation engineer | 6 | No |
 | 3.4 | Intervention ground truth | Withheld interventions and independently authored expected outcomes; no retrospective-only scoring | 3.2,3.3 | Evaluation lead | 4 | No |

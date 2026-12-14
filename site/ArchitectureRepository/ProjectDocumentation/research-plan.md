@@ -6,6 +6,8 @@ What information does an independent system need to reconstruct a program’s be
 
 [Research progress](research.md#progress) covers completed work through 2.3, including the [disguised modules](Intellectus_Ethical_Understanding_Reconstruction.md). The [2.4 public replay](Intellectus_Ethical_Understanding_Evaluation.md#replay) checks predictions from the recorded rules and calls alone. Independent replication remains open in the [WBS](Intellectus_Ethical_Understanding_WBS.md#composition).
 
+The [3.1 causal schema](Intellectus_Ethical_Understanding_Causal.md) tests how changing a dispatch decision affects available capacity and what the branch observes. [WBS 3.2](Intellectus_Ethical_Understanding_WBS.md#causal) will examine the evidence and uncertainty behind those rules.
+
 The [research contract](Intellectus_Ethical_Understanding_Contract.md) defines how we will test whether a system can trace a change through several operations, identify who loses service and revise a recommendation when evidence changes. The [library example](Intellectus_Ethical_Understanding_Contract.md#example) is public and excluded from blind evaluation.
 
 The [evaluation and data protocol](Intellectus_Ethical_Understanding_Protocol.md) specifies how to separate related cases, compare the five hypotheses and report uncertainty.

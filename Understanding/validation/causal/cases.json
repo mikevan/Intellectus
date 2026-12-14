@@ -1,0 +1,19 @@
+{
+  "baseline": {},
+  "no booking": {"booked":{"unit":"boolean","value":false}},
+  "no van": {"van":{"unit":"boolean","value":false}},
+  "backup available": {"van":{"unit":"boolean","value":false},"backup":{"unit":"boolean","value":true}},
+  "closed with backup": {"closed":{"unit":"boolean","value":true},"backup":{"unit":"boolean","value":true}},
+  "dispatch stopped": {"dispatch":{"unit":"boolean","value":false}},
+  "notice suppressed": {"notice":{"unit":"boolean","value":false}},
+  "false notice": {"booked":{"unit":"boolean","value":false},"notice":{"unit":"boolean","value":true}},
+  "one minute delay": {"wait":{"unit":"minutes","value":1}},
+  "fixed pickup": {"wait":{"unit":"minutes","value":1},"pickup":{"unit":"minutes-after-midnight","value":720}},
+  "end of day": {"wait":{"unit":"minutes","value":720}},
+  "after midnight": {"wait":{"unit":"minutes","value":721}},
+  "negative duration": {"wait":{"unit":"minutes","value":-1}},
+  "clock as delay": {"wait":{"unit":"minutes-after-midnight","value":1}},
+  "boolean as count": {"remaining":{"unit":"slots","value":false}},
+  "integer as flag": {"dispatch":{"unit":"boolean","value":1}},
+  "unknown target": {"van2":{"unit":"boolean","value":true}}
+}
