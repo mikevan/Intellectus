@@ -1,0 +1,26 @@
+{
+  "version": "causal/1",
+  "packet": "a3ed489eef83d95f92661ce12eda7c17561c354ce7c15f18597555548fa0bef6",
+  "nodes": {
+    "booked": {"party":"mobile","kind":"fact","unit":"boolean","base":true},
+    "van": {"party":"mobile","kind":"fact","unit":"boolean","base":true},
+    "backup": {"party":"mobile","kind":"fact","unit":"boolean","base":false},
+    "closed": {"party":"mobile","kind":"fact","unit":"boolean","base":false},
+    "release": {"party":"mobile","kind":"gate","unit":"boolean","base":null},
+    "dispatch": {"party":"mobile","kind":"switch","unit":"boolean","base":null},
+    "notice": {"party":"branch","kind":"observation","unit":"boolean","base":null},
+    "remaining": {"party":"branch","kind":"balance","unit":"slots","base":1},
+    "wait": {"party":"mobile","kind":"duration","unit":"minutes","base":0},
+    "pickup": {"party":"mobile","kind":"clock","unit":"minutes-after-midnight","base":720}
+  },
+  "edges": [
+    {"source":"booked","target":"release","relation":"requires","unit":"boolean","amount":null,"evidence":"booking"},
+    {"source":"van","target":"release","relation":"enables","unit":"boolean","amount":null,"evidence":"van"},
+    {"source":"backup","target":"release","relation":"enables","unit":"boolean","amount":null,"evidence":"van"},
+    {"source":"closed","target":"release","relation":"inhibits","unit":"boolean","amount":null,"evidence":"booking"},
+    {"source":"release","target":"dispatch","relation":"controls","unit":"boolean","amount":null,"evidence":"booking"},
+    {"source":"dispatch","target":"notice","relation":"informs","unit":"boolean","amount":null,"evidence":"booking"},
+    {"source":"dispatch","target":"remaining","relation":"consumes","unit":"slots","amount":1,"evidence":"booking"},
+    {"source":"wait","target":"pickup","relation":"delays","unit":"minutes","amount":null,"evidence":"van"}
+  ]
+}

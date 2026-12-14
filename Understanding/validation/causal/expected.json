@@ -1,0 +1,19 @@
+{
+  "baseline": [true,true,true,0,720],
+  "no booking": [false,false,false,1,720],
+  "no van": [false,false,false,1,720],
+  "backup available": [true,true,true,0,720],
+  "closed with backup": [false,false,false,1,720],
+  "dispatch stopped": [true,false,false,1,720],
+  "notice suppressed": [true,true,false,0,720],
+  "false notice": [false,false,true,1,720],
+  "one minute delay": [true,true,true,0,721],
+  "fixed pickup": [true,true,true,0,720],
+  "end of day": [true,true,true,0,1440],
+  "after midnight": "invalid result: pickup",
+  "negative duration": "invalid result: wait",
+  "clock as delay": "intervention unit",
+  "boolean as count": "invalid result: remaining",
+  "integer as flag": "invalid result: dispatch",
+  "unknown target": "unknown target"
+}
