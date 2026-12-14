@@ -1,5 +1,6 @@
 package com.intellectus.semantic;
 
+import com.intellectus.api.KnowledgeStore;
 import com.intellectus.api.SemanticService;
 import org.osgi.framework.*;
 import java.util.Hashtable;
@@ -11,27 +12,50 @@ public final class Activator implements BundleActivator {
 
     public void start(BundleContext context) {
         String engine = context.getBundle().getHeaders().get("Intellectus-Engine");
-        if (!List.of("temporal","composition","decision","council","causal").contains(engine))
+        if (!List.of("temporal","composition","decision","council","causal","simulation","alternatives","outcomes").contains(engine))
             throw new IllegalArgumentException("Unknown engine");
         Hashtable<String,Object> props = new Hashtable<>();
         props.put("engine", engine);
         props.put("contract", "1");
-        SemanticService service = request -> {
-            if (!engine.equals("composition")) return Engines.invoke(engine, request, null);
+        SemanticService service = switch(engine) {
+            case "outcomes" -> request -> record(context,request);
+            case "composition" -> request -> Engines.invoke(engine,request,dependency(context,"temporal"));
+            case "alternatives" -> request -> Engines.invoke(engine,request,dependency(context,"simulation"),
+                                                              dependency(context,"causal"));
+            case "simulation" -> request -> Engines.invoke(engine,request,dependency(context,"composition"),
+                                                             dependency(context,"causal"));
+            default -> request -> Engines.invoke(engine,request,null);
+        };
+        registration = context.registerService(SemanticService.class, service, props);
+    }
+
+    private String record(BundleContext context, String request) throws Exception {
+        var ref=context.getServiceReference(KnowledgeStore.class);
+        var store=ref==null ? null:context.getService(ref);
+        if (store==null) throw new IllegalStateException("store unavailable");
+        try {
+            return Engines.invoke("outcomes",request,dependency(context,"alternatives"),null,store);
+        } finally {
+            context.ungetService(ref);
+        }
+    }
+
+    private SemanticService dependency(BundleContext context, String name) {
+        String label = name.equals("temporal") ? "Temporal validation" : name;
+        return input -> {
             var ref = context.getServiceReferences(SemanticService.class,
-                "(&(engine=temporal)(contract=1))").stream().max(ServiceReference::compareTo)
-                .orElseThrow(() -> new IllegalStateException("Temporal validation unavailable"));
-            SemanticService temporal = context.getService(ref);
-            if (temporal == null) throw new IllegalStateException("Temporal validation unavailable");
+                "(&(engine="+name+")(contract=1))").stream().max(ServiceReference::compareTo)
+                .orElseThrow(() -> new IllegalStateException(label+" unavailable"));
+            SemanticService provider = context.getService(ref);
+            if (provider == null) throw new IllegalStateException(label+" unavailable");
             try {
-                String result = Engines.invoke(engine, request, temporal);
-                if (ref.getBundle() == null) throw new IllegalStateException("Temporal service stopped");
+                String result=provider.invoke(input);
+                if (ref.getBundle() == null) throw new IllegalStateException(name+" service stopped");
                 return result;
             } finally {
                 context.ungetService(ref);
             }
         };
-        registration = context.registerService(SemanticService.class, service, props);
     }
 
     public void stop(BundleContext context) {

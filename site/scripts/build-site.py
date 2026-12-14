@@ -205,7 +205,7 @@ for slug,(title,body) in docs.items():
         if len(toc)>2:
             siblings+='<strong>On this page</strong>'+''.join(toc)
         if slug in deliverables:
-            target = {'1': 'foundation', '2': 'composition', '3': 'causal'}[title.split()[1].split('.')[0]]
+            target = {'1': 'foundation', '2': 'composition', '3': 'causal', '4': 'simulation'}[title.split()[1].split('.')[0]]
             paging=f'<a href="{wbs}.html#{target}">← Back to the WBS table</a>'
         else:
             i=items.index(slug)

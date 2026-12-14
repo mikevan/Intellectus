@@ -6,21 +6,26 @@ Intellectus connects observations to claims about behavior. Consider the claim t
 
 ## Integrated service runtime {#karaf}
 
-Apache Karaf is the service container for integrated Intellectus runs. The OSGi registry connects callers to two language adapters, five Java semantic providers and a Java storage service. Direct tests call the same classes as the registered services. Only the language adapters launch Node for encoding. The council evaluates proposals against stored observations.
+Apache Karaf is the service container for integrated Intellectus runs. The OSGi registry connects callers to two language adapters, eight Java semantic providers and a Java storage service. Direct tests call the same classes as the registered services. Only the language adapters launch Node for encoding. The council evaluates proposals against stored observations.
 
-[Karaf services and the language bridge](karaf-runtime.svg)
+[Original Karaf services and the language bridge](karaf-runtime.svg)
+
+The original diagram predates the causal, simulation, alternatives and outcomes providers. The table includes all four.
 
 Consider the mobile library example. Composition combines the desk, van and branch histories. It then asks the active temporal service to replay the combined events. If that service stops, the caller receives an availability error. Reporting that the readers received their books would require a successful validation.
 
 | Boundary | Contract |
 |---|---|
 | Source → representation | LinguisticAdapter selects Python or TypeScript through the language property. The Node bridge preserves the existing encoder output. |
-| Caller → semantic provider | SemanticService.invoke exchanges UTF-8 JSON. The engine property selects decision, temporal, composition, causal or council. Contract version 1 identifies the wire format. |
+| Caller → semantic provider | SemanticService.invoke exchanges UTF-8 JSON. The engine property selects decision, temporal, composition, causal, simulation, alternatives, outcomes or council. Contract version 1 identifies the wire format. |
 | Composition → temporal | Resolve a compatible provider for each request. Return a trace only after the temporal service reproduces its final state. |
 | Causal evaluation | Select engine causal with contract 1. The evaluate operation applies typed changes to a causal/1 graph. The explore operation enumerates uncertainty/1 settings and returns joint traces, active edges and unresolved questions. The public profile caps enumeration at 10,000 combinations. |
+| Simulation → causal and composition | The [simulation/1 provider](Intellectus_Ethical_Understanding_Simulation.md#method) resolves retry conditions through causal evaluation. It schedules work on a request-local queue and sends the generated calls and handoffs to composition for temporal replay. No simulation result is returned if a required service is unavailable. |
+| Alternatives → causal and simulation | The [alternatives/1 provider](Intellectus_Ethical_Understanding_Alternatives.md#method) holds a scenario and its assumptions fixed while simulation runs each response in isolation. It keeps the actual response, feasibility and party outcomes together. |
+| Outcomes → alternatives and storage | The [outcomes/1 provider](Intellectus_Ethical_Understanding_Outcomes.md#method) keeps forecasts separate from comparison requests. It stores the input, validated traces and party outcomes together. Reads check the record digest and ID without rerunning the simulation. |
 | Evidence → evaluation | Keep public test records and independent expected outcomes outside the container. KnowledgeStore saves write-once documents in bundle storage. A probe recalls four facts after a store restart with the Python adapter offline. |
 
-Future simulation and ethical reasoning services should use the same discovery boundary. Each needs its own input and output contract, direct test, failure cases and lifecycle test before its results count as integrated evidence. The current runtime does not connect these future capabilities into a decision loop.
+Future ethical reasoning services should use the same discovery boundary. Each needs its own input and output contract, direct test, failure cases and lifecycle test before its results count as integrated evidence. The current runtime does not connect these future capabilities into a decision loop.
 
 [See the live service results](runtime.md#lifecycle) · [Reproduce the integration test](runtime.md#replay) · [Review the test coverage](runtime.md#coverage)
 

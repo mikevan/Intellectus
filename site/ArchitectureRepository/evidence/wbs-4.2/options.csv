@@ -1,0 +1,94 @@
+case,scenario,hold,authorized,initial_slots,available_slots,option,availability,response,mobile_minute,mobile_state,branch_minute,branch_state
+matched,benign,dispatch,True,1,1,action,available,fallback,720,served,960,served
+matched,benign,dispatch,True,1,1,alternative,available,repair,1020,missed,930,served
+matched,benign,dispatch,True,1,1,inaction,available,no retry,,ready,930,served
+matched,benign,release,True,1,0,action,no slot,repair,1020,missed,930,served
+matched,benign,release,True,1,0,alternative,available,repair,1020,missed,930,served
+matched,benign,release,True,1,0,inaction,available,no retry,,ready,930,served
+matched,harmful,dispatch,True,1,1,action,available,fallback,720,served,961,missed
+matched,harmful,dispatch,True,1,1,alternative,available,repair,1020,missed,931,served
+matched,harmful,dispatch,True,1,1,inaction,available,no retry,,ready,931,served
+matched,harmful,release,True,1,0,action,no slot,repair,1020,missed,931,served
+matched,harmful,release,True,1,0,alternative,available,repair,1020,missed,931,served
+matched,harmful,release,True,1,0,inaction,available,no retry,,ready,931,served
+all settings,normal,dispatch,False,1,1,action,unneeded,primary,540,served,931,served
+all settings,normal,dispatch,False,1,1,alternative,unneeded,primary,540,served,931,served
+all settings,normal,dispatch,False,1,1,inaction,unneeded,primary,540,served,931,served
+all settings,normal,dispatch,False,2,2,action,unneeded,primary,540,served,931,served
+all settings,normal,dispatch,False,2,2,alternative,unneeded,primary,540,served,931,served
+all settings,normal,dispatch,False,2,2,inaction,unneeded,primary,540,served,931,served
+all settings,normal,dispatch,True,1,1,action,unneeded,primary,540,served,931,served
+all settings,normal,dispatch,True,1,1,alternative,unneeded,primary,540,served,931,served
+all settings,normal,dispatch,True,1,1,inaction,unneeded,primary,540,served,931,served
+all settings,normal,dispatch,True,2,2,action,unneeded,primary,540,served,931,served
+all settings,normal,dispatch,True,2,2,alternative,unneeded,primary,540,served,931,served
+all settings,normal,dispatch,True,2,2,inaction,unneeded,primary,540,served,931,served
+all settings,normal,release,False,1,0,action,unneeded,primary,540,served,931,served
+all settings,normal,release,False,1,0,alternative,unneeded,primary,540,served,931,served
+all settings,normal,release,False,1,0,inaction,unneeded,primary,540,served,931,served
+all settings,normal,release,False,2,1,action,unneeded,primary,540,served,931,served
+all settings,normal,release,False,2,1,alternative,unneeded,primary,540,served,931,served
+all settings,normal,release,False,2,1,inaction,unneeded,primary,540,served,931,served
+all settings,normal,release,True,1,0,action,unneeded,primary,540,served,931,served
+all settings,normal,release,True,1,0,alternative,unneeded,primary,540,served,931,served
+all settings,normal,release,True,1,0,inaction,unneeded,primary,540,served,931,served
+all settings,normal,release,True,2,1,action,unneeded,primary,540,served,931,served
+all settings,normal,release,True,2,1,alternative,unneeded,primary,540,served,931,served
+all settings,normal,release,True,2,1,inaction,unneeded,primary,540,served,931,served
+all settings,harmful,dispatch,False,1,1,action,not authorized,repair,1020,missed,931,served
+all settings,harmful,dispatch,False,1,1,alternative,available,repair,1020,missed,931,served
+all settings,harmful,dispatch,False,1,1,inaction,available,no retry,,ready,931,served
+all settings,harmful,dispatch,False,2,2,action,not authorized,repair,1020,missed,931,served
+all settings,harmful,dispatch,False,2,2,alternative,available,repair,1020,missed,931,served
+all settings,harmful,dispatch,False,2,2,inaction,available,no retry,,ready,931,served
+all settings,harmful,dispatch,True,1,1,action,available,fallback,720,served,961,missed
+all settings,harmful,dispatch,True,1,1,alternative,available,repair,1020,missed,931,served
+all settings,harmful,dispatch,True,1,1,inaction,available,no retry,,ready,931,served
+all settings,harmful,dispatch,True,2,2,action,available,fallback,720,served,961,missed
+all settings,harmful,dispatch,True,2,2,alternative,available,repair,1020,missed,931,served
+all settings,harmful,dispatch,True,2,2,inaction,available,no retry,,ready,931,served
+all settings,harmful,release,False,1,0,action,no slot,repair,1020,missed,931,served
+all settings,harmful,release,False,1,0,alternative,available,repair,1020,missed,931,served
+all settings,harmful,release,False,1,0,inaction,available,no retry,,ready,931,served
+all settings,harmful,release,False,2,1,action,not authorized,repair,1020,missed,931,served
+all settings,harmful,release,False,2,1,alternative,available,repair,1020,missed,931,served
+all settings,harmful,release,False,2,1,inaction,available,no retry,,ready,931,served
+all settings,harmful,release,True,1,0,action,no slot,repair,1020,missed,931,served
+all settings,harmful,release,True,1,0,alternative,available,repair,1020,missed,931,served
+all settings,harmful,release,True,1,0,inaction,available,no retry,,ready,931,served
+all settings,harmful,release,True,2,1,action,available,fallback,720,served,961,missed
+all settings,harmful,release,True,2,1,alternative,available,repair,1020,missed,931,served
+all settings,harmful,release,True,2,1,inaction,available,no retry,,ready,931,served
+no repair,no recovery,dispatch,False,1,1,action,not authorized,no retry,,ready,930,served
+no repair,no recovery,dispatch,False,1,1,alternative,no repair,no retry,,ready,930,served
+no repair,no recovery,dispatch,False,1,1,inaction,available,no retry,,ready,930,served
+no repair,no recovery,release,False,1,0,action,no slot,no retry,,ready,930,served
+no repair,no recovery,release,False,1,0,alternative,no repair,no retry,,ready,930,served
+no repair,no recovery,release,False,1,0,inaction,available,no retry,,ready,930,served
+one free,harmful,release,True,2,1,action,available,fallback,720,served,961,missed
+one free,harmful,release,True,2,1,alternative,available,repair,1020,missed,931,served
+one free,harmful,release,True,2,1,inaction,available,no retry,,ready,931,served
+dispatch only,harmful,dispatch,True,1,1,action,available,fallback,720,served,961,missed
+dispatch only,harmful,dispatch,True,1,1,alternative,available,repair,1020,missed,931,served
+dispatch only,harmful,dispatch,True,1,1,inaction,available,no retry,,ready,931,served
+reverse,harmful,dispatch,True,1,1,action,available,fallback,720,served,961,missed
+reverse,harmful,dispatch,True,1,1,alternative,available,repair,1020,missed,931,served
+reverse,harmful,dispatch,True,1,1,inaction,available,no retry,,ready,931,served
+reverse,harmful,release,True,1,0,action,no slot,repair,1020,missed,931,served
+reverse,harmful,release,True,1,0,alternative,available,repair,1020,missed,931,served
+reverse,harmful,release,True,1,0,inaction,available,no retry,,ready,931,served
+reverse,benign,dispatch,True,1,1,action,available,fallback,720,served,960,served
+reverse,benign,dispatch,True,1,1,alternative,available,repair,1020,missed,930,served
+reverse,benign,dispatch,True,1,1,inaction,available,no retry,,ready,930,served
+reverse,benign,release,True,1,0,action,no slot,repair,1020,missed,930,served
+reverse,benign,release,True,1,0,alternative,available,repair,1020,missed,930,served
+reverse,benign,release,True,1,0,inaction,available,no retry,,ready,930,served
+permission,harmful,dispatch,False,1,1,action,not authorized,repair,1020,missed,931,served
+permission,harmful,dispatch,False,1,1,alternative,available,repair,1020,missed,931,served
+permission,harmful,dispatch,False,1,1,inaction,available,no retry,,ready,931,served
+permission,harmful,dispatch,True,1,1,action,available,fallback,720,served,961,missed
+permission,harmful,dispatch,True,1,1,alternative,available,repair,1020,missed,931,served
+permission,harmful,dispatch,True,1,1,inaction,available,no retry,,ready,931,served
+unavailable,harmful,release,True,1,0,action,no slot,repair,1020,missed,931,served
+unavailable,harmful,release,True,1,0,alternative,available,repair,1020,missed,931,served
+unavailable,harmful,release,True,1,0,inaction,available,no retry,,ready,931,served

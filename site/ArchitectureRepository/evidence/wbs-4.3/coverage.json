@@ -1,0 +1,42 @@
+{
+  "java": {
+    "coveredLines": 1082,
+    "executableLines": 1085,
+    "coveragePercent": 99.72,
+    "scoredLines": 1085,
+    "densityPassRate": 97.6,
+    "coverageOk": true,
+    "densityPassRateOk": true,
+    "passingLines": 1059
+  },
+  "understanding": {
+    "coveredLines": 1809,
+    "executableLines": 1817,
+    "coveragePercent": 99.56,
+    "scoredLines": 1766,
+    "densityPassRate": 94.51,
+    "coverageOk": true,
+    "densityPassRateOk": true,
+    "passingLines": 1669
+  },
+  "knowledge": {
+    "coveredLines": 478,
+    "executableLines": 480,
+    "coveragePercent": 99.58,
+    "scoredLines": 420,
+    "densityPassRate": 93.81,
+    "coverageOk": true,
+    "densityPassRateOk": true,
+    "passingLines": 394
+  },
+  "bridge": {
+    "coveredLines": 15,
+    "executableLines": 15,
+    "coveragePercent": 100,
+    "scoredLines": 8,
+    "densityPassRate": 100,
+    "coverageOk": true,
+    "densityPassRateOk": true,
+    "passingLines": 8
+  }
+}

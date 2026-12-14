@@ -32,7 +32,7 @@ function Compile([string]$kind,[string]$cp,[string]$source="java/$kind") {
 function Bundle([string]$id,[string]$classes,[string[]]$headers){
     $mf=Join-Path $build "$id.mf"
     $jarFile=Join-Path $build "$id.jar"
-    @('Manifest-Version: 1.0','Bundle-ManifestVersion: 2',"Bundle-SymbolicName: $id",'Bundle-Version: 0.3.1','Bundle-RequiredExecutionEnvironment: JavaSE-17') + $headers + @('') | Set-Content -LiteralPath $mf -Encoding ascii
+    @('Manifest-Version: 1.0','Bundle-ManifestVersion: 2',"Bundle-SymbolicName: $id",'Bundle-Version: 0.3.5','Bundle-RequiredExecutionEnvironment: JavaSE-17') + $headers + @('') | Set-Content -LiteralPath $mf -Encoding ascii
     & $jarPath --create --file $jarFile --manifest $mf -C $classes .
     if($LASTEXITCODE -ne 0){throw "jar failed: $id"}
     return $jarFile
@@ -53,64 +53,82 @@ Copy-Item "$root/java/semantic/observations.json" $semantic
 $persistence=Compile 'persistence' $cp 'persistence/java'
 $journal=Bundle 'intellectus.persistence.probe' $persistence @('Bundle-Activator: com.intellectus.persistence.Activator','Import-Package: com.intellectus.api;version="[0.3,0.4)",org.osgi.framework,com.google.gson,com.google.gson.stream')
 $engines=@{}
-foreach ($engine in 'temporal','composition','council','decision','causal') {
+foreach ($engine in 'temporal','composition','council','decision','causal','simulation','alternatives','outcomes') {
     $engines[$engine]=Bundle "intellectus.$engine" $semantic @('Bundle-Activator: com.intellectus.semantic.Activator','Import-Package: com.intellectus.api;version="[0.3,0.4)",org.osgi.framework,com.google.gson,com.google.gson.stream',"Intellectus-Engine: $engine")
 }
 function Uri([string]$path){[Security.SecurityElement]::Escape(([uri]$path).AbsoluteUri)}
 $xml=@"
 <?xml version="1.0" encoding="UTF-8"?>
 <features name="intellectus-prototype" xmlns="http://karaf.apache.org/xmlns/features/v1.4.0">
-  <feature name="intellectus-core" version="0.3.1">
+  <feature name="intellectus-core" version="0.3.5">
     <bundle>$(Uri $GsonJar)</bundle>
     <bundle>$(Uri $apiJar)</bundle>
     <bundle>$(Uri $probeJar)</bundle>
   </feature>
-  <feature name="intellectus-python" version="0.3.1">
-    <feature version="0.3.1">intellectus-core</feature>
+  <feature name="intellectus-python" version="0.3.5">
+    <feature version="0.3.5">intellectus-core</feature>
     <bundle>$(Uri $python)</bundle>
   </feature>
-  <feature name="intellectus-typescript" version="0.3.1">
-    <feature version="0.3.1">intellectus-core</feature>
+  <feature name="intellectus-typescript" version="0.3.5">
+    <feature version="0.3.5">intellectus-core</feature>
     <bundle>$(Uri $typescript)</bundle>
   </feature>
-  <feature name="intellectus-temporal" version="0.3.1">
-    <feature version="0.3.1">intellectus-core</feature>
+  <feature name="intellectus-temporal" version="0.3.5">
+    <feature version="0.3.5">intellectus-core</feature>
     <bundle>$(Uri $engines['temporal'])</bundle>
   </feature>
-  <feature name="intellectus-composition" version="0.3.1">
-    <feature version="0.3.1">intellectus-core</feature>
+  <feature name="intellectus-composition" version="0.3.5">
+    <feature version="0.3.5">intellectus-core</feature>
     <bundle>$(Uri $engines['composition'])</bundle>
   </feature>
-  <feature name="intellectus-causal" version="0.3.1">
-    <feature version="0.3.1">intellectus-core</feature>
+  <feature name="intellectus-outcomes" version="0.3.5">
+    <feature version="0.3.5">intellectus-alternatives</feature>
+    <feature version="0.3.5">intellectus-store</feature>
+    <bundle>$(Uri $engines['outcomes'])</bundle>
+  </feature>
+  <feature name="intellectus-alternatives" version="0.3.5">
+    <feature version="0.3.5">intellectus-simulation</feature>
+    <bundle>$(Uri $engines['alternatives'])</bundle>
+  </feature>
+  <feature name="intellectus-simulation" version="0.3.5">
+    <feature version="0.3.5">intellectus-composition</feature>
+    <feature version="0.3.5">intellectus-causal</feature>
+    <feature version="0.3.5">intellectus-temporal</feature>
+    <bundle>$(Uri $engines['simulation'])</bundle>
+  </feature>
+  <feature name="intellectus-causal" version="0.3.5">
+    <feature version="0.3.5">intellectus-core</feature>
     <bundle>$(Uri $engines['causal'])</bundle>
   </feature>
-  <feature name="intellectus-council" version="0.3.1">
-    <feature version="0.3.1">intellectus-core</feature>
+  <feature name="intellectus-council" version="0.3.5">
+    <feature version="0.3.5">intellectus-core</feature>
     <bundle>$(Uri $engines['council'])</bundle>
   </feature>
-  <feature name="intellectus-decision" version="0.3.1">
-    <feature version="0.3.1">intellectus-core</feature>
+  <feature name="intellectus-decision" version="0.3.5">
+    <feature version="0.3.5">intellectus-core</feature>
     <bundle>$(Uri $engines['decision'])</bundle>
   </feature>
-  <feature name="intellectus-store" version="0.3.1">
-    <feature version="0.3.1">intellectus-core</feature>
+  <feature name="intellectus-store" version="0.3.5">
+    <feature version="0.3.5">intellectus-core</feature>
     <bundle>$(Uri $storeJar)</bundle>
   </feature>
-  <feature name="intellectus-journal-probe" version="0.3.1">
-    <feature version="0.3.1">intellectus-store</feature>
-    <feature version="0.3.1">intellectus-core</feature>
+  <feature name="intellectus-journal-probe" version="0.3.5">
+    <feature version="0.3.5">intellectus-store</feature>
+    <feature version="0.3.5">intellectus-core</feature>
     <bundle>$(Uri $journal)</bundle>
   </feature>
-  <feature name="intellectus-runtime" version="0.3.1">
-    <feature version="0.3.1">intellectus-store</feature>
-    <feature version="0.3.1">intellectus-python</feature>
-    <feature version="0.3.1">intellectus-typescript</feature>
-    <feature version="0.3.1">intellectus-temporal</feature>
-    <feature version="0.3.1">intellectus-composition</feature>
-    <feature version="0.3.1">intellectus-causal</feature>
-    <feature version="0.3.1">intellectus-council</feature>
-    <feature version="0.3.1">intellectus-decision</feature>
+  <feature name="intellectus-runtime" version="0.3.5">
+    <feature version="0.3.5">intellectus-store</feature>
+    <feature version="0.3.5">intellectus-python</feature>
+    <feature version="0.3.5">intellectus-typescript</feature>
+    <feature version="0.3.5">intellectus-temporal</feature>
+    <feature version="0.3.5">intellectus-composition</feature>
+    <feature version="0.3.5">intellectus-causal</feature>
+    <feature version="0.3.5">intellectus-council</feature>
+    <feature version="0.3.5">intellectus-decision</feature>
+    <feature version="0.3.5">intellectus-outcomes</feature>
+    <feature version="0.3.5">intellectus-alternatives</feature>
+    <feature version="0.3.5">intellectus-simulation</feature>
   </feature>
 </features>
 "@

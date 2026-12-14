@@ -1,0 +1,14 @@
+OK {"choices":["alternative","action"],"linked":true}
+REJECT scope
+REJECT scope
+REJECT context
+REJECT policy
+REJECT capacity
+REJECT slot
+REJECT parties
+REJECT probability
+REJECT reference
+REJECT execution
+REJECT history
+REJECT lost evidence
+REJECT fields

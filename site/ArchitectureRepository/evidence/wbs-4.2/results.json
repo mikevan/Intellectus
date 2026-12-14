@@ -1,0 +1,32 @@
+{
+  "temporal": 59,
+  "decision": 14,
+  "composition": 51,
+  "council": 2,
+  "causal": 65,
+  "simulation": 39,
+  "alternatives": 22,
+  "encoding_checks": 3,
+  "registry": [
+    "none",
+    "alternatives,causal,composition,council,decision,simulation,temporal",
+    "causal,composition,council,decision,simulation,temporal",
+    "alternatives,causal,composition,council,decision,simulation,temporal",
+    "alternatives,causal,composition,council,decision,temporal",
+    "alternatives,causal,composition,council,decision,simulation,temporal",
+    "alternatives,composition,council,decision,simulation,temporal",
+    "alternatives,causal,composition,council,decision,simulation,temporal",
+    "alternatives,causal,composition,council,decision,simulation",
+    "alternatives,causal,composition,council,decision,simulation,temporal",
+    "alternatives,causal,council,decision,simulation,temporal",
+    "alternatives,causal,composition,council,decision,simulation,temporal"
+  ],
+  "adapters": [
+    "none",
+    "python,typescript",
+    "typescript",
+    "python,typescript"
+  ],
+  "journal_sha256": "87fa4e90402c25bbe196176441fc61686b0317927c1fcbc2f345805bea2e0aa4",
+  "restart_checks": 10
+}

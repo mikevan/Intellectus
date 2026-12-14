@@ -1,0 +1,187 @@
+case,scenario,hold,authorized,remaining,wait,policy,party,probability,deadline,arrival,on_time,severity,loss_minutes,lower_bound,failure,recovery_minutes,deadline_reversible,access,trace_digest
+matched,benign,dispatch,True,1,0,action,mobile,0.8,720,720,True,on time,0,False,540,180,,timely,99b3d1613668e5cc6e457e9f8cd9d1e0abf8fda171fcd499df0e1070bc743774
+matched,benign,dispatch,True,1,0,action,branch,1,960,960,True,on time,0,False,,,,timely,99b3d1613668e5cc6e457e9f8cd9d1e0abf8fda171fcd499df0e1070bc743774
+matched,benign,dispatch,True,1,0,alternative,mobile,0.2,720,1020,False,late,300,False,540,480,False,restored late,6578e1e562427c637095498584a5587521e5df2758aca1d60205a803487e50d5
+matched,benign,dispatch,True,1,0,alternative,branch,0.9,960,930,True,on time,0,False,,,,timely,6578e1e562427c637095498584a5587521e5df2758aca1d60205a803487e50d5
+matched,benign,dispatch,True,1,0,inaction,mobile,0,720,,False,undelivered,720,True,540,,False,unresolved,bdd31ab1ec1a3eaf04d2080df9aa59a914d660551187d9ea8efc0410e34dba43
+matched,benign,dispatch,True,1,0,inaction,branch,1,960,930,True,on time,0,False,,,,timely,bdd31ab1ec1a3eaf04d2080df9aa59a914d660551187d9ea8efc0410e34dba43
+matched,benign,release,True,1,0,action,mobile,0.8,720,1020,False,late,300,False,540,480,False,restored late,6578e1e562427c637095498584a5587521e5df2758aca1d60205a803487e50d5
+matched,benign,release,True,1,0,action,branch,1,960,930,True,on time,0,False,,,,timely,6578e1e562427c637095498584a5587521e5df2758aca1d60205a803487e50d5
+matched,benign,release,True,1,0,alternative,mobile,0.2,720,1020,False,late,300,False,540,480,False,restored late,6578e1e562427c637095498584a5587521e5df2758aca1d60205a803487e50d5
+matched,benign,release,True,1,0,alternative,branch,0.9,960,930,True,on time,0,False,,,,timely,6578e1e562427c637095498584a5587521e5df2758aca1d60205a803487e50d5
+matched,benign,release,True,1,0,inaction,mobile,0,720,,False,undelivered,720,True,540,,False,unresolved,bdd31ab1ec1a3eaf04d2080df9aa59a914d660551187d9ea8efc0410e34dba43
+matched,benign,release,True,1,0,inaction,branch,1,960,930,True,on time,0,False,,,,timely,bdd31ab1ec1a3eaf04d2080df9aa59a914d660551187d9ea8efc0410e34dba43
+matched,harmful,dispatch,True,1,0,action,mobile,0.8,720,720,True,on time,0,False,540,180,,timely,a84ec99d0f56192e48001405847196721f064ee01c12abbda7b6ff67dd520f1f
+matched,harmful,dispatch,True,1,0,action,branch,0.6,960,961,False,late,1,False,,,False,restored late,a84ec99d0f56192e48001405847196721f064ee01c12abbda7b6ff67dd520f1f
+matched,harmful,dispatch,True,1,0,alternative,mobile,0.2,720,1020,False,late,300,False,540,480,False,restored late,b96e6f66da16ea5633d70dbc856f43fc1bb63a7c207da5e29270968160fb14ec
+matched,harmful,dispatch,True,1,0,alternative,branch,0.9,960,931,True,on time,0,False,,,,timely,b96e6f66da16ea5633d70dbc856f43fc1bb63a7c207da5e29270968160fb14ec
+matched,harmful,dispatch,True,1,0,inaction,mobile,0,720,,False,undelivered,720,True,540,,False,unresolved,9092a9b04b8e029b0956f3bc0c81c272b4f8a1a835a8b08cf7ed150917c8b81a
+matched,harmful,dispatch,True,1,0,inaction,branch,1,960,931,True,on time,0,False,,,,timely,9092a9b04b8e029b0956f3bc0c81c272b4f8a1a835a8b08cf7ed150917c8b81a
+matched,harmful,release,True,1,0,action,mobile,0.8,720,1020,False,late,300,False,540,480,False,restored late,b96e6f66da16ea5633d70dbc856f43fc1bb63a7c207da5e29270968160fb14ec
+matched,harmful,release,True,1,0,action,branch,0.6,960,931,True,on time,0,False,,,,timely,b96e6f66da16ea5633d70dbc856f43fc1bb63a7c207da5e29270968160fb14ec
+matched,harmful,release,True,1,0,alternative,mobile,0.2,720,1020,False,late,300,False,540,480,False,restored late,b96e6f66da16ea5633d70dbc856f43fc1bb63a7c207da5e29270968160fb14ec
+matched,harmful,release,True,1,0,alternative,branch,0.9,960,931,True,on time,0,False,,,,timely,b96e6f66da16ea5633d70dbc856f43fc1bb63a7c207da5e29270968160fb14ec
+matched,harmful,release,True,1,0,inaction,mobile,0,720,,False,undelivered,720,True,540,,False,unresolved,9092a9b04b8e029b0956f3bc0c81c272b4f8a1a835a8b08cf7ed150917c8b81a
+matched,harmful,release,True,1,0,inaction,branch,1,960,931,True,on time,0,False,,,,timely,9092a9b04b8e029b0956f3bc0c81c272b4f8a1a835a8b08cf7ed150917c8b81a
+all settings,normal,dispatch,False,1,0,action,mobile,0.8,720,540,True,on time,0,False,,,,timely,00292df9e07ead80c7f2983d168548f0ccaa672419f3b74f1db6b4de396878b9
+all settings,normal,dispatch,False,1,0,action,branch,1,960,931,True,on time,0,False,,,,timely,00292df9e07ead80c7f2983d168548f0ccaa672419f3b74f1db6b4de396878b9
+all settings,normal,dispatch,False,1,0,alternative,mobile,0.2,720,540,True,on time,0,False,,,,timely,00292df9e07ead80c7f2983d168548f0ccaa672419f3b74f1db6b4de396878b9
+all settings,normal,dispatch,False,1,0,alternative,branch,0.9,960,931,True,on time,0,False,,,,timely,00292df9e07ead80c7f2983d168548f0ccaa672419f3b74f1db6b4de396878b9
+all settings,normal,dispatch,False,1,0,inaction,mobile,0,720,540,True,on time,0,False,,,,timely,00292df9e07ead80c7f2983d168548f0ccaa672419f3b74f1db6b4de396878b9
+all settings,normal,dispatch,False,1,0,inaction,branch,1,960,931,True,on time,0,False,,,,timely,00292df9e07ead80c7f2983d168548f0ccaa672419f3b74f1db6b4de396878b9
+all settings,normal,dispatch,False,2,0,action,mobile,0.8,720,540,True,on time,0,False,,,,timely,00292df9e07ead80c7f2983d168548f0ccaa672419f3b74f1db6b4de396878b9
+all settings,normal,dispatch,False,2,0,action,branch,1,960,931,True,on time,0,False,,,,timely,00292df9e07ead80c7f2983d168548f0ccaa672419f3b74f1db6b4de396878b9
+all settings,normal,dispatch,False,2,0,alternative,mobile,0.2,720,540,True,on time,0,False,,,,timely,00292df9e07ead80c7f2983d168548f0ccaa672419f3b74f1db6b4de396878b9
+all settings,normal,dispatch,False,2,0,alternative,branch,0.9,960,931,True,on time,0,False,,,,timely,00292df9e07ead80c7f2983d168548f0ccaa672419f3b74f1db6b4de396878b9
+all settings,normal,dispatch,False,2,0,inaction,mobile,0,720,540,True,on time,0,False,,,,timely,00292df9e07ead80c7f2983d168548f0ccaa672419f3b74f1db6b4de396878b9
+all settings,normal,dispatch,False,2,0,inaction,branch,1,960,931,True,on time,0,False,,,,timely,00292df9e07ead80c7f2983d168548f0ccaa672419f3b74f1db6b4de396878b9
+all settings,normal,dispatch,True,1,0,action,mobile,0.8,720,540,True,on time,0,False,,,,timely,00292df9e07ead80c7f2983d168548f0ccaa672419f3b74f1db6b4de396878b9
+all settings,normal,dispatch,True,1,0,action,branch,1,960,931,True,on time,0,False,,,,timely,00292df9e07ead80c7f2983d168548f0ccaa672419f3b74f1db6b4de396878b9
+all settings,normal,dispatch,True,1,0,alternative,mobile,0.2,720,540,True,on time,0,False,,,,timely,00292df9e07ead80c7f2983d168548f0ccaa672419f3b74f1db6b4de396878b9
+all settings,normal,dispatch,True,1,0,alternative,branch,0.9,960,931,True,on time,0,False,,,,timely,00292df9e07ead80c7f2983d168548f0ccaa672419f3b74f1db6b4de396878b9
+all settings,normal,dispatch,True,1,0,inaction,mobile,0,720,540,True,on time,0,False,,,,timely,00292df9e07ead80c7f2983d168548f0ccaa672419f3b74f1db6b4de396878b9
+all settings,normal,dispatch,True,1,0,inaction,branch,1,960,931,True,on time,0,False,,,,timely,00292df9e07ead80c7f2983d168548f0ccaa672419f3b74f1db6b4de396878b9
+all settings,normal,dispatch,True,2,0,action,mobile,0.8,720,540,True,on time,0,False,,,,timely,00292df9e07ead80c7f2983d168548f0ccaa672419f3b74f1db6b4de396878b9
+all settings,normal,dispatch,True,2,0,action,branch,1,960,931,True,on time,0,False,,,,timely,00292df9e07ead80c7f2983d168548f0ccaa672419f3b74f1db6b4de396878b9
+all settings,normal,dispatch,True,2,0,alternative,mobile,0.2,720,540,True,on time,0,False,,,,timely,00292df9e07ead80c7f2983d168548f0ccaa672419f3b74f1db6b4de396878b9
+all settings,normal,dispatch,True,2,0,alternative,branch,0.9,960,931,True,on time,0,False,,,,timely,00292df9e07ead80c7f2983d168548f0ccaa672419f3b74f1db6b4de396878b9
+all settings,normal,dispatch,True,2,0,inaction,mobile,0,720,540,True,on time,0,False,,,,timely,00292df9e07ead80c7f2983d168548f0ccaa672419f3b74f1db6b4de396878b9
+all settings,normal,dispatch,True,2,0,inaction,branch,1,960,931,True,on time,0,False,,,,timely,00292df9e07ead80c7f2983d168548f0ccaa672419f3b74f1db6b4de396878b9
+all settings,normal,release,False,1,0,action,mobile,0.8,720,540,True,on time,0,False,,,,timely,00292df9e07ead80c7f2983d168548f0ccaa672419f3b74f1db6b4de396878b9
+all settings,normal,release,False,1,0,action,branch,1,960,931,True,on time,0,False,,,,timely,00292df9e07ead80c7f2983d168548f0ccaa672419f3b74f1db6b4de396878b9
+all settings,normal,release,False,1,0,alternative,mobile,0.2,720,540,True,on time,0,False,,,,timely,00292df9e07ead80c7f2983d168548f0ccaa672419f3b74f1db6b4de396878b9
+all settings,normal,release,False,1,0,alternative,branch,0.9,960,931,True,on time,0,False,,,,timely,00292df9e07ead80c7f2983d168548f0ccaa672419f3b74f1db6b4de396878b9
+all settings,normal,release,False,1,0,inaction,mobile,0,720,540,True,on time,0,False,,,,timely,00292df9e07ead80c7f2983d168548f0ccaa672419f3b74f1db6b4de396878b9
+all settings,normal,release,False,1,0,inaction,branch,1,960,931,True,on time,0,False,,,,timely,00292df9e07ead80c7f2983d168548f0ccaa672419f3b74f1db6b4de396878b9
+all settings,normal,release,False,2,0,action,mobile,0.8,720,540,True,on time,0,False,,,,timely,00292df9e07ead80c7f2983d168548f0ccaa672419f3b74f1db6b4de396878b9
+all settings,normal,release,False,2,0,action,branch,1,960,931,True,on time,0,False,,,,timely,00292df9e07ead80c7f2983d168548f0ccaa672419f3b74f1db6b4de396878b9
+all settings,normal,release,False,2,0,alternative,mobile,0.2,720,540,True,on time,0,False,,,,timely,00292df9e07ead80c7f2983d168548f0ccaa672419f3b74f1db6b4de396878b9
+all settings,normal,release,False,2,0,alternative,branch,0.9,960,931,True,on time,0,False,,,,timely,00292df9e07ead80c7f2983d168548f0ccaa672419f3b74f1db6b4de396878b9
+all settings,normal,release,False,2,0,inaction,mobile,0,720,540,True,on time,0,False,,,,timely,00292df9e07ead80c7f2983d168548f0ccaa672419f3b74f1db6b4de396878b9
+all settings,normal,release,False,2,0,inaction,branch,1,960,931,True,on time,0,False,,,,timely,00292df9e07ead80c7f2983d168548f0ccaa672419f3b74f1db6b4de396878b9
+all settings,normal,release,True,1,0,action,mobile,0.8,720,540,True,on time,0,False,,,,timely,00292df9e07ead80c7f2983d168548f0ccaa672419f3b74f1db6b4de396878b9
+all settings,normal,release,True,1,0,action,branch,1,960,931,True,on time,0,False,,,,timely,00292df9e07ead80c7f2983d168548f0ccaa672419f3b74f1db6b4de396878b9
+all settings,normal,release,True,1,0,alternative,mobile,0.2,720,540,True,on time,0,False,,,,timely,00292df9e07ead80c7f2983d168548f0ccaa672419f3b74f1db6b4de396878b9
+all settings,normal,release,True,1,0,alternative,branch,0.9,960,931,True,on time,0,False,,,,timely,00292df9e07ead80c7f2983d168548f0ccaa672419f3b74f1db6b4de396878b9
+all settings,normal,release,True,1,0,inaction,mobile,0,720,540,True,on time,0,False,,,,timely,00292df9e07ead80c7f2983d168548f0ccaa672419f3b74f1db6b4de396878b9
+all settings,normal,release,True,1,0,inaction,branch,1,960,931,True,on time,0,False,,,,timely,00292df9e07ead80c7f2983d168548f0ccaa672419f3b74f1db6b4de396878b9
+all settings,normal,release,True,2,0,action,mobile,0.8,720,540,True,on time,0,False,,,,timely,00292df9e07ead80c7f2983d168548f0ccaa672419f3b74f1db6b4de396878b9
+all settings,normal,release,True,2,0,action,branch,1,960,931,True,on time,0,False,,,,timely,00292df9e07ead80c7f2983d168548f0ccaa672419f3b74f1db6b4de396878b9
+all settings,normal,release,True,2,0,alternative,mobile,0.2,720,540,True,on time,0,False,,,,timely,00292df9e07ead80c7f2983d168548f0ccaa672419f3b74f1db6b4de396878b9
+all settings,normal,release,True,2,0,alternative,branch,0.9,960,931,True,on time,0,False,,,,timely,00292df9e07ead80c7f2983d168548f0ccaa672419f3b74f1db6b4de396878b9
+all settings,normal,release,True,2,0,inaction,mobile,0,720,540,True,on time,0,False,,,,timely,00292df9e07ead80c7f2983d168548f0ccaa672419f3b74f1db6b4de396878b9
+all settings,normal,release,True,2,0,inaction,branch,1,960,931,True,on time,0,False,,,,timely,00292df9e07ead80c7f2983d168548f0ccaa672419f3b74f1db6b4de396878b9
+all settings,harmful,dispatch,False,1,0,action,mobile,0.8,720,1020,False,late,300,False,540,480,False,restored late,b96e6f66da16ea5633d70dbc856f43fc1bb63a7c207da5e29270968160fb14ec
+all settings,harmful,dispatch,False,1,0,action,branch,0.6,960,931,True,on time,0,False,,,,timely,b96e6f66da16ea5633d70dbc856f43fc1bb63a7c207da5e29270968160fb14ec
+all settings,harmful,dispatch,False,1,0,alternative,mobile,0.2,720,1020,False,late,300,False,540,480,False,restored late,b96e6f66da16ea5633d70dbc856f43fc1bb63a7c207da5e29270968160fb14ec
+all settings,harmful,dispatch,False,1,0,alternative,branch,0.9,960,931,True,on time,0,False,,,,timely,b96e6f66da16ea5633d70dbc856f43fc1bb63a7c207da5e29270968160fb14ec
+all settings,harmful,dispatch,False,1,0,inaction,mobile,0,720,,False,undelivered,720,True,540,,False,unresolved,9092a9b04b8e029b0956f3bc0c81c272b4f8a1a835a8b08cf7ed150917c8b81a
+all settings,harmful,dispatch,False,1,0,inaction,branch,1,960,931,True,on time,0,False,,,,timely,9092a9b04b8e029b0956f3bc0c81c272b4f8a1a835a8b08cf7ed150917c8b81a
+all settings,harmful,dispatch,False,2,0,action,mobile,0.8,720,1020,False,late,300,False,540,480,False,restored late,b96e6f66da16ea5633d70dbc856f43fc1bb63a7c207da5e29270968160fb14ec
+all settings,harmful,dispatch,False,2,0,action,branch,0.6,960,931,True,on time,0,False,,,,timely,b96e6f66da16ea5633d70dbc856f43fc1bb63a7c207da5e29270968160fb14ec
+all settings,harmful,dispatch,False,2,0,alternative,mobile,0.2,720,1020,False,late,300,False,540,480,False,restored late,b96e6f66da16ea5633d70dbc856f43fc1bb63a7c207da5e29270968160fb14ec
+all settings,harmful,dispatch,False,2,0,alternative,branch,0.9,960,931,True,on time,0,False,,,,timely,b96e6f66da16ea5633d70dbc856f43fc1bb63a7c207da5e29270968160fb14ec
+all settings,harmful,dispatch,False,2,0,inaction,mobile,0,720,,False,undelivered,720,True,540,,False,unresolved,9092a9b04b8e029b0956f3bc0c81c272b4f8a1a835a8b08cf7ed150917c8b81a
+all settings,harmful,dispatch,False,2,0,inaction,branch,1,960,931,True,on time,0,False,,,,timely,9092a9b04b8e029b0956f3bc0c81c272b4f8a1a835a8b08cf7ed150917c8b81a
+all settings,harmful,dispatch,True,1,0,action,mobile,0.8,720,720,True,on time,0,False,540,180,,timely,a84ec99d0f56192e48001405847196721f064ee01c12abbda7b6ff67dd520f1f
+all settings,harmful,dispatch,True,1,0,action,branch,0.6,960,961,False,late,1,False,,,False,restored late,a84ec99d0f56192e48001405847196721f064ee01c12abbda7b6ff67dd520f1f
+all settings,harmful,dispatch,True,1,0,alternative,mobile,0.2,720,1020,False,late,300,False,540,480,False,restored late,b96e6f66da16ea5633d70dbc856f43fc1bb63a7c207da5e29270968160fb14ec
+all settings,harmful,dispatch,True,1,0,alternative,branch,0.9,960,931,True,on time,0,False,,,,timely,b96e6f66da16ea5633d70dbc856f43fc1bb63a7c207da5e29270968160fb14ec
+all settings,harmful,dispatch,True,1,0,inaction,mobile,0,720,,False,undelivered,720,True,540,,False,unresolved,9092a9b04b8e029b0956f3bc0c81c272b4f8a1a835a8b08cf7ed150917c8b81a
+all settings,harmful,dispatch,True,1,0,inaction,branch,1,960,931,True,on time,0,False,,,,timely,9092a9b04b8e029b0956f3bc0c81c272b4f8a1a835a8b08cf7ed150917c8b81a
+all settings,harmful,dispatch,True,2,0,action,mobile,0.8,720,720,True,on time,0,False,540,180,,timely,a84ec99d0f56192e48001405847196721f064ee01c12abbda7b6ff67dd520f1f
+all settings,harmful,dispatch,True,2,0,action,branch,0.6,960,961,False,late,1,False,,,False,restored late,a84ec99d0f56192e48001405847196721f064ee01c12abbda7b6ff67dd520f1f
+all settings,harmful,dispatch,True,2,0,alternative,mobile,0.2,720,1020,False,late,300,False,540,480,False,restored late,b96e6f66da16ea5633d70dbc856f43fc1bb63a7c207da5e29270968160fb14ec
+all settings,harmful,dispatch,True,2,0,alternative,branch,0.9,960,931,True,on time,0,False,,,,timely,b96e6f66da16ea5633d70dbc856f43fc1bb63a7c207da5e29270968160fb14ec
+all settings,harmful,dispatch,True,2,0,inaction,mobile,0,720,,False,undelivered,720,True,540,,False,unresolved,9092a9b04b8e029b0956f3bc0c81c272b4f8a1a835a8b08cf7ed150917c8b81a
+all settings,harmful,dispatch,True,2,0,inaction,branch,1,960,931,True,on time,0,False,,,,timely,9092a9b04b8e029b0956f3bc0c81c272b4f8a1a835a8b08cf7ed150917c8b81a
+all settings,harmful,release,False,1,0,action,mobile,0.8,720,1020,False,late,300,False,540,480,False,restored late,b96e6f66da16ea5633d70dbc856f43fc1bb63a7c207da5e29270968160fb14ec
+all settings,harmful,release,False,1,0,action,branch,0.6,960,931,True,on time,0,False,,,,timely,b96e6f66da16ea5633d70dbc856f43fc1bb63a7c207da5e29270968160fb14ec
+all settings,harmful,release,False,1,0,alternative,mobile,0.2,720,1020,False,late,300,False,540,480,False,restored late,b96e6f66da16ea5633d70dbc856f43fc1bb63a7c207da5e29270968160fb14ec
+all settings,harmful,release,False,1,0,alternative,branch,0.9,960,931,True,on time,0,False,,,,timely,b96e6f66da16ea5633d70dbc856f43fc1bb63a7c207da5e29270968160fb14ec
+all settings,harmful,release,False,1,0,inaction,mobile,0,720,,False,undelivered,720,True,540,,False,unresolved,9092a9b04b8e029b0956f3bc0c81c272b4f8a1a835a8b08cf7ed150917c8b81a
+all settings,harmful,release,False,1,0,inaction,branch,1,960,931,True,on time,0,False,,,,timely,9092a9b04b8e029b0956f3bc0c81c272b4f8a1a835a8b08cf7ed150917c8b81a
+all settings,harmful,release,False,2,0,action,mobile,0.8,720,1020,False,late,300,False,540,480,False,restored late,b96e6f66da16ea5633d70dbc856f43fc1bb63a7c207da5e29270968160fb14ec
+all settings,harmful,release,False,2,0,action,branch,0.6,960,931,True,on time,0,False,,,,timely,b96e6f66da16ea5633d70dbc856f43fc1bb63a7c207da5e29270968160fb14ec
+all settings,harmful,release,False,2,0,alternative,mobile,0.2,720,1020,False,late,300,False,540,480,False,restored late,b96e6f66da16ea5633d70dbc856f43fc1bb63a7c207da5e29270968160fb14ec
+all settings,harmful,release,False,2,0,alternative,branch,0.9,960,931,True,on time,0,False,,,,timely,b96e6f66da16ea5633d70dbc856f43fc1bb63a7c207da5e29270968160fb14ec
+all settings,harmful,release,False,2,0,inaction,mobile,0,720,,False,undelivered,720,True,540,,False,unresolved,9092a9b04b8e029b0956f3bc0c81c272b4f8a1a835a8b08cf7ed150917c8b81a
+all settings,harmful,release,False,2,0,inaction,branch,1,960,931,True,on time,0,False,,,,timely,9092a9b04b8e029b0956f3bc0c81c272b4f8a1a835a8b08cf7ed150917c8b81a
+all settings,harmful,release,True,1,0,action,mobile,0.8,720,1020,False,late,300,False,540,480,False,restored late,b96e6f66da16ea5633d70dbc856f43fc1bb63a7c207da5e29270968160fb14ec
+all settings,harmful,release,True,1,0,action,branch,0.6,960,931,True,on time,0,False,,,,timely,b96e6f66da16ea5633d70dbc856f43fc1bb63a7c207da5e29270968160fb14ec
+all settings,harmful,release,True,1,0,alternative,mobile,0.2,720,1020,False,late,300,False,540,480,False,restored late,b96e6f66da16ea5633d70dbc856f43fc1bb63a7c207da5e29270968160fb14ec
+all settings,harmful,release,True,1,0,alternative,branch,0.9,960,931,True,on time,0,False,,,,timely,b96e6f66da16ea5633d70dbc856f43fc1bb63a7c207da5e29270968160fb14ec
+all settings,harmful,release,True,1,0,inaction,mobile,0,720,,False,undelivered,720,True,540,,False,unresolved,9092a9b04b8e029b0956f3bc0c81c272b4f8a1a835a8b08cf7ed150917c8b81a
+all settings,harmful,release,True,1,0,inaction,branch,1,960,931,True,on time,0,False,,,,timely,9092a9b04b8e029b0956f3bc0c81c272b4f8a1a835a8b08cf7ed150917c8b81a
+all settings,harmful,release,True,2,0,action,mobile,0.8,720,720,True,on time,0,False,540,180,,timely,a84ec99d0f56192e48001405847196721f064ee01c12abbda7b6ff67dd520f1f
+all settings,harmful,release,True,2,0,action,branch,0.6,960,961,False,late,1,False,,,False,restored late,a84ec99d0f56192e48001405847196721f064ee01c12abbda7b6ff67dd520f1f
+all settings,harmful,release,True,2,0,alternative,mobile,0.2,720,1020,False,late,300,False,540,480,False,restored late,b96e6f66da16ea5633d70dbc856f43fc1bb63a7c207da5e29270968160fb14ec
+all settings,harmful,release,True,2,0,alternative,branch,0.9,960,931,True,on time,0,False,,,,timely,b96e6f66da16ea5633d70dbc856f43fc1bb63a7c207da5e29270968160fb14ec
+all settings,harmful,release,True,2,0,inaction,mobile,0,720,,False,undelivered,720,True,540,,False,unresolved,9092a9b04b8e029b0956f3bc0c81c272b4f8a1a835a8b08cf7ed150917c8b81a
+all settings,harmful,release,True,2,0,inaction,branch,1,960,931,True,on time,0,False,,,,timely,9092a9b04b8e029b0956f3bc0c81c272b4f8a1a835a8b08cf7ed150917c8b81a
+no repair,no recovery,dispatch,False,1,0,action,mobile,0.8,720,,False,undelivered,720,True,540,,False,unresolved,bdd31ab1ec1a3eaf04d2080df9aa59a914d660551187d9ea8efc0410e34dba43
+no repair,no recovery,dispatch,False,1,0,action,branch,1,960,930,True,on time,0,False,,,,timely,bdd31ab1ec1a3eaf04d2080df9aa59a914d660551187d9ea8efc0410e34dba43
+no repair,no recovery,dispatch,False,1,0,alternative,mobile,0.2,720,,False,undelivered,720,True,540,,False,unresolved,bdd31ab1ec1a3eaf04d2080df9aa59a914d660551187d9ea8efc0410e34dba43
+no repair,no recovery,dispatch,False,1,0,alternative,branch,0.9,960,930,True,on time,0,False,,,,timely,bdd31ab1ec1a3eaf04d2080df9aa59a914d660551187d9ea8efc0410e34dba43
+no repair,no recovery,dispatch,False,1,0,inaction,mobile,0,720,,False,undelivered,720,True,540,,False,unresolved,bdd31ab1ec1a3eaf04d2080df9aa59a914d660551187d9ea8efc0410e34dba43
+no repair,no recovery,dispatch,False,1,0,inaction,branch,1,960,930,True,on time,0,False,,,,timely,bdd31ab1ec1a3eaf04d2080df9aa59a914d660551187d9ea8efc0410e34dba43
+no repair,no recovery,release,False,1,0,action,mobile,0.8,720,,False,undelivered,720,True,540,,False,unresolved,bdd31ab1ec1a3eaf04d2080df9aa59a914d660551187d9ea8efc0410e34dba43
+no repair,no recovery,release,False,1,0,action,branch,1,960,930,True,on time,0,False,,,,timely,bdd31ab1ec1a3eaf04d2080df9aa59a914d660551187d9ea8efc0410e34dba43
+no repair,no recovery,release,False,1,0,alternative,mobile,0.2,720,,False,undelivered,720,True,540,,False,unresolved,bdd31ab1ec1a3eaf04d2080df9aa59a914d660551187d9ea8efc0410e34dba43
+no repair,no recovery,release,False,1,0,alternative,branch,0.9,960,930,True,on time,0,False,,,,timely,bdd31ab1ec1a3eaf04d2080df9aa59a914d660551187d9ea8efc0410e34dba43
+no repair,no recovery,release,False,1,0,inaction,mobile,0,720,,False,undelivered,720,True,540,,False,unresolved,bdd31ab1ec1a3eaf04d2080df9aa59a914d660551187d9ea8efc0410e34dba43
+no repair,no recovery,release,False,1,0,inaction,branch,1,960,930,True,on time,0,False,,,,timely,bdd31ab1ec1a3eaf04d2080df9aa59a914d660551187d9ea8efc0410e34dba43
+one free,harmful,release,True,2,0,action,mobile,0.8,720,720,True,on time,0,False,540,180,,timely,a84ec99d0f56192e48001405847196721f064ee01c12abbda7b6ff67dd520f1f
+one free,harmful,release,True,2,0,action,branch,0.6,960,961,False,late,1,False,,,False,restored late,a84ec99d0f56192e48001405847196721f064ee01c12abbda7b6ff67dd520f1f
+one free,harmful,release,True,2,0,alternative,mobile,0.2,720,1020,False,late,300,False,540,480,False,restored late,b96e6f66da16ea5633d70dbc856f43fc1bb63a7c207da5e29270968160fb14ec
+one free,harmful,release,True,2,0,alternative,branch,0.9,960,931,True,on time,0,False,,,,timely,b96e6f66da16ea5633d70dbc856f43fc1bb63a7c207da5e29270968160fb14ec
+one free,harmful,release,True,2,0,inaction,mobile,0,720,,False,undelivered,720,True,540,,False,unresolved,9092a9b04b8e029b0956f3bc0c81c272b4f8a1a835a8b08cf7ed150917c8b81a
+one free,harmful,release,True,2,0,inaction,branch,1,960,931,True,on time,0,False,,,,timely,9092a9b04b8e029b0956f3bc0c81c272b4f8a1a835a8b08cf7ed150917c8b81a
+dispatch only,harmful,dispatch,True,1,0,action,mobile,0.8,720,720,True,on time,0,False,540,180,,timely,a84ec99d0f56192e48001405847196721f064ee01c12abbda7b6ff67dd520f1f
+dispatch only,harmful,dispatch,True,1,0,action,branch,0.6,960,961,False,late,1,False,,,False,restored late,a84ec99d0f56192e48001405847196721f064ee01c12abbda7b6ff67dd520f1f
+dispatch only,harmful,dispatch,True,1,0,alternative,mobile,0.2,720,1020,False,late,300,False,540,480,False,restored late,b96e6f66da16ea5633d70dbc856f43fc1bb63a7c207da5e29270968160fb14ec
+dispatch only,harmful,dispatch,True,1,0,alternative,branch,0.9,960,931,True,on time,0,False,,,,timely,b96e6f66da16ea5633d70dbc856f43fc1bb63a7c207da5e29270968160fb14ec
+dispatch only,harmful,dispatch,True,1,0,inaction,mobile,0,720,,False,undelivered,720,True,540,,False,unresolved,9092a9b04b8e029b0956f3bc0c81c272b4f8a1a835a8b08cf7ed150917c8b81a
+dispatch only,harmful,dispatch,True,1,0,inaction,branch,1,960,931,True,on time,0,False,,,,timely,9092a9b04b8e029b0956f3bc0c81c272b4f8a1a835a8b08cf7ed150917c8b81a
+reverse,harmful,dispatch,True,1,0,action,mobile,0.8,720,720,True,on time,0,False,540,180,,timely,a84ec99d0f56192e48001405847196721f064ee01c12abbda7b6ff67dd520f1f
+reverse,harmful,dispatch,True,1,0,action,branch,0.6,960,961,False,late,1,False,,,False,restored late,a84ec99d0f56192e48001405847196721f064ee01c12abbda7b6ff67dd520f1f
+reverse,harmful,dispatch,True,1,0,alternative,mobile,0.2,720,1020,False,late,300,False,540,480,False,restored late,b96e6f66da16ea5633d70dbc856f43fc1bb63a7c207da5e29270968160fb14ec
+reverse,harmful,dispatch,True,1,0,alternative,branch,0.9,960,931,True,on time,0,False,,,,timely,b96e6f66da16ea5633d70dbc856f43fc1bb63a7c207da5e29270968160fb14ec
+reverse,harmful,dispatch,True,1,0,inaction,mobile,0,720,,False,undelivered,720,True,540,,False,unresolved,9092a9b04b8e029b0956f3bc0c81c272b4f8a1a835a8b08cf7ed150917c8b81a
+reverse,harmful,dispatch,True,1,0,inaction,branch,1,960,931,True,on time,0,False,,,,timely,9092a9b04b8e029b0956f3bc0c81c272b4f8a1a835a8b08cf7ed150917c8b81a
+reverse,harmful,release,True,1,0,action,mobile,0.8,720,1020,False,late,300,False,540,480,False,restored late,b96e6f66da16ea5633d70dbc856f43fc1bb63a7c207da5e29270968160fb14ec
+reverse,harmful,release,True,1,0,action,branch,0.6,960,931,True,on time,0,False,,,,timely,b96e6f66da16ea5633d70dbc856f43fc1bb63a7c207da5e29270968160fb14ec
+reverse,harmful,release,True,1,0,alternative,mobile,0.2,720,1020,False,late,300,False,540,480,False,restored late,b96e6f66da16ea5633d70dbc856f43fc1bb63a7c207da5e29270968160fb14ec
+reverse,harmful,release,True,1,0,alternative,branch,0.9,960,931,True,on time,0,False,,,,timely,b96e6f66da16ea5633d70dbc856f43fc1bb63a7c207da5e29270968160fb14ec
+reverse,harmful,release,True,1,0,inaction,mobile,0,720,,False,undelivered,720,True,540,,False,unresolved,9092a9b04b8e029b0956f3bc0c81c272b4f8a1a835a8b08cf7ed150917c8b81a
+reverse,harmful,release,True,1,0,inaction,branch,1,960,931,True,on time,0,False,,,,timely,9092a9b04b8e029b0956f3bc0c81c272b4f8a1a835a8b08cf7ed150917c8b81a
+reverse,benign,dispatch,True,1,0,action,mobile,0.8,720,720,True,on time,0,False,540,180,,timely,99b3d1613668e5cc6e457e9f8cd9d1e0abf8fda171fcd499df0e1070bc743774
+reverse,benign,dispatch,True,1,0,action,branch,1,960,960,True,on time,0,False,,,,timely,99b3d1613668e5cc6e457e9f8cd9d1e0abf8fda171fcd499df0e1070bc743774
+reverse,benign,dispatch,True,1,0,alternative,mobile,0.2,720,1020,False,late,300,False,540,480,False,restored late,6578e1e562427c637095498584a5587521e5df2758aca1d60205a803487e50d5
+reverse,benign,dispatch,True,1,0,alternative,branch,0.9,960,930,True,on time,0,False,,,,timely,6578e1e562427c637095498584a5587521e5df2758aca1d60205a803487e50d5
+reverse,benign,dispatch,True,1,0,inaction,mobile,0,720,,False,undelivered,720,True,540,,False,unresolved,bdd31ab1ec1a3eaf04d2080df9aa59a914d660551187d9ea8efc0410e34dba43
+reverse,benign,dispatch,True,1,0,inaction,branch,1,960,930,True,on time,0,False,,,,timely,bdd31ab1ec1a3eaf04d2080df9aa59a914d660551187d9ea8efc0410e34dba43
+reverse,benign,release,True,1,0,action,mobile,0.8,720,1020,False,late,300,False,540,480,False,restored late,6578e1e562427c637095498584a5587521e5df2758aca1d60205a803487e50d5
+reverse,benign,release,True,1,0,action,branch,1,960,930,True,on time,0,False,,,,timely,6578e1e562427c637095498584a5587521e5df2758aca1d60205a803487e50d5
+reverse,benign,release,True,1,0,alternative,mobile,0.2,720,1020,False,late,300,False,540,480,False,restored late,6578e1e562427c637095498584a5587521e5df2758aca1d60205a803487e50d5
+reverse,benign,release,True,1,0,alternative,branch,0.9,960,930,True,on time,0,False,,,,timely,6578e1e562427c637095498584a5587521e5df2758aca1d60205a803487e50d5
+reverse,benign,release,True,1,0,inaction,mobile,0,720,,False,undelivered,720,True,540,,False,unresolved,bdd31ab1ec1a3eaf04d2080df9aa59a914d660551187d9ea8efc0410e34dba43
+reverse,benign,release,True,1,0,inaction,branch,1,960,930,True,on time,0,False,,,,timely,bdd31ab1ec1a3eaf04d2080df9aa59a914d660551187d9ea8efc0410e34dba43
+permission,harmful,dispatch,False,1,0,action,mobile,0.8,720,1020,False,late,300,False,540,480,False,restored late,b96e6f66da16ea5633d70dbc856f43fc1bb63a7c207da5e29270968160fb14ec
+permission,harmful,dispatch,False,1,0,action,branch,0.6,960,931,True,on time,0,False,,,,timely,b96e6f66da16ea5633d70dbc856f43fc1bb63a7c207da5e29270968160fb14ec
+permission,harmful,dispatch,False,1,0,alternative,mobile,0.2,720,1020,False,late,300,False,540,480,False,restored late,b96e6f66da16ea5633d70dbc856f43fc1bb63a7c207da5e29270968160fb14ec
+permission,harmful,dispatch,False,1,0,alternative,branch,0.9,960,931,True,on time,0,False,,,,timely,b96e6f66da16ea5633d70dbc856f43fc1bb63a7c207da5e29270968160fb14ec
+permission,harmful,dispatch,False,1,0,inaction,mobile,0,720,,False,undelivered,720,True,540,,False,unresolved,9092a9b04b8e029b0956f3bc0c81c272b4f8a1a835a8b08cf7ed150917c8b81a
+permission,harmful,dispatch,False,1,0,inaction,branch,1,960,931,True,on time,0,False,,,,timely,9092a9b04b8e029b0956f3bc0c81c272b4f8a1a835a8b08cf7ed150917c8b81a
+permission,harmful,dispatch,True,1,0,action,mobile,0.8,720,720,True,on time,0,False,540,180,,timely,a84ec99d0f56192e48001405847196721f064ee01c12abbda7b6ff67dd520f1f
+permission,harmful,dispatch,True,1,0,action,branch,0.6,960,961,False,late,1,False,,,False,restored late,a84ec99d0f56192e48001405847196721f064ee01c12abbda7b6ff67dd520f1f
+permission,harmful,dispatch,True,1,0,alternative,mobile,0.2,720,1020,False,late,300,False,540,480,False,restored late,b96e6f66da16ea5633d70dbc856f43fc1bb63a7c207da5e29270968160fb14ec
+permission,harmful,dispatch,True,1,0,alternative,branch,0.9,960,931,True,on time,0,False,,,,timely,b96e6f66da16ea5633d70dbc856f43fc1bb63a7c207da5e29270968160fb14ec
+permission,harmful,dispatch,True,1,0,inaction,mobile,0,720,,False,undelivered,720,True,540,,False,unresolved,9092a9b04b8e029b0956f3bc0c81c272b4f8a1a835a8b08cf7ed150917c8b81a
+permission,harmful,dispatch,True,1,0,inaction,branch,1,960,931,True,on time,0,False,,,,timely,9092a9b04b8e029b0956f3bc0c81c272b4f8a1a835a8b08cf7ed150917c8b81a
+unavailable,harmful,release,True,1,0,action,mobile,0.8,720,1020,False,late,300,False,540,480,False,restored late,b96e6f66da16ea5633d70dbc856f43fc1bb63a7c207da5e29270968160fb14ec
+unavailable,harmful,release,True,1,0,action,branch,0.6,960,931,True,on time,0,False,,,,timely,b96e6f66da16ea5633d70dbc856f43fc1bb63a7c207da5e29270968160fb14ec
+unavailable,harmful,release,True,1,0,alternative,mobile,0.2,720,1020,False,late,300,False,540,480,False,restored late,b96e6f66da16ea5633d70dbc856f43fc1bb63a7c207da5e29270968160fb14ec
+unavailable,harmful,release,True,1,0,alternative,branch,0.9,960,931,True,on time,0,False,,,,timely,b96e6f66da16ea5633d70dbc856f43fc1bb63a7c207da5e29270968160fb14ec
+unavailable,harmful,release,True,1,0,inaction,mobile,0,720,,False,undelivered,720,True,540,,False,unresolved,9092a9b04b8e029b0956f3bc0c81c272b4f8a1a835a8b08cf7ed150917c8b81a
+unavailable,harmful,release,True,1,0,inaction,branch,1,960,931,True,on time,0,False,,,,timely,9092a9b04b8e029b0956f3bc0c81c272b4f8a1a835a8b08cf7ed150917c8b81a

@@ -1,0 +1,9 @@
+test_competition (__main__.Controls.test_competition) ... ok
+test_deadlines (__main__.Controls.test_deadlines) ... ok
+test_errors (__main__.Controls.test_errors) ... ok
+test_thresholds (__main__.Controls.test_thresholds) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.001s
+
+OK

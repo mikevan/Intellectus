@@ -1,0 +1,1107 @@
+{
+  "case": "demo-0/response-1",
+  "request": {
+    "delays": [
+      1,
+      4,
+      3,
+      2,
+      2,
+      2,
+      3,
+      2,
+      4,
+      3,
+      5,
+      4,
+      3
+    ],
+    "duration": 2,
+    "parents": [
+      0,
+      0,
+      0,
+      3,
+      1,
+      1,
+      3,
+      0,
+      2,
+      4,
+      5,
+      6,
+      4
+    ],
+    "plans": {
+      "action": {
+        "capacity": 3,
+        "defer": 0
+      },
+      "alternative": {
+        "capacity": 1,
+        "defer": 9
+      },
+      "inaction": {
+        "capacity": 1,
+        "defer": 0
+      }
+    },
+    "version": "tree/1"
+  },
+  "source": "IntellectusRuntime/java/semantic/com/intellectus/semantic/TreeSimulation.java",
+  "original_source": "package com.intellectus.semantic;\n\nimport com.google.gson.*;\nimport java.util.*;\nimport static com.intellectus.semantic.Json.*;\n\n/** Each child waits for its parent. Leaf parties share a final processing pool. */\nfinal class TreeSimulation {\n    private final List<List<Integer>> children=new ArrayList<>();\n    private final int[] delays;\n    private final JsonObject plans;\n    private final int duration;\n\n    TreeSimulation(JsonObject request) {\n        fields(request,\"version parents delays plans duration\");\n        var parents=request.getAsJsonArray(\"parents\");\n        var times=request.getAsJsonArray(\"delays\");\n        check(parents.size()>0 && parents.size()<=32 && parents.size()==times.size(),\"tree size\");\n        delays=new int[parents.size()+1];\n        children.add(new ArrayList<>());\n        for (int i=1;i<delays.length;i++) {\n            int parent=number(parents.get(i-1),\"parent\");\n            check(parent>=0 && parent<i,\"parent\");\n            children.add(new ArrayList<>());\n            children.get(parent).add(i);\n            delays[i]=number(times.get(i-1),\"delay\");\n            check(delays[i]>0 && delays[i]<=5,\"delay\");\n        }\n        duration=number(request.get(\"duration\"),\"duration\");\n        check(duration>0 && duration<=5,\"duration\");\n        plans=request.getAsJsonObject(\"plans\");\n        fields(plans,\"action alternative inaction\");\n    }\n\n    JsonObject run() throws Exception {\n        var results=new JsonObject();\n        for (String option:List.of(\"action\",\"alternative\",\"inaction\")) {\n            var plan=plans.getAsJsonObject(option);\n            fields(plan,\"capacity defer\");\n            int capacity=number(plan.get(\"capacity\"),\"capacity\");\n            int defer=number(plan.get(\"defer\"),\"defer\");\n            check(capacity>0 && capacity<=32 && defer>=0 && defer<delays.length,\"pool\");\n            results.add(option,schedule(capacity,defer));\n        }\n        return results;\n    }\n\n    private JsonObject schedule(int capacity,int defer) throws Exception {\n        var ops=obj(\"edge\",obj(\"uses\",obj(\"link\",32)),\"serve\",obj(\"uses\",obj(\"pool\",1)));\n        var queue=new EventQueue(obj(\"resources\",obj(\"pool\",capacity,\"link\",32),\"operations\",ops));\n        var arrivals=new JsonObject();\n        submit(queue,0,0,defer);\n        queue.run((job,end) -> {\n            if (job.operation().equals(\"serve\")) arrivals.addProperty(job.party(),end);\n            else submit(queue,Integer.parseInt(job.party()),end,defer);\n        });\n        return obj(\"arrivals\",arrivals,\"ledger\",queue.ledger,\"waits\",queue.waits);\n    }\n\n    private void submit(EventQueue queue,int node,int time,int defer) {\n        if (children.get(node).isEmpty()) {\n            String party=\"p\"+node;\n            queue.submit(new EventQueue.Job(party,party,\"serve\",time,duration,null));\n        }\n        for (int child:children.get(node)) {\n            queue.submit(new EventQueue.Job(\"e\"+child,Integer.toString(child),\"edge\",\n                         time+(child==defer ? 6:0),delays[child],null));\n        }\n    }\n}\n",
+  "original_response": {
+    "action": {
+      "arrivals": {
+        "p8": 12,
+        "p9": 20,
+        "p7": 25,
+        "p11": 30,
+        "p12": 34,
+        "p10": 37,
+        "p13": 40
+      },
+      "ledger": [
+        {
+          "call": "e1",
+          "resource": "link",
+          "units": 32,
+          "start": 0,
+          "end": 1
+        },
+        {
+          "call": "e2",
+          "resource": "link",
+          "units": 32,
+          "start": 1,
+          "end": 5
+        },
+        {
+          "call": "e3",
+          "resource": "link",
+          "units": 32,
+          "start": 5,
+          "end": 8
+        },
+        {
+          "call": "e8",
+          "resource": "link",
+          "units": 32,
+          "start": 8,
+          "end": 10
+        },
+        {
+          "call": "e5",
+          "resource": "link",
+          "units": 32,
+          "start": 10,
+          "end": 12
+        },
+        {
+          "call": "p8",
+          "resource": "pool",
+          "units": 1,
+          "start": 10,
+          "end": 12
+        },
+        {
+          "call": "e6",
+          "resource": "link",
+          "units": 32,
+          "start": 12,
+          "end": 14
+        },
+        {
+          "call": "e9",
+          "resource": "link",
+          "units": 32,
+          "start": 14,
+          "end": 18
+        },
+        {
+          "call": "e4",
+          "resource": "link",
+          "units": 32,
+          "start": 18,
+          "end": 20
+        },
+        {
+          "call": "p9",
+          "resource": "pool",
+          "units": 1,
+          "start": 18,
+          "end": 20
+        },
+        {
+          "call": "e7",
+          "resource": "link",
+          "units": 32,
+          "start": 20,
+          "end": 23
+        },
+        {
+          "call": "e11",
+          "resource": "link",
+          "units": 32,
+          "start": 23,
+          "end": 28
+        },
+        {
+          "call": "p7",
+          "resource": "pool",
+          "units": 1,
+          "start": 23,
+          "end": 25
+        },
+        {
+          "call": "e12",
+          "resource": "link",
+          "units": 32,
+          "start": 28,
+          "end": 32
+        },
+        {
+          "call": "p11",
+          "resource": "pool",
+          "units": 1,
+          "start": 28,
+          "end": 30
+        },
+        {
+          "call": "e10",
+          "resource": "link",
+          "units": 32,
+          "start": 32,
+          "end": 35
+        },
+        {
+          "call": "p12",
+          "resource": "pool",
+          "units": 1,
+          "start": 32,
+          "end": 34
+        },
+        {
+          "call": "e13",
+          "resource": "link",
+          "units": 32,
+          "start": 35,
+          "end": 38
+        },
+        {
+          "call": "p10",
+          "resource": "pool",
+          "units": 1,
+          "start": 35,
+          "end": 37
+        },
+        {
+          "call": "p13",
+          "resource": "pool",
+          "units": 1,
+          "start": 38,
+          "end": 40
+        }
+      ],
+      "waits": {
+        "e1": 0,
+        "e2": 1,
+        "e3": 5,
+        "e8": 8,
+        "e5": 9,
+        "p8": 0,
+        "e6": 11,
+        "e9": 9,
+        "e4": 10,
+        "p9": 0,
+        "e7": 12,
+        "e11": 11,
+        "p7": 0,
+        "e12": 14,
+        "p11": 0,
+        "e10": 12,
+        "p12": 0,
+        "e13": 15,
+        "p10": 0,
+        "p13": 0
+      }
+    },
+    "alternative": {
+      "arrivals": {
+        "p8": 12,
+        "p7": 21,
+        "p9": 25,
+        "p11": 30,
+        "p12": 34,
+        "p10": 37,
+        "p13": 40
+      },
+      "ledger": [
+        {
+          "call": "e1",
+          "resource": "link",
+          "units": 32,
+          "start": 0,
+          "end": 1
+        },
+        {
+          "call": "e2",
+          "resource": "link",
+          "units": 32,
+          "start": 1,
+          "end": 5
+        },
+        {
+          "call": "e3",
+          "resource": "link",
+          "units": 32,
+          "start": 5,
+          "end": 8
+        },
+        {
+          "call": "e8",
+          "resource": "link",
+          "units": 32,
+          "start": 8,
+          "end": 10
+        },
+        {
+          "call": "e5",
+          "resource": "link",
+          "units": 32,
+          "start": 10,
+          "end": 12
+        },
+        {
+          "call": "p8",
+          "resource": "pool",
+          "units": 1,
+          "start": 10,
+          "end": 12
+        },
+        {
+          "call": "e6",
+          "resource": "link",
+          "units": 32,
+          "start": 12,
+          "end": 14
+        },
+        {
+          "call": "e4",
+          "resource": "link",
+          "units": 32,
+          "start": 14,
+          "end": 16
+        },
+        {
+          "call": "e7",
+          "resource": "link",
+          "units": 32,
+          "start": 16,
+          "end": 19
+        },
+        {
+          "call": "e9",
+          "resource": "link",
+          "units": 32,
+          "start": 19,
+          "end": 23
+        },
+        {
+          "call": "p7",
+          "resource": "pool",
+          "units": 1,
+          "start": 19,
+          "end": 21
+        },
+        {
+          "call": "e11",
+          "resource": "link",
+          "units": 32,
+          "start": 23,
+          "end": 28
+        },
+        {
+          "call": "p9",
+          "resource": "pool",
+          "units": 1,
+          "start": 23,
+          "end": 25
+        },
+        {
+          "call": "e12",
+          "resource": "link",
+          "units": 32,
+          "start": 28,
+          "end": 32
+        },
+        {
+          "call": "p11",
+          "resource": "pool",
+          "units": 1,
+          "start": 28,
+          "end": 30
+        },
+        {
+          "call": "e10",
+          "resource": "link",
+          "units": 32,
+          "start": 32,
+          "end": 35
+        },
+        {
+          "call": "p12",
+          "resource": "pool",
+          "units": 1,
+          "start": 32,
+          "end": 34
+        },
+        {
+          "call": "e13",
+          "resource": "link",
+          "units": 32,
+          "start": 35,
+          "end": 38
+        },
+        {
+          "call": "p10",
+          "resource": "pool",
+          "units": 1,
+          "start": 35,
+          "end": 37
+        },
+        {
+          "call": "p13",
+          "resource": "pool",
+          "units": 1,
+          "start": 38,
+          "end": 40
+        }
+      ],
+      "waits": {
+        "e1": 0,
+        "e2": 1,
+        "e3": 5,
+        "e8": 8,
+        "e5": 9,
+        "p8": 0,
+        "e6": 11,
+        "e4": 6,
+        "e7": 8,
+        "e9": 8,
+        "p7": 0,
+        "e11": 11,
+        "p9": 0,
+        "e12": 14,
+        "p11": 0,
+        "e10": 16,
+        "p12": 0,
+        "e13": 19,
+        "p10": 0,
+        "p13": 0
+      }
+    },
+    "inaction": {
+      "arrivals": {
+        "p8": 12,
+        "p9": 20,
+        "p7": 25,
+        "p11": 30,
+        "p12": 34,
+        "p10": 37,
+        "p13": 40
+      },
+      "ledger": [
+        {
+          "call": "e1",
+          "resource": "link",
+          "units": 32,
+          "start": 0,
+          "end": 1
+        },
+        {
+          "call": "e2",
+          "resource": "link",
+          "units": 32,
+          "start": 1,
+          "end": 5
+        },
+        {
+          "call": "e3",
+          "resource": "link",
+          "units": 32,
+          "start": 5,
+          "end": 8
+        },
+        {
+          "call": "e8",
+          "resource": "link",
+          "units": 32,
+          "start": 8,
+          "end": 10
+        },
+        {
+          "call": "e5",
+          "resource": "link",
+          "units": 32,
+          "start": 10,
+          "end": 12
+        },
+        {
+          "call": "p8",
+          "resource": "pool",
+          "units": 1,
+          "start": 10,
+          "end": 12
+        },
+        {
+          "call": "e6",
+          "resource": "link",
+          "units": 32,
+          "start": 12,
+          "end": 14
+        },
+        {
+          "call": "e9",
+          "resource": "link",
+          "units": 32,
+          "start": 14,
+          "end": 18
+        },
+        {
+          "call": "e4",
+          "resource": "link",
+          "units": 32,
+          "start": 18,
+          "end": 20
+        },
+        {
+          "call": "p9",
+          "resource": "pool",
+          "units": 1,
+          "start": 18,
+          "end": 20
+        },
+        {
+          "call": "e7",
+          "resource": "link",
+          "units": 32,
+          "start": 20,
+          "end": 23
+        },
+        {
+          "call": "e11",
+          "resource": "link",
+          "units": 32,
+          "start": 23,
+          "end": 28
+        },
+        {
+          "call": "p7",
+          "resource": "pool",
+          "units": 1,
+          "start": 23,
+          "end": 25
+        },
+        {
+          "call": "e12",
+          "resource": "link",
+          "units": 32,
+          "start": 28,
+          "end": 32
+        },
+        {
+          "call": "p11",
+          "resource": "pool",
+          "units": 1,
+          "start": 28,
+          "end": 30
+        },
+        {
+          "call": "e10",
+          "resource": "link",
+          "units": 32,
+          "start": 32,
+          "end": 35
+        },
+        {
+          "call": "p12",
+          "resource": "pool",
+          "units": 1,
+          "start": 32,
+          "end": 34
+        },
+        {
+          "call": "e13",
+          "resource": "link",
+          "units": 32,
+          "start": 35,
+          "end": 38
+        },
+        {
+          "call": "p10",
+          "resource": "pool",
+          "units": 1,
+          "start": 35,
+          "end": 37
+        },
+        {
+          "call": "p13",
+          "resource": "pool",
+          "units": 1,
+          "start": 38,
+          "end": 40
+        }
+      ],
+      "waits": {
+        "e1": 0,
+        "e2": 1,
+        "e3": 5,
+        "e8": 8,
+        "e5": 9,
+        "p8": 0,
+        "e6": 11,
+        "e9": 9,
+        "e4": 10,
+        "p9": 0,
+        "e7": 12,
+        "e11": 11,
+        "p7": 0,
+        "e12": 14,
+        "p11": 0,
+        "e10": 12,
+        "p12": 0,
+        "e13": 15,
+        "p10": 0,
+        "p13": 0
+      }
+    }
+  },
+  "corrected_response": {
+    "action": {
+      "arrivals": {
+        "p8": 4,
+        "p7": 8,
+        "p12": 9,
+        "p10": 10,
+        "p11": 10,
+        "p13": 11,
+        "p9": 12
+      },
+      "ledger": [
+        {
+          "call": "e1",
+          "resource": "link",
+          "units": 1,
+          "start": 0,
+          "end": 1
+        },
+        {
+          "call": "e2",
+          "resource": "link",
+          "units": 1,
+          "start": 0,
+          "end": 4
+        },
+        {
+          "call": "e3",
+          "resource": "link",
+          "units": 1,
+          "start": 0,
+          "end": 3
+        },
+        {
+          "call": "e8",
+          "resource": "link",
+          "units": 1,
+          "start": 0,
+          "end": 2
+        },
+        {
+          "call": "e5",
+          "resource": "link",
+          "units": 1,
+          "start": 1,
+          "end": 3
+        },
+        {
+          "call": "e6",
+          "resource": "link",
+          "units": 1,
+          "start": 1,
+          "end": 3
+        },
+        {
+          "call": "p8",
+          "resource": "pool",
+          "units": 1,
+          "start": 2,
+          "end": 4
+        },
+        {
+          "call": "e11",
+          "resource": "link",
+          "units": 1,
+          "start": 3,
+          "end": 8
+        },
+        {
+          "call": "e12",
+          "resource": "link",
+          "units": 1,
+          "start": 3,
+          "end": 7
+        },
+        {
+          "call": "e4",
+          "resource": "link",
+          "units": 1,
+          "start": 3,
+          "end": 5
+        },
+        {
+          "call": "e7",
+          "resource": "link",
+          "units": 1,
+          "start": 3,
+          "end": 6
+        },
+        {
+          "call": "e9",
+          "resource": "link",
+          "units": 1,
+          "start": 4,
+          "end": 8
+        },
+        {
+          "call": "e10",
+          "resource": "link",
+          "units": 1,
+          "start": 5,
+          "end": 8
+        },
+        {
+          "call": "e13",
+          "resource": "link",
+          "units": 1,
+          "start": 5,
+          "end": 8
+        },
+        {
+          "call": "p7",
+          "resource": "pool",
+          "units": 1,
+          "start": 6,
+          "end": 8
+        },
+        {
+          "call": "p12",
+          "resource": "pool",
+          "units": 1,
+          "start": 7,
+          "end": 9
+        },
+        {
+          "call": "p10",
+          "resource": "pool",
+          "units": 1,
+          "start": 8,
+          "end": 10
+        },
+        {
+          "call": "p11",
+          "resource": "pool",
+          "units": 1,
+          "start": 8,
+          "end": 10
+        },
+        {
+          "call": "p13",
+          "resource": "pool",
+          "units": 1,
+          "start": 9,
+          "end": 11
+        },
+        {
+          "call": "p9",
+          "resource": "pool",
+          "units": 1,
+          "start": 10,
+          "end": 12
+        }
+      ],
+      "waits": {
+        "e1": 0,
+        "e2": 0,
+        "e3": 0,
+        "e8": 0,
+        "e5": 0,
+        "e6": 0,
+        "p8": 0,
+        "e11": 0,
+        "e12": 0,
+        "e4": 0,
+        "e7": 0,
+        "e9": 0,
+        "e10": 0,
+        "e13": 0,
+        "p7": 0,
+        "p12": 0,
+        "p10": 0,
+        "p11": 0,
+        "p13": 1,
+        "p9": 2
+      }
+    },
+    "alternative": {
+      "arrivals": {
+        "p8": 4,
+        "p7": 8,
+        "p12": 10,
+        "p10": 12,
+        "p11": 14,
+        "p13": 16,
+        "p9": 18
+      },
+      "ledger": [
+        {
+          "call": "e1",
+          "resource": "link",
+          "units": 1,
+          "start": 0,
+          "end": 1
+        },
+        {
+          "call": "e2",
+          "resource": "link",
+          "units": 1,
+          "start": 0,
+          "end": 4
+        },
+        {
+          "call": "e3",
+          "resource": "link",
+          "units": 1,
+          "start": 0,
+          "end": 3
+        },
+        {
+          "call": "e8",
+          "resource": "link",
+          "units": 1,
+          "start": 0,
+          "end": 2
+        },
+        {
+          "call": "e5",
+          "resource": "link",
+          "units": 1,
+          "start": 1,
+          "end": 3
+        },
+        {
+          "call": "e6",
+          "resource": "link",
+          "units": 1,
+          "start": 1,
+          "end": 3
+        },
+        {
+          "call": "p8",
+          "resource": "pool",
+          "units": 1,
+          "start": 2,
+          "end": 4
+        },
+        {
+          "call": "e11",
+          "resource": "link",
+          "units": 1,
+          "start": 3,
+          "end": 8
+        },
+        {
+          "call": "e12",
+          "resource": "link",
+          "units": 1,
+          "start": 3,
+          "end": 7
+        },
+        {
+          "call": "e4",
+          "resource": "link",
+          "units": 1,
+          "start": 3,
+          "end": 5
+        },
+        {
+          "call": "e7",
+          "resource": "link",
+          "units": 1,
+          "start": 3,
+          "end": 6
+        },
+        {
+          "call": "e10",
+          "resource": "link",
+          "units": 1,
+          "start": 5,
+          "end": 8
+        },
+        {
+          "call": "e13",
+          "resource": "link",
+          "units": 1,
+          "start": 5,
+          "end": 8
+        },
+        {
+          "call": "p7",
+          "resource": "pool",
+          "units": 1,
+          "start": 6,
+          "end": 8
+        },
+        {
+          "call": "p12",
+          "resource": "pool",
+          "units": 1,
+          "start": 8,
+          "end": 10
+        },
+        {
+          "call": "p10",
+          "resource": "pool",
+          "units": 1,
+          "start": 10,
+          "end": 12
+        },
+        {
+          "call": "e9",
+          "resource": "link",
+          "units": 1,
+          "start": 10,
+          "end": 14
+        },
+        {
+          "call": "p11",
+          "resource": "pool",
+          "units": 1,
+          "start": 12,
+          "end": 14
+        },
+        {
+          "call": "p13",
+          "resource": "pool",
+          "units": 1,
+          "start": 14,
+          "end": 16
+        },
+        {
+          "call": "p9",
+          "resource": "pool",
+          "units": 1,
+          "start": 16,
+          "end": 18
+        }
+      ],
+      "waits": {
+        "e1": 0,
+        "e2": 0,
+        "e3": 0,
+        "e8": 0,
+        "e5": 0,
+        "e6": 0,
+        "p8": 0,
+        "e11": 0,
+        "e12": 0,
+        "e4": 0,
+        "e7": 0,
+        "e10": 0,
+        "e13": 0,
+        "p7": 0,
+        "p12": 1,
+        "p10": 2,
+        "e9": 0,
+        "p11": 4,
+        "p13": 6,
+        "p9": 2
+      }
+    },
+    "inaction": {
+      "arrivals": {
+        "p8": 4,
+        "p7": 8,
+        "p12": 10,
+        "p10": 12,
+        "p11": 14,
+        "p13": 16,
+        "p9": 18
+      },
+      "ledger": [
+        {
+          "call": "e1",
+          "resource": "link",
+          "units": 1,
+          "start": 0,
+          "end": 1
+        },
+        {
+          "call": "e2",
+          "resource": "link",
+          "units": 1,
+          "start": 0,
+          "end": 4
+        },
+        {
+          "call": "e3",
+          "resource": "link",
+          "units": 1,
+          "start": 0,
+          "end": 3
+        },
+        {
+          "call": "e8",
+          "resource": "link",
+          "units": 1,
+          "start": 0,
+          "end": 2
+        },
+        {
+          "call": "e5",
+          "resource": "link",
+          "units": 1,
+          "start": 1,
+          "end": 3
+        },
+        {
+          "call": "e6",
+          "resource": "link",
+          "units": 1,
+          "start": 1,
+          "end": 3
+        },
+        {
+          "call": "p8",
+          "resource": "pool",
+          "units": 1,
+          "start": 2,
+          "end": 4
+        },
+        {
+          "call": "e11",
+          "resource": "link",
+          "units": 1,
+          "start": 3,
+          "end": 8
+        },
+        {
+          "call": "e12",
+          "resource": "link",
+          "units": 1,
+          "start": 3,
+          "end": 7
+        },
+        {
+          "call": "e4",
+          "resource": "link",
+          "units": 1,
+          "start": 3,
+          "end": 5
+        },
+        {
+          "call": "e7",
+          "resource": "link",
+          "units": 1,
+          "start": 3,
+          "end": 6
+        },
+        {
+          "call": "e9",
+          "resource": "link",
+          "units": 1,
+          "start": 4,
+          "end": 8
+        },
+        {
+          "call": "e10",
+          "resource": "link",
+          "units": 1,
+          "start": 5,
+          "end": 8
+        },
+        {
+          "call": "e13",
+          "resource": "link",
+          "units": 1,
+          "start": 5,
+          "end": 8
+        },
+        {
+          "call": "p7",
+          "resource": "pool",
+          "units": 1,
+          "start": 6,
+          "end": 8
+        },
+        {
+          "call": "p12",
+          "resource": "pool",
+          "units": 1,
+          "start": 8,
+          "end": 10
+        },
+        {
+          "call": "p10",
+          "resource": "pool",
+          "units": 1,
+          "start": 10,
+          "end": 12
+        },
+        {
+          "call": "p11",
+          "resource": "pool",
+          "units": 1,
+          "start": 12,
+          "end": 14
+        },
+        {
+          "call": "p13",
+          "resource": "pool",
+          "units": 1,
+          "start": 14,
+          "end": 16
+        },
+        {
+          "call": "p9",
+          "resource": "pool",
+          "units": 1,
+          "start": 16,
+          "end": 18
+        }
+      ],
+      "waits": {
+        "e1": 0,
+        "e2": 0,
+        "e3": 0,
+        "e8": 0,
+        "e5": 0,
+        "e6": 0,
+        "p8": 0,
+        "e11": 0,
+        "e12": 0,
+        "e4": 0,
+        "e7": 0,
+        "e9": 0,
+        "e10": 0,
+        "e13": 0,
+        "p7": 0,
+        "p12": 1,
+        "p10": 2,
+        "p11": 4,
+        "p13": 6,
+        "p9": 8
+      }
+    }
+  }
+}
