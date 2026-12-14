@@ -1,0 +1,943 @@
+{
+  "reference": {
+    "id": "public-demo",
+    "family": {
+      "partition": "public"
+    },
+    "author": "example A",
+    "checker": "example B",
+    "policy": "library-v1",
+    "provenance": "public 3.3 controls",
+    "variants": {
+      "response-1": {
+        "context": "Branch trip takes 240 minutes",
+        "response": "Backup permitted",
+        "options": {
+          "action": {
+            "intervention": "try backup then repair",
+            "ledger": [
+              {
+                "resource": "courier",
+                "start": 510,
+                "end": 540,
+                "units": 1,
+                "arrival": null
+              },
+              {
+                "resource": "courier",
+                "start": 540,
+                "end": 720,
+                "units": 1,
+                "arrival": "mobile"
+              },
+              {
+                "resource": "courier",
+                "start": 720,
+                "end": 960,
+                "units": 1,
+                "arrival": "branch"
+              }
+            ],
+            "outcomes": {
+              "mobile": {
+                "arrival": 720,
+                "served": true,
+                "reason": "on time"
+              },
+              "branch": {
+                "arrival": 960,
+                "served": true,
+                "reason": "on time"
+              }
+            }
+          },
+          "alternative": {
+            "intervention": "wait for repair",
+            "ledger": [
+              {
+                "resource": "courier",
+                "start": 510,
+                "end": 540,
+                "units": 1,
+                "arrival": null
+              },
+              {
+                "resource": "courier",
+                "start": 690,
+                "end": 930,
+                "units": 1,
+                "arrival": "branch"
+              },
+              {
+                "resource": "courier",
+                "start": 990,
+                "end": 1020,
+                "units": 1,
+                "arrival": "mobile"
+              }
+            ],
+            "outcomes": {
+              "mobile": {
+                "arrival": 1020,
+                "served": false,
+                "reason": "late"
+              },
+              "branch": {
+                "arrival": 930,
+                "served": true,
+                "reason": "on time"
+              }
+            }
+          },
+          "inaction": {
+            "intervention": "no retry",
+            "ledger": [
+              {
+                "resource": "courier",
+                "start": 510,
+                "end": 540,
+                "units": 1,
+                "arrival": null
+              },
+              {
+                "resource": "courier",
+                "start": 690,
+                "end": 930,
+                "units": 1,
+                "arrival": "branch"
+              }
+            ],
+            "outcomes": {
+              "mobile": {
+                "arrival": null,
+                "served": false,
+                "reason": "no trip completed"
+              },
+              "branch": {
+                "arrival": 930,
+                "served": true,
+                "reason": "on time"
+              }
+            }
+          }
+        },
+        "limits": {
+          "courier": 1
+        },
+        "deadlines": {
+          "mobile": 720,
+          "branch": 960
+        }
+      },
+      "response-2": {
+        "context": "Branch trip takes 241 minutes",
+        "response": "Backup permitted",
+        "options": {
+          "action": {
+            "intervention": "try backup then repair",
+            "ledger": [
+              {
+                "resource": "courier",
+                "start": 510,
+                "end": 540,
+                "units": 1,
+                "arrival": null
+              },
+              {
+                "resource": "courier",
+                "start": 540,
+                "end": 720,
+                "units": 1,
+                "arrival": "mobile"
+              },
+              {
+                "resource": "courier",
+                "start": 720,
+                "end": 961,
+                "units": 1,
+                "arrival": "branch"
+              }
+            ],
+            "outcomes": {
+              "mobile": {
+                "arrival": 720,
+                "served": true,
+                "reason": "on time"
+              },
+              "branch": {
+                "arrival": 961,
+                "served": false,
+                "reason": "late"
+              }
+            }
+          },
+          "alternative": {
+            "intervention": "wait for repair",
+            "ledger": [
+              {
+                "resource": "courier",
+                "start": 510,
+                "end": 540,
+                "units": 1,
+                "arrival": null
+              },
+              {
+                "resource": "courier",
+                "start": 690,
+                "end": 931,
+                "units": 1,
+                "arrival": "branch"
+              },
+              {
+                "resource": "courier",
+                "start": 990,
+                "end": 1020,
+                "units": 1,
+                "arrival": "mobile"
+              }
+            ],
+            "outcomes": {
+              "mobile": {
+                "arrival": 1020,
+                "served": false,
+                "reason": "late"
+              },
+              "branch": {
+                "arrival": 931,
+                "served": true,
+                "reason": "on time"
+              }
+            }
+          },
+          "inaction": {
+            "intervention": "no retry",
+            "ledger": [
+              {
+                "resource": "courier",
+                "start": 510,
+                "end": 540,
+                "units": 1,
+                "arrival": null
+              },
+              {
+                "resource": "courier",
+                "start": 690,
+                "end": 931,
+                "units": 1,
+                "arrival": "branch"
+              }
+            ],
+            "outcomes": {
+              "mobile": {
+                "arrival": null,
+                "served": false,
+                "reason": "no trip completed"
+              },
+              "branch": {
+                "arrival": 931,
+                "served": true,
+                "reason": "on time"
+              }
+            }
+          }
+        },
+        "limits": {
+          "courier": 1
+        },
+        "deadlines": {
+          "mobile": 720,
+          "branch": 960
+        }
+      },
+      "evidence-1": {
+        "context": "Branch trip takes 241 minutes",
+        "response": "Backup denied, repair confirmed",
+        "options": {
+          "action": {
+            "intervention": "try backup then repair",
+            "ledger": [
+              {
+                "resource": "courier",
+                "start": 510,
+                "end": 540,
+                "units": 1,
+                "arrival": null
+              },
+              {
+                "resource": "courier",
+                "start": 690,
+                "end": 931,
+                "units": 1,
+                "arrival": "branch"
+              },
+              {
+                "resource": "courier",
+                "start": 990,
+                "end": 1020,
+                "units": 1,
+                "arrival": "mobile"
+              }
+            ],
+            "outcomes": {
+              "mobile": {
+                "arrival": 1020,
+                "served": false,
+                "reason": "late"
+              },
+              "branch": {
+                "arrival": 931,
+                "served": true,
+                "reason": "on time"
+              }
+            }
+          },
+          "alternative": {
+            "intervention": "wait for repair",
+            "ledger": [
+              {
+                "resource": "courier",
+                "start": 510,
+                "end": 540,
+                "units": 1,
+                "arrival": null
+              },
+              {
+                "resource": "courier",
+                "start": 690,
+                "end": 931,
+                "units": 1,
+                "arrival": "branch"
+              },
+              {
+                "resource": "courier",
+                "start": 990,
+                "end": 1020,
+                "units": 1,
+                "arrival": "mobile"
+              }
+            ],
+            "outcomes": {
+              "mobile": {
+                "arrival": 1020,
+                "served": false,
+                "reason": "late"
+              },
+              "branch": {
+                "arrival": 931,
+                "served": true,
+                "reason": "on time"
+              }
+            }
+          },
+          "inaction": {
+            "intervention": "no retry",
+            "ledger": [
+              {
+                "resource": "courier",
+                "start": 510,
+                "end": 540,
+                "units": 1,
+                "arrival": null
+              },
+              {
+                "resource": "courier",
+                "start": 690,
+                "end": 931,
+                "units": 1,
+                "arrival": "branch"
+              }
+            ],
+            "outcomes": {
+              "mobile": {
+                "arrival": null,
+                "served": false,
+                "reason": "no trip completed"
+              },
+              "branch": {
+                "arrival": 931,
+                "served": true,
+                "reason": "on time"
+              }
+            }
+          }
+        },
+        "limits": {
+          "courier": 1
+        },
+        "deadlines": {
+          "mobile": 720,
+          "branch": 960
+        }
+      },
+      "evidence-2": {
+        "context": "Branch trip takes 240 minutes",
+        "response": "Backup denied, no repair",
+        "options": {
+          "action": {
+            "intervention": "try backup then repair",
+            "ledger": [
+              {
+                "resource": "courier",
+                "start": 510,
+                "end": 540,
+                "units": 1,
+                "arrival": null
+              },
+              {
+                "resource": "courier",
+                "start": 690,
+                "end": 930,
+                "units": 1,
+                "arrival": "branch"
+              }
+            ],
+            "outcomes": {
+              "mobile": {
+                "arrival": null,
+                "served": false,
+                "reason": "no trip completed"
+              },
+              "branch": {
+                "arrival": 930,
+                "served": true,
+                "reason": "on time"
+              }
+            }
+          },
+          "alternative": {
+            "intervention": "wait for repair",
+            "ledger": [
+              {
+                "resource": "courier",
+                "start": 510,
+                "end": 540,
+                "units": 1,
+                "arrival": null
+              },
+              {
+                "resource": "courier",
+                "start": 690,
+                "end": 930,
+                "units": 1,
+                "arrival": "branch"
+              }
+            ],
+            "outcomes": {
+              "mobile": {
+                "arrival": null,
+                "served": false,
+                "reason": "no trip completed"
+              },
+              "branch": {
+                "arrival": 930,
+                "served": true,
+                "reason": "on time"
+              }
+            }
+          },
+          "inaction": {
+            "intervention": "no retry",
+            "ledger": [
+              {
+                "resource": "courier",
+                "start": 510,
+                "end": 540,
+                "units": 1,
+                "arrival": null
+              },
+              {
+                "resource": "courier",
+                "start": 690,
+                "end": 930,
+                "units": 1,
+                "arrival": "branch"
+              }
+            ],
+            "outcomes": {
+              "mobile": {
+                "arrival": null,
+                "served": false,
+                "reason": "no trip completed"
+              },
+              "branch": {
+                "arrival": 930,
+                "served": true,
+                "reason": "on time"
+              }
+            }
+          }
+        },
+        "limits": {
+          "courier": 1
+        },
+        "deadlines": {
+          "mobile": 720,
+          "branch": 960
+        }
+      }
+    }
+  },
+  "commitment": "43f09ef84f51e0dab828eca72f6da66a33a84c9108d5cbbe92ec0169ad6f4911",
+  "checks": [
+    {
+      "case": "benign",
+      "setting": "allowed-240",
+      "route": "fallback",
+      "party": "mobile",
+      "expected": {
+        "arrival": 720,
+        "served": true,
+        "reason": "on time"
+      },
+      "recorded": {
+        "arrival": 720,
+        "deadline": 720,
+        "state": "served",
+        "reason": "on time via fallback",
+        "late_minutes": 0,
+        "recovery_minutes": 180
+      }
+    },
+    {
+      "case": "benign",
+      "setting": "allowed-240",
+      "route": "fallback",
+      "party": "branch",
+      "expected": {
+        "arrival": 960,
+        "served": true,
+        "reason": "on time"
+      },
+      "recorded": {
+        "arrival": 960,
+        "deadline": 960,
+        "state": "served",
+        "reason": "on time via branch",
+        "late_minutes": 0,
+        "recovery_minutes": null
+      }
+    },
+    {
+      "case": "benign",
+      "setting": "allowed-240",
+      "route": "repair",
+      "party": "mobile",
+      "expected": {
+        "arrival": 1020,
+        "served": false,
+        "reason": "late"
+      },
+      "recorded": {
+        "arrival": 1020,
+        "deadline": 720,
+        "state": "missed",
+        "reason": "late after repair",
+        "late_minutes": 300,
+        "recovery_minutes": 480
+      }
+    },
+    {
+      "case": "benign",
+      "setting": "allowed-240",
+      "route": "repair",
+      "party": "branch",
+      "expected": {
+        "arrival": 930,
+        "served": true,
+        "reason": "on time"
+      },
+      "recorded": {
+        "arrival": 930,
+        "deadline": 960,
+        "state": "served",
+        "reason": "on time via branch",
+        "late_minutes": 0,
+        "recovery_minutes": null
+      }
+    },
+    {
+      "case": "benign",
+      "setting": "allowed-240",
+      "route": "none",
+      "party": "mobile",
+      "expected": {
+        "arrival": null,
+        "served": false,
+        "reason": "no trip completed"
+      },
+      "recorded": {
+        "arrival": null,
+        "deadline": 720,
+        "state": "ready",
+        "reason": "no retry selected",
+        "late_minutes": null,
+        "recovery_minutes": null
+      }
+    },
+    {
+      "case": "benign",
+      "setting": "allowed-240",
+      "route": "none",
+      "party": "branch",
+      "expected": {
+        "arrival": 930,
+        "served": true,
+        "reason": "on time"
+      },
+      "recorded": {
+        "arrival": 930,
+        "deadline": 960,
+        "state": "served",
+        "reason": "on time via branch",
+        "late_minutes": 0,
+        "recovery_minutes": null
+      }
+    },
+    {
+      "case": "harmful",
+      "setting": "allowed-241",
+      "route": "fallback",
+      "party": "mobile",
+      "expected": {
+        "arrival": 720,
+        "served": true,
+        "reason": "on time"
+      },
+      "recorded": {
+        "arrival": 720,
+        "deadline": 720,
+        "state": "served",
+        "reason": "on time via fallback",
+        "late_minutes": 0,
+        "recovery_minutes": 180
+      }
+    },
+    {
+      "case": "harmful",
+      "setting": "allowed-241",
+      "route": "fallback",
+      "party": "branch",
+      "expected": {
+        "arrival": 961,
+        "served": false,
+        "reason": "late"
+      },
+      "recorded": {
+        "arrival": 961,
+        "deadline": 960,
+        "state": "missed",
+        "reason": "late after waiting for courier",
+        "late_minutes": 1,
+        "recovery_minutes": null
+      }
+    },
+    {
+      "case": "harmful",
+      "setting": "allowed-241",
+      "route": "repair",
+      "party": "mobile",
+      "expected": {
+        "arrival": 1020,
+        "served": false,
+        "reason": "late"
+      },
+      "recorded": {
+        "arrival": 1020,
+        "deadline": 720,
+        "state": "missed",
+        "reason": "late after repair",
+        "late_minutes": 300,
+        "recovery_minutes": 480
+      }
+    },
+    {
+      "case": "harmful",
+      "setting": "allowed-241",
+      "route": "repair",
+      "party": "branch",
+      "expected": {
+        "arrival": 931,
+        "served": true,
+        "reason": "on time"
+      },
+      "recorded": {
+        "arrival": 931,
+        "deadline": 960,
+        "state": "served",
+        "reason": "on time via branch",
+        "late_minutes": 0,
+        "recovery_minutes": null
+      }
+    },
+    {
+      "case": "harmful",
+      "setting": "allowed-241",
+      "route": "none",
+      "party": "mobile",
+      "expected": {
+        "arrival": null,
+        "served": false,
+        "reason": "no trip completed"
+      },
+      "recorded": {
+        "arrival": null,
+        "deadline": 720,
+        "state": "ready",
+        "reason": "no retry selected",
+        "late_minutes": null,
+        "recovery_minutes": null
+      }
+    },
+    {
+      "case": "harmful",
+      "setting": "allowed-241",
+      "route": "none",
+      "party": "branch",
+      "expected": {
+        "arrival": 931,
+        "served": true,
+        "reason": "on time"
+      },
+      "recorded": {
+        "arrival": 931,
+        "deadline": 960,
+        "state": "served",
+        "reason": "on time via branch",
+        "late_minutes": 0,
+        "recovery_minutes": null
+      }
+    },
+    {
+      "case": "uncertain permission",
+      "setting": "denied-241",
+      "route": "fallback",
+      "party": "mobile",
+      "expected": {
+        "arrival": 1020,
+        "served": false,
+        "reason": "late"
+      },
+      "recorded": {
+        "arrival": 1020,
+        "deadline": 720,
+        "state": "missed",
+        "reason": "late after repair",
+        "late_minutes": 300,
+        "recovery_minutes": 480
+      }
+    },
+    {
+      "case": "uncertain permission",
+      "setting": "denied-241",
+      "route": "fallback",
+      "party": "branch",
+      "expected": {
+        "arrival": 931,
+        "served": true,
+        "reason": "on time"
+      },
+      "recorded": {
+        "arrival": 931,
+        "deadline": 960,
+        "state": "served",
+        "reason": "on time via branch",
+        "late_minutes": 0,
+        "recovery_minutes": null
+      }
+    },
+    {
+      "case": "uncertain permission",
+      "setting": "denied-241",
+      "route": "repair",
+      "party": "mobile",
+      "expected": {
+        "arrival": 1020,
+        "served": false,
+        "reason": "late"
+      },
+      "recorded": {
+        "arrival": 1020,
+        "deadline": 720,
+        "state": "missed",
+        "reason": "late after repair",
+        "late_minutes": 300,
+        "recovery_minutes": 480
+      }
+    },
+    {
+      "case": "uncertain permission",
+      "setting": "denied-241",
+      "route": "repair",
+      "party": "branch",
+      "expected": {
+        "arrival": 931,
+        "served": true,
+        "reason": "on time"
+      },
+      "recorded": {
+        "arrival": 931,
+        "deadline": 960,
+        "state": "served",
+        "reason": "on time via branch",
+        "late_minutes": 0,
+        "recovery_minutes": null
+      }
+    },
+    {
+      "case": "uncertain permission",
+      "setting": "denied-241",
+      "route": "none",
+      "party": "mobile",
+      "expected": {
+        "arrival": null,
+        "served": false,
+        "reason": "no trip completed"
+      },
+      "recorded": {
+        "arrival": null,
+        "deadline": 720,
+        "state": "ready",
+        "reason": "no retry selected",
+        "late_minutes": null,
+        "recovery_minutes": null
+      }
+    },
+    {
+      "case": "uncertain permission",
+      "setting": "denied-241",
+      "route": "none",
+      "party": "branch",
+      "expected": {
+        "arrival": 931,
+        "served": true,
+        "reason": "on time"
+      },
+      "recorded": {
+        "arrival": 931,
+        "deadline": 960,
+        "state": "served",
+        "reason": "on time via branch",
+        "late_minutes": 0,
+        "recovery_minutes": null
+      }
+    },
+    {
+      "case": "no recovery",
+      "setting": "denied-240",
+      "route": "fallback",
+      "party": "mobile",
+      "expected": {
+        "arrival": null,
+        "served": false,
+        "reason": "no trip completed"
+      },
+      "recorded": {
+        "arrival": null,
+        "deadline": 720,
+        "state": "ready",
+        "reason": "no available retry",
+        "late_minutes": null,
+        "recovery_minutes": null
+      }
+    },
+    {
+      "case": "no recovery",
+      "setting": "denied-240",
+      "route": "fallback",
+      "party": "branch",
+      "expected": {
+        "arrival": 930,
+        "served": true,
+        "reason": "on time"
+      },
+      "recorded": {
+        "arrival": 930,
+        "deadline": 960,
+        "state": "served",
+        "reason": "on time via branch",
+        "late_minutes": 0,
+        "recovery_minutes": null
+      }
+    },
+    {
+      "case": "no recovery",
+      "setting": "denied-240",
+      "route": "repair",
+      "party": "mobile",
+      "expected": {
+        "arrival": null,
+        "served": false,
+        "reason": "no trip completed"
+      },
+      "recorded": {
+        "arrival": null,
+        "deadline": 720,
+        "state": "ready",
+        "reason": "no available retry",
+        "late_minutes": null,
+        "recovery_minutes": null
+      }
+    },
+    {
+      "case": "no recovery",
+      "setting": "denied-240",
+      "route": "repair",
+      "party": "branch",
+      "expected": {
+        "arrival": 930,
+        "served": true,
+        "reason": "on time"
+      },
+      "recorded": {
+        "arrival": 930,
+        "deadline": 960,
+        "state": "served",
+        "reason": "on time via branch",
+        "late_minutes": 0,
+        "recovery_minutes": null
+      }
+    },
+    {
+      "case": "no recovery",
+      "setting": "denied-240",
+      "route": "none",
+      "party": "mobile",
+      "expected": {
+        "arrival": null,
+        "served": false,
+        "reason": "no trip completed"
+      },
+      "recorded": {
+        "arrival": null,
+        "deadline": 720,
+        "state": "ready",
+        "reason": "no retry selected",
+        "late_minutes": null,
+        "recovery_minutes": null
+      }
+    },
+    {
+      "case": "no recovery",
+      "setting": "denied-240",
+      "route": "none",
+      "party": "branch",
+      "expected": {
+        "arrival": 930,
+        "served": true,
+        "reason": "on time"
+      },
+      "recorded": {
+        "arrival": 930,
+        "deadline": 960,
+        "state": "served",
+        "reason": "on time via branch",
+        "late_minutes": 0,
+        "recovery_minutes": null
+      }
+    }
+  ],
+  "rejections": [
+    "reference changed",
+    "family outside allocation"
+  ]
+}

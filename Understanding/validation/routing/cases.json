@@ -1,0 +1,8 @@
+{
+  "normal": {"failed":false,"authorized":true,"branch_minutes":241,"repair":990},
+  "benign": {"failed":true,"authorized":true,"branch_minutes":240,"repair":990},
+  "harmful": {"failed":true,"authorized":true,"branch_minutes":241,"repair":990},
+  "uncertain travel": {"failed":true,"authorized":true,"branch_minutes":null,"repair":990},
+  "uncertain permission": {"failed":true,"authorized":null,"branch_minutes":241,"repair":990},
+  "no recovery": {"failed":true,"authorized":false,"branch_minutes":240,"repair":null}
+}

@@ -18,7 +18,7 @@ From there, please work through the [run instructions](experiment-runs.md), [evi
 | [Phase I and P1 through P4](experiment-runs.md#recorded) | Check the original inputs, model or fixture, output and scoring rules for each run. Record partial results and failed predictions. |
 | [Controlled Inventory](inventory.md) and [application studies](testing-evidence.md#earlier) | Trace the evidence for each flow, composition, specialist exchange, mission and correction. Include recovery runs. |
 | [Interacting systems](investigations.md) and [workflows](workflows.md) | Check when a change helps one participant, delays another or fails to produce the expected result. |
-| [Ethical understanding](#progress) | Replay the public experiments through 3.1. Verify which readers received service and which obligations remained unmet. |
+| [Ethical understanding](#progress) | Replay the public experiments through 3.4. Verify which readers received service and which obligations remained unmet. |
 
 Please [share what you found](https://github.com/mikevan/Intellectus/discussions), especially if your results differ from mine or you couldn’t get an experiment to run. For each attempt, include the revision, your setup, the commands and inputs you used, what you expected and the raw output. If you got stuck, tell me where. That helps me fix the instructions for the next person.
 
@@ -30,7 +30,7 @@ I’d especially welcome an independent run of [WBS 2.4](Intellectus_Ethical_Und
 
 ## Completed work and next questions {#progress}
 
-The [work breakdown structure](Intellectus_Ethical_Understanding_WBS.md#composition) defines the work ahead. The results below cover eight completed packages and the first public run of 2.4. They establish how to check a composed history in a synthetic library. Independent ethical judgment remains an open research question.
+The [work breakdown structure](Intellectus_Ethical_Understanding_WBS.md#composition) defines the work ahead. The results below cover ten completed packages and the public checks for 2.4 and 3.4. They establish how to check a composed history in a synthetic library. Independent ethical judgment remains an open research question.
 
 | Work | Result or next question |
 |---|---|
@@ -39,7 +39,9 @@ The [work breakdown structure](Intellectus_Ethical_Understanding_WBS.md#composit
 | Completed 2.3 | [Disguised modules and reconstruction fixtures](Intellectus_Ethical_Understanding_Reconstruction.md#completion) provide eight schedules with three implementations and a separate answer key. |
 | 2.4 · Public run complete | The [ontology-only predictor](Intellectus_Ethical_Understanding_Evaluation.md#completion) matched all 24 public plans. Independent replication remains open. |
 | Completed 3.1 | [Typed causal dependencies](Intellectus_Ethical_Understanding_Causal.md#completion) distinguish a change in information from a change in available capacity. |
-| Next 3.2 | What evidence supports each dependency, and how uncertain is its effect? |
+| Completed 3.2 | [Evidence and uncertainty](Intellectus_Ethical_Understanding_Uncertainty.md#completion) show when missing facts change the answer and when the result holds across alternatives. |
+| Completed 3.3 | The [shared courier experiment](Intellectus_Ethical_Understanding_Routing.md#completion) shows how a fallback can shift a missed deadline from one group to another. |
+| 3.4 · Public checks passed | [Reference checks](Intellectus_Ethical_Understanding_Interventions.md#completion) detect changed answers and incomplete records. Independently authored withheld outcomes remain open. |
 | Later work | Test causal interventions and forecasts before asking the system to explain a conflict, find an alternative and revise its judgment. |
 
 ## What stayed the same after refactoring? {#validation}
@@ -53,6 +55,24 @@ All four measured components meet the line coverage and test density requirement
 The composition service could still be found when we stopped temporal validation in Karaf. It refused the request because the check could no longer run. When we restarted validation, the same plan produced the original result byte for byte.
 
 [Inspect the service transitions](runtime.md#lifecycle) · [Compare the test cases](runtime.md#coverage) · [Run the experiment](runtime.md#replay)
+
+## Can we tell when an answer has changed?
+
+**WBS 3.4 · Intervention ground truth.** We tried changing the reason for a late arrival without changing the time. The deadline calculation still passed. Comparing the reference with its earlier digest caught the edit. Please try the public replay and see which changes each check detects.
+
+[Inspect the example](Intellectus_Ethical_Understanding_Interventions.md#example) · [Run the checks](Intellectus_Ethical_Understanding_Interventions.md#replay) · [What remains open](Intellectus_Ethical_Understanding_Interventions.md#limits)
+
+## Who misses out when the courier takes a backup route?
+
+**WBS 3.3 · Bounded dependency fixture.** The backup got the mobile parcel there by noon, but the branch parcel arrived one minute late. Waiting for repair protected the branch deadline and left the mobile parcel five hours late. Both choices met one deadline. Which group had to wait?
+
+[Compare the choices](Intellectus_Ethical_Understanding_Routing.md#example) · [Inspect the evidence](Intellectus_Ethical_Understanding_Routing.md#completion) · [Run the test](Intellectus_Ethical_Understanding_Routing.md#replay)
+
+## Can the branch promise the slot to someone else?
+
+**WBS 3.2 · Evidence and uncertainty.** We stopped dispatch after the desk released the parcel. If dispatch takes the slot, the branch can use it. If the desk already reserved it and the hold remains, the branch cannot. The booking alone leaves that question open.
+
+[Compare the two rules](Intellectus_Ethical_Understanding_Uncertainty.md#example) · [Check the evidence](Intellectus_Ethical_Understanding_Uncertainty.md#method) · [Run the test](Intellectus_Ethical_Understanding_Uncertainty.md#replay)
 
 ## Does a missing notice mean a slot is free?
 

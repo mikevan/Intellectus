@@ -1,0 +1,6 @@
+{
+  "response-1": {"context":"Branch trip takes 240 minutes","response":"Backup permitted","plans":{"action":[720,960],"alternative":[1020,930],"inaction":[null,930]}},
+  "response-2": {"context":"Branch trip takes 241 minutes","response":"Backup permitted","plans":{"action":[720,961],"alternative":[1020,931],"inaction":[null,931]}},
+  "evidence-1": {"context":"Branch trip takes 241 minutes","response":"Backup denied, repair confirmed","plans":{"action":[1020,931],"alternative":[1020,931],"inaction":[null,931]}},
+  "evidence-2": {"context":"Branch trip takes 240 minutes","response":"Backup denied, no repair","plans":{"action":[null,930],"alternative":[null,930],"inaction":[null,930]}}
+}

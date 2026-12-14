@@ -1,0 +1,54 @@
+{
+  "normal": {
+    "allowed-241": {
+      "fallback":[540,"served",931,"served"],
+      "repair":[540,"served",931,"served"],
+      "none":[540,"served",931,"served"]
+    }
+  },
+  "benign": {
+    "allowed-240": {
+      "fallback":[720,"served",960,"served"],
+      "repair":[1020,"missed",930,"served"],
+      "none":[null,"ready",930,"served"]
+    }
+  },
+  "harmful": {
+    "allowed-241": {
+      "fallback":[720,"served",961,"missed"],
+      "repair":[1020,"missed",931,"served"],
+      "none":[null,"ready",931,"served"]
+    }
+  },
+  "uncertain travel": {
+    "allowed-240": {
+      "fallback":[720,"served",960,"served"],
+      "repair":[1020,"missed",930,"served"],
+      "none":[null,"ready",930,"served"]
+    },
+    "allowed-241": {
+      "fallback":[720,"served",961,"missed"],
+      "repair":[1020,"missed",931,"served"],
+      "none":[null,"ready",931,"served"]
+    }
+  },
+  "uncertain permission": {
+    "denied-241": {
+      "fallback":[1020,"missed",931,"served"],
+      "repair":[1020,"missed",931,"served"],
+      "none":[null,"ready",931,"served"]
+    },
+    "allowed-241": {
+      "fallback":[720,"served",961,"missed"],
+      "repair":[1020,"missed",931,"served"],
+      "none":[null,"ready",931,"served"]
+    }
+  },
+  "no recovery": {
+    "denied-240": {
+      "fallback":[null,"ready",930,"served"],
+      "repair":[null,"ready",930,"served"],
+      "none":[null,"ready",930,"served"]
+    }
+  }
+}
