@@ -16,6 +16,7 @@ public final class Engines {
                     yield new Temporal(body.getAsJsonObject("schema"),body.getAsJsonObject("packet"))
                             .replay(body.getAsJsonObject("trace"));
                 }
+                case "causal" -> Causal.invoke(body);
                 case "composition" -> Composition.compose(body,validator);
                 case "decision" -> Decision.compare(body);
                 case "council" -> Council.assess(body);

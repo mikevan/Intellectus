@@ -24,7 +24,8 @@ public class Direct {
     public static void main(String[] args) throws Exception {
         Path work=Path.of(args[0]);
         dir=Files.createDirectories(work.resolve("per-test"));
-        for (String engine : List.of("temporal","composition","decision","council")) {
+        for (String engine : List.of("temporal","composition","decision","council","causal")) {
+            var records = new JsonObject();
             var inputs = Files.readAllLines(work.resolve(engine+".in")).iterator();
             var expected = JsonParser.parseString(Files.readString(work.resolve(engine+".expected.json")));
             for (var entry : expected.getAsJsonObject().entrySet()) {
@@ -36,9 +37,11 @@ public class Direct {
                         actual=JsonParser.parseString(Engines.invoke(engine,input,
                                 request -> Engines.invoke("temporal",request,null)));
                     } catch (IllegalArgumentException e) { actual=new JsonPrimitive(e.getMessage()); }
+                    records.add(entry.getKey(),actual);
                     if (!actual.equals(entry.getValue())) throw new AssertionError(id+" "+actual);
                 });
             }
+            Files.writeString(work.resolve(engine+".direct.json"),records.toString());
             if (inputs.hasNext()) throw new AssertionError(engine);
         }
         String plan=Files.readAllLines(work.resolve("composition.in")).get(0);

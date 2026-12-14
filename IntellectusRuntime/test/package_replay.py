@@ -12,6 +12,7 @@ if len(sys.argv)!=4:
     raise SystemExit("Usage: package_replay.py KARAF_RUN DESTINATION COMPARISON_RUN")
 dest = Path(sys.argv[2])
 dest.mkdir(exist_ok=True,parents=True)
+archive = dest/"runtime-causal-v1.zip"
 files = {}
 
 
@@ -46,6 +47,9 @@ for pattern in [".vscode/settings.json","IntellectusRuntime/java/**/*.java", "In
                 "site/ArchitectureRepository/evidence/wbs-2.1/wbs-2.1-v1.zip",
                 "site/ArchitectureRepository/evidence/wbs-2.2/wbs-2.2-v1.zip"]:
     add(pattern)
+
+for item in json.loads((run/'inventory.json').read_bytes())['archives']:
+    add(f'site/ArchitectureRepository/evidence/wbs-{item}/wbs-{item}-v1.zip')
 
 comparison = Path(sys.argv[3])
 for name in ["current.json","original.json"]:
@@ -91,7 +95,7 @@ if len(sys.argv)>1:
     subprocess.run([sys.executable,"IntellectusRuntime/test/karaf.py",sys.argv[1],"--measure"],check=True)
 '''
 files["manifest.json"]=json.dumps({k:sha256(v).hexdigest() for k,v in files.items()},indent=2).encode()
-with zipfile.ZipFile(dest/"runtime-validation-v1.zip","x",zipfile.ZIP_DEFLATED) as z:
+with zipfile.ZipFile(archive,"x",zipfile.ZIP_DEFLATED) as z:
     for name,data in files.items():
         z.writestr(name,data)
 summary = {}
@@ -101,6 +105,6 @@ for scope in ["java","understanding","knowledge","bridge"]:
     summary[scope] = {k:metrics[k] for k in ["coveredLines","executableLines","coveragePercent","scoredLines","densityPassRate","coverageOk","densityPassRateOk"]}
     summary[scope]["passingLines"] = sum(f["passingLines"] for f in report["files"])
 (dest/"coverage.json").write_text(json.dumps(summary,indent=2),encoding="utf8")
-for name in ["results.json","console.log","missing.out","restored.out","composition.out","composition.in","temporal.out","decision.out","council.out"]:
+for name in ["absent.out","back.out","independent.out","results.json","inventory.json","console.log","missing.out","restored.out","composition.out","composition.in","temporal.out","causal.out","causal.in","decision.out","council.out"]:
     (dest/name).write_bytes(files["recorded/"+name])
-print(sha256((dest/"runtime-validation-v1.zip").read_bytes()).hexdigest())
+print(sha256((archive).read_bytes()).hexdigest())

@@ -2,6 +2,8 @@
 
 Intellectus maintains an inspectable record of hypotheses, protocols, observed behavior, negative results and independent assessments. Select an experiment below to access its evidence directly. A completed inference request is not equivalent to scientific qualification; the recorded findings distinguish those outcomes.
 
+[Validation failure and corrective actions](ArchitectureRepository/architecture/Karaf-Validation-Gap.md) explains why the original WBS 2.3–3.4 public replays left Java and Karaf behavior unverified. Follow the [runtime results](runtime.md#coverage) for the measured scope.
+
 ## Current validation records
 
 Start with the [experiment validation priorities](research.md#priorities). The [library studies](research.md#progress) link to individual inputs, decisions and replays. The [engineering evidence](runtime.md#density) covers four components. Its [replay archive](runtime.md#replay) retains both builds’ behavioral outputs, tests and per-line attribution.

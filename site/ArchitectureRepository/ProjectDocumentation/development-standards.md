@@ -32,6 +32,12 @@ python -B standards.py runtime-0.3.0.zip
 
 Expect three passing checks and the same counts as the baseline report. To compare a fresh run, append its output directory to the second command. The historical archive preserves the earlier settings. The comparison script applies the current minimums. The script compares against the fixed baseline by path and function name. Inspect renamed, anonymous or repeated names manually. Check the previous revision as well when a score has improved since the baseline.
 
+## Testing the installed runtime {#runtime-tests}
+
+For each experimental claim, identify the provider and contract under test. Record the case IDs, source archive hashes and expected outputs before running the implementation. Run applicable cases against the same production classes directly and through the installed Karaf service. Compare each path with the independent reference, including error cases, ordered events and party outcomes. Test service loss and recovery. Keep the case inventory, requests, actual responses and discrepancies in the replay.
+
+Report missing capabilities explicitly. Identify external checks such as answer integrity and explain why they stay outside the runtime. A reference-only result cannot establish product behavior. See the [Validation failure and corrective actions](ArchitectureRepository/architecture/Karaf-Validation-Gap.md).
+
 ## Working in VS Code {#workflow}
 
 1. Open the repository root in VS Code. Use [DeepTest](deeptest.md) to inspect missed lines, density shortfalls and per-function MBCC for supported languages.

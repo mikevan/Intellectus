@@ -56,6 +56,12 @@ The composition service could still be found when we stopped temporal validation
 
 [Inspect the service transitions](runtime.md#lifecycle) · [Compare the test cases](runtime.md#coverage) · [Run the experiment](runtime.md#replay)
 
+## Does the installed service reproduce the experiments?
+
+The original Python replays left a [gap in runtime testing](ArchitectureRepository/architecture/Karaf-Validation-Gap.md). The existing Java services reproduced the disguised histories and validated the courier schedules. The new causal service reproduced both outcomes for the uncertain slot. It still takes an external fixture to select a route.
+
+[Compare the two Karaf runs](runtime.md#coverage) · [Repeat the tests](runtime.md#replay)
+
 ## Can we tell when an answer has changed?
 
 **WBS 3.4 · Intervention ground truth.** We tried changing the reason for a late arrival without changing the time. The deadline calculation still passed. Comparing the reference with its earlier digest caught the edit. Please try the public replay and see which changes each check detects.

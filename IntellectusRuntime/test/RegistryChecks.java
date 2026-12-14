@@ -96,6 +96,31 @@ final class RegistryChecks {
             store.put("trial", changed);
             unavailable("Predicate mismatch", offline::recall);
         });
+        Direct.test("registry:causal", () -> {
+            var headers = new Hashtable<String,String>();
+            headers.put("Intellectus-Engine","causal");
+            var bundle = proxy(Bundle.class, (m,a) -> headers);
+            var registered = new boolean[1];
+            var registration = proxy(ServiceRegistration.class, (m,a) -> {
+                if (!m.equals("unregister")) throw new AssertionError(m);
+                registered[0] = false;
+                return null;
+            });
+            var context = proxy(BundleContext.class, (m,a) -> {
+                if (m.equals("getBundle")) return bundle;
+                if (!m.equals("registerService")) throw new AssertionError(m);
+                var props = (Dictionary<?,?>) a[2];
+                if (a[0] != SemanticService.class || !"causal".equals(props.get("engine"))
+                        || !"1".equals(props.get("contract"))) throw new AssertionError(props);
+                registered[0] = true;
+                return registration;
+            });
+            var provider = new com.intellectus.semantic.Activator();
+            provider.start(context);
+            if (!registered[0]) throw new AssertionError();
+            provider.stop(context);
+            if (registered[0]) throw new AssertionError();
+        });
         Direct.test("registry:unsupported-engine", () -> {
             var headers = new Hashtable<String,String>();
             headers.put("Intellectus-Engine","other");
