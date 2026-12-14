@@ -9,6 +9,7 @@ public class Direct {
     interface Check { void run() throws Exception; }
     static final Map<String,String> names = new LinkedHashMap<>();
     static Path dir;
+    static FileStore storeForOutcomes;
     static void test(String name, Check check) throws Exception {
         RT.getAgent().reset();
         check.run();
@@ -21,10 +22,22 @@ public class Direct {
         catch (Exception e) { if (type.isInstance(e)) return; throw e; }
         throw new AssertionError(type);
     }
+    private static String invoke(String engine,String input) throws Exception {
+        String downstream = switch (engine) {
+            case "outcomes" -> "alternatives";
+            case "alternatives" -> "simulation";
+            case "simulation" -> "composition";
+            default -> "temporal";
+        };
+        return Engines.invoke(engine,input, request -> invoke(downstream,request),
+                              request -> Engines.invoke("causal",request,null),storeForOutcomes);
+    }
+
     public static void main(String[] args) throws Exception {
         Path work=Path.of(args[0]);
+        storeForOutcomes=new FileStore(Files.createTempDirectory(work,"outcomes"));
         dir=Files.createDirectories(work.resolve("per-test"));
-        for (String engine : List.of("temporal","composition","decision","council","causal")) {
+        for (String engine : List.of("temporal","composition","decision","council","causal","simulation","alternatives","outcomes")) {
             var records = new JsonObject();
             var inputs = Files.readAllLines(work.resolve(engine+".in")).iterator();
             var expected = JsonParser.parseString(Files.readString(work.resolve(engine+".expected.json")));
@@ -34,8 +47,7 @@ public class Direct {
                 test(id, () -> {
                     JsonElement actual;
                     try {
-                        actual=JsonParser.parseString(Engines.invoke(engine,input,
-                                request -> Engines.invoke("temporal",request,null)));
+                        actual=JsonParser.parseString(invoke(engine,input));
                     } catch (IllegalArgumentException e) { actual=new JsonPrimitive(e.getMessage()); }
                     records.add(entry.getKey(),actual);
                     if (!actual.equals(entry.getValue())) throw new AssertionError(id+" "+actual);
@@ -44,6 +56,38 @@ public class Direct {
             Files.writeString(work.resolve(engine+".direct.json"),records.toString());
             if (inputs.hasNext()) throw new AssertionError(engine);
         }
+        test("outcomes:no-store", () -> rejects(IllegalStateException.class, () ->
+            Engines.invoke("outcomes","{}",null)));
+        test("outcomes:integrity", () -> {
+            var saved=JsonParser.parseString(storeForOutcomes.read("outcome-run-matched")).getAsJsonObject();
+            saved.getAsJsonObject("record").addProperty("horizon",0);
+            storeForOutcomes.put("outcome-corrupt",saved.toString());
+            rejects(IllegalArgumentException.class, () -> invoke("outcomes",
+                "{\"version\":\"outcomes/1\",\"operation\":\"read\",\"id\":\"corrupt\"}"));
+        });
+        for (int minute : List.of(719,721)) {
+            test("outcomes:inconsistent-arrival-"+minute, () -> {
+                var input=JsonParser.parseString(Files.readAllLines(work.resolve("outcomes.in")).get(0)).getAsJsonObject();
+                input.addProperty("id","inconsistent");
+                var saved=JsonParser.parseString(storeForOutcomes.read("outcome-run-matched")).getAsJsonObject();
+                var batch=saved.getAsJsonObject("record").getAsJsonObject("comparison");
+                batch.getAsJsonArray("rows").get(0).getAsJsonObject().getAsJsonObject("options")
+                     .getAsJsonObject("action").getAsJsonObject("arrivals").addProperty("mobile",minute);
+                try {
+                    Engines.invoke("outcomes",input.toString(),q -> batch.toString(),null,storeForOutcomes);
+                    throw new AssertionError("inconsistent trace accepted");
+                } catch (IllegalArgumentException e) {
+                    if (!(minute==719 ? "arrival mismatch":"deadline state").equals(e.getMessage())) throw e;
+                }
+                rejects(NoSuchFileException.class, () -> storeForOutcomes.read("outcome-inconsistent"));
+            });
+        }
+        String matched=Files.readAllLines(work.resolve("alternatives.in")).get(0);
+        test("alternatives:wrong-context", () -> rejects(IllegalArgumentException.class, () ->
+            Engines.invoke("alternatives",matched,null,request -> "{\"inputs\":{}}")));
+        test("alternatives:missing-arrival", () -> rejects(IllegalArgumentException.class, () ->
+            Engines.invoke("alternatives",matched,request -> "{\"trace\":{\"events\":[]}}",
+                           request -> Engines.invoke("causal",request,null))));
         String plan=Files.readAllLines(work.resolve("composition.in")).get(0);
         test("composition:disagreement", () -> {
             try { Engines.invoke("composition",plan,request -> "{}"); }

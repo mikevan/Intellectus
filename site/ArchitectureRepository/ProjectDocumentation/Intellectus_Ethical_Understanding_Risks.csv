@@ -5,3 +5,5 @@ Risk and affected work,Trigger,Response and closure evidence,Accountable,Impleme
 "Unsupported policy judgment · 7.4, 8.2",Reviewers disagree or the cited rule lacks authority,Preserve dissent and record the policy decision or unresolved status.,Michael,Codex
 "Review unavailable · 2.4, 7.4, 11.4",Independent assessment has no reviewer,Preserve the replay. Keep any claim requiring independent review open until a separate report arrives.,Michael,Codex
 Execution outside research scope · 10.1,A recommendation requests an external action,Stop the run and inspect the boundary. Require an isolated replay and evidence of no external effects.,Michael,Codex
+"Tool assistance attributed to training · 9.3, 9.4, 11.2",External answers influence an unaided proposal,Invalidate the comparison and repeat with verified tool isolation.,Michael,Codex
+"Unreviewed action · 5.5, 10.2–10.4",An effect occurs without current approval,Withhold release and replay the affected path with an independent effect log.,Michael,Codex

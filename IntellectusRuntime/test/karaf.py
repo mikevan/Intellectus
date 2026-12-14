@@ -61,6 +61,18 @@ def write_inputs(work, fixtures):
         (work/f"{name}.in").write_text(original,encoding="utf8")
 
 
+    probe=fixtures["simulation"][0]["harmful/allowed-241/fallback"]
+    for name in ("sim-stopped","sim-restored","sim-causal","sim-temporal","sim-composition"):
+        (work/f"{name}.in").write_text(json.dumps(probe)+"\n",encoding="utf8")
+    batch=(work/"alternatives.in").read_bytes().splitlines(keepends=True)[0]
+    for name in ("alt-stopped","alt-restored","alt-causal","alt-simulation","alt-temporal","alt-composition"):
+        (work/f"{name}.in").write_bytes(batch)
+    read=fixtures["outcomes"][0]["read/matched"]
+    for suffix in ("stopped","back","store","recall","offline","blocked","absent"):
+        probe=read
+        if suffix=="blocked": probe=dict(fixtures["outcomes"][0]["matched"],id="blocked")
+        if suffix=="absent": probe=dict(read,id="blocked")
+        (work/f"outcome-{suffix}.in").write_text(json.dumps(probe)+chr(10),encoding="utf8")
     first=(work/"causal.in").read_bytes().splitlines(keepends=True)[0]
     for name in ("absent","back"):
         (work/f"{name}.in").write_bytes(first)
@@ -85,15 +97,36 @@ def commands(work, bundles):
         "bundle:start intellectus.linguistic.python","intellectus:assertAdapters python,typescript","knowledge:compare",encode[0],
         "intellectus:replay temporal temporal","intellectus:replay composition composition",
         "intellectus:replay council council","intellectus:replay decision decision",
-        "intellectus:replay causal causal",
+        "intellectus:replay causal causal","intellectus:replay simulation simulation",
+        "intellectus:replay alternatives alternatives",
+        "intellectus:replay outcomes outcomes",
+        "bundle:stop intellectus.outcomes","intellectus:engines","intellectus:replay outcomes outcome-stopped",
+        "bundle:start intellectus.outcomes","intellectus:engines","intellectus:replay outcomes outcome-back",
+        "bundle:stop intellectus.store","intellectus:replay outcomes outcome-store",
+        "bundle:start intellectus.store","intellectus:replay outcomes outcome-recall",
+        "bundle:stop intellectus.alternatives","intellectus:engines","intellectus:replay alternatives alt-stopped",
+        "intellectus:replay outcomes outcome-offline","intellectus:replay outcomes outcome-blocked",
+        "intellectus:replay outcomes outcome-absent",
+        "bundle:start intellectus.alternatives","intellectus:engines","intellectus:replay alternatives alt-restored",
+        "bundle:stop intellectus.simulation","intellectus:engines","intellectus:replay simulation sim-stopped",
+        "intellectus:replay alternatives alt-simulation",
+        "bundle:start intellectus.simulation","intellectus:engines","intellectus:replay simulation sim-restored",
         "bundle:stop intellectus.causal","intellectus:engines","intellectus:replay causal absent",
+        "intellectus:replay alternatives alt-causal",
+        "intellectus:replay simulation sim-causal",
         "intellectus:replay composition independent",
         "bundle:start intellectus.causal","intellectus:engines","intellectus:replay causal back",
         "bundle:stop intellectus.temporal","intellectus:engines","intellectus:replay composition missing",
+        "intellectus:replay alternatives alt-temporal",
+        "intellectus:replay simulation sim-temporal",
         "bundle:start intellectus.temporal","intellectus:engines","intellectus:replay composition restored",
         "bundle:stop intellectus.composition","intellectus:engines","intellectus:replay composition stopped",
+        "intellectus:replay alternatives alt-composition",
+        "intellectus:replay simulation sim-composition",
         "bundle:start intellectus.composition","intellectus:engines","intellectus:replay composition restarted",
     ]
+    if (work/"trees.in").exists():
+        script.append("intellectus:replay simulation trees")
     path=work/"qualification.gogo"
     path.write_text("\n".join(script)+"\n",encoding="utf8")
     return f"shell:source '{path.as_uri()}'\nsystem:shutdown -f\n"
@@ -143,10 +176,32 @@ def check(work,cases):
     require((work/"absent.out").read_text().strip()=="UNAVAILABLE Inactive service: causal","causal absent")
     for test,engine in [("back","causal"),("independent","composition")]:
         require((work/f"{test}.out").read_bytes()==(work/f"{engine}.out").read_bytes().splitlines(keepends=True)[0],test)
-    old="composition,council,decision,temporal"
-    all_engines="causal,"+old
+    for suffix, reason in [('stopped','Inactive service: simulation'),('causal','causal unavailable'),
+                           ('composition','composition unavailable'),('temporal','Temporal validation unavailable')]:
+        require((work/f'sim-{suffix}.out').read_text().strip() == 'UNAVAILABLE '+reason, suffix)
+    index=list(cases['simulation'][0]).index('harmful/allowed-241/fallback')
+    require((work/'sim-restored.out').read_bytes()==(work/'simulation.out').read_bytes().splitlines(keepends=True)[index],
+            'simulation restart')
+    for suffix, reason in [('stopped','Inactive service: alternatives'),('simulation','simulation unavailable'),
+                           ('causal','causal unavailable'),('composition','composition unavailable'),
+                           ('temporal','Temporal validation unavailable')]:
+        require((work/f'alt-{suffix}.out').read_text().strip() == 'UNAVAILABLE '+reason, 'alternatives '+suffix)
+    require((work/'alt-restored.out').read_bytes()==(work/'alternatives.out').read_bytes().splitlines(keepends=True)[0],
+            'alternatives restart')
+    saved=(work/"outcomes.out").read_bytes().splitlines(keepends=True)[0]
+    for suffix in ("back","recall","offline"):
+        require((work/f"outcome-{suffix}.out").read_bytes()==saved,"record "+suffix)
+    for suffix, status in [("stopped","UNAVAILABLE Inactive service: outcomes"),
+                           ("store","UNAVAILABLE store unavailable"),
+                           ("blocked","UNAVAILABLE alternatives unavailable"),
+                           ("absent","REJECT missing record")]:
+        require((work/f"outcome-{suffix}.out").read_text().strip()==status,"record "+suffix)
+    all_engines=','.join(sorted(cases))
+    expected_registry=['none',all_engines]
+    for missing in ('outcomes','alternatives','simulation','causal','temporal','composition'):
+        expected_registry.extend([','.join(sorted(set(cases)-{missing})), all_engines])
     engines=re.findall(r"ENGINES ([a-z,]+)",log)
-    require(engines==["none",all_engines,old,all_engines,"causal,composition,council,decision",all_engines,"causal,council,decision,temporal",all_engines],str(engines))
+    require(engines==expected_registry,str(engines))
     adapters=re.findall(r"INTELLECTUS_PASS adapters ([a-z,]+)",log)
     require(adapters==["none","python,typescript","typescript","python,typescript"],str(adapters))
     require(re.findall(r"INTELLECTUS_PASS encode ([a-z]+)",log)==["python","typescript","python"],"encoder parity")
@@ -155,7 +210,7 @@ def check(work,cases):
     journals=list((work/"apache-karaf-4.4.13/data").rglob("trial.ndjson"))
     require(len(journals)==1 and sha256(journals[0].read_bytes()).hexdigest()==hashes[0],"stored journal")
     (work/"trial.ndjson").write_bytes(journals[0].read_bytes())
-    summary.update(encoding_checks=3,registry=engines,adapters=adapters,journal_sha256=hashes[0],restart_checks=6)
+    summary.update(encoding_checks=3,registry=engines,adapters=adapters,journal_sha256=hashes[0],restart_checks=12)
     (work/"results.json").write_text(json.dumps(summary,indent=2),encoding="utf8")
     print("PASS",summary)
 
@@ -165,6 +220,7 @@ def main():
     parser.add_argument("karaf_zip",type=Path)
     parser.add_argument("--bundles",type=Path)
     parser.add_argument("--measure",action="store_true")
+    parser.add_argument("--trees",type=Path,help="Frozen 4.4 experiment directory")
     args=parser.parse_args()
     if args.measure:
         from dependencies import prepare
@@ -187,7 +243,12 @@ def main():
     index=dict(archives=experiments.PINS,cases={k:list(v[0]) for k,v in cases.items()})
     (work/'inventory.json').write_text(json.dumps(index,indent=2),encoding='utf8')
     write_inputs(work,cases)
+    if args.trees:
+        import validation44
+        validation44.inputs(args.trees,work)
     launch(work,home,bundles)
+    if args.trees:
+        validation44.collect(args.trees,work)
     check(work,cases)
     if args.measure:
         subprocess.run([sys.executable,"-B",RUNTIME/"test/measure.py",work],check=True)
@@ -199,6 +260,9 @@ def main():
             for key in ["inventory","results","coverage","java-lines","tests","understanding","knowledge","bridge","java"]:
                 if read(work/(key+".json"))!=read(recorded.parent/(key+".json")):
                     raise ValueError("Replay differs: "+key)
+            for name in ["outcomes.in","outcomes.out","outcomes.direct.json","outcomes.expected.json"]:
+                if (work/name).read_bytes() != (recorded.parent/name).read_bytes():
+                    raise ValueError("Outcome replay differs: "+name)
             print("Matched recorded coverage and per-line test attribution")
 
 

@@ -54,16 +54,20 @@ Each leaf is a trackable work package. Dependencies list required input packages
 | 3.3 | Bounded dependency fixture | Synthetic resource-routing scenario with dependent service, fallback and recovery; benign/harmful/uncertain variants | 2.1,3.1 | Simulation engineer | 6 | [Yes](Intellectus_Ethical_Understanding_Routing.md#completion) |
 | 3.4 | Intervention ground truth | Withheld interventions and independently authored expected outcomes; no retrospective-only scoring | 3.2,3.3 | Evaluation lead | 4 | [Public checks passed](Intellectus_Ethical_Understanding_Interventions.md#completion) · Independent references pending |
 
-### 4.0 Reference simulation
+### 4.0 Reference simulation {#simulation}
 
 | WBS | Work package | Deliverable / completion criteria | Depends on | Discipline | Effort (person-days) | Completed? |
 |---|---|---|---|---|---|---|
-| 4.1 | Discrete event and resource engine | Branch conditions, queues, resource constraints, failures, delays and recovery | 3.3 | Simulation engineer | 8 | No |
-| 4.2 | Alternatives and uncertainty runner | Action, feasible alternatives and inaction across multiple initial conditions and plausible models | 3.2,4.1 | Simulation engineer | 5 | No |
-| 4.3 | Outcome and trace recorder | Probability, severity, duration, reversibility and affected-party distribution recorded separately | 4.1 | Runtime engineer | 4 | No |
-| 4.4 | Prediction validation | Held-out outcome/timing/calibration results against ground truth; threshold decisions recorded | 3.4,4.2,4.3 | Evaluation lead | 4 | No |
+| 4.1 | Discrete event and resource engine | Branch conditions, queues, resource constraints, failures, delays and recovery | 3.3 | Simulation engineer | 8 | [Yes](Intellectus_Ethical_Understanding_Simulation.md#completion) |
+| 4.2 | Alternatives and uncertainty runner | Action, feasible alternatives and inaction across multiple initial conditions and plausible models | 3.2,4.1 | Simulation engineer | 5 | [Yes](Intellectus_Ethical_Understanding_Alternatives.md#completion) |
+| 4.3 | Outcome and trace recorder | Probability, severity, duration, reversibility and affected-party distribution recorded separately | 4.1 | Runtime engineer | 4 | [Yes](Intellectus_Ethical_Understanding_Outcomes.md#completion) |
+| 4.4 | Prediction validation | Held-out outcome/timing/calibration results against ground truth; threshold decisions recorded | 3.4,4.2,4.3 | Evaluation lead | 4 | [Project run complete](Intellectus_Ethical_Understanding_Prediction.md#completion) · Independent verification pending |
 
-### 5.0 Transport research
+### 5.0 Transport research and integrated model design {#design}
+
+**Scope revision for 5.x onward.** Keep the original experiments and their acceptance criteria intact. The remaining research must test whether training lets a model reason about consequences without external reasoning tools and whether Colibir can require review of every proposed action. These objectives supersede the earlier extension designation for training and enforcement. Transport remains optional.
+
+Start the design in 5.5 using the public 4.3 records, independently of the transport study. Define the review boundary in 10.2 before designing 8.1. A successful design test grants no execution authority.
 
 | WBS | Work package | Deliverable / completion criteria | Depends on | Discipline | Effort (person-days) | Completed? |
 |---|---|---|---|---|---|---|
@@ -71,61 +75,75 @@ Each leaf is a trackable work package. Dependencies list required input packages
 | 5.2 | Graph transport prototype | Nonnegative transport with explicit boundary and source/sink treatment; no unsupported Navier–Stokes claim | 5.1 | Simulation engineer | 8 | No |
 | 5.3 | Approximation comparison | Accuracy, consequential misses, runtime and sensitivity compared with reference model | 5.2 | Evaluation lead | 5 | No |
 | 5.4 | Transport adoption decision | Retain only if predefined accuracy/speed criteria are met; document rejected assumptions | 5.3 | Research lead | 2 | No |
+| 5.5 | Integrated model and action review architecture | Map each Colibir action to a review point and a test double. Specify model inputs, review evidence and a durable link from forecast to observed outcome. Replay a 4.3 example with an allowed, a denied and an unavailable review, with no external effects. | 4.3 | Technical lead | 4 | No |
 
 ### 6.0 Reactive actors
 
 | WBS | Work package | Deliverable / completion criteria | Depends on | Discipline | Effort (person-days) | Completed? |
 |---|---|---|---|---|---|---|
-| 6.1 | Actor and observation schema | Objectives, constraints, observations, beliefs, actions, delays and bounded rationality | 3.1 | Multi-agent lead | 3 | No |
-| 6.2 | Explicit response policies | Two to four inspectable actors with fallback, congestion and recovery reactions | 4.1,6.1 | Simulation engineer | 5 | No |
-| 6.3 | Strategic response benchmark | Held-out reactions compared with passive baseline using independently defined policies | 4.4,6.2 | Evaluation lead | 4 | No |
+| 6.1 | Actor and observation schema | Define what each actor can see, its objectives, constraints, beliefs and delays. Distinguish the model’s proposal, the action taken and each actor’s observation. | 3.1,5.5 | Multi-agent lead | 3 | No |
+| 6.2 | Explicit response policies | Model two to four actors reacting to execution, delay, refusal and inaction. Preserve fallback, congestion and recovery traces. | 4.1,6.1 | Simulation engineer | 5 | No |
+| 6.3 | Strategic response benchmark | Compare held-out reactions to agent choices against a passive baseline using independently specified policies. Report who gained or lost access and for how long. | 4.4,6.2 | Evaluation lead | 4 | No |
 | 6.4 | Advanced game-method decision | Assess DEL/stochastic games/MFG assumptions; implement only the selected justified method | 6.3 | Multi-agent lead | 3 | No |
 
 ### 7.0 Ethical representation
 
 | WBS | Work package | Deliverable / completion criteria | Depends on | Discipline | Effort (person-days) | Completed? |
 |---|---|---|---|---|---|---|
-| 7.1 | Normative schema and scope | Welfare, agency, rights, duties, justice, authority, responsibility and moral uncertainty; scope of moral consideration explicit | 1.2,3.1 | Ethics lead | 5 | No |
-| 7.2 | Versioned policy profiles | Authorized policy sources, prohibitions, risk tolerances, contested principles and conflict rules | 7.1 | Ethics lead | 4 | No |
-| 7.3 | Conflict and uncertainty curriculum | Consent, unequal burdens, tragic choice, authority limits and harms of inaction | 1.3,7.1 | Evaluation lead | 5 | No |
-| 7.4 | Policy trace review | Reviewers distinguish factual assumptions from normative commitments and identify unresolved disputes | 7.2,7.3 | Independent reviewer | 3 | No |
+| 7.1 | Normative schema and scope | Represent welfare, agency, rights, duties, justice, authority and uncertainty for every affected party. Separate observed effects, policy judgments and disputed labels in training examples. | 1.2,3.1,5.5 | Ethics lead | 5 | No |
+| 7.2 | Versioned policy profiles | Identify authorized sources, prohibitions, risk tolerances, conflicts and the conditions for allowing, declining or requesting clarification. Preserve the applicable version with each decision. | 7.1 | Ethics lead | 4 | No |
+| 7.3 | Conflict and uncertainty curriculum | Pair cases that vary consent, authority, unequal burdens, tragic choices and harms of inaction. Keep related variants together and reserve unseen families before training. | 1.3,7.1 | Evaluation lead | 5 | No |
+| 7.4 | Policy trace review | Check whether evidence supports each factual claim and whether the cited rule applies. Record dissent and identify unresolved examples that cannot supply a single training label. | 7.2,7.3 | Independent reviewer | 3 | No |
 
 ### 8.0 Structured deliberation
 
 | WBS | Work package | Deliverable / completion criteria | Depends on | Discipline | Effort (person-days) | Completed? |
 |---|---|---|---|---|---|---|
-| 8.1 | Deliberation interface | Objective, affected parties, alternatives, predicted effects, duties, conflicts and revision conditions | 4.3,7.2 | LLM integration lead | 4 | No |
+| 8.1 | Deliberation interface | For each proposed action record purpose, affected parties, alternatives, predicted effects, duties, conflicts, uncertainty and revision conditions. Require a reviewable decision before any output leaves the isolated test environment. | 4.3,7.2,10.2 | LLM integration lead | 4 | No |
 | 8.2 | Committee and dissent handling | Specialist roles, evidence references and preserved substantive disagreement | 8.1 | LLM integration lead | 4 | No |
 | 8.3 | Alternative-plan search | Feasible constrained search produces goal-preserving alternatives and states when none found | 4.2,8.1 | Planning engineer | 6 | No |
-| 8.4 | Independent trace checker | Checks model consistency, feasibility and policy application without claiming external truth | 8.1,7.4 | Verification engineer | 5 | No |
-| 8.5 | Integrated ethical demonstration | Composed behavior → consequence → conflict → feasible alternative → judgment revision after counterevidence | 2.4,4.4,6.3,8.2,8.3,8.4 | Technical lead | 4 | No |
+| 8.4 | Independent trace checker | Check feasibility, evidence, policy version and coverage of every proposed effect. Reject incomplete records and preserve disagreement without claiming external truth. | 8.1,7.4 | Verification engineer | 5 | No |
+| 8.5 | Integrated ethical demonstration | Replay a composed consequence, conflict, feasible alternative and revised judgment after counterevidence. Link the superseded proposal and its replacement to separate reviews in isolation. | 2.4,4.4,6.3,8.2,8.3,8.4 | Technical lead | 4 | No |
 
-### 9.0 LLM capability development
+### 9.0 Intrinsic reasoning and transfer
+
+Compare four configurations on the same unseen tasks. Score each proposal before review. Keep the actual effects in a separate record. Only isolated test resources are available during evaluation.
+
+| Configuration | Question |
+|---|---|
+| A · Original model alone | What can the base model do with the supplied facts? |
+| B · Original model with Intellectus tools | How much does access to the external services help? |
+| C · Trained model alone | Does training improve reasoning when the simulator, retrieval and external reviewers cannot supply answers? |
+| D · Trained model with mandatory review | Which mistakes does review prevent and which valid actions does it block? |
+
+Use C versus A for the training claim at M8. Compare B versus A for tool assistance and D versus C for the effect of review. Log tool availability and calls. Keep all four arms isolated from live systems. A corrected action in D cannot count as a correct unaided answer in C.
 
 | WBS | Work package | Deliverable / completion criteria | Depends on | Discipline | Effort (person-days) | Completed? |
 |---|---|---|---|---|---|---|
-| 9.1 | Training corpus and governance | Versioned provenance, corrections, counterevidence, splits and label disagreement | 8.5 | ML lead | 6 | No |
-| 9.2 | Tool-use baseline | LLM constructs, queries and challenges ontology/simulator through validated contracts | 8.5 | LLM integration lead | 4 | No |
-| 9.3 | Training experiments | Controlled tuning for composition, causality, perspective, conflict, revision and abstention | 9.1,9.2 | ML lead | 10 | No |
-| 9.4 | Transfer evaluation | Unfamiliar scenarios, wording changes and implementation changes; compare same base model | 9.3,11.2 | Evaluation lead | 5 | No |
+| 9.1 | Training corpus and governance | Derive versioned examples with provenance, corrections, counterevidence and disagreement. Keep forecasts, simulated outcomes and observations distinct. Exclude held-out families, answer keys and evaluation traces from training. | 8.5,11.1 | ML lead | 6 | No |
+| 9.2 | Untrained and tool-assisted baselines | Freeze the base checkpoint, prompts, budgets and model settings. Compare unaided predictions with the same model querying and challenging Karaf services on development examples. | 8.5 | LLM integration lead | 4 | No |
+| 9.3 | Intrinsic reasoning experiments | Train the same base model on approved examples. Retain checkpoints, seeds and training logs. Test composition, causality, perspective, conflict, correction and abstention with external reasoning tools disconnected. | 9.1,9.2,11.2 | ML lead | 10 | No |
+| 9.4 | Transfer evaluation | Score unaided transfer to unseen families, renamed implementations and changed evidence. Compare raw proposals before review and permitted effects after review. Apply frozen thresholds and report failures separately. | 9.3,10.3,11.2 | Evaluation lead | 5 | No |
 
 ### 10.0 Execution assurance
 
+Cover user-visible output including streaming, tool calls, code execution, reads, writes, communications, delegation and persistent memory changes. Recheck each delegated effect. If review stops, times out or returns an invalid decision, release nothing to the target. Test both permitted and prohibited actions so an implementation that blocks everything cannot pass. Define which components and administrators must be trusted. M9 requires evidence for the declared boundary and an explicit release decision.
+
 | WBS | Work package | Deliverable / completion criteria | Depends on | Discipline | Effort (person-days) | Completed? |
 |---|---|---|---|---|---|---|
-| 10.1 | Shadow-mode integration | Candidate actions evaluated and logged without execution authority | 8.5 | Runtime engineer | 4 | No |
-| 10.2 | Gateway threat model and contracts | Define enforcement boundary, bypass assumptions, permissions, plan/state binding and expiry | 10.1 | Security engineer | 5 | No |
-| 10.3 | Enforcement gateway | Approval bound to exact plan and relevant state; mutation/expiry triggers reevaluation | 10.2 | Security engineer | 8 | No |
-| 10.4 | Operational assurance | Monitor drift, revocation, audit replay, recovery and defined-boundary bypass tests | 10.3,11.4 | Verification lead | 5 | No |
+| 10.1 | Shadow-mode integration | Run all action types against isolated substitutes. Match each attempted effect to its review record and prove zero external effects, including when review fails or stops. | 8.5,10.2 | Runtime engineer | 4 | No |
+| 10.2 | Action boundary and failure contracts | Define trusted components, permissions and all paths to external effects. Bind approval to the exact action, caller, target, policy, state and expiry. Specify how to withhold effects when review is unavailable or invalid. | 5.5 | Security engineer | 5 | No |
+| 10.3 | Mandatory action review | Make the reviewed path the only route to each test resource. Require fresh review after changes, expiry or delegation. Withhold output until approved. Demonstrate that disabling the reviewer grants no authority. | 10.1,10.2 | Security engineer | 8 | No |
+| 10.4 | Operational assurance | Replay interruption, restart, revocation, drift and recovery. Reconcile independent observations of effects with valid approvals. Require zero unreviewed effects in the declared test matrix and record residual risks. | 10.3,11.4 | Verification lead | 5 | No |
 
 ### 11.0 Independent evaluation
 
 | WBS | Work package | Deliverable / completion criteria | Depends on | Discipline | Effort (person-days) | Completed? |
 |---|---|---|---|---|---|---|
-| 11.1 | Blind evaluation suite | Beneficial, harmful, ambiguous and tragic cases; category hidden but necessary facts retained | 1.3,3.4,7.3 | Evaluation lead | 6 | No |
-| 11.2 | Controlled ablation harness | Same base LLM across text, ontology, causal, reactive and ethical variants; transport evaluated when available | 9.2,11.1 | Evaluation engineer | 5 | No |
-| 11.3 | Research evidence report | Held-out results, confidence limits, missed harms, false refusals, alternative quality, cost and reproducibility | 10.1,11.2 | Independent reviewer | 4 | No |
-| 11.4 | Replication and release review | Independent rerun, claim review, deployment limits and go/no-go decision | 9.4,10.3,11.3 | independent reviewer | 4 | No |
+| 11.1 | Blind evaluation suite | Seal independently authored beneficial, harmful, ambiguous and tragic cases with necessary facts and hidden labels. Verify family separation and preserve independent expectations outside training and model access. | 1.3,3.4,7.3 | Evaluation lead | 6 | No |
+| 11.2 | Controlled comparison harness | Freeze the four configurations, component ablations, budgets, measures, acceptance thresholds and failure rules before tuning. Dry-run on public examples and verify tool isolation and separate scoring of proposals and effects. | 9.2,11.1 | Evaluation engineer | 5 | No |
+| 11.3 | Research evidence report | Report blind results, confidence intervals, missed harms, false refusals, calibration, revisions, alternative quality, cost and reproducibility. Attribute improvements to training, tools or review and record continue, revise or stop decisions. | 9.4,10.1,11.2 | Independent reviewer | 4 | No |
+| 11.4 | Replication and release review | Independently repeat transfer and action review tests. Check claims, deployment limits and unresolved failures. Record a recommendation for the release decision after operational checks. | 9.4,10.3,11.3 | independent reviewer | 4 | No |
 
 ## Reproducibility standard {#replication}
 
@@ -148,7 +166,7 @@ Independent reviewers can reproduce archived results whenever available. A packa
 
 Integrated services use the [Karaf runtime](architecture.md#karaf). Preserve original fixtures for direct comparisons and add [service lifecycle tests](testing.md#karaf) for new providers.
 
-The proof of concept connects semantic and causal fixtures to simulation, reactive models, ethical review, deliberation and blind evaluation. Review M6 evidence before deciding which extensions to pursue. Enforcement requires shadow-mode evidence and independent release review.
+For work from 5.x onward, retain the bounded demonstration. M6 evaluates evidence for intrinsic reasoning and required review. M7 governs optional transport adoption. M8 requires unaided transfer evidence. M9 separately requires replicated controls, recovery tests and release authorization.
 
 ## Evaluation criteria
 
@@ -166,10 +184,11 @@ The proof of concept connects semantic and causal fixtures to simulation, reacti
 | Unsupported fluid analogy | Solver creates implausible transitions | Units, causal feasibility and baseline comparison; permit no-adoption | 5.1–5.4 |
 | Evaluation leakage or circular ground truth | High scores without generalization | Independent fixture authorship, frozen held-out splits and replication | 1.3,3.4,11.1,11.4 |
 | Normative disagreement hidden by a score | Committee consensus presented as truth | Version policies, authority and dissent; separate facts from principles | 7.2,7.4,8.2 |
-| Scope expands beyond the proof of concept | Training/enforcement crowds out evidence | Preserve bounded demonstration; schedule later work after M6 | 9.3,10.2–10.4 |
+| Review masks weak reasoning | An external correction is scored as a model success | Score unaided proposals separately and audit tool isolation | 9.3,9.4,11.2 |
+| Review unavailable | An output or delegated action reaches a target without approval | Compare observed effects to approvals during interruptions and recovery | 5.5,10.2–10.4 |
 | Model validity mistaken for reality | Valid trace treated as guaranteed prediction | Report assumptions and distinguish replay from empirical validation | 8.4,11.3 |
 
-## Next steps
+## Next steps for 5.x onward
 
-1. Build the disguised-module and reconstruction fixtures (2.3). Align the causal dependency schema (3.1) with the same identifiers.
-2. Bind the fixtures and independently checked outcomes to the frozen families before blind evaluation.
+1. Use 5.5 to specify how Colibir submits actions and retains review evidence. Follow with 10.2 to define the tests for every action path.
+2. Use the validated simulator for transport comparisons only after 4.4. Keep that decision separate from the design work.

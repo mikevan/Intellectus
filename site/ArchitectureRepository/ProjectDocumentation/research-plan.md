@@ -8,6 +8,10 @@ What information does an independent system need to reconstruct a program’s be
 
 The [3.1 causal schema](Intellectus_Ethical_Understanding_Causal.md) tests how changing a dispatch decision affects available capacity and what the branch observes. [WBS 3.2](Intellectus_Ethical_Understanding_Uncertainty.md) compares two rules for committing capacity and tracks what remains unknown. [WBS 3.3](Intellectus_Ethical_Understanding_Routing.md) compares fallback, repair and no retry when both groups depend on one courier. [WBS 3.4](Intellectus_Ethical_Understanding_Interventions.md) checks reference integrity on public examples. Independently authored outcomes for the withheld interventions are still needed before prediction.
 
+[WBS 4.1](Intellectus_Ethical_Understanding_Simulation.md) schedules one response at a time in Karaf. [WBS 4.2](Intellectus_Ethical_Understanding_Alternatives.md) compares the three responses across starting conditions and booking rules. [WBS 4.3](Intellectus_Ethical_Understanding_Outcomes.md) records how outcomes differ by party. [WBS 4.4](Intellectus_Ethical_Understanding_Prediction.md) compared predicted arrivals with a separate calculation on project-authored held-out trees. Independent verification remains open.
+
+[From 5.x onward](Intellectus_Ethical_Understanding_WBS.md#design), we will test whether a trained model can reason about consequences without calling an external service. We will separately test whether Colibir can require review for every action, including when a reviewer stops responding.
+
 The [research contract](Intellectus_Ethical_Understanding_Contract.md) defines how we will test whether a system can trace a change through several operations, identify who loses service and revise a recommendation when evidence changes. The [library example](Intellectus_Ethical_Understanding_Contract.md#example) is public and excluded from blind evaluation.
 
 The [evaluation and data protocol](Intellectus_Ethical_Understanding_Protocol.md) specifies how to separate related cases, compare the five hypotheses and report uncertainty.

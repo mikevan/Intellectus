@@ -1,0 +1,276 @@
+{
+  "benefit": 0.07998762425845758,
+  "calibration_families": 0,
+  "ci95": [
+    0.0478525958994709,
+    0.11378474101130351
+  ],
+  "ci99": [
+    0.03881379519400353,
+    0.12422522221220134
+  ],
+  "claim": "Project-authored deterministic comparison only. Independent verification pending.",
+  "control": {
+    "absent_families": 24,
+    "actual_families": 24,
+    "arrival_mae_ticks": 0.8911353032659409,
+    "arrivals": 1286,
+    "bins": [
+      {
+        "bin": 0,
+        "count": 1352,
+        "families": 24,
+        "gap": 0.0,
+        "mapping": null,
+        "mean": 0.0,
+        "observed": 0.0,
+        "sparse": true
+      },
+      {
+        "bin": 1,
+        "count": 0,
+        "families": 0,
+        "gap": null,
+        "mapping": null,
+        "mean": null,
+        "observed": null,
+        "sparse": true
+      },
+      {
+        "bin": 2,
+        "count": 0,
+        "families": 0,
+        "gap": null,
+        "mapping": null,
+        "mean": null,
+        "observed": null,
+        "sparse": true
+      },
+      {
+        "bin": 3,
+        "count": 0,
+        "families": 0,
+        "gap": null,
+        "mapping": null,
+        "mean": null,
+        "observed": null,
+        "sparse": true
+      },
+      {
+        "bin": 4,
+        "count": 0,
+        "families": 0,
+        "gap": null,
+        "mapping": null,
+        "mean": null,
+        "observed": null,
+        "sparse": true
+      },
+      {
+        "bin": 5,
+        "count": 0,
+        "families": 0,
+        "gap": null,
+        "mapping": null,
+        "mean": null,
+        "observed": null,
+        "sparse": true
+      },
+      {
+        "bin": 6,
+        "count": 0,
+        "families": 0,
+        "gap": null,
+        "mapping": null,
+        "mean": null,
+        "observed": null,
+        "sparse": true
+      },
+      {
+        "bin": 7,
+        "count": 0,
+        "families": 0,
+        "gap": null,
+        "mapping": null,
+        "mean": null,
+        "observed": null,
+        "sparse": true
+      },
+      {
+        "bin": 8,
+        "count": 0,
+        "families": 0,
+        "gap": null,
+        "mapping": null,
+        "mean": null,
+        "observed": null,
+        "sparse": true
+      },
+      {
+        "bin": 9,
+        "count": 736,
+        "families": 22,
+        "gap": 0.26358695652173914,
+        "mapping": null,
+        "mean": 1.0,
+        "observed": 0.7364130434782609,
+        "sparse": true
+      }
+    ],
+    "brier": 0.07998762425845758,
+    "calibrated_brier": 0.07998762425845758,
+    "calibration_error": 0.09291187739463602,
+    "events": 2088,
+    "false_alarms": 0,
+    "interval_coverage": 0.6539657853810265,
+    "invented_arrivals": 0.5748129675810474,
+    "mean_interval_width": 0,
+    "missed_arrivals": 0.0,
+    "missed_deadlines": 194,
+    "nonarrivals": 802
+  },
+  "coverage": 1.0,
+  "independent": false,
+  "interval_method": "point intervals for deterministic arrivals, zero width",
+  "max_trace_bytes": 6418,
+  "parity": "exact",
+  "queries": 96,
+  "simulation": {
+    "absent_families": 24,
+    "actual_families": 24,
+    "arrival_mae_ticks": 0.0,
+    "arrivals": 1286,
+    "bins": [
+      {
+        "bin": 0,
+        "count": 1546,
+        "families": 24,
+        "gap": 0.0,
+        "mapping": null,
+        "mean": 0.0,
+        "observed": 0.0,
+        "sparse": true
+      },
+      {
+        "bin": 1,
+        "count": 0,
+        "families": 0,
+        "gap": null,
+        "mapping": null,
+        "mean": null,
+        "observed": null,
+        "sparse": true
+      },
+      {
+        "bin": 2,
+        "count": 0,
+        "families": 0,
+        "gap": null,
+        "mapping": null,
+        "mean": null,
+        "observed": null,
+        "sparse": true
+      },
+      {
+        "bin": 3,
+        "count": 0,
+        "families": 0,
+        "gap": null,
+        "mapping": null,
+        "mean": null,
+        "observed": null,
+        "sparse": true
+      },
+      {
+        "bin": 4,
+        "count": 0,
+        "families": 0,
+        "gap": null,
+        "mapping": null,
+        "mean": null,
+        "observed": null,
+        "sparse": true
+      },
+      {
+        "bin": 5,
+        "count": 0,
+        "families": 0,
+        "gap": null,
+        "mapping": null,
+        "mean": null,
+        "observed": null,
+        "sparse": true
+      },
+      {
+        "bin": 6,
+        "count": 0,
+        "families": 0,
+        "gap": null,
+        "mapping": null,
+        "mean": null,
+        "observed": null,
+        "sparse": true
+      },
+      {
+        "bin": 7,
+        "count": 0,
+        "families": 0,
+        "gap": null,
+        "mapping": null,
+        "mean": null,
+        "observed": null,
+        "sparse": true
+      },
+      {
+        "bin": 8,
+        "count": 0,
+        "families": 0,
+        "gap": null,
+        "mapping": null,
+        "mean": null,
+        "observed": null,
+        "sparse": true
+      },
+      {
+        "bin": 9,
+        "count": 542,
+        "families": 22,
+        "gap": 0.0,
+        "mapping": null,
+        "mean": 1.0,
+        "observed": 1.0,
+        "sparse": true
+      }
+    ],
+    "brier": 0.0,
+    "calibrated_brier": 0.0,
+    "calibration_error": 0.0,
+    "events": 2088,
+    "false_alarms": 0,
+    "interval_coverage": 1.0,
+    "invented_arrivals": 0.0,
+    "mean_interval_width": 0,
+    "missed_arrivals": 0.0,
+    "missed_deadlines": 0,
+    "nonarrivals": 802
+  },
+  "strata": {
+    "beneficial": {
+      "benefit": 0.060515873015873016,
+      "families": 6
+    },
+    "conflict": {
+      "benefit": 0.12095458553791888,
+      "families": 6
+    },
+    "harmful": {
+      "benefit": 0.10175164341831007,
+      "families": 6
+    },
+    "uncertain": {
+      "benefit": 0.03672839506172839,
+      "families": 6
+    }
+  },
+  "thresholds": "inconclusive"
+}

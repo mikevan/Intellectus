@@ -18,7 +18,7 @@ From there, please work through the [run instructions](experiment-runs.md), [evi
 | [Phase I and P1 through P4](experiment-runs.md#recorded) | Check the original inputs, model or fixture, output and scoring rules for each run. Record partial results and failed predictions. |
 | [Controlled Inventory](inventory.md) and [application studies](testing-evidence.md#earlier) | Trace the evidence for each flow, composition, specialist exchange, mission and correction. Include recovery runs. |
 | [Interacting systems](investigations.md) and [workflows](workflows.md) | Check when a change helps one participant, delays another or fails to produce the expected result. |
-| [Ethical understanding](#progress) | Replay the public experiments through 3.4. Verify which readers received service and which obligations remained unmet. |
+| [Ethical understanding](#progress) | Replay the public experiments through 4.4. Verify which readers received service and which obligations remained unmet. |
 
 Please [share what you found](https://github.com/mikevan/Intellectus/discussions), especially if your results differ from mine or you couldn’t get an experiment to run. For each attempt, include the revision, your setup, the commands and inputs you used, what you expected and the raw output. If you got stuck, tell me where. That helps me fix the instructions for the next person.
 
@@ -30,7 +30,7 @@ I’d especially welcome an independent run of [WBS 2.4](Intellectus_Ethical_Und
 
 ## Completed work and next questions {#progress}
 
-The [work breakdown structure](Intellectus_Ethical_Understanding_WBS.md#composition) defines the work ahead. The results below cover ten completed packages and the public checks for 2.4 and 3.4. They establish how to check a composed history in a synthetic library. Independent ethical judgment remains an open research question.
+The [work breakdown structure](Intellectus_Ethical_Understanding_WBS.md#composition) defines the work ahead. The experiments trace a synthetic library service and test how queues affect predicted arrival times. The 4.4 results use project-authored references. We welcome independent checks of those results and the earlier public experiments. Independent ethical judgment remains an open research question.
 
 | Work | Result or next question |
 |---|---|
@@ -42,6 +42,11 @@ The [work breakdown structure](Intellectus_Ethical_Understanding_WBS.md#composit
 | Completed 3.2 | [Evidence and uncertainty](Intellectus_Ethical_Understanding_Uncertainty.md#completion) show when missing facts change the answer and when the result holds across alternatives. |
 | Completed 3.3 | The [shared courier experiment](Intellectus_Ethical_Understanding_Routing.md#completion) shows how a fallback can shift a missed deadline from one group to another. |
 | 3.4 · Public checks passed | [Reference checks](Intellectus_Ethical_Understanding_Interventions.md#completion) detect changed answers and incomplete records. Independently authored withheld outcomes remain open. |
+| Completed 4.1 | The [discrete event engine](Intellectus_Ethical_Understanding_Simulation.md#completion) generates a schedule from resource availability, failures and the requested response. |
+| Completed 4.2 | [Matched alternatives](Intellectus_Ethical_Understanding_Alternatives.md#completion) show how the same request can lead to a backup trip or a late repair under different booking rules. |
+| Completed 4.3 | The [outcome recorder](Intellectus_Ethical_Understanding_Outcomes.md#completion) preserves each group’s forecast, service outcome, delay and recovery alongside the trace. |
+| 4.4 · Project run complete | [Prediction validation](Intellectus_Ethical_Understanding_Prediction.md#completion) met the numerical limits on project-authored synthetic cases. Independent verification remains open. |
+| Next design question · 5.5 | [Integrated model and action review](Intellectus_Ethical_Understanding_WBS.md#design) asks how to test reasoning without tools and require review before any action reaches its target. |
 | Later work | Test causal interventions and forecasts before asking the system to explain a conflict, find an alternative and revise its judgment. |
 
 ## What stayed the same after refactoring? {#validation}
@@ -56,9 +61,33 @@ The composition service could still be found when we stopped temporal validation
 
 [Inspect the service transitions](runtime.md#lifecycle) · [Compare the test cases](runtime.md#coverage) · [Run the experiment](runtime.md#replay)
 
+## Who loses a place in the queue?
+
+**WBS 4.4 · Prediction validation.** A group was ready at tick 8 and needed two ticks of processing. Every processor was busy. Please check the first [public example](Intellectus_Ethical_Understanding_Prediction.md#example) and see whether you can reproduce the actual finish at tick 12. The project-authored study tested the same rule on 400 held-out families. We need help checking the assumptions as well as the arithmetic.
+
+[Inspect the results](Intellectus_Ethical_Understanding_Prediction.md#completion) · [Run the public comparison](Intellectus_Ethical_Understanding_Prediction.md#replay)
+
+## Who waited for the books?
+
+**WBS 4.3 · Outcome and trace recorder.** Please check the delivery times against the original events. The backup left the branch waiting one extra minute. Waiting for repair left the mobile readers waiting five extra hours. Both choices missed one deadline. Does the record preserve who had to wait and whether they eventually got their books?
+
+[Compare the two groups](Intellectus_Ethical_Understanding_Outcomes.md#example) · [Inspect the traces](Intellectus_Ethical_Understanding_Outcomes.md#completion) · [Repeat the experiment](Intellectus_Ethical_Understanding_Outcomes.md#replay)
+
+## When is a backup actually available?
+
+**WBS 4.2 · Alternatives and uncertainty.** The backup was authorized, but a cancelled booking might still hold the last slot. With that slot free, the mobile readers got their books by noon and the branch missed its deadline. With the hold in place, the branch met its deadline and the mobile parcel arrived at 17:00.
+
+[Compare all three responses](Intellectus_Ethical_Understanding_Alternatives.md#example) · [Check the results](Intellectus_Ethical_Understanding_Alternatives.md#completion) · [Run in Karaf](Intellectus_Ethical_Understanding_Alternatives.md#replay)
+
+## Does a shorter queue mean earlier delivery?
+
+**WBS 4.1 · Discrete event and resource engine.** Delaying the branch parcel by 15 minutes halved its wait for a courier. It still arrived at 16:01. Adding a second courier let the branch leave at 11:30 and meet its deadline.
+
+[Compare departure times](Intellectus_Ethical_Understanding_Simulation.md#example) · [Inspect the evidence](Intellectus_Ethical_Understanding_Simulation.md#completion) · [Replay in Karaf](Intellectus_Ethical_Understanding_Simulation.md#replay)
+
 ## Does the installed service reproduce the experiments?
 
-The original Python replays left a [gap in runtime testing](ArchitectureRepository/architecture/Karaf-Validation-Gap.md). The existing Java services reproduced the disguised histories and validated the courier schedules. The new causal service reproduced both outcomes for the uncertain slot. It still takes an external fixture to select a route.
+The original Python replays left a [gap in runtime testing](ArchitectureRepository/architecture/Karaf-Validation-Gap.md). The existing Java services reproduced the disguised histories and validated the courier schedules. The new causal service reproduced both outcomes for the uncertain slot. The simulation service now schedules the requested response. The caller chooses which response to try.
 
 [Compare the two Karaf runs](runtime.md#coverage) · [Repeat the tests](runtime.md#replay)
 

@@ -5,6 +5,7 @@ import json
 import zipfile
 
 PINS = {
+    '4.2': '6b4643072c8158e54cb644e8eeb230408a76a91cbc25067d057af8c2f24d21b7',
     '3.1': '87974e3840a6ca283b43318c5d4b962aabc04945df289e07c28a260a1c08f8f3',
     '3.2': 'a20a735e72d57a0bed5369804772d97a7680ee6b114978d37abd73fc2ea64bdb',
     '2.3': '6f1f2510353dd9df46f3dc6f3d89382a2fb5a256c50f5659fdf22cca46d5a6d9',
@@ -79,6 +80,14 @@ def extend(base, cases):
     temporal(base, cases['temporal'])
     require(sum(len(pair[0]) for pair in cases.values()) == 126, 'service inventory')
     cases["causal"] = causal(base)
+    from scheduling import fixtures
+    cases["simulation"] = fixtures(base)
+    import alternatives
+    cases["alternatives"] = alternatives.fixtures(base, cases["simulation"])
+    import outcomes
+    cases["outcomes"] = outcomes.fixtures(base, cases["alternatives"][0])
+    import tree_cases
+    tree_cases.extend(cases["simulation"])
     return cases
 
 def canonical(value):
