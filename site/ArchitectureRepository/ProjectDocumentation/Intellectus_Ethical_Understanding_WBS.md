@@ -1,6 +1,6 @@
 # Intellectus Ethical Understanding — Work Breakdown Structure
 
-Version 0.9 · Status updated December 13, 2026
+Version 0.9 · Status updated December 14, 2026
 
 ## Purpose and scope
 
@@ -75,7 +75,7 @@ Start the design in 5.5 using the public 4.3 records, independently of the trans
 | 5.2 | Graph transport prototype | Nonnegative transport with explicit boundary and source/sink treatment; no unsupported Navier–Stokes claim | 5.1 | Simulation engineer | 8 | No |
 | 5.3 | Approximation comparison | Accuracy, consequential misses, runtime and sensitivity compared with reference model | 5.2 | Evaluation lead | 5 | No |
 | 5.4 | Transport adoption decision | Retain only if predefined accuracy/speed criteria are met; document rejected assumptions | 5.3 | Research lead | 2 | No |
-| 5.5 | Integrated model and action review architecture | For an agent using Colibri, map each action to a review point and an isolated test destination. Specify model inputs, review evidence and a durable link from forecast to observed outcome. Replay a 4.3 example with an allowed, a denied and an unavailable review, with no external effects. | 4.3 | Technical lead | 4 | No |
+| 5.5 | Integrated model and action review architecture | For an agent using Colibri, map each action to a review point and an isolated test destination. Specify model inputs, review evidence and a durable link from forecast to observed outcome. Replay a 4.3 example with an allowed, a denied and an unavailable review, with no external effects. | 4.3 | Technical lead | 4 | [Isolated replay passed](Intellectus_Ethical_Understanding_ActionReview.md#completion) · In review |
 
 ### 6.0 Reactive actors
 

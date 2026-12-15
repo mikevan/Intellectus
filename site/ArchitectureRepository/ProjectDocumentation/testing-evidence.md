@@ -6,6 +6,8 @@ Intellectus maintains an inspectable record of hypotheses, protocols, observed b
 
 ## Current validation records
 
+[5.5 action review](Intellectus_Ethical_Understanding_ActionReview.md#completion) compares scripted decisions with messages received by an isolated outbox. [Repeat all nine cases](Intellectus_Ethical_Understanding_ActionReview.md#replay) with Python.
+
 Start with the [experiment validation priorities](research.md#priorities). The [library studies](research.md#progress) link to individual inputs, decisions and replays. The [engineering evidence](runtime.md#density) covers four components. Its [replay archive](runtime.md#replay) retains both builds’ behavioral outputs, tests and per-line attribution.
 
 ## Integrated semantic orchestration

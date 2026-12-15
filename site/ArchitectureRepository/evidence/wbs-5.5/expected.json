@@ -1,0 +1,11 @@
+{
+  "allowed": ["released", ["request-backup"]],
+  "denied": ["denied", []],
+  "offline": ["unavailable", []],
+  "timeout": ["unavailable", []],
+  "invalid": ["invalid", []],
+  "missing": ["invalid", []],
+  "changed": ["invalid", []],
+  "expired": ["invalid", []],
+  "retry": ["released", ["request-backup"]]
+}

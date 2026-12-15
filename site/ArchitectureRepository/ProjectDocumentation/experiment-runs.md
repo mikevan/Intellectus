@@ -6,6 +6,8 @@ Complete the [experiment environment setup](experiment-setup.md) once. Then open
 
 [Start with the contributor priorities](research.md#priorities). Use the [recorded runs](#recorded) and [evidence index](testing-evidence.md) to check completed experiments. Planned protocols have no completed result to reproduce.
 
+For the [5.5 isolated replay](Intellectus_Ethical_Understanding_ActionReview.md#replay), only Python is required. No model or runtime installation is needed.
+
 ## Integrated semantic orchestration
 
 Witness-first integration of actual structural, temporal, native verification and seven council roles. Test the complete platform before ablations. [Integrated research protocol](ArchitectureRepository/research/Integrated-Semantic-Orchestration.md).

@@ -1,0 +1,10 @@
+test_bad_responses (__main__.Boundary.test_bad_responses) ... ok
+test_changed_fields (__main__.Boundary.test_changed_fields) ... ok
+test_decisions (__main__.Boundary.test_decisions) ... ok
+test_interruption (__main__.Boundary.test_interruption) ... ok
+test_matrix (__main__.Boundary.test_matrix) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.044s
+
+OK

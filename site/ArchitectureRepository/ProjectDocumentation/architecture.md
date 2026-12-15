@@ -48,7 +48,7 @@ Keep the [independent answer checks](Intellectus_Ethical_Understanding_Intervent
 
 The simulator can explain why a group missed its deadline. We still need to find out whether a trained model can anticipate that delay without calling the simulator. We will preserve its first proposal so a correction during review cannot inflate the model’s score.
 
-Colibri serves the model. The proposed agent application must hold each output and tool request until review approves it. If review stops, the application must withhold the action. The first design exercise tests an allowed request, a denial and an unavailable reviewer against an isolated destination.
+Colibri serves the model. The proposed agent application must hold each output and tool request until review approves it. If review stops, the application must withhold the action. The [5.5 exercise](Intellectus_Ethical_Understanding_ActionReview.md#completion) tested one isolated outbox. [ADR 004](ArchitectureRepository/architecture/ADR-004-Isolated-Action-Review.md) describes where the application would hold other effects and how to retain their evidence.
 
 [Read ADR 003 for the changes, rationale and remaining tests](ArchitectureRepository/architecture/ADR-003-From-Simulation-to-Action-Review.md) · [Review the work from 5.x onward](Intellectus_Ethical_Understanding_WBS.md#design)
 

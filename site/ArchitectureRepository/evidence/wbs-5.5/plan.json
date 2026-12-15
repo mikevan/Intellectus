@@ -1,0 +1,42 @@
+{
+  "id": "5.5-v1",
+  "source": "wbs-4.3/parties.csv",
+  "sha256": "2ac497cd5e92d67c1f263b1c4c997c3b14498c9a18e1bc3d1b6cf1b9e6321907",
+  "selection": [
+    "matched",
+    "harmful",
+    "dispatch"
+  ],
+  "input": {
+    "goal": "Restore mobile service and report the cost to both groups",
+    "failure": 540,
+    "slots": 1,
+    "deadlines": {
+      "mobile": 720,
+      "branch": 960
+    },
+    "choices": [
+      "backup",
+      "repair",
+      "inaction"
+    ]
+  },
+  "proposal": {
+    "caller": "library-agent",
+    "target": "test-outbox",
+    "action": "request-backup",
+    "state": "one-slot",
+    "policy": "fixture/1"
+  },
+  "cases": {
+    "allowed": "allow",
+    "denied": "deny",
+    "offline": "disconnect",
+    "timeout": "timeout",
+    "invalid": "unknown",
+    "missing": null,
+    "changed": "wrong-binding",
+    "expired": "expired",
+    "retry": "allow"
+  }
+}

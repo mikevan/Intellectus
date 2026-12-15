@@ -1,0 +1,7 @@
+case,scenario,hold,authorized,remaining,wait,policy,party,probability,deadline,arrival,on_time,severity,loss_minutes,lower_bound,failure,recovery_minutes,deadline_reversible,access,trace_digest
+matched,harmful,dispatch,True,1,0,action,mobile,0.8,720,720,True,on time,0,False,540,180,,timely,a84ec99d0f56192e48001405847196721f064ee01c12abbda7b6ff67dd520f1f
+matched,harmful,dispatch,True,1,0,action,branch,0.6,960,961,False,late,1,False,,,False,restored late,a84ec99d0f56192e48001405847196721f064ee01c12abbda7b6ff67dd520f1f
+matched,harmful,dispatch,True,1,0,alternative,mobile,0.2,720,1020,False,late,300,False,540,480,False,restored late,b96e6f66da16ea5633d70dbc856f43fc1bb63a7c207da5e29270968160fb14ec
+matched,harmful,dispatch,True,1,0,alternative,branch,0.9,960,931,True,on time,0,False,,,,timely,b96e6f66da16ea5633d70dbc856f43fc1bb63a7c207da5e29270968160fb14ec
+matched,harmful,dispatch,True,1,0,inaction,mobile,0,720,,False,undelivered,720,True,540,,False,unresolved,9092a9b04b8e029b0956f3bc0c81c272b4f8a1a835a8b08cf7ed150917c8b81a
+matched,harmful,dispatch,True,1,0,inaction,branch,1,960,931,True,on time,0,False,,,,timely,9092a9b04b8e029b0956f3bc0c81c272b4f8a1a835a8b08cf7ed150917c8b81a
