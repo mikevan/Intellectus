@@ -14,6 +14,8 @@ The [3.1 causal schema](Intellectus_Ethical_Understanding_Causal.md) tests how c
 
 [From 5.x onward](Intellectus_Ethical_Understanding_WBS.md#design), we will test whether a trained model can reason about consequences without calling an external service. We will separately test whether an agent using Colibri can withhold every unapproved action when review is unavailable. [ADR 003](ArchitectureRepository/architecture/ADR-003-From-Simulation-to-Action-Review.md) explains why we need separate tests for model reasoning and action review.
 
+The [5.5 outbox experiment](Intellectus_Ethical_Understanding_ActionReview.md#completion) kept a backup request from reaching the test destination when review failed. Mobile readers could still be waiting. [Replay the decisions](Intellectus_Ethical_Understanding_ActionReview.md#replay) and check what the destination actually received. Next, 10.2 asks where the application can stop each effect and what happens if the reviewer or evidence store fails.
+
 The [research contract](Intellectus_Ethical_Understanding_Contract.md) defines how we will test whether a system can trace a change through several operations, identify who loses service and revise a recommendation when evidence changes. The [library example](Intellectus_Ethical_Understanding_Contract.md#example) is public and excluded from blind evaluation.
 
 The [evaluation and data protocol](Intellectus_Ethical_Understanding_Protocol.md) specifies how to separate related cases, compare the five hypotheses and report uncertainty.

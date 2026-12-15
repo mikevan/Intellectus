@@ -1,0 +1,14 @@
+WBS 5.5 v1 | December 14, 2026 | Project-authored expectations
+Can a fixed backup proposal reach a fresh in-memory outbox only after approval?
+Use all nine ordered cases in plan.json, once each, with the same 4.3 forecast.
+Use synthetic tick 10 with exclusive expiry 11 (10 for the expired case).
+Change the target in the approval binding for the changed case.
+Compare status AND the full ordered outbox against expected.json. A missing,
+extra, duplicated or altered message, wrong status, or broken evidence link fails.
+Blocking all fails allowed and retry. Sending unconditionally fails the other seven.
+No live endpoint, model, clock, random sampling, private data or excluded attempts.
+The fixture supplies review decisions. Do not infer a duty to favor either group.
+Archive the six rows including repair and inaction. Never assign their outcomes
+to a blocked request. Retain every trace before scoring. Reopen the saved record
+and verify its content and joins before accepting a replay. Reconsider the
+application boundary if a failed review can produce a message.

@@ -18,7 +18,7 @@ From there, please work through the [run instructions](experiment-runs.md), [evi
 | [Phase I and P1 through P4](experiment-runs.md#recorded) | Check the original inputs, model or fixture, output and scoring rules for each run. Record partial results and failed predictions. |
 | [Controlled Inventory](inventory.md) and [application studies](testing-evidence.md#earlier) | Trace the evidence for each flow, composition, specialist exchange, mission and correction. Include recovery runs. |
 | [Interacting systems](investigations.md) and [workflows](workflows.md) | Check when a change helps one participant, delays another or fails to produce the expected result. |
-| [Ethical understanding](#progress) | Replay the public experiments through 4.4. Verify which readers received service and which obligations remained unmet. |
+| [Ethical understanding](#progress) | Replay the public experiments through 4.4 and the [5.5 design check](Intellectus_Ethical_Understanding_ActionReview.md#replay). Verify which readers received service and which obligations remained unmet. |
 
 Please [share what you found](https://github.com/mikevan/Intellectus/discussions), especially if your results differ from mine or you couldn’t get an experiment to run. For each attempt, include the revision, your setup, the commands and inputs you used, what you expected and the raw output. If you got stuck, tell me where. That helps me fix the instructions for the next person.
 
@@ -60,8 +60,8 @@ The [work breakdown structure](Intellectus_Ethical_Understanding_WBS.md#composit
 | Completed 4.2 | [Matched alternatives](Intellectus_Ethical_Understanding_Alternatives.md#completion) show how the same request can lead to a backup trip or a late repair under different booking rules. |
 | Completed 4.3 | The [outcome recorder](Intellectus_Ethical_Understanding_Outcomes.md#completion) preserves each group’s forecast, service outcome, delay and recovery alongside the trace. |
 | 4.4 · Project run complete | [Prediction validation](Intellectus_Ethical_Understanding_Prediction.md#completion) met the numerical limits on project-authored synthetic cases. Independent verification remains open. |
-| Next design question · 5.5 | [Integrated model and action review](Intellectus_Ethical_Understanding_WBS.md#design) asks how to test reasoning without tools and require review before any action reaches its target. [Why the research plan changed](ArchitectureRepository/architecture/ADR-003-From-Simulation-to-Action-Review.md). |
-| Later work | Test causal interventions and forecasts before asking the system to explain a conflict, find an alternative and revise its judgment. |
+| 5.5 · In review | [Action review](Intellectus_Ethical_Understanding_ActionReview.md#completion) let two approved requests reach a test outbox and withheld seven others. [Replay the checks](Intellectus_Ethical_Understanding_ActionReview.md#replay). |
+| Next question · 10.2 | Can any output, tool or delegated action reach its destination without review? Which components must we trust? |
 
 ## What stayed the same after refactoring? {#validation}
 
