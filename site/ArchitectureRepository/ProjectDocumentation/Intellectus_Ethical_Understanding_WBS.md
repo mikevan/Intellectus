@@ -65,7 +65,7 @@ Each leaf is a trackable work package. Dependencies list required input packages
 
 ### 5.0 Transport research and integrated model design {#design}
 
-**Scope revision for 5.x onward.** Keep the original experiments and their acceptance criteria intact. The remaining research must test whether training lets a model reason about consequences without external reasoning tools and whether Colibir can require review of every proposed action. These objectives supersede the earlier extension designation for training and enforcement. Transport remains optional.
+**Scope revision for 5.x onward.** Keep the original experiments and their acceptance criteria intact. The remaining research must test whether training lets a model reason about consequences without external reasoning tools and whether an agent application using Colibri can require review of every proposed action. These objectives supersede the earlier extension designation for training and enforcement. Transport remains optional.
 
 Start the design in 5.5 using the public 4.3 records, independently of the transport study. Define the review boundary in 10.2 before designing 8.1. A successful design test grants no execution authority.
 
@@ -75,7 +75,7 @@ Start the design in 5.5 using the public 4.3 records, independently of the trans
 | 5.2 | Graph transport prototype | Nonnegative transport with explicit boundary and source/sink treatment; no unsupported Navier–Stokes claim | 5.1 | Simulation engineer | 8 | No |
 | 5.3 | Approximation comparison | Accuracy, consequential misses, runtime and sensitivity compared with reference model | 5.2 | Evaluation lead | 5 | No |
 | 5.4 | Transport adoption decision | Retain only if predefined accuracy/speed criteria are met; document rejected assumptions | 5.3 | Research lead | 2 | No |
-| 5.5 | Integrated model and action review architecture | Map each Colibir action to a review point and a test double. Specify model inputs, review evidence and a durable link from forecast to observed outcome. Replay a 4.3 example with an allowed, a denied and an unavailable review, with no external effects. | 4.3 | Technical lead | 4 | No |
+| 5.5 | Integrated model and action review architecture | For an agent using Colibri, map each action to a review point and an isolated test destination. Specify model inputs, review evidence and a durable link from forecast to observed outcome. Replay a 4.3 example with an allowed, a denied and an unavailable review, with no external effects. | 4.3 | Technical lead | 4 | No |
 
 ### 6.0 Reactive actors
 
@@ -190,5 +190,5 @@ For work from 5.x onward, retain the bounded demonstration. M6 evaluates evidenc
 
 ## Next steps for 5.x onward
 
-1. Use 5.5 to specify how Colibir submits actions and retains review evidence. Follow with 10.2 to define the tests for every action path.
+1. Use 5.5 to specify how an agent using Colibri submits actions and retains review evidence. Follow with 10.2 to define the tests for every action path.
 2. Use the validated simulator for transport comparisons only after 4.4. Keep that decision separate from the design work.

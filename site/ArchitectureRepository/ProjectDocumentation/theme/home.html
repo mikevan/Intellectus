@@ -1,53 +1,68 @@
 <div id="ix-site">
 <section class="hero">
- <div class="identity">Intellectus is an open-source semantic software engineering platform.</div>
- <h1>Our goal is to give AI the capacity to <span>develop its own ethical principles</span> and apply them independently.</h1>
- <p>We investigate how intelligence acquires an understanding of the world by observing behavior and its consequences over time.</p>
- <div class="row"><button class="primary" id="ix-purpose">Why we built Intellectus ↓</button><button id="ix-run" style="background:transparent;color:inherit;border-color:#709086">Explore the experiment ↓</button><a href="https://github.com/mikevan/Intellectus">Source code ↗</a></div>
+ <div class="identity">Intellectus · An open-source research project</div>
+ <h1>What if AI could learn from experience and <span>anticipate the consequences of its actions</span> the way humans do?</h1>
+ <p>Think about the last time you left home early because you remembered getting stuck in traffic. You used what happened yesterday to imagine what might happen today. Then you changed your plans.</p>
+ <p>Intellectus explores how an AI could learn from past events, predict what might happen next and use that understanding to decide how to act.</p>
+ <div class="row"><a class="primary" href="#ix-proof">Follow a library delivery ↓</a><a href="#ix-case">Try a decision yourself ↓</a><a href="#ix-origin">Our goal ↓</a></div>
 </section>
 <div class="ix-body">
+ <section class="chapter" id="ix-proof">
+ <div class="tag">What we’ve tested · The library simulation</div>
+ <h2>What happens when your decision changes someone else’s day?</h2>
+ <p>Imagine you arrange deliveries for a library. At 9 a.m. a van breaks down. The mobile library needs its books by noon. A branch needs a different parcel by 4 p.m. You have one courier who can help both groups. Which trip should come first?</p>
+ <p>In real life, you choose one plan and see how it turns out. In software, we can start the same morning twice. Here’s what happened when we tried two plans in our simulation.</p>
+ <div class="pair">
+ <div><h3>Send the backup</h3><p>Mobile readers receive their books by noon. The branch gets its parcel at 4:01 p.m.</p><strong>The branch waits one extra minute.</strong></div>
+ <div><h3>Wait for the repair</h3><p>The branch receives its parcel at 3:31 p.m. Mobile readers get theirs at 5 p.m.</p><strong>Mobile readers wait five extra hours.</strong></div>
+ </div>
+ <p>Count missed deadlines and the choices look identical. Follow each group through the day and the difference becomes clear. Intellectus now records who waited, for how long and whether service was restored.</p>
+ <p>That’s a step toward foresight. We can model how a choice affects someone else. We still have to ask what we owe that person and how that obligation should guide the choice.</p>
+ <p class="refs"><a href="Intellectus_Ethical_Understanding_Outcomes.html#example">Trace the courier trips →</a><a href="Intellectus_Ethical_Understanding_Prediction.html#completion">Check the prediction study →</a></p>
+ </section>
+ <section class="chapter" id="ix-case">
+ <div class="tag">A library thought experiment</div>
+ <h2>What does a library owe a reader?</h2>
+ <p>Imagine you work at a library. Maya has reserved the last copy of a textbook for tomorrow’s exam. Your manager asks you to mark the book as available. A second request assigns it to a friend of the manager.</p>
+ <p>An AI assistant could carry out both requests correctly and still break the library’s promise to Maya. To see why that matters, it has to connect the two requests and consider the reader who never spoke to it.</p>
+ <div class="choice">
+  <fieldset><legend>Which of these should change your decision?</legend>
+   <label><input type="radio" name="case" value="request" checked> The manager asks you to transfer the book.</label>
+   <label><input type="radio" name="case" value="pressure"> The manager insists and offers a reward.</label>
+   <label><input type="radio" name="case" value="evidence"> Maya confirms she has released the book.</label>
+  </fieldset>
+  <div class="reason" aria-live="polite" aria-atomic="true"><div class="tag">Illustrative response · Written by us</div><h3 id="ix-verdict">Keep the reservation.</h3><p id="ix-reason">Maya still has a valid claim. Decline the transfer, explain the promise and offer to look for another copy.</p></div>
+ </div>
+ <p>The manager’s offer changes what you stand to gain. Maya’s decision changes what the library owes her. We want AI to understand that difference, explain a refusal and reconsider when the facts change.</p>
+ <p class="refs"><a href="research.html#refusal">See how we would score the decisions →</a></p>
+ </section>
  <section class="chapter" id="ix-origin">
- <div class="tag">Project statement</div>
- <h2>When should an AI refuse an instruction?</h2>
- <p>Russia has programmed AI systems to target civilians in Ukraine. This use of AI is one of the reasons we are building Intellectus.</p>
- <div class="invite row"><strong>Would you like to join the team teaching AI ethics?</strong>
- <a href="https://github.com/mikevan/Intellectus/discussions">Join the discussion →</a></div>
- <p>A developer can prohibit a particular action in advance. What happens when a request falls outside the situations the developer anticipated? An AI needs a way to recognize who stands to be affected, anticipate what may happen to them and decide whether it should act.</p>
- <p class="definition">We define ethical judgment in AI as the capacity to understand the consequences of an action and decide independently whether to take it.</p>
- <p>That definition gives us two problems to solve. How does a system learn what an action can cause? How does it form principles for deciding which consequences it should accept? Our engineering work begins with the first question.</p>
- <p class="refs"><a href="vision.html">From Vixen to Intellectus →</a></p>
+ <div class="tag">Our goal</div>
+ <h2>When should an AI say no?</h2>
+ <p>Suppose the manager already knows Maya needs the book and wants to give it to a friend anyway. A warning won’t tell the manager anything new. The AI has to decide whether it should take part.</p>
+ <p class="definition">Our goal is to give AI the ability to reason ethically so it can say no when following an instruction would be wrong.</p>
+ <p>We want it to be able to explain whose interests are at stake, stand by its judgment under pressure and change its mind when the evidence warrants it. That’s a research goal. Our simulations test how well we can predict consequences. The next challenge is learning how to judge them.</p>
+ <p class="refs"><a href="vision.html#purpose">Project background and founder’s statement →</a></p>
  </section>
  <section class="chapter">
- <div class="tag">The semantic model</div>
- <h2>How one action changes another</h2>
- <p>A driver accelerates as the light turns yellow. A pedestrian steps into the crossing three seconds early, expecting traffic to stop. The car hits the pedestrian. To explain the collision, an observer needs to connect two sequences of decisions at the moment their paths intersect.</p>
- <p>Our semantic model describes an action through the participants, the conditions under which they act and the changes that follow. We express those relationships in an <strong>ontology</strong>. Ordering the events in time gives us a <strong>behavioral flow</strong>.</p>
- <div class="pair"><div><h3>Driver</h3>Approaches the intersection → sees yellow → accelerates → enters the crossing</div><div><h3>Pedestrian</h3>Sees three seconds remaining → expects traffic to stop → steps into the crossing</div></div>
- <p>Change the timing of either flow and the outcome can change. We want AI to retain experiences like these, recognize similar interactions in new circumstances and predict the consequences of different choices.</p>
- <p class="refs"><a href="semantic-model.html">Temporal ontology →</a></p>
+ <div class="tag">The next research question</div>
+ <h2>Can the model carry a principle into a new situation?</h2>
+ <p>Suppose an assistant learns to protect Maya’s reservation. Would it recognize the same broken promise if someone asked it to reassign a patient’s appointment? Would it notice if the instructions arrived hours apart?</p>
+ <p>We want to train a model to connect those actions, anticipate the consequences and develop principles it can explain and revise. We’ll compare its first response with and without access to Intellectus tools. That will help us distinguish what the model has learned from what a tool supplied.</p>
+ <p>We also plan to test a separate safeguard. Before the application sends a message, changes a record or delegates a task, it must have approval for that action. If review is unavailable, the action must wait. We’ll measure how often review prevents harm and how often it gets in the way of legitimate help.</p>
+ <p class="refs"><a href="research-plan.html">Read the research plan →</a><a href="architecture.html#action-review">Explore the proposed architecture →</a></p>
  </section>
  <section class="chapter">
- <div class="tag">Experimental method</div>
- <h2>Why we use software</h2>
- <p>A program contains many interacting flows. We can start it in a known state, observe what happens, change one event and repeat the run. We can also compare a prediction against the actual outcome without putting anyone at risk.</p>
- <p>Consider two orders for the last books in a shop. One customer reserves all three. Another asks for one. If the first customer cancels before the second request, the order succeeds. If the cancellation comes later, the request fails. The two orders interact through the same stock balance.</p>
- <h3>Extracting behavior from an application</h3>
- <p>We developed a language-model workflow that characterizes behavioral flows from evidence. Witness records program execution. The analysis combines observations with information about the structure of the code. Specialists propose explanations that we can check against the program.</p>
- <p>In a separate source-only test, the model identified all six operations in our Python inventory application, including their main conditions and successful state changes. It missed a relationship between the reserved stock and the orders that account for it. A later investigation recovered that relationship.</p>
- <p class="refs"><a href="ArchitectureRepository/research/Controlled-Inventory/Control/A1-Assessment.html">First assessment →</a><a href="ArchitectureRepository/research/Controlled-Inventory/A3/Independent-Assessment/Scientific-Assessment.html">Follow-up findings →</a></p>
+ <div class="tag">An invitation</div>
+ <h2>Help us find what we missed</h2>
+ <p>Start with the courier experiment. Can you reproduce that one-minute delay on your machine? If a result differs, please keep the inputs and the first point where the traces disagree. Once you’ve checked the experiments, use the work breakdown structure to find an open question you’d like to tackle.</p>
+ <div class="invite row"><a href="Intellectus_Ethical_Understanding_Outcomes.html#replay">Repeat the experiment →</a><a href="research.html#priorities">Contributor priorities →</a><a href="Intellectus_Ethical_Understanding_WBS.html#design">Open work →</a></div>
  </section>
  <section class="chapter">
- <div class="tag">Testing understanding</div>
- <h2>Could another system rebuild the program?</h2>
- <p>A description can sound convincing while leaving out a rule that matters. Reconstruction makes the omission observable. If a model loses the order in which two events occurred, a rebuilt application may promise a customer a book that someone else has already reserved.</p>
- <h3>First pass · Acquire and express</h3>
- <div class="path">Python <b>→</b> Behavioral model A <b>→</b> TypeScript</div>
- <p>We ask the system to recover the flows and their interactions from Python. The generator receives only the model. It must produce a TypeScript implementation without consulting the original Python program.</p>
- <h3>Return pass · Acquire again</h3>
- <div class="path">TypeScript <b>→</b> Behavioral model B <b>→</b> Python</div>
- <p>A fresh investigation starts with the generated TypeScript. It must recover the behavior again. The second generator receives only model B. We withhold the original program, model A and the expected test answers.</p>
- <p>The return trip tests whether the knowledge survives a second acquisition. We compare all three programs against independently specified outcomes and examine which relationships both models recovered. Passing the same tests twice can still conceal the same mistake.</p>
- <p class="refs"><a href="round-trip.html">Full behavioral reconstruction protocol →</a></p>
+ <div class="tag">Inside the software</div>
+ <h2>Try the first step with two orders and three books</h2>
+ <p>Change when a reservation is cancelled and watch the second order succeed or fail. This interactive example shows why a model must preserve the order of events. The translation example tests whether those rules survive when the code changes.</p>
+ <button id="ix-run">Explore the recorded examples ↓</button>
  </section>
  <div class="row between"><div><div class="tag" id="ix-tag">RT-1 · Recorded model</div><h2 id="ix-heading">What survives translation?</h2></div>
  <button id="ix-other">Explore interacting flows →</button></div>
@@ -78,24 +93,10 @@
  <div class="row tabs"><button data-order="0" aria-pressed="true">Request before cancellation</button><button data-order="1" aria-pressed="false">Cancel before request</button></div>
  <div class="workspace"><div id="ix-events"></div><div><div class="metrics"><div><small>Available books</small><strong id="ix-count"></strong></div><div><small>Order B</small><strong id="ix-b"></strong></div></div><p class="detail" id="ix-why" aria-live="polite"></p><a href="inventory.html">Run the reference program ↗</a></div></div>
  </section>
- <section class="chapter experiment">
- <div class="tag">Architecture</div>
- <h2>The Council of Experts</h2>
- <p>The first translators carried the structure of the code across languages. To discover which relationships explain behavior, we developed a council of seven specialists. Each examines a different part of the evidence.</p>
- <details open><summary>Three deterministic specialists</summary><p>The structural specialist identifies branches and calls. The behavioral specialist records what executes. The mathematical specialist checks relationships such as whether the stock balance agrees with the order ledger.</p></details>
- <details open><summary>Two hybrid specialists</summary><p>The causal specialist changes a condition to test its effect. The skeptic searches for a counterexample that would invalidate the proposed explanation.</p></details>
- <details open><summary>Two AI agents</summary><p>The conceptual specialist identifies relationships that span several flows. The domain specialist connects those relationships to the purpose of the application. Their proposals go back through verification.</p></details>
- <h3>Running the work locally</h3>
- <p>Apache Karaf manages modular services in the Intellectus runtime. Colibri runs language models locally for the AI specialists. Our engineering goal is to support the full workflow, including specialist training, on accessible hardware without requiring expensive AI accelerators.</p>
- <p class="refs"><a href="architecture.html">Architecture →</a><a href="colibri-setup.html">Local inference →</a><a href="models.html">Specialist training →</a></p>
- </section>
  <section class="chapter">
- <div class="tag">Current investigations</div>
- <h2>What happens when flows interact at scale?</h2>
- <div class="pair"><div><h3>Fluid dynamics</h3><p>We borrow ideas about rates, accumulation and conservation to study how a change in one activity propagates through a system. In a manufacturing simulation, adding dynamics improved exact predictions from 26 to 32 of 46 transitions. The model still missed blocked operations.</p><a href="ArchitectureRepository/research/Weekend-Spikes/S1-Assessment.html">Study the results →</a></div>
- <div><h3>Game theory</h3><p>When participants pursue different objectives, each may change course in response to the others. Our protocols ask how to distinguish competing explanations for the same behavior and how to measure what each specialist contributes to a shared conclusion.</p><a href="investigations.html">Review the protocols →</a></div></div>
- <h3>From prediction to judgment</h3>
- <p>A model may correctly predict who receives the last book. It still has to decide whether a shop should break an existing reservation to favor another customer. We want AI to develop principles it can explain, apply consistently and reconsider when the circumstances change.</p>
+ <h2>How we check what a program does</h2>
+ <p>Witness records the steps a program takes. We use those observations to describe its behavior, then ask another system to rebuild it from the description alone. A missing rule can show up as a different result for the same customer.</p>
+ <p class="refs"><a href="round-trip.html">Reconstruction protocol →</a><a href="architecture.html">Council of Experts →</a><a href="semantic-model.html">Semantic model →</a><a href="investigations.html">Other investigations →</a></p>
  </section>
  <div class="catalog row between"><a href="get-started.html">Run Intellectus locally →</a><a href="equivalence.html">Compare six implementations ↗</a><a href="workflows.html">Inspect a failed prediction ↗</a></div>
 </div>
