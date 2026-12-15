@@ -169,7 +169,7 @@ def shell(slug,title,content,description):
     nav=''.join(link(items[0],key,key==group) for key,items in groups.items())
     return f'''<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{'Intellectus | Semantic software engineering' if slug=='index' else html.escape(title)+' | Intellectus'}</title><meta name="description" content="{html.escape(description)}">
+<title>{'Intellectus | Ethical reasoning in AI' if slug=='index' else html.escape(title)+' | Intellectus'}</title><meta name="description" content="{html.escape(description)}">
 <link rel="stylesheet" href="style.css">{demo}<script defer src="theme/site.js"></script></head>
 <body><header><a href="#content" class="skip">Skip to content</a>
 <div class="wrap mast"><a href="index.html" class="brand"><img src="theme/intellectus.png" alt="">INTELLECTUS</a>

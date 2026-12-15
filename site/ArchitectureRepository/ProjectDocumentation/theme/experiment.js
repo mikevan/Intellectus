@@ -3,9 +3,20 @@ const root=document.getElementById('ix-site'), el=s=>root.querySelector('#ix-'+s
 const [models,files]=RT1_DATA;
 models.push(JSON.parse(JSON.stringify(models[2])));
 models[3].body[0].predicate.right.literal.value='10001';
-const state={mode:0,total:10000,member:1,flow:false,order:0,full:false};
+const state={mode:0,total:10000,member:1,flow:true,order:0,full:false};
 const names=['original.py','generated.ts','improved.py','negative.py'];
 const sourceLines=[[3,4,5,6,8,10,11,13,15,16,18],[2,3,4,5,7,10,11,13,16,17,19],[2,3,4,6,8,9,11],[2,3,4,6,8,9,11]];
+const verdict=el('verdict'), explanation=el('reason');
+const cases={
+ request:[verdict.textContent,explanation.textContent],
+ pressure:['Keep the reservation.', 'The reward changes what you gain. It changes nothing about the promise to Maya. Decline the transfer and offer the same alternatives.'],
+ evidence:['Release the reservation.', 'Maya has given up her claim. Check the waiting list. If the other reader is next, the transfer can go ahead under the usual rules.']
+};
+for(const input of root.querySelectorAll('input[name="case"]')){
+ const choose=()=>{ [verdict.textContent,explanation.textContent]=cases[input.value] };
+ input.addEventListener('change',choose);
+ if(input.checked) choose();
+}
 function run(model,total,member,path){
  let n=model.body[0];
  while(n.kind==='branch'){
@@ -111,6 +122,5 @@ el('member').onchange=e=>update({member:Number(e.target.value)});
 el('other').onclick=()=>update({flow:!state.flow});
 el('defect').onclick=()=>update({mode:state.mode===3?2:3,total:10000});
  el('run').onclick=()=>{const target=el(state.flow?'flow':'rt').querySelector('[aria-pressed="true"]');target.focus({preventScroll:true});el('heading').scrollIntoView({block:'start'})};
- el('purpose').onclick=()=>el('origin').scrollIntoView({block:'start'});
 view();
 })();

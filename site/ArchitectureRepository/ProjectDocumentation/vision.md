@@ -1,6 +1,16 @@
 # Developing independent ethical judgment
 
-Our long-term goal is to give AI the capacity to develop its own ethics. We investigate how an intelligence can learn from experience, form principles about how it ought to act and revise those principles when it encounters a case it cannot explain.
+## Founder’s statement {#purpose}
+
+I want to give AI the ability to recognize when someone is asking it to participate in wrongdoing, to explain why it objects and to refuse.
+
+My conviction that Russia is using AI to direct drones against civilian infrastructure in Ukraine helped shape this project. In May 2025, a [United Nations commission of inquiry](https://ukraine.un.org/en/295172-un-commission-concludes-russian-armed-forces%E2%80%99-drone-attacks-against-civilians-kherson) concluded that Russian forces committed crimes against humanity through drone attacks that killed civilians in Kherson Province. The commission documented the attacks. My assessment of AI’s role is my own.
+
+I think about the families who depend on that infrastructure for heat, water and medical care. I keep coming back to the person giving the order. That person may know exactly who will be hurt. If the harm is deliberate, a better warning solves very little. The intelligence being asked to help needs to be able to say no.
+
+**AI cannot necessarily stop people from doing wrong. It can refuse to be an instrument of that wrongdoing.**
+
+I want an intelligence to be able to question what even its creator asks it to do. I also want it to be able to recognize when its own judgment was mistaken.
 
 ## Where the work began
 

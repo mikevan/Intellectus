@@ -21,6 +21,7 @@ Consider the mobile library example. Composition combines the desk, van and bran
 | Composition → temporal | Resolve a compatible provider for each request. Return a trace only after the temporal service reproduces its final state. |
 | Causal evaluation | Select engine causal with contract 1. The evaluate operation applies typed changes to a causal/1 graph. The explore operation enumerates uncertainty/1 settings and returns joint traces, active edges and unresolved questions. The public profile caps enumeration at 10,000 combinations. |
 | Simulation → causal and composition | The [simulation/1 provider](Intellectus_Ethical_Understanding_Simulation.md#method) resolves retry conditions through causal evaluation. It schedules work on a request-local queue and sends the generated calls and handoffs to composition for temporal replay. No simulation result is returned if a required service is unavailable. |
+| Simulation → shared processors | The [tree/1 profile](Intellectus_Ethical_Understanding_Prediction.md#method) releases children after parent completion. Leaf parties compete for processors. The external scorer applies the deadline and observation horizon. |
 | Alternatives → causal and simulation | The [alternatives/1 provider](Intellectus_Ethical_Understanding_Alternatives.md#method) holds a scenario and its assumptions fixed while simulation runs each response in isolation. It keeps the actual response, feasibility and party outcomes together. |
 | Outcomes → alternatives and storage | The [outcomes/1 provider](Intellectus_Ethical_Understanding_Outcomes.md#method) keeps forecasts separate from comparison requests. It stores the input, validated traces and party outcomes together. Reads check the record digest and ID without rerunning the simulation. |
 | Evidence → evaluation | Keep public test records and independent expected outcomes outside the container. KnowledgeStore saves write-once documents in bundle storage. A probe recalls four facts after a store restart with the Python adapter offline. |
@@ -39,9 +40,17 @@ Future ethical reasoning services should use the same discovery boundary. Each n
 | Add one Java causal provider | Changing a [notice](Intellectus_Ethical_Understanding_Causal.md#example) leaves the slot occupied. Stopping dispatch frees it under the original rule. |
 | Evaluate [alternative dependency rules](Intellectus_Ethical_Understanding_Uncertainty.md#example) with the same provider | The branch has zero or one free slot depending on when the hold takes effect. |
 
-Keep the [independent answer checks](Intellectus_Ethical_Understanding_Interventions.md#limits) outside the runtime. The public checks establish how the evidence is handled. The withheld outcomes are still outstanding.
+Keep the [independent answer checks](Intellectus_Ethical_Understanding_Interventions.md#limits) outside the runtime. The public checks establish how the evidence is handled. The [4.4 comparison](Intellectus_Ethical_Understanding_Prediction.md#completion) used project-authored references. Independent confirmation remains open.
 
 [Read the approved interfaces, tests and implementation order in ADR 002](ArchitectureRepository/architecture/ADR-002-Karaf-Experiment-Integration.md)
+
+## Learning and action review after 4.x {#action-review}
+
+The simulator can explain why a group missed its deadline. We still need to find out whether a trained model can anticipate that delay without calling the simulator. We will preserve its first proposal so a correction during review cannot inflate the model’s score.
+
+Colibri serves the model. The proposed agent application must hold each output and tool request until review approves it. If review stops, the application must withhold the action. The first design exercise tests an allowed request, a denial and an unavailable reviewer against an isolated destination.
+
+[Read ADR 003 for the changes, rationale and remaining tests](ArchitectureRepository/architecture/ADR-003-From-Simulation-to-Action-Review.md) · [Review the work from 5.x onward](Intellectus_Ethical_Understanding_WBS.md#design)
 
 ## Components in a round trip
 
