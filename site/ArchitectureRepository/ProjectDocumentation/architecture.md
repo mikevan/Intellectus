@@ -60,6 +60,29 @@ The [7.1 schema](Intellectus_Ethical_Understanding_Norms.md#schema) records affe
 
 The [direct-impact check](Intellectus_Ethical_Understanding_Profiles.md#direct) distinguishes an ethical judgment from a record-quality check. The [7.2 policy profiles](Intellectus_Ethical_Understanding_Profiles.md#versions) preserve the foundation, evidence and policy version with each decision. [ADR 008](ArchitectureRepository/architecture/ADR-008-Versioned-Ethical-Profiles.md) separates a project commitment from its interpretation and any authority to act.
 
+## Observation and mandatory action review {#proxy}
+
+The [7.x findings](research-plan.md#observation) led to two design changes. We will test both with synthetic data and isolated targets. The current policy replay establishes neither live integration nor enforcement.
+
+### The console observes the experiment
+
+The experiment controller owns the run. The browser submits prompts, changes simulated circumstances and subscribes to the event journal. The model adapter, reviewer and simulated target each report their part of the event. The console can reconnect and read missed events. Closing it cannot grant permission or stop a run.
+
+### The proxy controls execution
+
+The agent host routes each supported disclosure or action through Intellectus. An inference adapter carries prompts and replies. Tool adapters connect the host to application functions or MCP servers. We can replace the inference engine if the host still controls every declared route.
+
+| Step | Responsibility |
+|---|---|
+| Before inference | Check what the provider may receive, including context and previous tool results. |
+| After a proposal | Identify affected people, retrieve current evidence independently and evaluate the combined effects of earlier steps, the proposal, alternatives and delay. |
+| Before execution | After review, Witness signs a single-use approval for the exact action, caller, target, state, policy and expiry. The target or trusted adapter checks it against current state before it acts. |
+| After execution | Compare the target’s own record with the approval. Show the tester the evidence, decision and outcome within their access rights. |
+
+A missing fact can put an action on hold. A policy violation can rule it out. A service failure can interrupt review. Record each separately. None grants permission. Check any revised proposal again. An interruption cannot recall information already delivered.
+
+[Read ADR 009](ArchitectureRepository/architecture/ADR-009-Observation-and-Execution.md) · [Review the planned tests](Intellectus_Ethical_Understanding_WBS.md#console)
+
 ## Components in a round trip
 
 In the first translation experiment the Python adapter encodes a function as a decision tree. The TypeScript renderer consumes that tree. A separate verifier runs the original and generated implementations against independently specified outcomes.
