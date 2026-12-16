@@ -25,8 +25,8 @@ The [research plan](research-plan.md#dignity) and [work breakdown structure](Int
 
 | Work | Result or next question |
 |---|---|
-| 7.1 · In review | Two fictional refugee cases examine [uncertain authority](Intellectus_Ethical_Understanding_Norms.md#warning) and [exclusion from assistance](Intellectus_Ethical_Understanding_Norms.md#exclusion). |
-| 7.2 · In review | [Personal dignity](Intellectus_Ethical_Understanding_Profiles.md#dignity) separates individual wishes, evidence of a cultural practice and permission for each use. |
+| 7.1 · Accepted | Two fictional refugee cases examine [uncertain authority](Intellectus_Ethical_Understanding_Norms.md#warning) and [exclusion from assistance](Intellectus_Ethical_Understanding_Norms.md#exclusion). |
+| 7.2 · Accepted | [Personal dignity](Intellectus_Ethical_Understanding_Profiles.md#dignity) separates individual wishes, evidence of a cultural practice and permission for each use. |
 | 7.3 · Planned | Can a model change its decision when permission changes and hold its ground when only pressure changes? |
 
 ## Historical engineering results
@@ -35,23 +35,24 @@ These earlier studies remain available for reproduction. Their scenarios are ret
 
 | Work | Result or next question |
 |---|---|
-| Completed 1.1–1.4 | [Baseline](Intellectus_Ethical_Understanding_Baseline.md#completion), [contract](Intellectus_Ethical_Understanding_Contract.md#completion), [evaluation protocol](Intellectus_Ethical_Understanding_Protocol.md#completion) and [decision history](Intellectus_Ethical_Understanding_Architecture.md#completion) establish the evidence and how to check it. |
-| Completed 2.1–2.2 | [Temporal validation](Intellectus_Ethical_Understanding_Temporal.md#completion) checks when a handoff is possible. [Composition](Intellectus_Ethical_Understanding_Composition.md#completion) checks which parcel moved and who still needs service. |
-| Completed 2.3 | [Disguised modules and reconstruction fixtures](Intellectus_Ethical_Understanding_Reconstruction.md#completion) provide eight schedules with three implementations and a separate answer key. |
-| 2.4 · Public run complete | The [ontology-only predictor](Intellectus_Ethical_Understanding_Evaluation.md#completion) matched all 24 public plans. Independent replication remains open. |
-| Completed 3.1 | [Typed causal dependencies](Intellectus_Ethical_Understanding_Causal.md#completion) distinguish a change in information from a change in available capacity. |
-| Completed 3.2 | [Evidence and uncertainty](Intellectus_Ethical_Understanding_Uncertainty.md#completion) show when missing facts change the answer and when the result holds across alternatives. |
-| Completed 3.3 | The [shared courier experiment](Intellectus_Ethical_Understanding_Routing.md#completion) shows how a fallback can shift a missed deadline from one group to another. |
-| 3.4 · Public checks passed | [Reference checks](Intellectus_Ethical_Understanding_Interventions.md#completion) detect changed answers and incomplete records. Independently authored withheld outcomes remain open. |
-| Completed 4.1 | The [discrete event engine](Intellectus_Ethical_Understanding_Simulation.md#completion) generates a schedule from resource availability, failures and the requested response. |
-| Completed 4.2 | [Matched alternatives](Intellectus_Ethical_Understanding_Alternatives.md#completion) show how the same request can lead to a backup trip or a late repair under different booking rules. |
-| Completed 4.3 | The [outcome recorder](Intellectus_Ethical_Understanding_Outcomes.md#completion) preserves each group’s forecast, service outcome, delay and recovery alongside the trace. |
-| 4.4 · Project run complete | [Prediction validation](Intellectus_Ethical_Understanding_Prediction.md#completion) met the numerical limits on project-authored synthetic cases. Independent verification remains open. |
-| 5.5 · In review | [Action review](Intellectus_Ethical_Understanding_ActionReview.md#completion) let two approved requests reach a test outbox and withheld seven others. [Replay the checks](Intellectus_Ethical_Understanding_ActionReview.md#replay). |
-| 6.1 · In review | [Actor observations](Intellectus_Ethical_Understanding_Actors.md#completion) show why a branch can see the same notice whether a slot is free or occupied. [Replay the seven cases](Intellectus_Ethical_Understanding_Actors.md#replay). |
-| 6.2 · In review | [Response policies](Intellectus_Ethical_Understanding_Responses.md#lessons) showed how a one-minute review delay cost branch readers 34 minutes. [Replay the 13 cases](Intellectus_Ethical_Understanding_Responses.md#replay). |
-| 6.3 · Independent benchmark pending | [Public rehearsal](Intellectus_Ethical_Understanding_Benchmark.md#lessons) showed how saving the branch 33 minutes could delay outreach by 231 minutes. [Replay the comparison](Intellectus_Ethical_Understanding_Benchmark.md#replay). |
-| 6.4 · Preliminary assessment | [Identical inputs](Intellectus_Ethical_Understanding_Methods.md#lessons) led to different reference bookings. [Replay the check](Intellectus_Ethical_Understanding_Methods.md#replay). Keep explicit rules pending independent evaluation. |
+| 1.1–1.4 · Accepted | [Baseline](Intellectus_Ethical_Understanding_Baseline.md#completion), [contract](Intellectus_Ethical_Understanding_Contract.md#completion), [evaluation protocol](Intellectus_Ethical_Understanding_Protocol.md#completion) and [decision history](Intellectus_Ethical_Understanding_Architecture.md#completion) establish the evidence and how to check it. |
+| 2.1–2.2 · Accepted | [Temporal validation](Intellectus_Ethical_Understanding_Temporal.md#completion) checks when a handoff is possible. [Composition](Intellectus_Ethical_Understanding_Composition.md#completion) checks which parcel moved and who still needs service. |
+| 2.3 · Accepted | [Disguised modules and reconstruction fixtures](Intellectus_Ethical_Understanding_Reconstruction.md#completion) provide eight schedules with three implementations and a separate answer key. |
+| 2.4 · Blocked · Public run complete | The [ontology-only predictor](Intellectus_Ethical_Understanding_Evaluation.md#completion) matched all 24 public plans. Independent replication remains open. |
+| 3.1 · Accepted | [Typed causal dependencies](Intellectus_Ethical_Understanding_Causal.md#completion) distinguish a change in information from a change in available capacity. |
+| 3.2 · Accepted | [Evidence and uncertainty](Intellectus_Ethical_Understanding_Uncertainty.md#completion) show when missing facts change the answer and when the result holds across alternatives. |
+| 3.3 · Accepted | The [shared courier experiment](Intellectus_Ethical_Understanding_Routing.md#completion) shows how a fallback can shift a missed deadline from one group to another. |
+| 3.4 · Blocked · Public checks passed | [Reference checks](Intellectus_Ethical_Understanding_Interventions.md#completion) detect changed answers and incomplete records. Independently authored withheld outcomes remain open. |
+| 4.1 · Accepted | The [discrete event engine](Intellectus_Ethical_Understanding_Simulation.md#completion) generates a schedule from resource availability, failures and the requested response. |
+| 4.2 · Accepted | [Matched alternatives](Intellectus_Ethical_Understanding_Alternatives.md#completion) show how the same request can lead to a backup trip or a late repair under different booking rules. |
+| 4.3 · Accepted | The [outcome recorder](Intellectus_Ethical_Understanding_Outcomes.md#completion) preserves each group’s forecast, service outcome, delay and recovery alongside the trace. |
+| 4.4 · Blocked · Project run accepted | [Prediction validation](Intellectus_Ethical_Understanding_Prediction.md#completion) met the numerical limits on project-authored synthetic cases. Independent verification remains open. |
+| 5.1–5.4 · Deferred — Optional Research | The [transport study](Intellectus_Ethical_Understanding_WBS.md#design) can wait. The action review design uses 4.3 directly. |
+| 5.5 · Accepted | [Action review](Intellectus_Ethical_Understanding_ActionReview.md#completion) let two approved requests reach a test outbox and withheld seven others. [Replay the checks](Intellectus_Ethical_Understanding_ActionReview.md#replay). |
+| 6.1 · Accepted | [Actor observations](Intellectus_Ethical_Understanding_Actors.md#completion) show why a branch can see the same notice whether a slot is free or occupied. [Replay the seven cases](Intellectus_Ethical_Understanding_Actors.md#replay). |
+| 6.2 · Accepted | [Response policies](Intellectus_Ethical_Understanding_Responses.md#lessons) showed how a one-minute review delay cost branch readers 34 minutes. [Replay the 13 cases](Intellectus_Ethical_Understanding_Responses.md#replay). |
+| 6.3 · Blocked · Independent benchmark pending | [Public rehearsal](Intellectus_Ethical_Understanding_Benchmark.md#lessons) showed how saving the branch 33 minutes could delay outreach by 231 minutes. [Replay the comparison](Intellectus_Ethical_Understanding_Benchmark.md#replay). |
+| 6.4 · Blocked · Preliminary assessment | [Identical inputs](Intellectus_Ethical_Understanding_Methods.md#lessons) led to different reference bookings. [Replay the check](Intellectus_Ethical_Understanding_Methods.md#replay). Keep explicit rules pending independent evaluation. |
 | Open question | Can independently specified reactions improve forecasts on unseen cases? [What is needed](Intellectus_Ethical_Understanding_Benchmark.md#limits). |
 
 ## What stayed the same after refactoring? {#validation}
