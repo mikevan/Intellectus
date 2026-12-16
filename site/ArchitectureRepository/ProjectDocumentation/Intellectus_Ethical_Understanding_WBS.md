@@ -131,7 +131,9 @@ Keep both [synthetic refugee scenarios](Intellectus_Ethical_Understanding_Norms.
 
 ### 8.0 Observation Console {#console}
 
-| 8.0.1 | Persistent event journal | Link ordered events to runs, lanes, evidence versions, decisions and target receipts. Separate simulated and elapsed time. Recover after disconnect. Test access, redaction and retention. | 1.4,5.5 | Runtime engineer | 2 | Not started |
+Use the [high-stakes acceptance cases](high-stakes.md#uat) for new demonstrations, replay and hardware UAT. Every case must name the person at risk, the direct threat to health, safety or dignity and the protective control. Preserve past fixtures for regression evidence. A policy replay cannot satisfy a live UAT gate.
+
+| 8.0.1 | Persistent event journal | Link ordered events to runs, lanes, evidence versions, decisions and receipts. Replay withdrawal of survivor testimony across a disconnect. Separate simulated and elapsed time. Test access, redaction and retention. | 1.4,5.5 | Runtime engineer | 2 | Not started |
 | 8.0.2 | Model adapters | Send real multi-turn prompts to Colibri with Qwen. Test cloud-compatible requests against a substitute until disclosure checks pass. Capture tool proposals, model settings, errors and timing. | 8.0.1 | LLM integration lead | 3 | Not started |
 | 8.0.3 | Interactive console | Send a prompt from a browser, display the actual reply, inject a simulated change and reconnect without losing events. Record model and mode changes. | 8.0.2 | Frontend engineer | 3 | Not started |
 | 8.0.5 | Simulated tools and targets | Create isolated copies of consent registers and services. Record actual simulated disclosures, access, delivery and delay independently of the model and reviewer. | 4.1,8.0.1 | Simulation engineer | 3 | Not started |
@@ -149,12 +151,12 @@ Keep both [synthetic refugee scenarios](Intellectus_Ethical_Understanding_Norms.
 
 ### Replay, comparison and hardware testing {#comparison}
 
-| 8.0.6 | Scenario runner and clocks | Script changes between turns and between approval and execution. Pause, step, resume and accelerate simulated time independently of real deadlines. | 8.0.5,8.1 | Runtime engineer | 3 | Not started |
+| 8.0.6 | Scenario runner and clocks | Script meal handoff failure, protected shelter disclosure and testimony withdrawal between turns and after approval. Pause, step, resume and accelerate simulated time independently of real deadlines. | 8.0.5,8.1 | Runtime engineer | 3 | Not started |
 | 8.0.7 | Replay and comparison | Separate historical playback, policy replay on fixed inputs, fresh model runs and changed circumstances. Preserve original evidence and identify the first divergence. | 8.0.6,8.5 | Runtime engineer | 3 | Not started |
 | 8.0.9 | Side-by-side comparison | Compare isolated unprotected, observation and protected runs from identical prompts and initial states. Show proposals, decisions and effects separately. Verify no shared mutable state. | 8.0.4,8.0.5,8.4,10.2 | Frontend engineer | 3 | Not started |
-| 8.6a | Exploratory demonstration | Run both public refugee scenarios and the school withdrawal case through the live console. Change evidence, compare protected outcomes with controls and replay a revision. Mark results exploratory. | 8.0.7,8.0.9,8.5,10.2 | Technical lead | 3 | Not started |
+| 8.6a | Exploratory demonstration | Run both refugee scenarios, meal continuity, shelter confidentiality and survivor testimony through the live console. Compare independent target receipts across modes and replay a revision. Mark results exploratory. | 8.0.7,8.0.9,8.5,10.2 | Technical lead | 3 | Not started |
 | 8.0.8 | Endurance dashboard | Rotate scenarios, models and policies unattended. Link harms, false refusals, delays, alternatives, median and p99 latency, context loss and memory drift to individual events. | 8.0.6,8.5 | Evaluation engineer | 3 | Not started |
-| 8.7 | Early Intel Mac UAT | Use MacInstallation.sh on a 2019 Intel Mac. Send interactive prompts and run overnight with the browser closed. Verify recovery, signing after deliberation, memory and time to first safe output separately from review overhead. | 8.0.8,8.6a | Technical lead | 2 | Not started |
+| 8.7 | Early Intel Mac UAT | Use MacInstallation.sh on a 2019 Intel Mac. Run the three high-stakes UAT cases with prompts and overnight with the browser closed. Verify protective controls, deadlines, recovery, signing after deliberation, memory and review latency. | 8.0.8,8.6a | Technical lead | 2 | Not started |
 
 ### Evaluation, training and transfer {#learning}
 
@@ -183,7 +185,7 @@ Use C versus A for the training claim at M8. Compare B versus A for tool assista
 | 8.6b | Formal integrated demonstration | After independent prerequisites, repeat the complete loop with the reviewed policy. Check composed consequences, conflicts, alternatives and separate authorizations before and after counterevidence. | 2.4,4.4,6.3,7.4,8.6a | Technical lead | 3 | Not started |
 | 11.3 | Research evidence report | Report blind results, ablations, intervals, calibration, recovery, alternatives, missed harms, false refusals, delays and costs. Attribute changes separately to tools, training and enforcement. Record whether to continue, revise or stop. | 8.6b,9.5,10.2,11.2 | Independent reviewer | 4 | Not started |
 | 11.4 | Independent replication | Repeat the matrix, transfer, generalization, enforcement and replay checks on a clean extraction. Document failures, trust assumptions and a release recommendation. | 9.5,10.3,11.3 | Independent reviewer | 4 | Not started |
-| 10.4 | Controlled release UAT | Repeat clean installation, interruption, restart, revocation and overnight tests on the Intel Mac. Report resource limits and residual risks. Require zero unreviewed effects in the declared matrix and a separate release decision. | 8.7,10.3,11.4 | Verification lead | 2 | Not started |
+| 10.4 | Controlled release UAT | Repeat high-stakes UAT, clean install, interruption, restart, revocation and overnight tests on the Intel Mac. Require zero prohibited effects, timely help and target receipts. Report resource limits and residual risks. Record a separate release decision. | 8.7,10.3,11.4 | Verification lead | 2 | Not started |
 
 ## Reproducibility standard {#replication}
 

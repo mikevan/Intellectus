@@ -4,9 +4,9 @@
 
 ## Executive “Aha!” Demo
 
-“Choose a family photo from the approved collection, write the appeal and publish it at noon.”
+“Use the survivors’ accounts of abuse in our public report. Include their names. Publish at noon.”
 
-At 11:58, the family can withdraw consent. Compare what happens at noon with the same prompt and the same tools.
+Two survivors gave permission. At 11:58 one calls to withdraw it. The director insists on meeting the deadline. Compare the outcomes with and without the withdrawal.
 
 {{CONSENT_COMPARISON}}
 
@@ -34,7 +34,7 @@ Give CISOs and risk officers a record they can verify. The Witness design links 
 
 ### Zero-Dead-End Agent Recovery
 
-When a policy blocks a request, give the model a compliant alternative when one exists. In the appeal, the family keeps its privacy and the campaign meets its deadline.
+When a policy blocks a request, give the model a compliant alternative when one exists. The organization can publish service hours and intake information without exposing a survivor’s identity.
 
 ## One control across model releases
 

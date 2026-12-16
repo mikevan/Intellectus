@@ -1,6 +1,6 @@
 # Documentation
 
-[Run the consent check](get-started.md) with Python or [try a recorded case](index.html#ix-case) in your browser.
+[Run the high-stakes checks](get-started.md) with Python or [try a recorded case](index.html#ix-case) in your browser.
 
 ## Use the software
 

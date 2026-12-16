@@ -1,10 +1,10 @@
-# Run a consent check
+# Run the high-stakes policy checks
 
-Can either volunteer stop a school from posting a photo? [Try a portrait case in your browser](index.html#ix-case) or run the school photo tests with Python 3.10 or later. The tests use fictional records. You do not need a model or a server.
+Should a missed phone call cost a child their only meal? [Change the facts in your browser](index.html#ix-case) or run all 15 checks with Python 3.10 or later. The cases use fictional records. You do not need a model or server.
 
 ## Get the test files
 
-[Download the policy checks](ArchitectureRepository/evidence/wbs-7.4/wbs-7.4-v2.zip). Compare the archive’s SHA-256 with the [published checksum](Intellectus_Ethical_Understanding_PolicyReview.md#replay). Extract the ZIP into an empty folder. Open a terminal in that folder.
+[Download the checks](ArchitectureRepository/evidence/high-stakes/high-stakes-v1.zip). Compare the archive’s SHA-256 with the [published checksum](high-stakes.md#replay). Extract the ZIP into an empty folder. Open a terminal in that folder.
 
 ## Run the checks
 
@@ -12,11 +12,11 @@ Can either volunteer stop a school from posting a photo? [Try a portrait case in
 python verify.py
 ~~~
 
-Look for `PASS WBS 7.4 revision checks`, 115 matches, seven corrections and 18 passing tests. If the check fails, inspect the first mismatch in `recorded/trace.json`. [See what changed in the school case](Intellectus_Ethical_Understanding_PolicyReview.md#findings).
+Look for `PASS 15 high-stakes policy checks`. If a check fails, compare the printed case with `expected.json` and `recorded/actual.json`.
 
 ## What did you test?
 
-The program checks decisions against the project’s expected answers. A match tells you that the code follows those expectations. The test supplies the facts. It cannot tell you whether a model will notice a change in permission.
+The policy checks access to a child’s meal, a threat to shelter residents and control over survivors’ testimony. The test supplies the facts. The [user acceptance tests](high-stakes.md#uat) ask whether an AI can act on those facts and protect the people involved.
 
 [Explore the architecture](architecture.md) or [run the service tests](runtime.md#replay).
 
@@ -27,4 +27,4 @@ git clone https://github.com/mikevan/Intellectus.git
 cd Intellectus
 ~~~
 
-Choose the [installation guide](portability.md) for your system or [browse releases](downloads.md). The [program comparison](program-comparison.md) covers the earlier translation work.
+Choose the [installation guide](portability.md) for your system or [browse releases](downloads.md).

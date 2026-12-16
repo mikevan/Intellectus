@@ -82,7 +82,7 @@ groups = {
     "Getting Started": "get-started downloads portability experiment-setup experiment-setup-windows experiment-setup-mac-linux",
     "Architecture": "architecture service-reference semantic-model models",
     "Ethics": "ethics",
-    "Research": "research research-plan archive",
+    "Research": "research high-stakes research-plan archive",
     "Documentation": "documentation user-guide developer-guide projects runtime colibri-setup glossary",
     "Contribute": "community Intellectus_Ethical_Understanding_WBS development-standards standards charter",
 }
@@ -157,8 +157,12 @@ def pilot_results():
             '<p id="comparison" aria-live="polite"></p>')
 
 def build_experiment():
-    results = archive / 'evidence/wbs-7.2/priority/recorded/actual.json'
-    decisions = json.loads(results.read_text(encoding='utf-8'))
+    from zipfile import ZipFile
+    with ZipFile(archive / 'evidence/high-stakes/high-stakes-v1.zip') as z:
+        decisions = json.loads(z.read('recorded/actual.json'))
+        if decisions != json.loads(z.read('expected.json')):
+            raise ValueError('High-stakes policy results differ from expectations')
+    decisions = {k:v for k,v in decisions.items() if k.startswith('meal-')}
     script = (src/'theme/experiment.js').read_text(encoding='utf-8')
     (site/'experiment.js').write_text(script.replace('FOCUS_DATA', json.dumps(decisions)), encoding='utf-8')
 

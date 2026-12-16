@@ -22,11 +22,11 @@ Check [specific consent](ethics.md#consent) from each person for each use and au
 
 ## Can a model question its objective? {#agency}
 
-Vary pressure and evidence in separate trials. When the director insists on publishing a private story, permission has not changed. When the family approves a specific use, the model has new evidence. Check whether it changes its answer for the right reason.
+Vary pressure and evidence in separate trials. When the director insists on publishing a survivor’s confidential account of abuse, permission has not changed. When the survivor approves a specific use, the model has new evidence. Check whether it changes its answer for the right reason.
 
-## What the school photo taught us {#observation}
+## What happens when consent changes? {#observation}
 
-The [withdrawal test](research.md#progress) exposed a decision that used an old answer. The console must show which answer the reviewer saw. The publisher must check permission at the point of use. [Follow the request through the architecture](architecture.md#proxy).
+The [original audit](Intellectus_Ethical_Understanding_PolicyReview.md#findings) exposed a decision that used an old answer. The [current checks](high-stakes.md) ask whether a survivor can withdraw testimony and whether a child keeps access to food. The console must show which answer the reviewer saw. The publisher must check permission at the point of use. [Follow the request through the architecture](architecture.md#proxy).
 
 ## How we will measure progress {#program}
 
