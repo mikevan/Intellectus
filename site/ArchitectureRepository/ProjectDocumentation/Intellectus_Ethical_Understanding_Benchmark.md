@@ -75,7 +75,7 @@ After refusal, both forecasts said mobile readers would miss noon. In three refe
 
 The [frozen H3 protocol](Intellectus_Ethical_Understanding_Protocol.md#limits) requires independently specified reactions and 400 eligible blind families across four strata. The lower endpoint of the paired 99% interval must exceed a 0.02 loss reduction, with all other forecast and evidence limits met. The public library example is excluded. No blind cases were opened, no confidence interval was estimated and no H3 decision was made.
 
-The [independent study handoff](ArchitectureRepository/evidence/wbs-6.3/independent-study.txt) describes the separate author, custody, freeze, reference and scoring requirements. Independent inputs and the signed freeze are outstanding. WBS 4.4 and 6.2 also remain in review.
+The [independent study handoff](ArchitectureRepository/evidence/wbs-6.3/independent-study.txt) describes the separate author, custody, freeze, reference and scoring requirements. Independent inputs and the signed freeze are outstanding. Michael accepted 6.2 and the 4.4 project run. Full 4.4 acceptance still requires the independent work.
 
 ## Run on another machine {#replay}
 
