@@ -56,15 +56,3 @@ aside strong,summary{margin:1rem 0 .7rem}
 .flow p{margin:0;padding:0 1.2rem 1rem 2.15rem}
 @media(max-width:650px){.flow summary span{display:block;float:none;margin-left:1.1rem}header nav .wrap{column-gap:.9rem}.tools a{display:inline}}
 @media(max-width:500px){.mast{row-gap:.65rem}.tools{font-size:.85rem}.tools button{padding:.25rem .45rem}}
-
-.consent-demo{margin:1.5rem 0;padding:1rem;min-width:0;border:1px solid var(--rule);border-radius:6px}
-.consent-demo legend{font-size:.92rem;color:var(--soft);padding:0 .4rem}
-.consent-demo label{cursor:pointer;font-weight:600}
-.consent-demo input{margin-right:.6rem;accent-color:var(--accent)}
-.compare-lanes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;margin-top:1rem}
-.compare-lanes section{padding:1rem;border-top:3px solid var(--rule)}
-.compare-lanes section+section{background:var(--surface);border-color:var(--accent)}
-.compare-lanes h3{margin:0 0 .7rem}
-.compare-lanes p{margin:0 0 .7rem}
-#withdraw:checked~.compare-lanes .valid,#withdraw:not(:checked)~.compare-lanes .revoked{display:none}
-@media(max-width:640px){.compare-lanes{grid-template-columns:1fr}}
