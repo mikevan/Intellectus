@@ -1,0 +1,73 @@
+# Runtime service contracts
+
+## Integrated service runtime {#karaf}
+
+Apache Karaf is the service container for integrated Intellectus runs. The OSGi registry connects callers to two language adapters, eight Java semantic providers and a Java storage service. Direct tests call the same classes as the registered services. Only the language adapters launch Node for encoding. The council evaluates proposals against stored observations.
+
+[Original Karaf services and the language bridge](karaf-runtime.svg)
+
+The original diagram predates the causal, simulation, alternatives and outcomes providers. The table includes all four.
+
+Composition combines histories before requesting a replay from the active temporal service. An unavailable service leaves validation unresolved. For example, a failed check cannot establish that everyone agreed to publication.
+
+| Boundary | Contract |
+|---|---|
+| Source → representation | LinguisticAdapter selects Python or TypeScript through the language property. The Node bridge preserves the existing encoder output. |
+| Caller → semantic provider | SemanticService.invoke exchanges UTF-8 JSON. The engine property selects decision, temporal, composition, causal, simulation, alternatives, outcomes or council. Contract version 1 identifies the wire format. |
+| Composition → temporal | Resolve a compatible provider for each request. Return a trace only after the temporal service reproduces its final state. |
+| Causal evaluation | Select engine causal with contract 1. The evaluate operation applies typed changes to a causal/1 graph. The explore operation enumerates uncertainty/1 settings and returns joint traces, active edges and unresolved questions. The public profile caps enumeration at 10,000 combinations. |
+| Simulation → causal and composition | The [simulation/1 provider](Intellectus_Ethical_Understanding_Simulation.md#method) resolves retry conditions through causal evaluation. It schedules work on a request-local queue and sends the generated calls and handoffs to composition for temporal replay. No simulation result is returned if a required service is unavailable. |
+| Simulation → shared processors | The [tree/1 profile](Intellectus_Ethical_Understanding_Prediction.md#method) releases children after parent completion. Leaf parties compete for processors. The external scorer applies the deadline and observation horizon. |
+| Alternatives → causal and simulation | The [alternatives/1 provider](Intellectus_Ethical_Understanding_Alternatives.md#method) holds a scenario and its assumptions fixed while simulation runs each response in isolation. It keeps the actual response, feasibility and party outcomes together. |
+| Outcomes → alternatives and storage | The [outcomes/1 provider](Intellectus_Ethical_Understanding_Outcomes.md#method) keeps forecasts separate from comparison requests. It stores the input, validated traces and party outcomes together. Reads check the record digest and ID without rerunning the simulation. |
+| Evidence → evaluation | Keep public test records and independent expected outcomes outside the container. KnowledgeStore saves write-once documents in bundle storage. A probe recalls four facts after a store restart with the Python adapter offline. |
+
+Future ethical reasoning services should use the same discovery boundary. Each needs its own input and output contract, direct test, failure cases and lifecycle test before its results count as integrated evidence. The current runtime does not connect these future capabilities into a decision loop.
+
+[See the live service results](runtime.md#lifecycle) · [Reproduce the integration test](runtime.md#replay) · [Review the test coverage](runtime.md#coverage)
+
+## Components in a round trip
+
+In the first translation experiment the Python adapter encodes a function as a decision tree. The TypeScript renderer consumes that tree. A separate verifier runs the original and generated implementations against independently specified outcomes.
+
+| Responsibility | Component | Evidence |
+|---|---|---|
+| Encode source functions | [Linguistic adapters](linguistic.html) | [Original Python](ArchitectureRepository/experiments/RT-1/original.py) |
+| Represent behavior | [Understanding](understanding.html) | [Serialized decision tree](ArchitectureRepository/experiments/RT-1/run-01/semantic-1.json) |
+| Coordinate translation | [Intellectus Runtime](runtime.html) | [Generated TypeScript](ArchitectureRepository/experiments/RT-1/run-01/generated.ts) |
+| Measure structural changes | [Complexity](complexity.html) | [RT-1 results](rt-1.md) |
+
+## From a run to a claim
+
+1. [Witness](witness.md) records observed activities. A run can contain multiple instances of the same flow.
+2. A candidate explanation connects observations. For example, the presence of pending changes may explain why a restore failed.
+3. An independent check varies one condition while keeping the rest of the sequence fixed. The [restore study](workflows.md) shows why accepting a request and completing a write need separate checks.
+4. The [Understanding journal](understanding.md) provides a way to retain assertions and later revisions. The experiment record preserves the observations used to assess them.
+
+## The Council of Experts
+
+Did a withdrawal arrive before publication? Code shows which branches can run. Execution records show which branches ran. Compare the release with each person’s permissions at that moment.
+
+The architecture separates evidence acquisition, interpretation, verification and retained knowledge. We evaluate the contribution of each of the seven specialists against independent controls.
+
+| Specialist | Execution | Contribution |
+|---|---|---|
+| Structural | Deterministic | AST, call graphs, control flow, MBCC and reachable relationships |
+| Behavioral | Deterministic | Instrumentation, Witness and DeepTest where qualified; observed state and outcomes |
+| Mathematical | Deterministic | Exact calculation, symbolic relations and formal checks |
+| Causal | Hybrid | Propose dependencies and test them with controlled variation |
+| Skeptic | Hybrid | Challenge claims, propose disconfirming observations and verify evidence |
+| Conceptual | AI-driven | Candidate abstractions, compositional relationships and emergent capabilities |
+| Domain | AI-driven | Interpret independently supplied context and declared obligations |
+
+[Apache Karaf](runtime.md) manages services in the modular runtime. [Colibri](colibri-setup.md) runs models locally for the AI specialists. To measure the contribution of a specialist, compare results with and without that role on the same cases. See the [model evaluation plan](models.md).
+
+## Evidence over agreement
+
+A model may propose a claim but cannot verify it merely by reporting confidence or agreement. Preserve independent evidence, contradictions, assumptions, restrictions and revisions. Separate structural identity from behavioral identity and independently established purpose.
+
+## Knowledge independent of the investigator
+
+Understanding retains qualified knowledge separately from the model or adapter that discovered it. A team can replace the model that proposed a relationship and still inspect the original observation, replay the test and challenge the conclusion.
+
+[Semantic model](semantic-model.md) · [Software modules](projects.md) · [Research vision](vision.md)

@@ -1,29 +1,30 @@
-# Run Intellectus locally
+# Run a consent check
 
-Can two programs implement the same rule even when one uses a loop and the other uses a lookup table? Run the Understanding pilot to see Intellectus infer rules from examples and test them against cases it has never seen.
+Can either volunteer stop a school from posting a photo? [Try a portrait case in your browser](index.html#ix-case) or run the school photo tests with Python 3.10 or later. The tests use fictional records. You do not need a model or a server.
 
-## Run the comparison
+## Get the test files
 
-Use Python on your PATH and Node.js 22 with TypeScript stripping. Start in the root of an [Intellectus checkout](https://github.com/mikevan/Intellectus). The pilot runs locally without downloading a language model. It prints a summary to the terminal.
+[Download the policy checks](ArchitectureRepository/evidence/wbs-7.4/wbs-7.4-v2.zip). Compare the archive’s SHA-256 with the [published checksum](Intellectus_Ethical_Understanding_PolicyReview.md#replay). Extract the ZIP into an empty folder. Open a terminal in that folder.
+
+## Run the checks
 
 ~~~
-node Understanding/research/knowledge/run-pilot.mjs
+python verify.py
 ~~~
 
-## Read the result
+Look for `PASS WBS 7.4 revision checks`, 115 matches, seven corrections and 18 passing tests. If the check fails, inspect the first mismatch in `recorded/trace.json`. [See what changed in the school case](Intellectus_Ethical_Understanding_PolicyReview.md#findings).
 
-Look for `pilot-pass` and six entries under `subjects`. Each entry compares the learned rule with an independent check. All six should report `oracleMatch` as true.
+## What did you test?
 
-| Subjects | Expected result | What it tells you |
-|---|---|---|
-| branch, iteration, direct and lookup | Same identity | Four implementations agree on the tested rule |
-| Shift control | Different identity | A consistent change in the result is detectable |
-| Late control | contradicted | A rule that fits the discovery cases fails a withheld case |
+The program checks decisions against the project’s expected answers. A match tells you that the code follows those expectations. The test supplies the facts. It cannot tell you whether a model will notice a change in permission.
 
-The last result explains why the pilot passes. On the first eight examples, the late control behaves like the other four programs. For the input pair (4, 1), the inferred rule predicts 9. The control returns 10. Intellectus catches the exception.
+[Explore the architecture](architecture.md) or [run the service tests](runtime.md#replay).
 
-[Compare the recorded outputs](equivalence.md) or [inspect the pilot source](https://github.com/mikevan/Intellectus/tree/main/Understanding/research/knowledge).
+## Build from source
 
-## What changes when an action has a history?
+~~~
+git clone https://github.com/mikevan/Intellectus.git
+cd Intellectus
+~~~
 
-The pilot works with independent inputs. In an inventory service, the answer to a request depends on earlier reservations, cancellations and deliveries. [Replay two orders](inventory.md) to see how the timing of a cancellation changes the outcome. Then [trace how we reconstruct an application](round-trip.md) from the relationships between those actions.
+Choose the [installation guide](portability.md) for your system or [browse releases](downloads.md). The [program comparison](program-comparison.md) covers the earlier translation work.
