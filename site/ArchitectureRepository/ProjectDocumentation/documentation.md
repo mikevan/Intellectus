@@ -1,28 +1,20 @@
 # Documentation
 
-Start by [running Intellectus locally](get-started.md). The pilot tests whether six implementations follow the same rule. The guides below extend that question to shared state, translation and predictions about real workflows.
+[Run the consent check](get-started.md) with Python or [try a recorded case](index.html#ix-case) in your browser.
 
-## Run an example
+## Use the software
 
-| Task | Requirements | What to check |
-|---|---|---|
-| [Trace a reservation](inventory.md) | Python | Inspect the orders after rejection and retry |
-| [Compare six implementations](equivalence.md) | Python and Node 22 | Find the single input that contradicts a prediction |
-| [Translate a discount rule](rt-1.md) | Python, Node 22, built Understanding and Complexity modules | Compare the original and generated decisions |
-| [Examine a restore failure](workflows.md) | Browser | Trace a failed prediction to a missing condition |
+- [User guide](user-guide.md) covers inputs, observations and results.
+- [Software components](projects.md) lists the modules and their source code.
+- [Installation](portability.md) and [downloads](downloads.md) cover releases and platform requirements.
+- [Colibri setup](colibri-setup.md) explains how to run a model.
 
-## Work with the platform
+## Develop a component
 
-[Contributor standards](development-standards.md) cover VS Code, AI assistance, coverage, density and MBCC.
+Start with the [architecture](architecture.md) to see where the component fits. The [runtime service contracts](service-reference.md#karaf) describe the interfaces that exist in Karaf. The [developer guide](developer-guide.md) covers changes and tests.
 
-- [User guide](user-guide.md) — Define a behavioral contract, compare observations and interpret a result.
-- [Software components](projects.md) — Locate the module that records, represents or checks behavior.
-- [Architecture](architecture.md) — Follow a translation through the adapters, runtime and verifier.
-- [Semantic model](semantic-model.md) — Represent interactions through shared state and time.
-- [Developer guide](developer-guide.md) — Change a module, verify a claim and contribute a test.
+[Semantic model](semantic-model.md), [runtime tests](runtime.md#replay) and [glossary](glossary.md)
 
-## Reproduce a study
+## Reproduce a result
 
-Use the [installation guide](portability.md) and choose the [environment for your experiment](experiment-setup.md). The [run catalog](experiment-runs.md) links to individual protocols. Keep the source revision, dependencies and results together so another developer can reproduce the run.
-
-[Recorded evidence](testing-evidence.md) · [Release compatibility](downloads.md) · [Glossary](glossary.md) · [Research standards](standards.md)
+Choose a [research finding](research.md#progress) and follow the replay instructions on its experiment page. For the engineering studies, see the [experiment setup](experiment-setup.md), [run catalog](experiment-runs.md) and [test evidence](testing-evidence.md).

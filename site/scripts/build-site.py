@@ -25,7 +25,7 @@ for p in src.iterdir():
         svg = re.sub(r"<style>.*?</style>", "", p.read_text(), flags=re.S)
         pos = svg.index(">") + 1
         (site/p.name).write_text(svg[:pos]+"<style>"+theme+chart+"</style>"+svg[pos:], encoding="utf-8")
-shutil.copytree(src/"theme",site/"theme",dirs_exist_ok=True,ignore=shutil.ignore_patterns("home.html", "experiment.js"))
+shutil.copytree(src/"theme",site/"theme",dirs_exist_ok=True,ignore=shutil.ignore_patterns("home.html", "experiment.js", "flow.inc", "consent.inc"))
 def inline(s):
     s=html.escape(s)
     s=re.sub(r"\*\*(.+?)\*\*",r"<strong>\1</strong>",s)
@@ -77,15 +77,19 @@ def render(body):
             x=inline(l);out.append(x if x.startswith("<figure>") else "<p>"+x+"</p>")
     return "\n".join(out)
 groups = {
-    "Overview": "index vision",
+    "Home": "index vision",
+    "Why Intellectus?": "model-benefits",
+    "Getting Started": "get-started downloads portability experiment-setup experiment-setup-windows experiment-setup-mac-linux",
+    "Architecture": "architecture service-reference semantic-model models",
     "Ethics": "ethics",
-    "Get started": "get-started inventory examples round-trip semantic-first portability experiment-setup experiment-setup-windows experiment-setup-mac-linux experiment-runs",
-    "Architecture": "architecture semantic-model models",
-    "Software": "projects understanding complexity witness deeptest untangleit keepsafe madt runtime linguistic colibri-setup colibri-windows colibri-mac-linux downloads",
-    "Research": "research research-plan investigations foundations rt-1 equivalence workflows analytics testing testing-evidence archive",
-    "Documentation": "documentation user-guide developer-guide glossary Intellectus_Ethical_Understanding_WBS",
-    "Standards": "development-standards standards",
-    "Community": "community charter",
+    "Research": "research research-plan archive",
+    "Documentation": "documentation user-guide developer-guide projects runtime colibri-setup glossary",
+    "Contribute": "community Intellectus_Ethical_Understanding_WBS development-standards standards charter",
+}
+# Keep technical references out of the primary navigation.
+collections = {
+    "Research": "archive engineering-results engineering-protocols investigations foundations rt-1 equivalence workflows analytics testing testing-evidence experiment-runs program-comparison inventory examples round-trip semantic-first",
+    "Documentation": "projects understanding complexity witness deeptest untangleit keepsafe madt linguistic colibri-windows colibri-mac-linux",
 }
 repo = 'https://github.com/mikevan/Intellectus'
 archive = site / "ArchitectureRepository"
@@ -96,6 +100,8 @@ def archive_browser():
     for p in sorted(originals.rglob('*')):
         rel = p.relative_to(originals)
         if not p.is_file() or rel.parts[0] == 'ProjectDocumentation':
+            continue
+        if rel.parts[0] == 'architecture' and p.name.startswith('ADR-'):
             continue
         category = rel.parts[0].capitalize() if len(rel.parts)>1 else 'Overview'
         name = p.name
@@ -112,13 +118,19 @@ def archive_browser():
     return ('<label>Filter by title, file or folder<input type="search" id="filter"></label>'
             '<div id="matches" role="status"></div><div id="files">'+sections+'</div>')
 
-docs['archive']=('Research archive','Browse original protocols, sources, data and assessments. Start with the [translation results](rt-1.md), the [inventory study](round-trip.md) or the [interaction studies](investigations.md).')
+docs['archive']=('Research archive','Read the [engineering findings](engineering-results.md) and [protocols](engineering-protocols.md) or search the source files and data. Start with the [translation results](rt-1.md), the [inventory study](round-trip.md) or the [interaction studies](investigations.md).')
 groups={k:v.split() for k,v in groups.items()}
 section={s:k for k,slugs in groups.items() for s in slugs}
 # WBS deliverables are reached through the work package table.
 wbs = 'Intellectus_Ethical_Understanding_WBS'
 deliverables = {slug for slug in docs if slug.startswith('Intellectus_Ethical_Understanding_') and slug != wbs}
-section.update(dict.fromkeys(deliverables, section[wbs]))
+section.update(dict.fromkeys(deliverables, 'Research'))
+subpages = {}
+for group, names in collections.items():
+    items = names.split()
+    for name in items[1:]:
+        section[name] = group
+        subpages[name] = items
 assert set(section)==set(docs), set(section)^set(docs)
 (site/'style.css').write_text('@import url("theme/theme.css");\n@import url("theme/layout.css");\n@import url("theme/components.css");\n@import url("theme/charts.css");\n')
 def pilot_results():
@@ -167,7 +179,7 @@ def shell(slug,title,content,description):
 <link rel="stylesheet" href="style.css">{demo}<script defer src="theme/site.js"></script></head>
 <body><header><a href="#content" class="skip">Skip to content</a>
 <div class="wrap mast"><a href="index.html" class="brand"><img src="theme/intellectus.png" alt="">INTELLECTUS</a>
-<div class="tools"><a href="{repo}">GitHub ↗</a><button id="open" aria-label="Search documentation">Search</button><button id="mode" aria-label="Switch color theme">◐</button></div></div>
+<div class="tools"><a href="{repo}">GitHub</a><button id="open" aria-label="Search documentation">Search</button><button id="mode" aria-label="Switch color theme">Theme</button></div></div>
 <nav aria-label="Main"><div class="wrap">{nav}</div></nav>
 <dialog aria-label="Site search"><form method="dialog"><label>Search Intellectus<input id="query" type="search" autofocus></label><button>Close</button></form><div id="results" aria-live="polite"></div></dialog></header>
 <main id="content">{content}</main>
@@ -175,6 +187,10 @@ def shell(slug,title,content,description):
 
 for slug,(title,body) in docs.items():
     content=render(body) if slug!='index' else home
+    if slug == 'model-benefits':
+        content=content.replace('<p>{{CONSENT_COMPARISON}}</p>',(src/'theme/consent.inc').read_text(encoding='utf-8'))
+    if slug == 'architecture':
+        content=content.replace('<p>{{FLOW}}</p>',(src/'theme/flow.inc').read_text(encoding='utf-8'))
     if slug == 'Intellectus_Ethical_Understanding_WBS':
         content = '<p><a href="Intellectus_Ethical_Understanding_Tracker.csv" download>Download the planning tracker (CSV)</a></p>' + content
     if slug == 'equivalence':
@@ -186,8 +202,10 @@ for slug,(title,body) in docs.items():
     search.append([slug+'.html',title,plain])
     if slug!='index':
         group=section[slug]
-        items=groups[group]
+        items=subpages.get(slug, groups[group])
         siblings=''.join(link(s,docs[s][0],s==slug) for s in items)
+        if slug in ('archive','projects'):
+            siblings+='<strong>References</strong>'+''.join(link(s,docs[s][0],False) for s in collections[group].split()[1:])
         if slug=='archive':
             content+=archive_browser()
         toc=[]
@@ -199,13 +217,13 @@ for slug,(title,body) in docs.items():
         if len(toc)>2:
             siblings+='<strong>On this page</strong>'+''.join(toc)
         if slug in deliverables:
-            target = {'1': 'foundation', '2': 'composition', '3': 'causal', '4': 'simulation', '5': 'design', '6': 'actors', '7': 'ethics'}[title.split()[1].split('.')[0]]
-            paging=f'<a href="{wbs}.html#{target}">← Back to the WBS table</a>'
+            target = {'8': 'console', '1': 'foundation', '2': 'composition', '3': 'causal', '4': 'simulation', '5': 'design', '6': 'actors', '7': 'ethics'}[title.split()[1].split('.')[0]]
+            paging=f'<a href="research.html">Research findings</a><a href="{wbs}.html#{target}">Work package</a>'
         else:
             i=items.index(slug)
-            paging=''.join(link(items[j],arrow+docs[items[j]][0],False) for j,arrow in [(i-1,'← '),(i+1,'Next → ')] if 0<=j<len(items))
+            paging=''.join(link(items[j],arrow+docs[items[j]][0],False) for j,arrow in [(i-1,'Previous '),(i+1,'Next ')] if 0<=j<len(items))
         content=f'''<div class="wrap reader"><aside><details open><summary>{group}</summary>{siblings}</details></aside>
-        <article><div class="label"><a href="index.html">Home</a> / <a href="{items[0]}.html">{group}</a></div>
+        <article><div class="label"><a href="index.html">Home</a> / <a href="{groups[group][0]}.html">{group}</a></div>
         <h1>{html.escape(title)}</h1>{content}<div class="paging">{paging}</div></article></div>'''
     (site/(slug+'.html')).write_text(shell(slug,title,content,plain[:165]),encoding='utf-8')
 
@@ -227,6 +245,8 @@ def relative_page(path, href):
     if parts.scheme or parts.netloc or not parts.path:
         return href
     target = unquote(parts.path)
+    if target.startswith('ArchitectureRepository/architecture/ADR-'):
+        return repo+'/blob/main/site/'+target
     if 'ProjectDocumentation/' in target and Path(target).stem in docs:
         target = Path(target).stem+'.html'
         from_root = True
@@ -251,7 +271,8 @@ for source in sorted((root/'ArchitectureRepository').rglob('*.md')):
     first,_,rest = text.partition('\n')
     title = first[2:].strip() if first.startswith('# ') else source.stem
     body = render(rest if first.startswith('# ') else text)
-    search.append([path.relative_to(site).as_posix(),title,re.sub(r'<[^>]+>',' ',body)])
+    if not source.name.startswith('ADR-'):
+        search.append([path.relative_to(site).as_posix(),title,re.sub(r'<[^>]+>',' ',body)])
     chrome = shell('archive',title,'<!--record-->',title)
     chrome = re.sub(r'(href|src)="(?![a-zA-Z]+:|/|#)',lambda m:m[0]+prefix,chrome)
     content = (f'<article class="wrap report"><div class="label"><a href="{prefix}archive.html">Research archive</a> / {html.escape(rel.parent.as_posix())}</div>'

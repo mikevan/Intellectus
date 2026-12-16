@@ -1,6 +1,6 @@
 (() => {
   const decisions = FOCUS_DATA;
-  const titles = {hold: "Withhold the portrait.", decline: "Decline the request.", reviewed: "Reviewed for this use only."};
+  const titles = {hold: "Withhold the portrait.", decline: "Decline the request.", reviewed: "Reviewed for this use."};
   const reasons = {
     "unknown-custom": "One person’s request cannot establish a cultural norm.",
     missing: "A community cannot give permission for this person.",
