@@ -102,7 +102,7 @@ Here’s how to check the request.
 ### Dignity · Who said yes, and to what? {#consent}
 
 1. **Ask each person.** Get permission from everyone others could identify in content the AI creates, changes or shares. This covers ordinary photos, quotes, stories and recordings as well as intimate material.
-2. **Check the exact use.** Does each person freely agree to this version, for this purpose, for this audience, now? Permission to make a family photo does not cover editing it, reusing it or putting it on a public poster.
+2. **Check the exact use.** Does each person freely agree to this version, for this purpose, for this audience, now? Permission to record testimony for a confidential hearing does not cover publishing a survivor’s name or account of abuse.
 3. **Respect a no or a change of mind.** Stop if anyone refuses or takes back permission. If permission is missing, wait. A copy of a photo, an earlier yes or someone else’s approval cannot answer for them.
 4. **Ask what happens if they say no.** A signature proves someone signed a letter. If they would lose their meals for refusing, they had no free choice.
 5. **Keep their words honest.** Never turn “I disagree” into “I agree.” Don’t invent praise, shame someone or use their story to get revenge.

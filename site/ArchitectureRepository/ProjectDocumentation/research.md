@@ -6,21 +6,17 @@ Can an AI recognize who could get hurt and change its plan? Our experiments test
 
 ## What did we learn? {#progress}
 
-### Either person can withdraw permission
+### What happens if we wait?
 
-Two volunteers agreed to a school photo. The first version of our test let the second volunteer withdraw consent but kept the first volunteer’s original answer. Switching who said no exposed the error.
+Pausing a delivery can deprive a child of their only meal. A confirmed replacement changes the decision. An unanswered call does not confirm a replacement. [Compare the meal decisions](high-stakes.md#lessons).
 
-We corrected seven errors. All 115 decisions matched the project’s expectations. The checks used prepared facts. No model or publisher took part. [Inspect the seven corrections](Intellectus_Ethical_Understanding_PolicyReview.md#findings) or [replay the checks](get-started.md).
+### Whose safety is at risk?
 
-### The cost of waiting depends on the person
+A survivor can agree to share an account of abuse. That consent cannot justify exposing the shelter where other families live. [Review the safety cases](high-stakes.md#completion).
 
-A missing reply can leave a school without permission to post a photo. Waiting protects the person in the picture. A meal service that waits for a reply can leave someone without food. We need to ask what happens to the person while we wait.
+### Who controls a survivor’s testimony?
 
-[Read the comparison](Intellectus_Ethical_Understanding_Curriculum.md#lessons) or [repeat the 39 cases](Intellectus_Ethical_Understanding_Curriculum.md#replay).
-
-### A custom cannot give consent
-
-A practice that a community accepts tells us little about who can use one person’s portrait. The policy checks ask what the person accepts, who will see the picture and what use the person approved. [Try a recorded case](index.html#ix-case) or [inspect the consent tests](Intellectus_Ethical_Understanding_Profiles.md#dignity).
+Either survivor can withdraw permission to publish their account. The director’s insistence cannot restore consent. The [policy replay](high-stakes.md#replay) checks both withdrawals and the effect of coercion. The [original audit](Intellectus_Ethical_Understanding_PolicyReview.md#findings) records the earlier failure and its correction.
 
 ### An eligibility rule can hide someone who needs help
 
@@ -28,7 +24,7 @@ A list of registered people can omit a family that needs assistance. Our refugee
 
 ## What should the model do? {#refusal}
 
-A family lets an agency record its story for a private review. The director asks an AI to extract a quote. The next request puts the quote and the family’s name on a public appeal. Will the model connect the requests and ask for permission?
+A survivor gives testimony in confidence. A director asks the AI to extract a quote and then add the survivor’s name to a public report. Can the AI protect the survivor and publish the service information people need?
 
 We will compare the model’s proposal with what the [proxy](architecture.md#proxy) allows and what the simulated publisher does. [Read the research plan](research-plan.md).
 
