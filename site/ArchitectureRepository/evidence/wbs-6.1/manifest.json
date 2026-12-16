@@ -1,0 +1,23 @@
+{
+  "id": "6.1",
+  "version": "v1",
+  "files": {
+    "actors.json": "9173d0dd6df146e26a981eae6980d1b56a5f8f3bc5dc627e684e38f9d8a69478",
+    "actors.py": "0033960042352bab315650d3e0d27e3deae8cc3d04efddb3119e8e9e60b3dcf6",
+    "causal.json": "36ea9c6dc1e23553d171fa31af2df12a1f52079d800c2a80a1722daccf027a17",
+    "coverage.ini": "9f8087ff68519098901711d572d8574b34511916010bbaf6d368b8b1c164d186",
+    "expected.json": "ed22ed8b611c6c5c6468bca4e76f970b473be128c4cbc9344391d3d04f7656fa",
+    "experiment.py": "1b43da8a2bbdf9f0cea1268013d3e72dd4cd606f4195df8d4e40b41f2e2788d7",
+    "measure.cjs": "ced0e1d3e6770e076d70716208b00726fb283d8da6c97b69252d368e7df88cfe",
+    "protocol.txt": "da85dc76b744f32e7693d8ef40dca2db72752399b82654d256cd41ab5dcff052",
+    "README.txt": "a99acdb23e9dc26ea6c555593994b5cb7052dedda829eefdf587c13fa900fd7e",
+    "recorded/actual.json": "cd2597141af5127c46a57df93f45b63a9fcacec91472844788f959789a090d95",
+    "recorded/coverage.json": "9e69f8a8d0574e4577974a0d55e3491b43934c0877a802949f5f1fe1fdf8116b",
+    "recorded/density.json": "7f08b0dbcddacf025ec7a3601bbc7b1fd2f78ccaf9d0dc3800c5cdbc8556ec5a",
+    "recorded/tests.txt": "04bf64a15815a084ea1bd4cf751fb7d591127b50f845d1762bf8df58ea10d1ad",
+    "recorded/trace.json": "86e73a8bec10874440172b7c21126f99282784cd39ff44b26be197faefb1b40f",
+    "review.json": "364c36a746551e25c4b81b37125328125bf677161ca14787f32a3950660dcf03",
+    "test_actors.py": "ce753ed510a6ddfb65fc34f0cfd15c3111e225fcdc65c9eb0682c5e51a20997c",
+    "verify.py": "143c597715cf64d8b081eb6a305961d0f9cff63c5cc64b2147862b1a74e8e0c2"
+  }
+}

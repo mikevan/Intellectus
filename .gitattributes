@@ -1,2 +1,8 @@
 Understanding/corpora/*/src/** text eol=lf
 site/ArchitectureRepository/evidence/wbs-5.5/** -text
+site/ArchitectureRepository/evidence/wbs-6.1/** -text
+site/ArchitectureRepository/evidence/wbs-6.2/** -text
+site/ArchitectureRepository/evidence/wbs-6.3/** -text
+site/ArchitectureRepository/evidence/wbs-6.4/** -text
+site/ArchitectureRepository/evidence/wbs-7.1/** -text
+site/ArchitectureRepository/evidence/wbs-7.2/** -text

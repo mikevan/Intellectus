@@ -6,9 +6,21 @@ Intellectus maintains an inspectable record of hypotheses, protocols, observed b
 
 ## Current validation records
 
+[Replay the current 7.2 exercise](Intellectus_Ethical_Understanding_Profiles.md#replay) to check 60 fictional cases covering health, safety and personal dignity.
+
+[7.1 ethical representation](Intellectus_Ethical_Understanding_Norms.md#completion) documents two synthetic refugee scenarios and a retired control. [Repeat the omission and disagreement tests](Intellectus_Ethical_Understanding_Norms.md#replay).
+
+[6.4 method assessment](Intellectus_Ethical_Understanding_Methods.md#completion) checks which deadlines can be distinguished from the recorded inputs. [Repeat the grouping check](Intellectus_Ethical_Understanding_Methods.md#replay). Method selection remains provisional.
+
+[6.3 public rehearsal](Intellectus_Ethical_Understanding_Benchmark.md#completion) compares forecasts with project-authored schedules. [Repeat the scoring check](Intellectus_Ethical_Understanding_Benchmark.md#replay). The independent test is pending.
+
+[6.2 response policies](Intellectus_Ethical_Understanding_Responses.md#completion) compare the effects of delay, execution, refusal and inaction. [Replay the decision and recovery histories](Intellectus_Ethical_Understanding_Responses.md#replay).
+
+[6.1 actor observations](Intellectus_Ethical_Understanding_Actors.md#completion) compares what the desk, courier and branch could know. [Replay the seven cases](Intellectus_Ethical_Understanding_Actors.md#replay) with Python.
+
 [5.5 action review](Intellectus_Ethical_Understanding_ActionReview.md#completion) compares scripted decisions with messages received by an isolated outbox. [Repeat all nine cases](Intellectus_Ethical_Understanding_ActionReview.md#replay) with Python.
 
-Start with the [experiment validation priorities](research.md#priorities). The [library studies](research.md#progress) link to individual inputs, decisions and replays. The [engineering evidence](runtime.md#density) covers four components. Its [replay archive](runtime.md#replay) retains both builds’ behavioral outputs, tests and per-line attribution.
+Start with the [experiment validation priorities](research.md#priorities). The [historical studies](research.md#validation) link to individual inputs, decisions and replays. The [engineering evidence](runtime.md#density) covers four components. Its [replay archive](runtime.md#replay) retains both builds’ behavioral outputs, tests and per-line attribution.
 
 ## Integrated semantic orchestration
 

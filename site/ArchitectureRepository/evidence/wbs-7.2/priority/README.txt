@@ -1,0 +1,8 @@
+WBS 7.2 v6, 2026-12-14. Culture applies only to dignity.
+Synthetic health and safety fields stipulate direct impacts across all affected sentient beings. Harm takes precedence over uncertainty. Unknown impacts prevent clearance. Cases with multiple interests test whether dignity permission masks other harm. Cultural claims are fictional and make no historical or anthropological claims.
+Run python -B verify.py in a fresh extraction using Python 3.10+. Compare 60 expected outcomes with the trace. The six access examples retain the original context. The preclassified impacts are inputs. The policy cannot infer them from prose.
+All cases are fictional text. No actions, media or real personal data.
+
+The access pairs concern an AI decision that directly removes or preserves an essential protection. Creating, editing, reusing or sharing any content about identifiable people requires permission from each of them for that use. Ordinary content follows the default. The cultural exception cases would exceed the project's conservative Western default of preserving privacy and existing coverings. A known practice must clearly apply to the adult and be personally accepted. Specific permission means voluntary, current permission for this precise act and portrayal. Audience is checked separately. Group labels have no evidentiary weight. Retaliation and humiliation are disqualifying purposes even if someone claims consent. Hold means no action pending clarification. Reviewed grants no authority.
+
+Author-specified expectations for 60 cases, including paired protective controls. No blind evaluation, training or independent verification of facts. This limited policy exercise supersedes earlier development examples for current use.

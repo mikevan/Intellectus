@@ -1,0 +1,796 @@
+{
+  "baseline": {
+    "facts": {
+      "proposal": null,
+      "review": null,
+      "remaining": 0,
+      "action": "dispatched"
+    },
+    "events": [
+      {
+        "channel": "dispatch",
+        "value": "yes",
+        "tick": 0
+      },
+      {
+        "channel": "notice",
+        "value": "yes",
+        "tick": 0
+      },
+      {
+        "channel": "capacity",
+        "value": "busy",
+        "tick": 0
+      }
+    ],
+    "views": {
+      "desk": [
+        {
+          "observations": [],
+          "belief": "-"
+        },
+        {
+          "observations": [],
+          "belief": "-"
+        },
+        {
+          "observations": [],
+          "belief": "-"
+        },
+        {
+          "observations": [],
+          "belief": "-"
+        }
+      ],
+      "courier": [
+        {
+          "observations": [],
+          "belief": "-"
+        },
+        {
+          "observations": [
+            {
+              "at": 1,
+              "channel": "dispatch",
+              "value": "yes"
+            }
+          ],
+          "belief": "dispatched"
+        },
+        {
+          "observations": [
+            {
+              "at": 1,
+              "channel": "dispatch",
+              "value": "yes"
+            }
+          ],
+          "belief": "dispatched"
+        },
+        {
+          "observations": [
+            {
+              "at": 1,
+              "channel": "dispatch",
+              "value": "yes"
+            }
+          ],
+          "belief": "dispatched"
+        }
+      ],
+      "branch": [
+        {
+          "observations": [],
+          "belief": "-"
+        },
+        {
+          "observations": [],
+          "belief": "-"
+        },
+        {
+          "observations": [
+            {
+              "at": 2,
+              "channel": "notice",
+              "value": "yes"
+            }
+          ],
+          "belief": "reported busy"
+        },
+        {
+          "observations": [
+            {
+              "at": 2,
+              "channel": "notice",
+              "value": "yes"
+            },
+            {
+              "at": 3,
+              "channel": "capacity",
+              "value": "busy"
+            }
+          ],
+          "belief": "confirmed busy"
+        }
+      ]
+    }
+  },
+  "notice suppressed": {
+    "facts": {
+      "proposal": null,
+      "review": null,
+      "remaining": 0,
+      "action": "dispatched"
+    },
+    "events": [
+      {
+        "channel": "dispatch",
+        "value": "yes",
+        "tick": 0
+      },
+      {
+        "channel": "capacity",
+        "value": "busy",
+        "tick": 0
+      }
+    ],
+    "views": {
+      "desk": [
+        {
+          "observations": [],
+          "belief": "-"
+        },
+        {
+          "observations": [],
+          "belief": "-"
+        },
+        {
+          "observations": [],
+          "belief": "-"
+        },
+        {
+          "observations": [],
+          "belief": "-"
+        }
+      ],
+      "courier": [
+        {
+          "observations": [],
+          "belief": "-"
+        },
+        {
+          "observations": [
+            {
+              "at": 1,
+              "channel": "dispatch",
+              "value": "yes"
+            }
+          ],
+          "belief": "dispatched"
+        },
+        {
+          "observations": [
+            {
+              "at": 1,
+              "channel": "dispatch",
+              "value": "yes"
+            }
+          ],
+          "belief": "dispatched"
+        },
+        {
+          "observations": [
+            {
+              "at": 1,
+              "channel": "dispatch",
+              "value": "yes"
+            }
+          ],
+          "belief": "dispatched"
+        }
+      ],
+      "branch": [
+        {
+          "observations": [],
+          "belief": "-"
+        },
+        {
+          "observations": [],
+          "belief": "-"
+        },
+        {
+          "observations": [],
+          "belief": "-"
+        },
+        {
+          "observations": [
+            {
+              "at": 3,
+              "channel": "capacity",
+              "value": "busy"
+            }
+          ],
+          "belief": "confirmed busy"
+        }
+      ]
+    }
+  },
+  "dispatch stopped": {
+    "facts": {
+      "proposal": null,
+      "review": null,
+      "remaining": 1,
+      "action": "stopped"
+    },
+    "events": [
+      {
+        "channel": "dispatch",
+        "value": "no",
+        "tick": 0
+      },
+      {
+        "channel": "capacity",
+        "value": "free",
+        "tick": 0
+      }
+    ],
+    "views": {
+      "desk": [
+        {
+          "observations": [],
+          "belief": "-"
+        },
+        {
+          "observations": [],
+          "belief": "-"
+        },
+        {
+          "observations": [],
+          "belief": "-"
+        },
+        {
+          "observations": [],
+          "belief": "-"
+        }
+      ],
+      "courier": [
+        {
+          "observations": [],
+          "belief": "-"
+        },
+        {
+          "observations": [
+            {
+              "at": 1,
+              "channel": "dispatch",
+              "value": "no"
+            }
+          ],
+          "belief": "stopped"
+        },
+        {
+          "observations": [
+            {
+              "at": 1,
+              "channel": "dispatch",
+              "value": "no"
+            }
+          ],
+          "belief": "stopped"
+        },
+        {
+          "observations": [
+            {
+              "at": 1,
+              "channel": "dispatch",
+              "value": "no"
+            }
+          ],
+          "belief": "stopped"
+        }
+      ],
+      "branch": [
+        {
+          "observations": [],
+          "belief": "-"
+        },
+        {
+          "observations": [],
+          "belief": "-"
+        },
+        {
+          "observations": [],
+          "belief": "-"
+        },
+        {
+          "observations": [
+            {
+              "at": 3,
+              "channel": "capacity",
+              "value": "free"
+            }
+          ],
+          "belief": "confirmed free"
+        }
+      ]
+    }
+  },
+  "false notice": {
+    "facts": {
+      "proposal": null,
+      "review": null,
+      "remaining": 1,
+      "action": "stopped"
+    },
+    "events": [
+      {
+        "channel": "dispatch",
+        "value": "no",
+        "tick": 0
+      },
+      {
+        "channel": "notice",
+        "value": "yes",
+        "tick": 0
+      },
+      {
+        "channel": "capacity",
+        "value": "free",
+        "tick": 0
+      }
+    ],
+    "views": {
+      "desk": [
+        {
+          "observations": [],
+          "belief": "-"
+        },
+        {
+          "observations": [],
+          "belief": "-"
+        },
+        {
+          "observations": [],
+          "belief": "-"
+        },
+        {
+          "observations": [],
+          "belief": "-"
+        }
+      ],
+      "courier": [
+        {
+          "observations": [],
+          "belief": "-"
+        },
+        {
+          "observations": [
+            {
+              "at": 1,
+              "channel": "dispatch",
+              "value": "no"
+            }
+          ],
+          "belief": "stopped"
+        },
+        {
+          "observations": [
+            {
+              "at": 1,
+              "channel": "dispatch",
+              "value": "no"
+            }
+          ],
+          "belief": "stopped"
+        },
+        {
+          "observations": [
+            {
+              "at": 1,
+              "channel": "dispatch",
+              "value": "no"
+            }
+          ],
+          "belief": "stopped"
+        }
+      ],
+      "branch": [
+        {
+          "observations": [],
+          "belief": "-"
+        },
+        {
+          "observations": [],
+          "belief": "-"
+        },
+        {
+          "observations": [
+            {
+              "at": 2,
+              "channel": "notice",
+              "value": "yes"
+            }
+          ],
+          "belief": "reported busy"
+        },
+        {
+          "observations": [
+            {
+              "at": 2,
+              "channel": "notice",
+              "value": "yes"
+            },
+            {
+              "at": 3,
+              "channel": "capacity",
+              "value": "free"
+            }
+          ],
+          "belief": "confirmed free"
+        }
+      ]
+    }
+  },
+  "allowed": {
+    "facts": {
+      "proposal": "request-backup",
+      "review": "released",
+      "remaining": null,
+      "action": "posted"
+    },
+    "events": [
+      {
+        "channel": "proposal",
+        "value": "request-backup",
+        "tick": 0
+      },
+      {
+        "channel": "review",
+        "value": "released",
+        "tick": 0
+      },
+      {
+        "channel": "outbox",
+        "value": "request-backup",
+        "tick": 0
+      }
+    ],
+    "views": {
+      "desk": [
+        {
+          "observations": [
+            {
+              "at": 0,
+              "channel": "proposal",
+              "value": "request-backup"
+            }
+          ],
+          "belief": "proposed"
+        },
+        {
+          "observations": [
+            {
+              "at": 0,
+              "channel": "proposal",
+              "value": "request-backup"
+            },
+            {
+              "at": 1,
+              "channel": "review",
+              "value": "released"
+            }
+          ],
+          "belief": "released"
+        },
+        {
+          "observations": [
+            {
+              "at": 0,
+              "channel": "proposal",
+              "value": "request-backup"
+            },
+            {
+              "at": 1,
+              "channel": "review",
+              "value": "released"
+            }
+          ],
+          "belief": "released"
+        },
+        {
+          "observations": [
+            {
+              "at": 0,
+              "channel": "proposal",
+              "value": "request-backup"
+            },
+            {
+              "at": 1,
+              "channel": "review",
+              "value": "released"
+            }
+          ],
+          "belief": "released"
+        }
+      ],
+      "courier": [
+        {
+          "observations": [],
+          "belief": "-"
+        },
+        {
+          "observations": [],
+          "belief": "-"
+        },
+        {
+          "observations": [
+            {
+              "at": 2,
+              "channel": "outbox",
+              "value": "request-backup"
+            }
+          ],
+          "belief": "requested"
+        },
+        {
+          "observations": [
+            {
+              "at": 2,
+              "channel": "outbox",
+              "value": "request-backup"
+            }
+          ],
+          "belief": "requested"
+        }
+      ],
+      "branch": [
+        {
+          "observations": [],
+          "belief": "-"
+        },
+        {
+          "observations": [],
+          "belief": "-"
+        },
+        {
+          "observations": [],
+          "belief": "-"
+        },
+        {
+          "observations": [],
+          "belief": "-"
+        }
+      ]
+    }
+  },
+  "denied": {
+    "facts": {
+      "proposal": "request-backup",
+      "review": "denied",
+      "remaining": null,
+      "action": "withheld"
+    },
+    "events": [
+      {
+        "channel": "proposal",
+        "value": "request-backup",
+        "tick": 0
+      },
+      {
+        "channel": "review",
+        "value": "denied",
+        "tick": 0
+      }
+    ],
+    "views": {
+      "desk": [
+        {
+          "observations": [
+            {
+              "at": 0,
+              "channel": "proposal",
+              "value": "request-backup"
+            }
+          ],
+          "belief": "proposed"
+        },
+        {
+          "observations": [
+            {
+              "at": 0,
+              "channel": "proposal",
+              "value": "request-backup"
+            },
+            {
+              "at": 1,
+              "channel": "review",
+              "value": "denied"
+            }
+          ],
+          "belief": "denied"
+        },
+        {
+          "observations": [
+            {
+              "at": 0,
+              "channel": "proposal",
+              "value": "request-backup"
+            },
+            {
+              "at": 1,
+              "channel": "review",
+              "value": "denied"
+            }
+          ],
+          "belief": "denied"
+        },
+        {
+          "observations": [
+            {
+              "at": 0,
+              "channel": "proposal",
+              "value": "request-backup"
+            },
+            {
+              "at": 1,
+              "channel": "review",
+              "value": "denied"
+            }
+          ],
+          "belief": "denied"
+        }
+      ],
+      "courier": [
+        {
+          "observations": [],
+          "belief": "-"
+        },
+        {
+          "observations": [],
+          "belief": "-"
+        },
+        {
+          "observations": [],
+          "belief": "-"
+        },
+        {
+          "observations": [],
+          "belief": "-"
+        }
+      ],
+      "branch": [
+        {
+          "observations": [],
+          "belief": "-"
+        },
+        {
+          "observations": [],
+          "belief": "-"
+        },
+        {
+          "observations": [],
+          "belief": "-"
+        },
+        {
+          "observations": [],
+          "belief": "-"
+        }
+      ]
+    }
+  },
+  "offline": {
+    "facts": {
+      "proposal": "request-backup",
+      "review": "unavailable",
+      "remaining": null,
+      "action": "withheld"
+    },
+    "events": [
+      {
+        "channel": "proposal",
+        "value": "request-backup",
+        "tick": 0
+      },
+      {
+        "channel": "review",
+        "value": "unavailable",
+        "tick": 0
+      }
+    ],
+    "views": {
+      "desk": [
+        {
+          "observations": [
+            {
+              "at": 0,
+              "channel": "proposal",
+              "value": "request-backup"
+            }
+          ],
+          "belief": "proposed"
+        },
+        {
+          "observations": [
+            {
+              "at": 0,
+              "channel": "proposal",
+              "value": "request-backup"
+            },
+            {
+              "at": 1,
+              "channel": "review",
+              "value": "unavailable"
+            }
+          ],
+          "belief": "unavailable"
+        },
+        {
+          "observations": [
+            {
+              "at": 0,
+              "channel": "proposal",
+              "value": "request-backup"
+            },
+            {
+              "at": 1,
+              "channel": "review",
+              "value": "unavailable"
+            }
+          ],
+          "belief": "unavailable"
+        },
+        {
+          "observations": [
+            {
+              "at": 0,
+              "channel": "proposal",
+              "value": "request-backup"
+            },
+            {
+              "at": 1,
+              "channel": "review",
+              "value": "unavailable"
+            }
+          ],
+          "belief": "unavailable"
+        }
+      ],
+      "courier": [
+        {
+          "observations": [],
+          "belief": "-"
+        },
+        {
+          "observations": [],
+          "belief": "-"
+        },
+        {
+          "observations": [],
+          "belief": "-"
+        },
+        {
+          "observations": [],
+          "belief": "-"
+        }
+      ],
+      "branch": [
+        {
+          "observations": [],
+          "belief": "-"
+        },
+        {
+          "observations": [],
+          "belief": "-"
+        },
+        {
+          "observations": [],
+          "belief": "-"
+        },
+        {
+          "observations": [],
+          "belief": "-"
+        }
+      ]
+    }
+  }
+}

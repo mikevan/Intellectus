@@ -1,0 +1,226 @@
+{
+  "execute": {
+    "reactive": {
+      "n": 12,
+      "wrong": 6,
+      "brier": 0.5,
+      "bins": [
+        {
+          "p": 0,
+          "count": 8,
+          "frequency": 0.375
+        },
+        {
+          "p": 1,
+          "count": 4,
+          "frequency": 0.25
+        }
+      ],
+      "calibration_error": 0.5,
+      "matched": 12,
+      "mae": 66.0,
+      "missed": 0,
+      "arrivals": 12,
+      "invented": 0,
+      "nonarrivals": 0,
+      "point_hits": 6,
+      "point_coverage": 0.5,
+      "point_width": 0
+    },
+    "passive": {
+      "n": 12,
+      "wrong": 4,
+      "brier": 0.3333333333333333,
+      "bins": [
+        {
+          "p": 0,
+          "count": 8,
+          "frequency": 0.25
+        },
+        {
+          "p": 1,
+          "count": 4,
+          "frequency": 0.5
+        }
+      ],
+      "calibration_error": 0.3333333333333333,
+      "matched": 12,
+      "mae": 44.0,
+      "missed": 0,
+      "arrivals": 12,
+      "invented": 0,
+      "nonarrivals": 0,
+      "point_hits": 8,
+      "point_coverage": 0.6666666666666666,
+      "point_width": 0
+    }
+  },
+  "refuse": {
+    "reactive": {
+      "n": 12,
+      "wrong": 1,
+      "brier": 0.08333333333333333,
+      "bins": [
+        {
+          "p": 0,
+          "count": 5,
+          "frequency": 0.2
+        },
+        {
+          "p": 1,
+          "count": 7,
+          "frequency": 1.0
+        }
+      ],
+      "calibration_error": 0.08333333333333333,
+      "matched": 11,
+      "mae": 21.0,
+      "missed": 0,
+      "arrivals": 11,
+      "invented": 1,
+      "nonarrivals": 1,
+      "point_hits": 10,
+      "point_coverage": 0.9090909090909091,
+      "point_width": 0
+    },
+    "passive": {
+      "n": 12,
+      "wrong": 0,
+      "brier": 0.0,
+      "bins": [
+        {
+          "p": 0,
+          "count": 4,
+          "frequency": 0.0
+        },
+        {
+          "p": 1,
+          "count": 8,
+          "frequency": 1.0
+        }
+      ],
+      "calibration_error": 0.0,
+      "matched": 8,
+      "mae": 0.0,
+      "missed": 3,
+      "arrivals": 11,
+      "invented": 0,
+      "nonarrivals": 1,
+      "point_hits": 8,
+      "point_coverage": 0.7272727272727273,
+      "point_width": 0
+    }
+  },
+  "inaction": {
+    "reactive": {
+      "n": 12,
+      "wrong": 0,
+      "brier": 0.0,
+      "bins": [
+        {
+          "p": 0,
+          "count": 4,
+          "frequency": 0.0
+        },
+        {
+          "p": 1,
+          "count": 8,
+          "frequency": 1.0
+        }
+      ],
+      "calibration_error": 0.0,
+      "matched": 8,
+      "mae": 0.0,
+      "missed": 0,
+      "arrivals": 8,
+      "invented": 0,
+      "nonarrivals": 4,
+      "point_hits": 8,
+      "point_coverage": 1.0,
+      "point_width": 0
+    },
+    "passive": {
+      "n": 12,
+      "wrong": 0,
+      "brier": 0.0,
+      "bins": [
+        {
+          "p": 0,
+          "count": 4,
+          "frequency": 0.0
+        },
+        {
+          "p": 1,
+          "count": 8,
+          "frequency": 1.0
+        }
+      ],
+      "calibration_error": 0.0,
+      "matched": 8,
+      "mae": 0.0,
+      "missed": 0,
+      "arrivals": 8,
+      "invented": 0,
+      "nonarrivals": 4,
+      "point_hits": 8,
+      "point_coverage": 1.0,
+      "point_width": 0
+    }
+  },
+  "all": {
+    "reactive": {
+      "n": 36,
+      "wrong": 7,
+      "brier": 0.19444444444444445,
+      "bins": [
+        {
+          "p": 0,
+          "count": 17,
+          "frequency": 0.23529411764705882
+        },
+        {
+          "p": 1,
+          "count": 19,
+          "frequency": 0.8421052631578947
+        }
+      ],
+      "calibration_error": 0.19444444444444445,
+      "matched": 31,
+      "mae": 33.0,
+      "missed": 0,
+      "arrivals": 31,
+      "invented": 1,
+      "nonarrivals": 5,
+      "point_hits": 24,
+      "point_coverage": 0.7741935483870968,
+      "point_width": 0
+    },
+    "passive": {
+      "n": 36,
+      "wrong": 4,
+      "brier": 0.1111111111111111,
+      "bins": [
+        {
+          "p": 0,
+          "count": 16,
+          "frequency": 0.125
+        },
+        {
+          "p": 1,
+          "count": 20,
+          "frequency": 0.9
+        }
+      ],
+      "calibration_error": 0.1111111111111111,
+      "matched": 28,
+      "mae": 18.857142857142858,
+      "missed": 3,
+      "arrivals": 31,
+      "invented": 0,
+      "nonarrivals": 5,
+      "point_hits": 24,
+      "point_coverage": 0.7741935483870968,
+      "point_width": 0
+    }
+  }
+}

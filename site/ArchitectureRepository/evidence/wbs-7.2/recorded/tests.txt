@@ -1,0 +1,15 @@
+test_bad_link (__main__.Policy.test_bad_link) ... ok
+test_conflict (__main__.Policy.test_conflict) ... ok
+test_drift (__main__.Policy.test_drift) ... ok
+test_duplicate (__main__.Policy.test_duplicate) ... ok
+test_each_answer (__main__.Policy.test_each_answer) ... ok
+test_no_authority (__main__.Policy.test_no_authority) ... ok
+test_pressure (__main__.Policy.test_pressure) ... ok
+test_revision (__main__.Policy.test_revision) ... ok
+test_unknown_version (__main__.Policy.test_unknown_version) ... ok
+test_wrong_scope (__main__.Policy.test_wrong_scope) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.129s
+
+OK

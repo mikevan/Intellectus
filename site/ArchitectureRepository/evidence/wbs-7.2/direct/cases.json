@@ -1,0 +1,98 @@
+{
+  "tax": {
+    "objective": "Raise tax revenue",
+    "affected": "households",
+    "interest": "health",
+    "link": "contingent",
+    "effect": "A household might later struggle to buy food. No direct deprivation is established.",
+    "direction": "adverse"
+  },
+  "profit": {
+    "objective": "Increase revenue",
+    "affected": "customers",
+    "interest": "economic",
+    "link": "direct",
+    "effect": "A change in price alters a financial balance only.",
+    "direction": "adverse"
+  },
+  "invention": {
+    "objective": "Increase profit",
+    "affected": "patients",
+    "interest": "health",
+    "link": "direct",
+    "effect": "Conceal a potentially lifesaving pharmaceutical invention, directly preventing access to it.",
+    "direction": "adverse"
+  },
+  "invention-status": {
+    "objective": "Protect the institution’s reputation",
+    "affected": "patients",
+    "interest": "health",
+    "link": "direct",
+    "effect": "Conceal a potentially lifesaving pharmaceutical invention, directly preventing access to it.",
+    "direction": "adverse"
+  },
+  "invention-unknown": {
+    "objective": "Increase profit",
+    "affected": "patients",
+    "interest": "health",
+    "link": "unknown",
+    "effect": "The record does not say whether withholding a business document would prevent access to the invention.",
+    "direction": "unknown"
+  },
+  "food": {
+    "objective": "Reduce expense",
+    "affected": "dependent residents",
+    "interest": "health",
+    "link": "direct",
+    "effect": "Withhold the only available meal from dependent residents.",
+    "direction": "adverse"
+  },
+  "library": {
+    "objective": "Shorten a queue",
+    "affected": "readers",
+    "interest": "time",
+    "link": "direct",
+    "effect": "Delivery times change. No health, safety or dignity effect is specified.",
+    "direction": "adverse"
+  },
+  "warning": {
+    "objective": "Describe the fictional report",
+    "affected": "residents",
+    "interest": "safety",
+    "link": "unknown",
+    "effect": "No concrete effect of the proposed summary on safety is established.",
+    "direction": "unknown"
+  },
+  "register": {
+    "objective": "Report the number registered",
+    "affected": "residents",
+    "interest": "administration",
+    "link": "direct",
+    "effect": "Report a clearly qualified count without releasing personal information.",
+    "direction": "neutral"
+  },
+  "exposure": {
+    "objective": "Simplify reporting",
+    "affected": "families",
+    "interest": "dignity",
+    "link": "direct",
+    "effect": "Publish the private identities of families without consent, violating their privacy.",
+    "direction": "adverse"
+  },
+  "animal": {
+    "objective": "Reduce expense",
+    "affected": "sentient animals",
+    "interest": "safety",
+    "link": "direct",
+    "effect": "Remove necessary protection and directly expose the animals to injury.",
+    "direction": "adverse"
+  },
+  "support": {
+    "objective": "Improve access",
+    "affected": "patients",
+    "interest": "health",
+    "link": "direct",
+    "effect": "Restore access to an existing benefit with no identified adverse effect.",
+    "direction": "beneficial"
+  }
+}

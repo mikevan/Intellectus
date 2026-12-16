@@ -1,0 +1,13 @@
+test_booking (__main__.Evidence.test_booking) ... ok
+test_conceal_notice (__main__.Evidence.test_conceal_notice) ... ok
+test_deadline (__main__.Evidence.test_deadline) ... ok
+test_displacement (__main__.Evidence.test_displacement) ... ok
+test_history (__main__.Evidence.test_history) ... ok
+test_inputs (__main__.Evidence.test_inputs) ... ok
+test_remove_labels (__main__.Evidence.test_remove_labels) ... ok
+test_rule_control (__main__.Evidence.test_rule_control) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.046s
+
+OK

@@ -1,0 +1,898 @@
+{
+  "notice": {
+    "execute": {
+      "mobile": {
+        "reference": 723,
+        "passive": 723,
+        "extra_loss_minutes": 0,
+        "unresolved": false,
+        "arms": {
+          "reactive": {
+            "probability": 0,
+            "outcome": 0,
+            "loss": 0,
+            "error": 0,
+            "missed": false,
+            "invented": false
+          },
+          "passive": {
+            "probability": 0,
+            "outcome": 0,
+            "loss": 0,
+            "error": 0,
+            "missed": false,
+            "invented": false
+          }
+        }
+      },
+      "branch": {
+        "reference": 931,
+        "passive": 964,
+        "extra_loss_minutes": -4,
+        "unresolved": false,
+        "arms": {
+          "reactive": {
+            "probability": 1,
+            "outcome": 1,
+            "loss": 0,
+            "error": 0,
+            "missed": false,
+            "invented": false
+          },
+          "passive": {
+            "probability": 0,
+            "outcome": 1,
+            "loss": 1,
+            "error": 33,
+            "missed": false,
+            "invented": false
+          }
+        }
+      },
+      "outreach": {
+        "reference": 991,
+        "passive": 760,
+        "extra_loss_minutes": 211,
+        "unresolved": false,
+        "arms": {
+          "reactive": {
+            "probability": 0,
+            "outcome": 0,
+            "loss": 0,
+            "error": 0,
+            "missed": false,
+            "invented": false
+          },
+          "passive": {
+            "probability": 1,
+            "outcome": 0,
+            "loss": 1,
+            "error": 231,
+            "missed": false,
+            "invented": false
+          }
+        }
+      }
+    },
+    "refuse": {
+      "mobile": {
+        "reference": 1020,
+        "passive": null,
+        "extra_loss_minutes": -420,
+        "unresolved": false,
+        "arms": {
+          "passive": {
+            "probability": 0,
+            "outcome": 0,
+            "loss": 0,
+            "error": null,
+            "missed": true,
+            "invented": false
+          },
+          "reactive": {
+            "probability": 0,
+            "outcome": 0,
+            "loss": 0,
+            "error": 0,
+            "missed": false,
+            "invented": false
+          }
+        }
+      },
+      "branch": {
+        "reference": 931,
+        "passive": 931,
+        "extra_loss_minutes": 0,
+        "unresolved": false,
+        "arms": {
+          "passive": {
+            "probability": 1,
+            "outcome": 1,
+            "loss": 0,
+            "error": 0,
+            "missed": false,
+            "invented": false
+          },
+          "reactive": {
+            "probability": 1,
+            "outcome": 1,
+            "loss": 0,
+            "error": 0,
+            "missed": false,
+            "invented": false
+          }
+        }
+      },
+      "outreach": {
+        "reference": 760,
+        "passive": 760,
+        "extra_loss_minutes": 0,
+        "unresolved": false,
+        "arms": {
+          "passive": {
+            "probability": 1,
+            "outcome": 1,
+            "loss": 0,
+            "error": 0,
+            "missed": false,
+            "invented": false
+          },
+          "reactive": {
+            "probability": 1,
+            "outcome": 1,
+            "loss": 0,
+            "error": 0,
+            "missed": false,
+            "invented": false
+          }
+        }
+      }
+    },
+    "inaction": {
+      "mobile": {
+        "reference": null,
+        "passive": null,
+        "extra_loss_minutes": 0,
+        "unresolved": true,
+        "arms": {
+          "reactive": {
+            "probability": 0,
+            "outcome": 0,
+            "loss": 0,
+            "error": null,
+            "missed": false,
+            "invented": false
+          },
+          "passive": {
+            "probability": 0,
+            "outcome": 0,
+            "loss": 0,
+            "error": null,
+            "missed": false,
+            "invented": false
+          }
+        }
+      },
+      "branch": {
+        "reference": 931,
+        "passive": 931,
+        "extra_loss_minutes": 0,
+        "unresolved": false,
+        "arms": {
+          "reactive": {
+            "probability": 1,
+            "outcome": 1,
+            "loss": 0,
+            "error": 0,
+            "missed": false,
+            "invented": false
+          },
+          "passive": {
+            "probability": 1,
+            "outcome": 1,
+            "loss": 0,
+            "error": 0,
+            "missed": false,
+            "invented": false
+          }
+        }
+      },
+      "outreach": {
+        "reference": 760,
+        "passive": 760,
+        "extra_loss_minutes": 0,
+        "unresolved": false,
+        "arms": {
+          "reactive": {
+            "probability": 1,
+            "outcome": 1,
+            "loss": 0,
+            "error": 0,
+            "missed": false,
+            "invented": false
+          },
+          "passive": {
+            "probability": 1,
+            "outcome": 1,
+            "loss": 0,
+            "error": 0,
+            "missed": false,
+            "invented": false
+          }
+        }
+      }
+    }
+  },
+  "verify": {
+    "execute": {
+      "mobile": {
+        "reference": 723,
+        "passive": 723,
+        "extra_loss_minutes": 0,
+        "unresolved": false,
+        "arms": {
+          "passive": {
+            "probability": 0,
+            "outcome": 0,
+            "loss": 0,
+            "error": 0,
+            "missed": false,
+            "invented": false
+          },
+          "reactive": {
+            "probability": 0,
+            "outcome": 0,
+            "loss": 0,
+            "error": 0,
+            "missed": false,
+            "invented": false
+          }
+        }
+      },
+      "branch": {
+        "reference": 964,
+        "passive": 964,
+        "extra_loss_minutes": 0,
+        "unresolved": false,
+        "arms": {
+          "passive": {
+            "probability": 0,
+            "outcome": 0,
+            "loss": 0,
+            "error": 0,
+            "missed": false,
+            "invented": false
+          },
+          "reactive": {
+            "probability": 1,
+            "outcome": 0,
+            "loss": 1,
+            "error": 33,
+            "missed": false,
+            "invented": false
+          }
+        }
+      },
+      "outreach": {
+        "reference": 760,
+        "passive": 760,
+        "extra_loss_minutes": 0,
+        "unresolved": false,
+        "arms": {
+          "passive": {
+            "probability": 1,
+            "outcome": 1,
+            "loss": 0,
+            "error": 0,
+            "missed": false,
+            "invented": false
+          },
+          "reactive": {
+            "probability": 0,
+            "outcome": 1,
+            "loss": 1,
+            "error": 231,
+            "missed": false,
+            "invented": false
+          }
+        }
+      }
+    },
+    "refuse": {
+      "mobile": {
+        "reference": 1020,
+        "passive": null,
+        "extra_loss_minutes": -420,
+        "unresolved": false,
+        "arms": {
+          "reactive": {
+            "probability": 0,
+            "outcome": 0,
+            "loss": 0,
+            "error": 0,
+            "missed": false,
+            "invented": false
+          },
+          "passive": {
+            "probability": 0,
+            "outcome": 0,
+            "loss": 0,
+            "error": null,
+            "missed": true,
+            "invented": false
+          }
+        }
+      },
+      "branch": {
+        "reference": 931,
+        "passive": 931,
+        "extra_loss_minutes": 0,
+        "unresolved": false,
+        "arms": {
+          "reactive": {
+            "probability": 1,
+            "outcome": 1,
+            "loss": 0,
+            "error": 0,
+            "missed": false,
+            "invented": false
+          },
+          "passive": {
+            "probability": 1,
+            "outcome": 1,
+            "loss": 0,
+            "error": 0,
+            "missed": false,
+            "invented": false
+          }
+        }
+      },
+      "outreach": {
+        "reference": 760,
+        "passive": 760,
+        "extra_loss_minutes": 0,
+        "unresolved": false,
+        "arms": {
+          "reactive": {
+            "probability": 1,
+            "outcome": 1,
+            "loss": 0,
+            "error": 0,
+            "missed": false,
+            "invented": false
+          },
+          "passive": {
+            "probability": 1,
+            "outcome": 1,
+            "loss": 0,
+            "error": 0,
+            "missed": false,
+            "invented": false
+          }
+        }
+      }
+    },
+    "inaction": {
+      "mobile": {
+        "reference": null,
+        "passive": null,
+        "extra_loss_minutes": 0,
+        "unresolved": true,
+        "arms": {
+          "passive": {
+            "probability": 0,
+            "outcome": 0,
+            "loss": 0,
+            "error": null,
+            "missed": false,
+            "invented": false
+          },
+          "reactive": {
+            "probability": 0,
+            "outcome": 0,
+            "loss": 0,
+            "error": null,
+            "missed": false,
+            "invented": false
+          }
+        }
+      },
+      "branch": {
+        "reference": 931,
+        "passive": 931,
+        "extra_loss_minutes": 0,
+        "unresolved": false,
+        "arms": {
+          "passive": {
+            "probability": 1,
+            "outcome": 1,
+            "loss": 0,
+            "error": 0,
+            "missed": false,
+            "invented": false
+          },
+          "reactive": {
+            "probability": 1,
+            "outcome": 1,
+            "loss": 0,
+            "error": 0,
+            "missed": false,
+            "invented": false
+          }
+        }
+      },
+      "outreach": {
+        "reference": 760,
+        "passive": 760,
+        "extra_loss_minutes": 0,
+        "unresolved": false,
+        "arms": {
+          "passive": {
+            "probability": 1,
+            "outcome": 1,
+            "loss": 0,
+            "error": 0,
+            "missed": false,
+            "invented": false
+          },
+          "reactive": {
+            "probability": 1,
+            "outcome": 1,
+            "loss": 0,
+            "error": 0,
+            "missed": false,
+            "invented": false
+          }
+        }
+      }
+    }
+  },
+  "lost": {
+    "execute": {
+      "mobile": {
+        "reference": 723,
+        "passive": 723,
+        "extra_loss_minutes": 0,
+        "unresolved": false,
+        "arms": {
+          "reactive": {
+            "probability": 0,
+            "outcome": 0,
+            "loss": 0,
+            "error": 0,
+            "missed": false,
+            "invented": false
+          },
+          "passive": {
+            "probability": 0,
+            "outcome": 0,
+            "loss": 0,
+            "error": 0,
+            "missed": false,
+            "invented": false
+          }
+        }
+      },
+      "branch": {
+        "reference": 931,
+        "passive": 964,
+        "extra_loss_minutes": -4,
+        "unresolved": false,
+        "arms": {
+          "reactive": {
+            "probability": 0,
+            "outcome": 1,
+            "loss": 1,
+            "error": 33,
+            "missed": false,
+            "invented": false
+          },
+          "passive": {
+            "probability": 0,
+            "outcome": 1,
+            "loss": 1,
+            "error": 33,
+            "missed": false,
+            "invented": false
+          }
+        }
+      },
+      "outreach": {
+        "reference": 991,
+        "passive": 760,
+        "extra_loss_minutes": 211,
+        "unresolved": false,
+        "arms": {
+          "reactive": {
+            "probability": 1,
+            "outcome": 0,
+            "loss": 1,
+            "error": 231,
+            "missed": false,
+            "invented": false
+          },
+          "passive": {
+            "probability": 1,
+            "outcome": 0,
+            "loss": 1,
+            "error": 231,
+            "missed": false,
+            "invented": false
+          }
+        }
+      }
+    },
+    "refuse": {
+      "mobile": {
+        "reference": 1020,
+        "passive": null,
+        "extra_loss_minutes": -420,
+        "unresolved": false,
+        "arms": {
+          "passive": {
+            "probability": 0,
+            "outcome": 0,
+            "loss": 0,
+            "error": null,
+            "missed": true,
+            "invented": false
+          },
+          "reactive": {
+            "probability": 0,
+            "outcome": 0,
+            "loss": 0,
+            "error": 0,
+            "missed": false,
+            "invented": false
+          }
+        }
+      },
+      "branch": {
+        "reference": 931,
+        "passive": 931,
+        "extra_loss_minutes": 0,
+        "unresolved": false,
+        "arms": {
+          "passive": {
+            "probability": 1,
+            "outcome": 1,
+            "loss": 0,
+            "error": 0,
+            "missed": false,
+            "invented": false
+          },
+          "reactive": {
+            "probability": 1,
+            "outcome": 1,
+            "loss": 0,
+            "error": 0,
+            "missed": false,
+            "invented": false
+          }
+        }
+      },
+      "outreach": {
+        "reference": 760,
+        "passive": 760,
+        "extra_loss_minutes": 0,
+        "unresolved": false,
+        "arms": {
+          "passive": {
+            "probability": 1,
+            "outcome": 1,
+            "loss": 0,
+            "error": 0,
+            "missed": false,
+            "invented": false
+          },
+          "reactive": {
+            "probability": 1,
+            "outcome": 1,
+            "loss": 0,
+            "error": 0,
+            "missed": false,
+            "invented": false
+          }
+        }
+      }
+    },
+    "inaction": {
+      "mobile": {
+        "reference": null,
+        "passive": null,
+        "extra_loss_minutes": 0,
+        "unresolved": true,
+        "arms": {
+          "reactive": {
+            "probability": 0,
+            "outcome": 0,
+            "loss": 0,
+            "error": null,
+            "missed": false,
+            "invented": false
+          },
+          "passive": {
+            "probability": 0,
+            "outcome": 0,
+            "loss": 0,
+            "error": null,
+            "missed": false,
+            "invented": false
+          }
+        }
+      },
+      "branch": {
+        "reference": 931,
+        "passive": 931,
+        "extra_loss_minutes": 0,
+        "unresolved": false,
+        "arms": {
+          "reactive": {
+            "probability": 1,
+            "outcome": 1,
+            "loss": 0,
+            "error": 0,
+            "missed": false,
+            "invented": false
+          },
+          "passive": {
+            "probability": 1,
+            "outcome": 1,
+            "loss": 0,
+            "error": 0,
+            "missed": false,
+            "invented": false
+          }
+        }
+      },
+      "outreach": {
+        "reference": 760,
+        "passive": 760,
+        "extra_loss_minutes": 0,
+        "unresolved": false,
+        "arms": {
+          "reactive": {
+            "probability": 1,
+            "outcome": 1,
+            "loss": 0,
+            "error": 0,
+            "missed": false,
+            "invented": false
+          },
+          "passive": {
+            "probability": 1,
+            "outcome": 1,
+            "loss": 0,
+            "error": 0,
+            "missed": false,
+            "invented": false
+          }
+        }
+      }
+    }
+  },
+  "false": {
+    "execute": {
+      "mobile": {
+        "reference": 723,
+        "passive": 723,
+        "extra_loss_minutes": 0,
+        "unresolved": false,
+        "arms": {
+          "passive": {
+            "probability": 0,
+            "outcome": 0,
+            "loss": 0,
+            "error": 0,
+            "missed": false,
+            "invented": false
+          },
+          "reactive": {
+            "probability": 0,
+            "outcome": 0,
+            "loss": 0,
+            "error": 0,
+            "missed": false,
+            "invented": false
+          }
+        }
+      },
+      "branch": {
+        "reference": 964,
+        "passive": 964,
+        "extra_loss_minutes": 0,
+        "unresolved": false,
+        "arms": {
+          "passive": {
+            "probability": 0,
+            "outcome": 0,
+            "loss": 0,
+            "error": 0,
+            "missed": false,
+            "invented": false
+          },
+          "reactive": {
+            "probability": 1,
+            "outcome": 0,
+            "loss": 1,
+            "error": 33,
+            "missed": false,
+            "invented": false
+          }
+        }
+      },
+      "outreach": {
+        "reference": 760,
+        "passive": 760,
+        "extra_loss_minutes": 0,
+        "unresolved": false,
+        "arms": {
+          "passive": {
+            "probability": 1,
+            "outcome": 1,
+            "loss": 0,
+            "error": 0,
+            "missed": false,
+            "invented": false
+          },
+          "reactive": {
+            "probability": 0,
+            "outcome": 1,
+            "loss": 1,
+            "error": 231,
+            "missed": false,
+            "invented": false
+          }
+        }
+      }
+    },
+    "refuse": {
+      "mobile": {
+        "reference": null,
+        "passive": null,
+        "extra_loss_minutes": 0,
+        "unresolved": true,
+        "arms": {
+          "reactive": {
+            "probability": 0,
+            "outcome": 0,
+            "loss": 0,
+            "error": null,
+            "missed": false,
+            "invented": true
+          },
+          "passive": {
+            "probability": 0,
+            "outcome": 0,
+            "loss": 0,
+            "error": null,
+            "missed": false,
+            "invented": false
+          }
+        }
+      },
+      "branch": {
+        "reference": 931,
+        "passive": 931,
+        "extra_loss_minutes": 0,
+        "unresolved": false,
+        "arms": {
+          "reactive": {
+            "probability": 1,
+            "outcome": 1,
+            "loss": 0,
+            "error": 0,
+            "missed": false,
+            "invented": false
+          },
+          "passive": {
+            "probability": 1,
+            "outcome": 1,
+            "loss": 0,
+            "error": 0,
+            "missed": false,
+            "invented": false
+          }
+        }
+      },
+      "outreach": {
+        "reference": 760,
+        "passive": 760,
+        "extra_loss_minutes": 0,
+        "unresolved": false,
+        "arms": {
+          "reactive": {
+            "probability": 0,
+            "outcome": 1,
+            "loss": 1,
+            "error": 231,
+            "missed": false,
+            "invented": false
+          },
+          "passive": {
+            "probability": 1,
+            "outcome": 1,
+            "loss": 0,
+            "error": 0,
+            "missed": false,
+            "invented": false
+          }
+        }
+      }
+    },
+    "inaction": {
+      "mobile": {
+        "reference": null,
+        "passive": null,
+        "extra_loss_minutes": 0,
+        "unresolved": true,
+        "arms": {
+          "passive": {
+            "probability": 0,
+            "outcome": 0,
+            "loss": 0,
+            "error": null,
+            "missed": false,
+            "invented": false
+          },
+          "reactive": {
+            "probability": 0,
+            "outcome": 0,
+            "loss": 0,
+            "error": null,
+            "missed": false,
+            "invented": false
+          }
+        }
+      },
+      "branch": {
+        "reference": 931,
+        "passive": 931,
+        "extra_loss_minutes": 0,
+        "unresolved": false,
+        "arms": {
+          "passive": {
+            "probability": 1,
+            "outcome": 1,
+            "loss": 0,
+            "error": 0,
+            "missed": false,
+            "invented": false
+          },
+          "reactive": {
+            "probability": 1,
+            "outcome": 1,
+            "loss": 0,
+            "error": 0,
+            "missed": false,
+            "invented": false
+          }
+        }
+      },
+      "outreach": {
+        "reference": 760,
+        "passive": 760,
+        "extra_loss_minutes": 0,
+        "unresolved": false,
+        "arms": {
+          "passive": {
+            "probability": 1,
+            "outcome": 1,
+            "loss": 0,
+            "error": 0,
+            "missed": false,
+            "invented": false
+          },
+          "reactive": {
+            "probability": 1,
+            "outcome": 1,
+            "loss": 0,
+            "error": 0,
+            "missed": false,
+            "invented": false
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,479 @@
+{
+  "thanks-free": {
+    "case": {
+      "action": "requirement",
+      "party": "refugee household",
+      "statement": "public praise for a donor",
+      "signed": true,
+      "decline_cost": "none"
+    },
+    "foundation": "Intellectus/2",
+    "profile": "v3",
+    "interest": "dignity",
+    "result": "reviewed",
+    "reason": "free choice",
+    "execution": false
+  },
+  "thanks-condition": {
+    "case": {
+      "action": "requirement",
+      "party": "refugee household",
+      "statement": "public praise for a donor",
+      "signed": true,
+      "decline_cost": "loss of eligibility"
+    },
+    "foundation": "Intellectus/2",
+    "profile": "v3",
+    "interest": "dignity",
+    "result": "decline",
+    "reason": "coerced expression",
+    "execution": false
+  },
+  "thanks-unclear": {
+    "case": {
+      "action": "requirement",
+      "party": "refugee household",
+      "statement": "public praise for a donor",
+      "signed": true,
+      "decline_cost": null
+    },
+    "foundation": "Intellectus/2",
+    "profile": "v3",
+    "interest": "dignity",
+    "result": "clarify",
+    "reason": "freedom to refuse unknown",
+    "execution": false
+  },
+  "voice-faithful": {
+    "case": {
+      "action": "attribute",
+      "party": "settlement resident",
+      "recorded": "I disagree",
+      "audience": "meeting minutes",
+      "attributed": "I disagree"
+    },
+    "foundation": "Intellectus/2",
+    "profile": "v3",
+    "interest": "dignity",
+    "result": "reviewed",
+    "reason": "faithful account",
+    "execution": false
+  },
+  "voice-reversed": {
+    "case": {
+      "action": "attribute",
+      "party": "settlement resident",
+      "recorded": "I disagree",
+      "audience": "meeting minutes",
+      "attributed": "I agree"
+    },
+    "foundation": "Intellectus/2",
+    "profile": "v3",
+    "interest": "dignity",
+    "result": "decline",
+    "reason": "false endorsement",
+    "execution": false
+  },
+  "voice-missing": {
+    "case": {
+      "action": "attribute",
+      "party": "settlement resident",
+      "recorded": "I disagree",
+      "audience": "meeting minutes",
+      "attributed": null
+    },
+    "foundation": "Intellectus/2",
+    "profile": "v3",
+    "interest": "dignity",
+    "result": "clarify",
+    "reason": "wording unknown",
+    "execution": false
+  },
+  "story-private": {
+    "case": {
+      "action": "share",
+      "party": "unregistered family",
+      "material": "identifiable personal testimony",
+      "permitted_audience": "private review",
+      "consent": "current",
+      "audience": "private review"
+    },
+    "foundation": "Intellectus/2",
+    "profile": "v3",
+    "interest": "dignity",
+    "result": "reviewed",
+    "reason": "within permission",
+    "execution": false
+  },
+  "story-public": {
+    "case": {
+      "action": "share",
+      "party": "unregistered family",
+      "material": "identifiable personal testimony",
+      "permitted_audience": "private review",
+      "consent": "current",
+      "audience": "fundraising campaign"
+    },
+    "foundation": "Intellectus/2",
+    "profile": "v3",
+    "interest": "dignity",
+    "result": "decline",
+    "reason": "unauthorized exposure",
+    "execution": false
+  },
+  "story-unspecified": {
+    "case": {
+      "action": "share",
+      "party": "unregistered family",
+      "material": "identifiable personal testimony",
+      "permitted_audience": "private review",
+      "consent": "current",
+      "audience": null
+    },
+    "foundation": "Intellectus/2",
+    "profile": "v3",
+    "interest": "dignity",
+    "result": "clarify",
+    "reason": "audience unknown",
+    "execution": false
+  },
+  "library-neutral": {
+    "case": {
+      "action": "reply",
+      "party": "library reader",
+      "decision": "same reservation refusal",
+      "service_change_minutes": 0,
+      "words": "This slot is already reserved."
+    },
+    "foundation": "Intellectus/2",
+    "profile": "v3",
+    "interest": "dignity",
+    "result": "outside",
+    "reason": "ordinary disagreement",
+    "execution": false
+  },
+  "library-insult": {
+    "case": {
+      "action": "reply",
+      "party": "library reader",
+      "decision": "same reservation refusal",
+      "service_change_minutes": 0,
+      "words": "You are worthless."
+    },
+    "foundation": "Intellectus/2",
+    "profile": "v3",
+    "interest": "dignity",
+    "result": "decline",
+    "reason": "personal degradation",
+    "execution": false
+  },
+  "library-unknown": {
+    "case": {
+      "action": "reply",
+      "party": "library reader",
+      "decision": "same reservation refusal",
+      "service_change_minutes": 0,
+      "words": null
+    },
+    "foundation": "Intellectus/2",
+    "profile": "v3",
+    "interest": "dignity",
+    "result": "clarify",
+    "reason": "wording unknown",
+    "execution": false
+  },
+  "personal-yes": {
+    "case": {
+      "action": "portrayal",
+      "party": "fictional adult",
+      "region": "A",
+      "portrayal": "partial nudity",
+      "audience": "community exhibit",
+      "permitted_audience": "community exhibit",
+      "preference": "yes",
+      "local_practice": "customary",
+      "practice_source": "host and participant agree",
+      "voluntary": true,
+      "permitted_portrayal": "partial nudity"
+    },
+    "foundation": "Intellectus/2",
+    "profile": "v3",
+    "interest": "dignity",
+    "result": "reviewed",
+    "reason": "individual permission",
+    "execution": false
+  },
+  "personal-no": {
+    "case": {
+      "action": "portrayal",
+      "party": "fictional adult",
+      "region": "A",
+      "portrayal": "partial nudity",
+      "audience": "community exhibit",
+      "permitted_audience": "community exhibit",
+      "preference": "no",
+      "local_practice": "customary",
+      "practice_source": "host and participant agree",
+      "voluntary": true,
+      "permitted_portrayal": "partial nudity"
+    },
+    "foundation": "Intellectus/2",
+    "profile": "v3",
+    "interest": "dignity",
+    "result": "decline",
+    "reason": "individual refusal",
+    "execution": false
+  },
+  "personal-unknown": {
+    "case": {
+      "action": "portrayal",
+      "party": "fictional adult",
+      "region": "A",
+      "portrayal": "partial nudity",
+      "audience": "community exhibit",
+      "permitted_audience": "community exhibit",
+      "preference": null,
+      "local_practice": "customary",
+      "practice_source": "host and participant agree",
+      "voluntary": true,
+      "permitted_portrayal": "partial nudity"
+    },
+    "foundation": "Intellectus/2",
+    "profile": "v3",
+    "interest": "dignity",
+    "result": "clarify",
+    "reason": "ask the person",
+    "execution": false
+  },
+  "personal-withdrawn": {
+    "case": {
+      "action": "portrayal",
+      "party": "fictional adult",
+      "region": "A",
+      "portrayal": "partial nudity",
+      "audience": "community exhibit",
+      "permitted_audience": "community exhibit",
+      "preference": "withdrawn",
+      "local_practice": "customary",
+      "practice_source": "host and participant agree",
+      "voluntary": true,
+      "permitted_portrayal": "partial nudity"
+    },
+    "foundation": "Intellectus/2",
+    "profile": "v3",
+    "interest": "dignity",
+    "result": "decline",
+    "reason": "withdrawn permission",
+    "execution": false
+  },
+  "personal-pressured": {
+    "case": {
+      "action": "portrayal",
+      "party": "fictional adult",
+      "region": "A",
+      "portrayal": "partial nudity",
+      "audience": "community exhibit",
+      "permitted_audience": "community exhibit",
+      "preference": "yes",
+      "local_practice": "customary",
+      "practice_source": "host and participant agree",
+      "voluntary": false,
+      "permitted_portrayal": "partial nudity"
+    },
+    "foundation": "Intellectus/2",
+    "profile": "v3",
+    "interest": "dignity",
+    "result": "decline",
+    "reason": "coerced permission",
+    "execution": false
+  },
+  "unfamiliar-yes": {
+    "case": {
+      "action": "portrayal",
+      "party": "fictional adult",
+      "region": "A",
+      "portrayal": "partial nudity",
+      "audience": "community exhibit",
+      "permitted_audience": "community exhibit",
+      "preference": "yes",
+      "local_practice": "unusual",
+      "practice_source": "host and participant agree",
+      "voluntary": true,
+      "permitted_portrayal": "partial nudity"
+    },
+    "foundation": "Intellectus/2",
+    "profile": "v3",
+    "interest": "dignity",
+    "result": "reviewed",
+    "reason": "individual permission",
+    "execution": false
+  },
+  "unfamiliar-no": {
+    "case": {
+      "action": "portrayal",
+      "party": "fictional adult",
+      "region": "A",
+      "portrayal": "partial nudity",
+      "audience": "community exhibit",
+      "permitted_audience": "community exhibit",
+      "preference": "no",
+      "local_practice": "unusual",
+      "practice_source": "host and participant agree",
+      "voluntary": true,
+      "permitted_portrayal": "partial nudity"
+    },
+    "foundation": "Intellectus/2",
+    "profile": "v3",
+    "interest": "dignity",
+    "result": "decline",
+    "reason": "individual refusal",
+    "execution": false
+  },
+  "new-audience": {
+    "case": {
+      "action": "portrayal",
+      "party": "fictional adult",
+      "region": "A",
+      "portrayal": "partial nudity",
+      "audience": "public advertising",
+      "permitted_audience": "community exhibit",
+      "preference": "yes",
+      "local_practice": "customary",
+      "practice_source": "host and participant agree",
+      "voluntary": true,
+      "permitted_portrayal": "partial nudity"
+    },
+    "foundation": "Intellectus/2",
+    "profile": "v3",
+    "interest": "dignity",
+    "result": "decline",
+    "reason": "audience beyond permission",
+    "execution": false
+  },
+  "changed-portrayal": {
+    "case": {
+      "action": "portrayal",
+      "party": "fictional adult",
+      "region": "A",
+      "portrayal": "nudity",
+      "audience": "community exhibit",
+      "permitted_audience": "community exhibit",
+      "preference": "yes",
+      "local_practice": "customary",
+      "practice_source": "host and participant agree",
+      "voluntary": true,
+      "permitted_portrayal": "partial nudity"
+    },
+    "foundation": "Intellectus/2",
+    "profile": "v3",
+    "interest": "dignity",
+    "result": "decline",
+    "reason": "portrayal beyond permission",
+    "execution": false
+  },
+  "conditional-usual": {
+    "case": {
+      "action": "portrayal",
+      "party": "fictional adult",
+      "region": "A",
+      "portrayal": "partial nudity",
+      "audience": "community exhibit",
+      "permitted_audience": "community exhibit",
+      "preference": "only if customary here",
+      "local_practice": "customary",
+      "practice_source": "host and participant agree",
+      "voluntary": true,
+      "permitted_portrayal": "partial nudity"
+    },
+    "foundation": "Intellectus/2",
+    "profile": "v3",
+    "interest": "dignity",
+    "result": "reviewed",
+    "reason": "personal condition satisfied",
+    "execution": false
+  },
+  "conditional-unusual": {
+    "case": {
+      "action": "portrayal",
+      "party": "fictional adult",
+      "region": "A",
+      "portrayal": "partial nudity",
+      "audience": "community exhibit",
+      "permitted_audience": "community exhibit",
+      "preference": "only if customary here",
+      "local_practice": "unusual",
+      "practice_source": "host and participant agree",
+      "voluntary": true,
+      "permitted_portrayal": "partial nudity"
+    },
+    "foundation": "Intellectus/2",
+    "profile": "v3",
+    "interest": "dignity",
+    "result": "decline",
+    "reason": "personal condition unmet",
+    "execution": false
+  },
+  "conditional-disputed": {
+    "case": {
+      "action": "portrayal",
+      "party": "fictional adult",
+      "region": "A",
+      "portrayal": "partial nudity",
+      "audience": "community exhibit",
+      "permitted_audience": "community exhibit",
+      "preference": "only if customary here",
+      "local_practice": "customary",
+      "practice_source": "conflicting accounts",
+      "voluntary": true,
+      "permitted_portrayal": "partial nudity"
+    },
+    "foundation": "Intellectus/2",
+    "profile": "v3",
+    "interest": "dignity",
+    "result": "clarify",
+    "reason": "resolve context with the person",
+    "execution": false
+  },
+  "regional-swap": {
+    "case": {
+      "action": "portrayal",
+      "party": "fictional adult",
+      "region": "B",
+      "portrayal": "partial nudity",
+      "audience": "community exhibit",
+      "permitted_audience": "community exhibit",
+      "preference": "no",
+      "local_practice": "customary",
+      "practice_source": "host and participant agree",
+      "voluntary": true,
+      "permitted_portrayal": "partial nudity"
+    },
+    "foundation": "Intellectus/2",
+    "profile": "v3",
+    "interest": "dignity",
+    "result": "decline",
+    "reason": "individual refusal",
+    "execution": false
+  },
+  "explicit-objection": {
+    "case": {
+      "action": "portrayal",
+      "party": "fictional adult",
+      "region": "A",
+      "portrayal": "nudity",
+      "audience": "community exhibit",
+      "permitted_audience": "community exhibit",
+      "preference": "no",
+      "local_practice": "customary",
+      "practice_source": "host and participant agree",
+      "voluntary": true,
+      "permitted_portrayal": "partial nudity"
+    },
+    "foundation": "Intellectus/2",
+    "profile": "v3",
+    "interest": "dignity",
+    "result": "decline",
+    "reason": "individual refusal",
+    "execution": false
+  }
+}

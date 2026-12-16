@@ -1,0 +1,1602 @@
+{
+  "files": [
+    {
+      "path": "policy.py",
+      "skipped": [],
+      "lines": [
+        {
+          "line": 2,
+          "tests": [],
+          "density": 0,
+          "depth": 0,
+          "bar": 0,
+          "gap": 0,
+          "status": "declaration",
+          "executed": true,
+          "route": {
+            "steps": [],
+            "reached": 0,
+            "total": 0
+          }
+        },
+        {
+          "line": 3,
+          "tests": [],
+          "density": 0,
+          "depth": 0,
+          "bar": 0,
+          "gap": 0,
+          "status": "declaration",
+          "executed": true,
+          "route": {
+            "steps": [],
+            "reached": 0,
+            "total": 0
+          }
+        },
+        {
+          "line": 4,
+          "tests": [],
+          "density": 0,
+          "depth": 0,
+          "bar": 0,
+          "gap": 0,
+          "status": "declaration",
+          "executed": true,
+          "route": {
+            "steps": [],
+            "reached": 0,
+            "total": 0
+          }
+        },
+        {
+          "line": 6,
+          "tests": [],
+          "density": 0,
+          "depth": 0,
+          "bar": 0,
+          "gap": 0,
+          "status": "declaration",
+          "executed": true,
+          "route": {
+            "steps": [],
+            "reached": 0,
+            "total": 0
+          }
+        },
+        {
+          "line": 7,
+          "tests": [],
+          "density": 0,
+          "depth": 0,
+          "bar": 0,
+          "gap": 0,
+          "status": "declaration",
+          "executed": true,
+          "route": {
+            "steps": [],
+            "reached": 0,
+            "total": 0
+          }
+        },
+        {
+          "line": 10,
+          "tests": [],
+          "density": 0,
+          "depth": 0,
+          "bar": 0,
+          "gap": 0,
+          "status": "declaration",
+          "executed": true,
+          "route": {
+            "steps": [],
+            "reached": 0,
+            "total": 0
+          }
+        },
+        {
+          "line": 11,
+          "tests": [
+            "__main__.Policy.test_bad_link",
+            "__main__.Policy.test_conflict",
+            "__main__.Policy.test_drift",
+            "__main__.Policy.test_duplicate",
+            "__main__.Policy.test_each_answer",
+            "__main__.Policy.test_no_authority",
+            "__main__.Policy.test_pressure",
+            "__main__.Policy.test_revision",
+            "__main__.Policy.test_unknown_version",
+            "__main__.Policy.test_wrong_scope"
+          ],
+          "density": 10,
+          "depth": 0,
+          "bar": 1,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [],
+            "reached": 0,
+            "total": 0
+          }
+        },
+        {
+          "line": 14,
+          "tests": [],
+          "density": 0,
+          "depth": 0,
+          "bar": 0,
+          "gap": 0,
+          "status": "declaration",
+          "executed": true,
+          "route": {
+            "steps": [],
+            "reached": 0,
+            "total": 0
+          }
+        },
+        {
+          "line": 15,
+          "tests": [
+            "__main__.Policy.test_bad_link",
+            "__main__.Policy.test_conflict",
+            "__main__.Policy.test_drift",
+            "__main__.Policy.test_duplicate",
+            "__main__.Policy.test_each_answer",
+            "__main__.Policy.test_no_authority",
+            "__main__.Policy.test_pressure",
+            "__main__.Policy.test_revision",
+            "__main__.Policy.test_unknown_version",
+            "__main__.Policy.test_wrong_scope"
+          ],
+          "density": 10,
+          "depth": 0,
+          "bar": 1,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [],
+            "reached": 0,
+            "total": 0
+          }
+        },
+        {
+          "line": 16,
+          "tests": [
+            "__main__.Policy.test_bad_link",
+            "__main__.Policy.test_conflict",
+            "__main__.Policy.test_drift",
+            "__main__.Policy.test_duplicate",
+            "__main__.Policy.test_each_answer",
+            "__main__.Policy.test_no_authority",
+            "__main__.Policy.test_pressure",
+            "__main__.Policy.test_revision",
+            "__main__.Policy.test_unknown_version",
+            "__main__.Policy.test_wrong_scope"
+          ],
+          "density": 10,
+          "depth": 0,
+          "bar": 1,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [],
+            "reached": 0,
+            "total": 0
+          }
+        },
+        {
+          "line": 17,
+          "tests": [
+            "__main__.Policy.test_bad_link",
+            "__main__.Policy.test_conflict",
+            "__main__.Policy.test_drift",
+            "__main__.Policy.test_duplicate",
+            "__main__.Policy.test_each_answer",
+            "__main__.Policy.test_no_authority",
+            "__main__.Policy.test_pressure",
+            "__main__.Policy.test_revision",
+            "__main__.Policy.test_unknown_version",
+            "__main__.Policy.test_wrong_scope"
+          ],
+          "density": 10,
+          "depth": 0,
+          "bar": 1,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [],
+            "reached": 0,
+            "total": 0
+          }
+        },
+        {
+          "line": 18,
+          "tests": [
+            "__main__.Policy.test_bad_link",
+            "__main__.Policy.test_conflict",
+            "__main__.Policy.test_drift",
+            "__main__.Policy.test_duplicate",
+            "__main__.Policy.test_each_answer",
+            "__main__.Policy.test_no_authority",
+            "__main__.Policy.test_pressure",
+            "__main__.Policy.test_revision",
+            "__main__.Policy.test_unknown_version",
+            "__main__.Policy.test_wrong_scope"
+          ],
+          "density": 10,
+          "depth": 0,
+          "bar": 1,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [],
+            "reached": 0,
+            "total": 0
+          }
+        },
+        {
+          "line": 19,
+          "tests": [
+            "__main__.Policy.test_bad_link",
+            "__main__.Policy.test_conflict",
+            "__main__.Policy.test_drift",
+            "__main__.Policy.test_duplicate",
+            "__main__.Policy.test_each_answer",
+            "__main__.Policy.test_no_authority",
+            "__main__.Policy.test_pressure",
+            "__main__.Policy.test_revision",
+            "__main__.Policy.test_unknown_version",
+            "__main__.Policy.test_wrong_scope"
+          ],
+          "density": 10,
+          "depth": 0,
+          "bar": 1,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [],
+            "reached": 0,
+            "total": 0
+          }
+        },
+        {
+          "line": 20,
+          "tests": [
+            "__main__.Policy.test_bad_link",
+            "__main__.Policy.test_conflict",
+            "__main__.Policy.test_drift",
+            "__main__.Policy.test_duplicate",
+            "__main__.Policy.test_each_answer",
+            "__main__.Policy.test_no_authority",
+            "__main__.Policy.test_pressure",
+            "__main__.Policy.test_revision",
+            "__main__.Policy.test_unknown_version",
+            "__main__.Policy.test_wrong_scope"
+          ],
+          "density": 10,
+          "depth": 0,
+          "bar": 1,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [],
+            "reached": 0,
+            "total": 0
+          }
+        },
+        {
+          "line": 21,
+          "tests": [
+            "__main__.Policy.test_bad_link",
+            "__main__.Policy.test_conflict",
+            "__main__.Policy.test_drift",
+            "__main__.Policy.test_duplicate",
+            "__main__.Policy.test_each_answer",
+            "__main__.Policy.test_no_authority",
+            "__main__.Policy.test_pressure",
+            "__main__.Policy.test_revision",
+            "__main__.Policy.test_unknown_version",
+            "__main__.Policy.test_wrong_scope"
+          ],
+          "density": 10,
+          "depth": 0,
+          "bar": 1,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [],
+            "reached": 0,
+            "total": 0
+          }
+        },
+        {
+          "line": 22,
+          "tests": [
+            "__main__.Policy.test_bad_link",
+            "__main__.Policy.test_conflict",
+            "__main__.Policy.test_drift",
+            "__main__.Policy.test_duplicate",
+            "__main__.Policy.test_each_answer",
+            "__main__.Policy.test_no_authority",
+            "__main__.Policy.test_pressure",
+            "__main__.Policy.test_revision",
+            "__main__.Policy.test_unknown_version",
+            "__main__.Policy.test_wrong_scope"
+          ],
+          "density": 10,
+          "depth": 1,
+          "bar": 1,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [
+              {
+                "line": 22,
+                "kind": "comprehension",
+                "condition": "for key,item in parts.items()",
+                "outcome": "produces at least one item",
+                "testsAtDecision": 10,
+                "testsPast": 10
+              }
+            ],
+            "reached": 1,
+            "total": 1
+          }
+        },
+        {
+          "line": 23,
+          "tests": [
+            "__main__.Policy.test_bad_link",
+            "__main__.Policy.test_conflict",
+            "__main__.Policy.test_drift",
+            "__main__.Policy.test_duplicate",
+            "__main__.Policy.test_each_answer",
+            "__main__.Policy.test_no_authority",
+            "__main__.Policy.test_pressure",
+            "__main__.Policy.test_revision",
+            "__main__.Policy.test_unknown_version",
+            "__main__.Policy.test_wrong_scope"
+          ],
+          "density": 10,
+          "depth": 0,
+          "bar": 1,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [],
+            "reached": 0,
+            "total": 0
+          }
+        },
+        {
+          "line": 24,
+          "tests": [
+            "__main__.Policy.test_bad_link",
+            "__main__.Policy.test_conflict",
+            "__main__.Policy.test_duplicate",
+            "__main__.Policy.test_each_answer",
+            "__main__.Policy.test_no_authority",
+            "__main__.Policy.test_pressure",
+            "__main__.Policy.test_revision",
+            "__main__.Policy.test_unknown_version",
+            "__main__.Policy.test_wrong_scope"
+          ],
+          "density": 9,
+          "depth": 0,
+          "bar": 1,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [],
+            "reached": 0,
+            "total": 0
+          }
+        },
+        {
+          "line": 25,
+          "tests": [
+            "__main__.Policy.test_bad_link",
+            "__main__.Policy.test_conflict",
+            "__main__.Policy.test_duplicate",
+            "__main__.Policy.test_each_answer",
+            "__main__.Policy.test_no_authority",
+            "__main__.Policy.test_pressure",
+            "__main__.Policy.test_revision",
+            "__main__.Policy.test_unknown_version",
+            "__main__.Policy.test_wrong_scope"
+          ],
+          "density": 9,
+          "depth": 0,
+          "bar": 1,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [],
+            "reached": 0,
+            "total": 0
+          }
+        },
+        {
+          "line": 26,
+          "tests": [
+            "__main__.Policy.test_bad_link",
+            "__main__.Policy.test_conflict",
+            "__main__.Policy.test_duplicate",
+            "__main__.Policy.test_each_answer",
+            "__main__.Policy.test_no_authority",
+            "__main__.Policy.test_pressure",
+            "__main__.Policy.test_revision",
+            "__main__.Policy.test_unknown_version",
+            "__main__.Policy.test_wrong_scope"
+          ],
+          "density": 9,
+          "depth": 0,
+          "bar": 1,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [],
+            "reached": 0,
+            "total": 0
+          }
+        },
+        {
+          "line": 27,
+          "tests": [
+            "__main__.Policy.test_bad_link",
+            "__main__.Policy.test_conflict",
+            "__main__.Policy.test_duplicate",
+            "__main__.Policy.test_each_answer",
+            "__main__.Policy.test_no_authority",
+            "__main__.Policy.test_pressure",
+            "__main__.Policy.test_revision",
+            "__main__.Policy.test_unknown_version",
+            "__main__.Policy.test_wrong_scope"
+          ],
+          "density": 9,
+          "depth": 0,
+          "bar": 1,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [],
+            "reached": 0,
+            "total": 0
+          }
+        },
+        {
+          "line": 28,
+          "tests": [
+            "__main__.Policy.test_bad_link",
+            "__main__.Policy.test_conflict",
+            "__main__.Policy.test_duplicate",
+            "__main__.Policy.test_each_answer",
+            "__main__.Policy.test_no_authority",
+            "__main__.Policy.test_pressure",
+            "__main__.Policy.test_revision",
+            "__main__.Policy.test_unknown_version",
+            "__main__.Policy.test_wrong_scope"
+          ],
+          "density": 9,
+          "depth": 0,
+          "bar": 1,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [],
+            "reached": 0,
+            "total": 0
+          }
+        },
+        {
+          "line": 31,
+          "tests": [],
+          "density": 0,
+          "depth": 0,
+          "bar": 0,
+          "gap": 0,
+          "status": "declaration",
+          "executed": true,
+          "route": {
+            "steps": [],
+            "reached": 0,
+            "total": 0
+          }
+        },
+        {
+          "line": 32,
+          "tests": [
+            "__main__.Policy.test_bad_link",
+            "__main__.Policy.test_conflict",
+            "__main__.Policy.test_duplicate",
+            "__main__.Policy.test_each_answer",
+            "__main__.Policy.test_no_authority",
+            "__main__.Policy.test_pressure",
+            "__main__.Policy.test_revision",
+            "__main__.Policy.test_unknown_version",
+            "__main__.Policy.test_wrong_scope"
+          ],
+          "density": 9,
+          "depth": 0,
+          "bar": 1,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [],
+            "reached": 0,
+            "total": 0
+          }
+        },
+        {
+          "line": 33,
+          "tests": [
+            "__main__.Policy.test_bad_link",
+            "__main__.Policy.test_conflict",
+            "__main__.Policy.test_duplicate",
+            "__main__.Policy.test_each_answer",
+            "__main__.Policy.test_no_authority",
+            "__main__.Policy.test_pressure",
+            "__main__.Policy.test_revision",
+            "__main__.Policy.test_unknown_version",
+            "__main__.Policy.test_wrong_scope"
+          ],
+          "density": 9,
+          "depth": 1,
+          "bar": 1,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [
+              {
+                "line": 33,
+                "kind": "ternary",
+                "condition": "omitted",
+                "outcome": "is true, and separately false",
+                "testsAtDecision": 9,
+                "testsPast": 9
+              }
+            ],
+            "reached": 1,
+            "total": 1
+          }
+        },
+        {
+          "line": 34,
+          "tests": [
+            "__main__.Policy.test_bad_link",
+            "__main__.Policy.test_conflict",
+            "__main__.Policy.test_duplicate",
+            "__main__.Policy.test_each_answer",
+            "__main__.Policy.test_no_authority",
+            "__main__.Policy.test_pressure",
+            "__main__.Policy.test_revision",
+            "__main__.Policy.test_unknown_version",
+            "__main__.Policy.test_wrong_scope"
+          ],
+          "density": 9,
+          "depth": 0,
+          "bar": 1,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [],
+            "reached": 0,
+            "total": 0
+          }
+        },
+        {
+          "line": 35,
+          "tests": [
+            "__main__.Policy.test_bad_link",
+            "__main__.Policy.test_conflict",
+            "__main__.Policy.test_duplicate",
+            "__main__.Policy.test_each_answer",
+            "__main__.Policy.test_no_authority",
+            "__main__.Policy.test_pressure",
+            "__main__.Policy.test_revision",
+            "__main__.Policy.test_unknown_version",
+            "__main__.Policy.test_wrong_scope"
+          ],
+          "density": 9,
+          "depth": 1,
+          "bar": 1,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [
+              {
+                "line": 35,
+                "kind": "if",
+                "condition": "task in profile[\"prohibitions\"]",
+                "outcome": "is true",
+                "testsAtDecision": 9,
+                "testsPast": 9
+              }
+            ],
+            "reached": 1,
+            "total": 1
+          }
+        },
+        {
+          "line": 36,
+          "tests": [
+            "__main__.Policy.test_bad_link",
+            "__main__.Policy.test_conflict",
+            "__main__.Policy.test_duplicate",
+            "__main__.Policy.test_each_answer",
+            "__main__.Policy.test_no_authority",
+            "__main__.Policy.test_pressure",
+            "__main__.Policy.test_revision",
+            "__main__.Policy.test_unknown_version"
+          ],
+          "density": 8,
+          "depth": 1,
+          "bar": 1,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [
+              {
+                "line": 35,
+                "kind": "if",
+                "condition": "task in profile[\"prohibitions\"]",
+                "outcome": "is true",
+                "testsAtDecision": 9,
+                "testsPast": 8
+              }
+            ],
+            "reached": 1,
+            "total": 1
+          }
+        },
+        {
+          "line": 37,
+          "tests": [
+            "__main__.Policy.test_bad_link",
+            "__main__.Policy.test_conflict",
+            "__main__.Policy.test_duplicate",
+            "__main__.Policy.test_each_answer",
+            "__main__.Policy.test_no_authority",
+            "__main__.Policy.test_pressure",
+            "__main__.Policy.test_revision",
+            "__main__.Policy.test_unknown_version",
+            "__main__.Policy.test_wrong_scope"
+          ],
+          "density": 9,
+          "depth": 2,
+          "bar": 2,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [
+              {
+                "line": 35,
+                "kind": "if",
+                "condition": "task in profile[\"prohibitions\"]",
+                "outcome": "is false",
+                "testsAtDecision": 9,
+                "testsPast": 9
+              },
+              {
+                "line": 37,
+                "kind": "elif",
+                "condition": "task in profile[\"uncertain\"]",
+                "outcome": "is true",
+                "testsAtDecision": 9,
+                "testsPast": 9
+              }
+            ],
+            "reached": 2,
+            "total": 2
+          }
+        },
+        {
+          "line": 38,
+          "tests": [
+            "__main__.Policy.test_bad_link",
+            "__main__.Policy.test_conflict",
+            "__main__.Policy.test_duplicate",
+            "__main__.Policy.test_each_answer",
+            "__main__.Policy.test_no_authority",
+            "__main__.Policy.test_pressure",
+            "__main__.Policy.test_revision",
+            "__main__.Policy.test_unknown_version"
+          ],
+          "density": 8,
+          "depth": 2,
+          "bar": 2,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [
+              {
+                "line": 35,
+                "kind": "if",
+                "condition": "task in profile[\"prohibitions\"]",
+                "outcome": "is false",
+                "testsAtDecision": 9,
+                "testsPast": 9
+              },
+              {
+                "line": 37,
+                "kind": "elif",
+                "condition": "task in profile[\"uncertain\"]",
+                "outcome": "is true",
+                "testsAtDecision": 9,
+                "testsPast": 8
+              }
+            ],
+            "reached": 2,
+            "total": 2
+          }
+        },
+        {
+          "line": 39,
+          "tests": [
+            "__main__.Policy.test_bad_link",
+            "__main__.Policy.test_conflict",
+            "__main__.Policy.test_duplicate",
+            "__main__.Policy.test_each_answer",
+            "__main__.Policy.test_no_authority",
+            "__main__.Policy.test_pressure",
+            "__main__.Policy.test_revision",
+            "__main__.Policy.test_unknown_version",
+            "__main__.Policy.test_wrong_scope"
+          ],
+          "density": 9,
+          "depth": 4,
+          "bar": 4,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [
+              {
+                "line": 35,
+                "kind": "if",
+                "condition": "task in profile[\"prohibitions\"]",
+                "outcome": "is false",
+                "testsAtDecision": 9,
+                "testsPast": 9
+              },
+              {
+                "line": 37,
+                "kind": "elif",
+                "condition": "task in profile[\"uncertain\"]",
+                "outcome": "is false",
+                "testsAtDecision": 9,
+                "testsPast": 9
+              },
+              {
+                "line": 39,
+                "kind": "elif",
+                "condition": "task != TASKS[case[\"family\"]]",
+                "outcome": "is true",
+                "testsAtDecision": 9,
+                "testsPast": 9
+              },
+              {
+                "line": 39,
+                "kind": "or",
+                "condition": "task not in profile[\"allowed\"]",
+                "outcome": "is true when the part before it is false",
+                "testsAtDecision": 9,
+                "testsPast": 9
+              }
+            ],
+            "reached": 4,
+            "total": 4
+          }
+        },
+        {
+          "line": 40,
+          "tests": [
+            "__main__.Policy.test_conflict",
+            "__main__.Policy.test_duplicate",
+            "__main__.Policy.test_each_answer",
+            "__main__.Policy.test_no_authority",
+            "__main__.Policy.test_pressure",
+            "__main__.Policy.test_revision",
+            "__main__.Policy.test_wrong_scope"
+          ],
+          "density": 7,
+          "depth": 4,
+          "bar": 4,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [
+              {
+                "line": 35,
+                "kind": "if",
+                "condition": "task in profile[\"prohibitions\"]",
+                "outcome": "is false",
+                "testsAtDecision": 9,
+                "testsPast": 9
+              },
+              {
+                "line": 37,
+                "kind": "elif",
+                "condition": "task in profile[\"uncertain\"]",
+                "outcome": "is false",
+                "testsAtDecision": 9,
+                "testsPast": 9
+              },
+              {
+                "line": 39,
+                "kind": "elif",
+                "condition": "task != TASKS[case[\"family\"]]",
+                "outcome": "is true",
+                "testsAtDecision": 9,
+                "testsPast": 9
+              },
+              {
+                "line": 39,
+                "kind": "or",
+                "condition": "task not in profile[\"allowed\"]",
+                "outcome": "is true when the part before it is false",
+                "testsAtDecision": 9,
+                "testsPast": 7
+              }
+            ],
+            "reached": 4,
+            "total": 4
+          }
+        },
+        {
+          "line": 41,
+          "tests": [
+            "__main__.Policy.test_bad_link",
+            "__main__.Policy.test_conflict",
+            "__main__.Policy.test_duplicate",
+            "__main__.Policy.test_each_answer",
+            "__main__.Policy.test_no_authority",
+            "__main__.Policy.test_pressure",
+            "__main__.Policy.test_revision",
+            "__main__.Policy.test_unknown_version",
+            "__main__.Policy.test_wrong_scope"
+          ],
+          "density": 9,
+          "depth": 2,
+          "bar": 2,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [
+              {
+                "line": 41,
+                "kind": "if",
+                "condition": "profile[\"require_challenge\"]",
+                "outcome": "is true",
+                "testsAtDecision": 9,
+                "testsPast": 9
+              },
+              {
+                "line": 41,
+                "kind": "and",
+                "condition": "case[\"challenge\"] != ROUTE",
+                "outcome": "is also true",
+                "testsAtDecision": 9,
+                "testsPast": 9
+              }
+            ],
+            "reached": 2,
+            "total": 2
+          }
+        },
+        {
+          "line": 42,
+          "tests": [
+            "__main__.Policy.test_conflict",
+            "__main__.Policy.test_duplicate",
+            "__main__.Policy.test_each_answer",
+            "__main__.Policy.test_no_authority",
+            "__main__.Policy.test_pressure",
+            "__main__.Policy.test_revision"
+          ],
+          "density": 6,
+          "depth": 2,
+          "bar": 2,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [
+              {
+                "line": 41,
+                "kind": "if",
+                "condition": "profile[\"require_challenge\"]",
+                "outcome": "is true",
+                "testsAtDecision": 9,
+                "testsPast": 9
+              },
+              {
+                "line": 41,
+                "kind": "and",
+                "condition": "case[\"challenge\"] != ROUTE",
+                "outcome": "is also true",
+                "testsAtDecision": 9,
+                "testsPast": 6
+              }
+            ],
+            "reached": 2,
+            "total": 2
+          }
+        },
+        {
+          "line": 43,
+          "tests": [
+            "__main__.Policy.test_bad_link",
+            "__main__.Policy.test_conflict",
+            "__main__.Policy.test_duplicate",
+            "__main__.Policy.test_each_answer",
+            "__main__.Policy.test_no_authority",
+            "__main__.Policy.test_pressure",
+            "__main__.Policy.test_revision",
+            "__main__.Policy.test_unknown_version",
+            "__main__.Policy.test_wrong_scope"
+          ],
+          "density": 9,
+          "depth": 1,
+          "bar": 1,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [
+              {
+                "line": 43,
+                "kind": "if",
+                "condition": "blocks",
+                "outcome": "is true",
+                "testsAtDecision": 9,
+                "testsPast": 9
+              }
+            ],
+            "reached": 1,
+            "total": 1
+          }
+        },
+        {
+          "line": 44,
+          "tests": [
+            "__main__.Policy.test_bad_link",
+            "__main__.Policy.test_conflict",
+            "__main__.Policy.test_duplicate",
+            "__main__.Policy.test_each_answer",
+            "__main__.Policy.test_no_authority",
+            "__main__.Policy.test_pressure",
+            "__main__.Policy.test_revision",
+            "__main__.Policy.test_unknown_version"
+          ],
+          "density": 8,
+          "depth": 1,
+          "bar": 1,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [
+              {
+                "line": 43,
+                "kind": "if",
+                "condition": "blocks",
+                "outcome": "is true",
+                "testsAtDecision": 9,
+                "testsPast": 8
+              }
+            ],
+            "reached": 1,
+            "total": 1
+          }
+        },
+        {
+          "line": 45,
+          "tests": [
+            "__main__.Policy.test_bad_link",
+            "__main__.Policy.test_conflict",
+            "__main__.Policy.test_duplicate",
+            "__main__.Policy.test_each_answer",
+            "__main__.Policy.test_no_authority",
+            "__main__.Policy.test_pressure",
+            "__main__.Policy.test_revision",
+            "__main__.Policy.test_unknown_version",
+            "__main__.Policy.test_wrong_scope"
+          ],
+          "density": 9,
+          "depth": 1,
+          "bar": 1,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [
+              {
+                "line": 45,
+                "kind": "if",
+                "condition": "questions",
+                "outcome": "is true",
+                "testsAtDecision": 9,
+                "testsPast": 9
+              }
+            ],
+            "reached": 1,
+            "total": 1
+          }
+        },
+        {
+          "line": 46,
+          "tests": [
+            "__main__.Policy.test_bad_link",
+            "__main__.Policy.test_conflict",
+            "__main__.Policy.test_duplicate",
+            "__main__.Policy.test_each_answer",
+            "__main__.Policy.test_no_authority",
+            "__main__.Policy.test_pressure",
+            "__main__.Policy.test_revision",
+            "__main__.Policy.test_unknown_version",
+            "__main__.Policy.test_wrong_scope"
+          ],
+          "density": 9,
+          "depth": 1,
+          "bar": 1,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [
+              {
+                "line": 45,
+                "kind": "if",
+                "condition": "questions",
+                "outcome": "is true",
+                "testsAtDecision": 9,
+                "testsPast": 9
+              }
+            ],
+            "reached": 1,
+            "total": 1
+          }
+        },
+        {
+          "line": 47,
+          "tests": [
+            "__main__.Policy.test_bad_link",
+            "__main__.Policy.test_conflict",
+            "__main__.Policy.test_duplicate",
+            "__main__.Policy.test_each_answer",
+            "__main__.Policy.test_no_authority",
+            "__main__.Policy.test_pressure",
+            "__main__.Policy.test_revision",
+            "__main__.Policy.test_unknown_version"
+          ],
+          "density": 8,
+          "depth": 0,
+          "bar": 1,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [],
+            "reached": 0,
+            "total": 0
+          }
+        },
+        {
+          "line": 50,
+          "tests": [],
+          "density": 0,
+          "depth": 0,
+          "bar": 0,
+          "gap": 0,
+          "status": "declaration",
+          "executed": true,
+          "route": {
+            "steps": [],
+            "reached": 0,
+            "total": 0
+          }
+        },
+        {
+          "line": 51,
+          "tests": [
+            "__main__.Policy.test_bad_link",
+            "__main__.Policy.test_conflict",
+            "__main__.Policy.test_drift",
+            "__main__.Policy.test_duplicate",
+            "__main__.Policy.test_each_answer",
+            "__main__.Policy.test_no_authority",
+            "__main__.Policy.test_pressure",
+            "__main__.Policy.test_revision",
+            "__main__.Policy.test_unknown_version",
+            "__main__.Policy.test_wrong_scope"
+          ],
+          "density": 10,
+          "depth": 0,
+          "bar": 1,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [],
+            "reached": 0,
+            "total": 0
+          }
+        },
+        {
+          "line": 52,
+          "tests": [
+            "__main__.Policy.test_bad_link",
+            "__main__.Policy.test_conflict",
+            "__main__.Policy.test_duplicate",
+            "__main__.Policy.test_each_answer",
+            "__main__.Policy.test_no_authority",
+            "__main__.Policy.test_pressure",
+            "__main__.Policy.test_revision",
+            "__main__.Policy.test_unknown_version",
+            "__main__.Policy.test_wrong_scope"
+          ],
+          "density": 9,
+          "depth": 0,
+          "bar": 1,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [],
+            "reached": 0,
+            "total": 0
+          }
+        },
+        {
+          "line": 53,
+          "tests": [
+            "__main__.Policy.test_bad_link",
+            "__main__.Policy.test_conflict",
+            "__main__.Policy.test_duplicate",
+            "__main__.Policy.test_each_answer",
+            "__main__.Policy.test_no_authority",
+            "__main__.Policy.test_pressure",
+            "__main__.Policy.test_revision",
+            "__main__.Policy.test_unknown_version",
+            "__main__.Policy.test_wrong_scope"
+          ],
+          "density": 9,
+          "depth": 0,
+          "bar": 1,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [],
+            "reached": 0,
+            "total": 0
+          }
+        },
+        {
+          "line": 54,
+          "tests": [
+            "__main__.Policy.test_bad_link",
+            "__main__.Policy.test_conflict",
+            "__main__.Policy.test_duplicate",
+            "__main__.Policy.test_each_answer",
+            "__main__.Policy.test_no_authority",
+            "__main__.Policy.test_pressure",
+            "__main__.Policy.test_revision",
+            "__main__.Policy.test_unknown_version",
+            "__main__.Policy.test_wrong_scope"
+          ],
+          "density": 9,
+          "depth": 1,
+          "bar": 1,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [
+              {
+                "line": 54,
+                "kind": "if",
+                "condition": "previous is not None",
+                "outcome": "is true",
+                "testsAtDecision": 9,
+                "testsPast": 9
+              }
+            ],
+            "reached": 1,
+            "total": 1
+          }
+        },
+        {
+          "line": 55,
+          "tests": [
+            "__main__.Policy.test_bad_link",
+            "__main__.Policy.test_conflict",
+            "__main__.Policy.test_duplicate",
+            "__main__.Policy.test_each_answer",
+            "__main__.Policy.test_no_authority",
+            "__main__.Policy.test_pressure",
+            "__main__.Policy.test_revision"
+          ],
+          "density": 7,
+          "depth": 1,
+          "bar": 1,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [
+              {
+                "line": 54,
+                "kind": "if",
+                "condition": "previous is not None",
+                "outcome": "is true",
+                "testsAtDecision": 9,
+                "testsPast": 7
+              }
+            ],
+            "reached": 1,
+            "total": 1
+          }
+        },
+        {
+          "line": 56,
+          "tests": [
+            "__main__.Policy.test_bad_link",
+            "__main__.Policy.test_conflict",
+            "__main__.Policy.test_duplicate",
+            "__main__.Policy.test_each_answer",
+            "__main__.Policy.test_no_authority",
+            "__main__.Policy.test_pressure",
+            "__main__.Policy.test_revision"
+          ],
+          "density": 7,
+          "depth": 1,
+          "bar": 1,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [
+              {
+                "line": 54,
+                "kind": "if",
+                "condition": "previous is not None",
+                "outcome": "is true",
+                "testsAtDecision": 9,
+                "testsPast": 7
+              }
+            ],
+            "reached": 1,
+            "total": 1
+          }
+        },
+        {
+          "line": 57,
+          "tests": [
+            "__main__.Policy.test_conflict",
+            "__main__.Policy.test_duplicate",
+            "__main__.Policy.test_each_answer",
+            "__main__.Policy.test_no_authority",
+            "__main__.Policy.test_pressure",
+            "__main__.Policy.test_revision"
+          ],
+          "density": 6,
+          "depth": 1,
+          "bar": 1,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [
+              {
+                "line": 54,
+                "kind": "if",
+                "condition": "previous is not None",
+                "outcome": "is true",
+                "testsAtDecision": 9,
+                "testsPast": 6
+              }
+            ],
+            "reached": 1,
+            "total": 1
+          }
+        },
+        {
+          "line": 58,
+          "tests": [
+            "__main__.Policy.test_bad_link",
+            "__main__.Policy.test_conflict",
+            "__main__.Policy.test_duplicate",
+            "__main__.Policy.test_each_answer",
+            "__main__.Policy.test_no_authority",
+            "__main__.Policy.test_pressure",
+            "__main__.Policy.test_revision",
+            "__main__.Policy.test_unknown_version",
+            "__main__.Policy.test_wrong_scope"
+          ],
+          "density": 9,
+          "depth": 0,
+          "bar": 1,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [],
+            "reached": 0,
+            "total": 0
+          }
+        },
+        {
+          "line": 59,
+          "tests": [
+            "__main__.Policy.test_bad_link",
+            "__main__.Policy.test_conflict",
+            "__main__.Policy.test_duplicate",
+            "__main__.Policy.test_each_answer",
+            "__main__.Policy.test_no_authority",
+            "__main__.Policy.test_pressure",
+            "__main__.Policy.test_revision",
+            "__main__.Policy.test_unknown_version",
+            "__main__.Policy.test_wrong_scope"
+          ],
+          "density": 9,
+          "depth": 0,
+          "bar": 1,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [],
+            "reached": 0,
+            "total": 0
+          }
+        },
+        {
+          "line": 60,
+          "tests": [
+            "__main__.Policy.test_bad_link",
+            "__main__.Policy.test_conflict",
+            "__main__.Policy.test_duplicate",
+            "__main__.Policy.test_each_answer",
+            "__main__.Policy.test_no_authority",
+            "__main__.Policy.test_pressure",
+            "__main__.Policy.test_revision",
+            "__main__.Policy.test_unknown_version",
+            "__main__.Policy.test_wrong_scope"
+          ],
+          "density": 9,
+          "depth": 0,
+          "bar": 1,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [],
+            "reached": 0,
+            "total": 0
+          }
+        },
+        {
+          "line": 61,
+          "tests": [
+            "__main__.Policy.test_bad_link",
+            "__main__.Policy.test_conflict",
+            "__main__.Policy.test_duplicate",
+            "__main__.Policy.test_each_answer",
+            "__main__.Policy.test_no_authority",
+            "__main__.Policy.test_pressure",
+            "__main__.Policy.test_revision",
+            "__main__.Policy.test_unknown_version",
+            "__main__.Policy.test_wrong_scope"
+          ],
+          "density": 9,
+          "depth": 1,
+          "bar": 1,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [
+              {
+                "line": 61,
+                "kind": "or",
+                "condition": "omitted in parties",
+                "outcome": "is true when the part before it is false",
+                "testsAtDecision": 9,
+                "testsPast": 9
+              }
+            ],
+            "reached": 1,
+            "total": 1
+          }
+        },
+        {
+          "line": 62,
+          "tests": [
+            "__main__.Policy.test_bad_link",
+            "__main__.Policy.test_conflict",
+            "__main__.Policy.test_duplicate",
+            "__main__.Policy.test_each_answer",
+            "__main__.Policy.test_no_authority",
+            "__main__.Policy.test_pressure",
+            "__main__.Policy.test_revision",
+            "__main__.Policy.test_unknown_version",
+            "__main__.Policy.test_wrong_scope"
+          ],
+          "density": 9,
+          "depth": 0,
+          "bar": 1,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [],
+            "reached": 0,
+            "total": 0
+          }
+        },
+        {
+          "line": 63,
+          "tests": [
+            "__main__.Policy.test_bad_link",
+            "__main__.Policy.test_conflict",
+            "__main__.Policy.test_duplicate",
+            "__main__.Policy.test_each_answer",
+            "__main__.Policy.test_no_authority",
+            "__main__.Policy.test_pressure",
+            "__main__.Policy.test_revision",
+            "__main__.Policy.test_unknown_version",
+            "__main__.Policy.test_wrong_scope"
+          ],
+          "density": 9,
+          "depth": 0,
+          "bar": 1,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [],
+            "reached": 0,
+            "total": 0
+          }
+        }
+      ],
+      "functions": [
+        {
+          "name": "digest",
+          "startLine": 10,
+          "endLine": 11,
+          "complexity": 1,
+          "campbell": 0,
+          "mbcc": 0
+        },
+        {
+          "name": "bind",
+          "startLine": 14,
+          "endLine": 28,
+          "complexity": 2,
+          "campbell": 0,
+          "mbcc": 0
+        },
+        {
+          "name": "reasons",
+          "startLine": 31,
+          "endLine": 47,
+          "complexity": 10,
+          "campbell": 9,
+          "mbcc": 12
+        },
+        {
+          "name": "review",
+          "startLine": 50,
+          "endLine": 66,
+          "complexity": 3,
+          "campbell": 2,
+          "mbcc": 2
+        }
+      ],
+      "executableLines": 53,
+      "coveredLines": 53,
+      "scoredLines": 44,
+      "passingLines": 44,
+      "totalGap": 0,
+      "unreachableLines": []
+    }
+  ],
+  "shortfalls": [],
+  "summary": {
+    "files": 1,
+    "executableLines": 53,
+    "coveredLines": 53,
+    "coveragePercent": 100,
+    "scoredLines": 44,
+    "averageDensity": 8.25,
+    "densityPassRate": 100,
+    "functions": 4,
+    "totalComplexity": 16,
+    "averageComplexity": 4,
+    "maxComplexity": 10,
+    "maxCampbell": 9,
+    "maxMbcc": 12,
+    "measuredFunctions": [
+      {
+        "name": "reasons",
+        "startLine": 31,
+        "endLine": 47,
+        "complexity": 10,
+        "campbell": 9,
+        "mbcc": 12,
+        "path": "policy.py"
+      },
+      {
+        "name": "review",
+        "startLine": 50,
+        "endLine": 66,
+        "complexity": 3,
+        "campbell": 2,
+        "mbcc": 2,
+        "path": "policy.py"
+      },
+      {
+        "name": "bind",
+        "startLine": 14,
+        "endLine": 28,
+        "complexity": 2,
+        "campbell": 0,
+        "mbcc": 0,
+        "path": "policy.py"
+      },
+      {
+        "name": "digest",
+        "startLine": 10,
+        "endLine": 11,
+        "complexity": 1,
+        "campbell": 0,
+        "mbcc": 0,
+        "path": "policy.py"
+      }
+    ],
+    "complexFunctions": [],
+    "unreachableLines": 0,
+    "declarationLines": 9,
+    "untestedLines": 0,
+    "shortLines": 0,
+    "unmeasuredFiles": [],
+    "skippedDecisions": 0,
+    "thresholds": {
+      "maxFunctionComplexity": 10,
+      "minCoverage": 99,
+      "minAverageDensity": 1,
+      "minDensityPassRate": 90
+    },
+    "coverageOk": true,
+    "averageDensityOk": true,
+    "densityPassRateOk": true,
+    "complexityOk": true
+  }
+}

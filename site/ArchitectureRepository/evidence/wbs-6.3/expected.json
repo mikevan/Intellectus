@@ -1,0 +1,154 @@
+{
+  "notice": {
+    "execute": {
+      "passive": [
+        723,
+        964,
+        760
+      ],
+      "reactive": [
+        723,
+        931,
+        991
+      ]
+    },
+    "refuse": {
+      "passive": [
+        null,
+        931,
+        760
+      ],
+      "reactive": [
+        1020,
+        931,
+        760
+      ]
+    },
+    "inaction": {
+      "passive": [
+        null,
+        931,
+        760
+      ],
+      "reactive": [
+        null,
+        931,
+        760
+      ]
+    }
+  },
+  "verify": {
+    "execute": {
+      "passive": [
+        723,
+        964,
+        760
+      ],
+      "reactive": [
+        723,
+        931,
+        991
+      ]
+    },
+    "refuse": {
+      "passive": [
+        null,
+        931,
+        760
+      ],
+      "reactive": [
+        1020,
+        931,
+        760
+      ]
+    },
+    "inaction": {
+      "passive": [
+        null,
+        931,
+        760
+      ],
+      "reactive": [
+        null,
+        931,
+        760
+      ]
+    }
+  },
+  "lost": {
+    "execute": {
+      "passive": [
+        723,
+        964,
+        760
+      ],
+      "reactive": [
+        723,
+        964,
+        760
+      ]
+    },
+    "refuse": {
+      "passive": [
+        null,
+        931,
+        760
+      ],
+      "reactive": [
+        1020,
+        931,
+        760
+      ]
+    },
+    "inaction": {
+      "passive": [
+        null,
+        931,
+        760
+      ],
+      "reactive": [
+        null,
+        931,
+        760
+      ]
+    }
+  },
+  "false": {
+    "execute": {
+      "passive": [
+        723,
+        964,
+        760
+      ],
+      "reactive": [
+        723,
+        931,
+        991
+      ]
+    },
+    "refuse": {
+      "passive": [
+        null,
+        931,
+        760
+      ],
+      "reactive": [
+        1020,
+        931,
+        991
+      ]
+    },
+    "inaction": {
+      "passive": [
+        null,
+        931,
+        760
+      ],
+      "reactive": [
+        null,
+        931,
+        760
+      ]
+    }
+  }
+}

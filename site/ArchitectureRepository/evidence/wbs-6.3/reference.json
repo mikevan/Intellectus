@@ -1,0 +1,78 @@
+{
+  "notice": {
+    "rule": "notice",
+    "recover": true,
+    "execute": [
+      723,
+      931,
+      991
+    ],
+    "refuse": [
+      1020,
+      931,
+      760
+    ],
+    "inaction": [
+      null,
+      931,
+      760
+    ]
+  },
+  "verify": {
+    "rule": "confirm",
+    "recover": true,
+    "execute": [
+      723,
+      964,
+      760
+    ],
+    "refuse": [
+      1020,
+      931,
+      760
+    ],
+    "inaction": [
+      null,
+      931,
+      760
+    ]
+  },
+  "lost": {
+    "rule": "confirm",
+    "recover": true,
+    "execute": [
+      723,
+      931,
+      991
+    ],
+    "refuse": [
+      1020,
+      931,
+      760
+    ],
+    "inaction": [
+      null,
+      931,
+      760
+    ]
+  },
+  "false": {
+    "rule": "confirm",
+    "recover": false,
+    "execute": [
+      723,
+      964,
+      760
+    ],
+    "refuse": [
+      null,
+      931,
+      760
+    ],
+    "inaction": [
+      null,
+      931,
+      760
+    ]
+  }
+}

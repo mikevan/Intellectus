@@ -1,0 +1,12 @@
+test_blank (__main__.DirectImpact.test_blank) ... ok
+test_examples (__main__.DirectImpact.test_examples) ... ok
+test_invalid (__main__.DirectImpact.test_invalid) ... ok
+test_motive (__main__.DirectImpact.test_motive) ... ok
+test_no_authority (__main__.DirectImpact.test_no_authority) ... ok
+test_scope (__main__.DirectImpact.test_scope) ... ok
+test_unknown (__main__.DirectImpact.test_unknown) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.067s
+
+OK

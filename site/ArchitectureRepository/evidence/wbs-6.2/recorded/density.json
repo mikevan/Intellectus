@@ -1,0 +1,2235 @@
+{
+  "files": [
+    {
+      "path": "policies.py",
+      "skipped": [],
+      "lines": [
+        {
+          "line": 2,
+          "tests": [],
+          "density": 0,
+          "depth": 0,
+          "bar": 0,
+          "gap": 0,
+          "status": "declaration",
+          "executed": true,
+          "route": {
+            "steps": [],
+            "reached": 0,
+            "total": 0
+          }
+        },
+        {
+          "line": 5,
+          "tests": [],
+          "density": 0,
+          "depth": 0,
+          "bar": 0,
+          "gap": 0,
+          "status": "declaration",
+          "executed": true,
+          "route": {
+            "steps": [],
+            "reached": 0,
+            "total": 0
+          }
+        },
+        {
+          "line": 6,
+          "tests": [
+            "__main__.Responses.test_cutoff",
+            "__main__.Responses.test_information_boundary",
+            "__main__.Responses.test_no_unauthorized_backup",
+            "__main__.Responses.test_notice_and_loss",
+            "__main__.Responses.test_reference",
+            "__main__.Responses.test_resource_and_recovery",
+            "__main__.Responses.test_timeout"
+          ],
+          "density": 7,
+          "depth": 1,
+          "bar": 1,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [
+              {
+                "line": 6,
+                "kind": "if",
+                "condition": "belief == \"released\"",
+                "outcome": "is true",
+                "testsAtDecision": 7,
+                "testsPast": 7
+              }
+            ],
+            "reached": 1,
+            "total": 1
+          }
+        },
+        {
+          "line": 7,
+          "tests": [
+            "__main__.Responses.test_cutoff",
+            "__main__.Responses.test_information_boundary",
+            "__main__.Responses.test_notice_and_loss",
+            "__main__.Responses.test_reference",
+            "__main__.Responses.test_resource_and_recovery",
+            "__main__.Responses.test_timeout"
+          ],
+          "density": 6,
+          "depth": 1,
+          "bar": 1,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [
+              {
+                "line": 6,
+                "kind": "if",
+                "condition": "belief == \"released\"",
+                "outcome": "is true",
+                "testsAtDecision": 7,
+                "testsPast": 6
+              }
+            ],
+            "reached": 1,
+            "total": 1
+          }
+        },
+        {
+          "line": 8,
+          "tests": [
+            "__main__.Responses.test_cutoff",
+            "__main__.Responses.test_information_boundary",
+            "__main__.Responses.test_no_unauthorized_backup",
+            "__main__.Responses.test_notice_and_loss",
+            "__main__.Responses.test_reference",
+            "__main__.Responses.test_resource_and_recovery",
+            "__main__.Responses.test_timeout"
+          ],
+          "density": 7,
+          "depth": 2,
+          "bar": 2,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [
+              {
+                "line": 8,
+                "kind": "if",
+                "condition": "belief == \"proposed\"",
+                "outcome": "is true",
+                "testsAtDecision": 7,
+                "testsPast": 7
+              },
+              {
+                "line": 8,
+                "kind": "and",
+                "condition": "tick < 2",
+                "outcome": "is also true",
+                "testsAtDecision": 7,
+                "testsPast": 7
+              }
+            ],
+            "reached": 2,
+            "total": 2
+          }
+        },
+        {
+          "line": 9,
+          "tests": [
+            "__main__.Responses.test_cutoff",
+            "__main__.Responses.test_information_boundary",
+            "__main__.Responses.test_no_unauthorized_backup",
+            "__main__.Responses.test_reference",
+            "__main__.Responses.test_resource_and_recovery",
+            "__main__.Responses.test_timeout"
+          ],
+          "density": 6,
+          "depth": 2,
+          "bar": 2,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [
+              {
+                "line": 8,
+                "kind": "if",
+                "condition": "belief == \"proposed\"",
+                "outcome": "is true",
+                "testsAtDecision": 7,
+                "testsPast": 7
+              },
+              {
+                "line": 8,
+                "kind": "and",
+                "condition": "tick < 2",
+                "outcome": "is also true",
+                "testsAtDecision": 7,
+                "testsPast": 6
+              }
+            ],
+            "reached": 2,
+            "total": 2
+          }
+        },
+        {
+          "line": 10,
+          "tests": [
+            "__main__.Responses.test_information_boundary",
+            "__main__.Responses.test_no_unauthorized_backup",
+            "__main__.Responses.test_notice_and_loss",
+            "__main__.Responses.test_reference",
+            "__main__.Responses.test_resource_and_recovery",
+            "__main__.Responses.test_timeout"
+          ],
+          "density": 6,
+          "depth": 2,
+          "bar": 2,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [
+              {
+                "line": 10,
+                "kind": "if",
+                "condition": "belief == \"-\"",
+                "outcome": "is true",
+                "testsAtDecision": 6,
+                "testsPast": 6
+              },
+              {
+                "line": 10,
+                "kind": "or",
+                "condition": "not recover",
+                "outcome": "is true when the part before it is false",
+                "testsAtDecision": 6,
+                "testsPast": 6
+              }
+            ],
+            "reached": 2,
+            "total": 2
+          }
+        },
+        {
+          "line": 11,
+          "tests": [
+            "__main__.Responses.test_information_boundary",
+            "__main__.Responses.test_no_unauthorized_backup",
+            "__main__.Responses.test_reference",
+            "__main__.Responses.test_resource_and_recovery"
+          ],
+          "density": 4,
+          "depth": 2,
+          "bar": 2,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [
+              {
+                "line": 10,
+                "kind": "if",
+                "condition": "belief == \"-\"",
+                "outcome": "is true",
+                "testsAtDecision": 6,
+                "testsPast": 6
+              },
+              {
+                "line": 10,
+                "kind": "or",
+                "condition": "not recover",
+                "outcome": "is true when the part before it is false",
+                "testsAtDecision": 6,
+                "testsPast": 4
+              }
+            ],
+            "reached": 2,
+            "total": 2
+          }
+        },
+        {
+          "line": 12,
+          "tests": [
+            "__main__.Responses.test_information_boundary",
+            "__main__.Responses.test_no_unauthorized_backup",
+            "__main__.Responses.test_notice_and_loss",
+            "__main__.Responses.test_reference",
+            "__main__.Responses.test_resource_and_recovery",
+            "__main__.Responses.test_timeout"
+          ],
+          "density": 6,
+          "depth": 0,
+          "bar": 1,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [],
+            "reached": 0,
+            "total": 0
+          }
+        },
+        {
+          "line": 15,
+          "tests": [],
+          "density": 0,
+          "depth": 0,
+          "bar": 0,
+          "gap": 0,
+          "status": "declaration",
+          "executed": true,
+          "route": {
+            "steps": [],
+            "reached": 0,
+            "total": 0
+          }
+        },
+        {
+          "line": 16,
+          "tests": [
+            "__main__.Responses.test_cutoff",
+            "__main__.Responses.test_information_boundary",
+            "__main__.Responses.test_no_unauthorized_backup",
+            "__main__.Responses.test_notice_and_loss",
+            "__main__.Responses.test_reference",
+            "__main__.Responses.test_resource_and_recovery",
+            "__main__.Responses.test_timeout"
+          ],
+          "density": 7,
+          "depth": 1,
+          "bar": 1,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [
+              {
+                "line": 16,
+                "kind": "ternary",
+                "condition": "belief == \"requested\"",
+                "outcome": "is true, and separately false",
+                "testsAtDecision": 7,
+                "testsPast": 7
+              }
+            ],
+            "reached": 1,
+            "total": 1
+          }
+        },
+        {
+          "line": 19,
+          "tests": [],
+          "density": 0,
+          "depth": 0,
+          "bar": 0,
+          "gap": 0,
+          "status": "declaration",
+          "executed": true,
+          "route": {
+            "steps": [],
+            "reached": 0,
+            "total": 0
+          }
+        },
+        {
+          "line": 20,
+          "tests": [
+            "__main__.Responses.test_cutoff",
+            "__main__.Responses.test_information_boundary",
+            "__main__.Responses.test_no_unauthorized_backup",
+            "__main__.Responses.test_notice_and_loss",
+            "__main__.Responses.test_reference",
+            "__main__.Responses.test_resource_and_recovery",
+            "__main__.Responses.test_timeout"
+          ],
+          "density": 7,
+          "depth": 0,
+          "bar": 1,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [],
+            "reached": 0,
+            "total": 0
+          }
+        },
+        {
+          "line": 21,
+          "tests": [
+            "__main__.Responses.test_cutoff",
+            "__main__.Responses.test_information_boundary",
+            "__main__.Responses.test_no_unauthorized_backup",
+            "__main__.Responses.test_notice_and_loss",
+            "__main__.Responses.test_reference",
+            "__main__.Responses.test_resource_and_recovery",
+            "__main__.Responses.test_timeout"
+          ],
+          "density": 7,
+          "depth": 1,
+          "bar": 1,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [
+              {
+                "line": 21,
+                "kind": "ternary",
+                "condition": "belief == trigger[rule]",
+                "outcome": "is true, and separately false",
+                "testsAtDecision": 7,
+                "testsPast": 7
+              }
+            ],
+            "reached": 1,
+            "total": 1
+          }
+        },
+        {
+          "line": 24,
+          "tests": [],
+          "density": 0,
+          "depth": 0,
+          "bar": 0,
+          "gap": 0,
+          "status": "declaration",
+          "executed": true,
+          "route": {
+            "steps": [],
+            "reached": 0,
+            "total": 0
+          }
+        },
+        {
+          "line": 25,
+          "tests": [
+            "__main__.Responses.test_cutoff",
+            "__main__.Responses.test_information_boundary",
+            "__main__.Responses.test_no_unauthorized_backup",
+            "__main__.Responses.test_notice_and_loss",
+            "__main__.Responses.test_reference",
+            "__main__.Responses.test_resource_and_recovery",
+            "__main__.Responses.test_timeout"
+          ],
+          "density": 7,
+          "depth": 0,
+          "bar": 1,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [],
+            "reached": 0,
+            "total": 0
+          }
+        },
+        {
+          "line": 26,
+          "tests": [
+            "__main__.Responses.test_cutoff",
+            "__main__.Responses.test_information_boundary",
+            "__main__.Responses.test_no_unauthorized_backup",
+            "__main__.Responses.test_notice_and_loss",
+            "__main__.Responses.test_reference",
+            "__main__.Responses.test_resource_and_recovery",
+            "__main__.Responses.test_timeout"
+          ],
+          "density": 7,
+          "depth": 0,
+          "bar": 1,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [],
+            "reached": 0,
+            "total": 0
+          }
+        },
+        {
+          "line": 27,
+          "tests": [
+            "__main__.Responses.test_cutoff",
+            "__main__.Responses.test_information_boundary",
+            "__main__.Responses.test_no_unauthorized_backup",
+            "__main__.Responses.test_notice_and_loss",
+            "__main__.Responses.test_reference",
+            "__main__.Responses.test_resource_and_recovery",
+            "__main__.Responses.test_timeout"
+          ],
+          "density": 7,
+          "depth": 0,
+          "bar": 1,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [],
+            "reached": 0,
+            "total": 0
+          }
+        },
+        {
+          "line": 28,
+          "tests": [
+            "__main__.Responses.test_cutoff",
+            "__main__.Responses.test_information_boundary",
+            "__main__.Responses.test_no_unauthorized_backup",
+            "__main__.Responses.test_notice_and_loss",
+            "__main__.Responses.test_reference",
+            "__main__.Responses.test_resource_and_recovery",
+            "__main__.Responses.test_timeout"
+          ],
+          "density": 7,
+          "depth": 0,
+          "bar": 1,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [],
+            "reached": 0,
+            "total": 0
+          }
+        },
+        {
+          "line": 31,
+          "tests": [],
+          "density": 0,
+          "depth": 0,
+          "bar": 0,
+          "gap": 0,
+          "status": "declaration",
+          "executed": true,
+          "route": {
+            "steps": [],
+            "reached": 0,
+            "total": 0
+          }
+        },
+        {
+          "line": 32,
+          "tests": [
+            "__main__.Responses.test_cutoff",
+            "__main__.Responses.test_information_boundary",
+            "__main__.Responses.test_no_unauthorized_backup",
+            "__main__.Responses.test_notice_and_loss",
+            "__main__.Responses.test_reference",
+            "__main__.Responses.test_resource_and_recovery",
+            "__main__.Responses.test_timeout"
+          ],
+          "density": 7,
+          "depth": 0,
+          "bar": 1,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [],
+            "reached": 0,
+            "total": 0
+          }
+        },
+        {
+          "line": 33,
+          "tests": [
+            "__main__.Responses.test_cutoff",
+            "__main__.Responses.test_information_boundary",
+            "__main__.Responses.test_no_unauthorized_backup",
+            "__main__.Responses.test_notice_and_loss",
+            "__main__.Responses.test_reference",
+            "__main__.Responses.test_resource_and_recovery",
+            "__main__.Responses.test_timeout"
+          ],
+          "density": 7,
+          "depth": 0,
+          "bar": 1,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [],
+            "reached": 0,
+            "total": 0
+          }
+        },
+        {
+          "line": 34,
+          "tests": [
+            "__main__.Responses.test_cutoff",
+            "__main__.Responses.test_information_boundary",
+            "__main__.Responses.test_no_unauthorized_backup",
+            "__main__.Responses.test_notice_and_loss",
+            "__main__.Responses.test_reference",
+            "__main__.Responses.test_resource_and_recovery",
+            "__main__.Responses.test_timeout"
+          ],
+          "density": 7,
+          "depth": 1,
+          "bar": 1,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [
+              {
+                "line": 34,
+                "kind": "if",
+                "condition": "choice == \"wait\"",
+                "outcome": "is true",
+                "testsAtDecision": 7,
+                "testsPast": 7
+              }
+            ],
+            "reached": 1,
+            "total": 1
+          }
+        },
+        {
+          "line": 35,
+          "tests": [
+            "__main__.Responses.test_cutoff",
+            "__main__.Responses.test_information_boundary",
+            "__main__.Responses.test_no_unauthorized_backup",
+            "__main__.Responses.test_reference",
+            "__main__.Responses.test_resource_and_recovery",
+            "__main__.Responses.test_timeout"
+          ],
+          "density": 6,
+          "depth": 1,
+          "bar": 1,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [
+              {
+                "line": 34,
+                "kind": "if",
+                "condition": "choice == \"wait\"",
+                "outcome": "is true",
+                "testsAtDecision": 7,
+                "testsPast": 6
+              }
+            ],
+            "reached": 1,
+            "total": 1
+          }
+        },
+        {
+          "line": 36,
+          "tests": [
+            "__main__.Responses.test_cutoff",
+            "__main__.Responses.test_information_boundary",
+            "__main__.Responses.test_no_unauthorized_backup",
+            "__main__.Responses.test_reference",
+            "__main__.Responses.test_resource_and_recovery",
+            "__main__.Responses.test_timeout"
+          ],
+          "density": 6,
+          "depth": 1,
+          "bar": 1,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [
+              {
+                "line": 34,
+                "kind": "if",
+                "condition": "choice == \"wait\"",
+                "outcome": "is true",
+                "testsAtDecision": 7,
+                "testsPast": 6
+              }
+            ],
+            "reached": 1,
+            "total": 1
+          }
+        },
+        {
+          "line": 37,
+          "tests": [
+            "__main__.Responses.test_cutoff",
+            "__main__.Responses.test_information_boundary",
+            "__main__.Responses.test_no_unauthorized_backup",
+            "__main__.Responses.test_notice_and_loss",
+            "__main__.Responses.test_reference",
+            "__main__.Responses.test_resource_and_recovery",
+            "__main__.Responses.test_timeout"
+          ],
+          "density": 7,
+          "depth": 1,
+          "bar": 1,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [
+              {
+                "line": 37,
+                "kind": "if",
+                "condition": "choice == \"post\"",
+                "outcome": "is true",
+                "testsAtDecision": 7,
+                "testsPast": 7
+              }
+            ],
+            "reached": 1,
+            "total": 1
+          }
+        },
+        {
+          "line": 38,
+          "tests": [
+            "__main__.Responses.test_cutoff",
+            "__main__.Responses.test_information_boundary",
+            "__main__.Responses.test_notice_and_loss",
+            "__main__.Responses.test_reference",
+            "__main__.Responses.test_resource_and_recovery",
+            "__main__.Responses.test_timeout"
+          ],
+          "density": 6,
+          "depth": 1,
+          "bar": 1,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [
+              {
+                "line": 37,
+                "kind": "if",
+                "condition": "choice == \"post\"",
+                "outcome": "is true",
+                "testsAtDecision": 7,
+                "testsPast": 6
+              }
+            ],
+            "reached": 1,
+            "total": 1
+          }
+        },
+        {
+          "line": 39,
+          "tests": [
+            "__main__.Responses.test_cutoff",
+            "__main__.Responses.test_information_boundary",
+            "__main__.Responses.test_no_unauthorized_backup",
+            "__main__.Responses.test_notice_and_loss",
+            "__main__.Responses.test_reference",
+            "__main__.Responses.test_resource_and_recovery",
+            "__main__.Responses.test_timeout"
+          ],
+          "density": 7,
+          "depth": 0,
+          "bar": 1,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [],
+            "reached": 0,
+            "total": 0
+          }
+        },
+        {
+          "line": 42,
+          "tests": [],
+          "density": 0,
+          "depth": 0,
+          "bar": 0,
+          "gap": 0,
+          "status": "declaration",
+          "executed": true,
+          "route": {
+            "steps": [],
+            "reached": 0,
+            "total": 0
+          }
+        },
+        {
+          "line": 43,
+          "tests": [
+            "__main__.Responses.test_cutoff",
+            "__main__.Responses.test_information_boundary",
+            "__main__.Responses.test_no_unauthorized_backup",
+            "__main__.Responses.test_notice_and_loss",
+            "__main__.Responses.test_reference",
+            "__main__.Responses.test_resource_and_recovery",
+            "__main__.Responses.test_timeout"
+          ],
+          "density": 7,
+          "depth": 1,
+          "bar": 1,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [
+              {
+                "line": 43,
+                "kind": "loop",
+                "condition": "tick in (3, 4)",
+                "outcome": "has at least one item",
+                "testsAtDecision": 7,
+                "testsPast": 7
+              }
+            ],
+            "reached": 1,
+            "total": 1
+          }
+        },
+        {
+          "line": 44,
+          "tests": [
+            "__main__.Responses.test_cutoff",
+            "__main__.Responses.test_information_boundary",
+            "__main__.Responses.test_no_unauthorized_backup",
+            "__main__.Responses.test_notice_and_loss",
+            "__main__.Responses.test_reference",
+            "__main__.Responses.test_resource_and_recovery",
+            "__main__.Responses.test_timeout"
+          ],
+          "density": 7,
+          "depth": 2,
+          "bar": 2,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [
+              {
+                "line": 43,
+                "kind": "loop",
+                "condition": "tick in (3, 4)",
+                "outcome": "has at least one item",
+                "testsAtDecision": 7,
+                "testsPast": 7
+              },
+              {
+                "line": 44,
+                "kind": "if",
+                "condition": "decide(schema, events, log, \"courier\", tick, courier) == \"dispatch\"",
+                "outcome": "is true",
+                "testsAtDecision": 7,
+                "testsPast": 7
+              }
+            ],
+            "reached": 2,
+            "total": 2
+          }
+        },
+        {
+          "line": 45,
+          "tests": [
+            "__main__.Responses.test_cutoff",
+            "__main__.Responses.test_information_boundary",
+            "__main__.Responses.test_notice_and_loss",
+            "__main__.Responses.test_reference",
+            "__main__.Responses.test_resource_and_recovery",
+            "__main__.Responses.test_timeout"
+          ],
+          "density": 6,
+          "depth": 3,
+          "bar": 3,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [
+              {
+                "line": 43,
+                "kind": "loop",
+                "condition": "tick in (3, 4)",
+                "outcome": "has at least one item",
+                "testsAtDecision": 7,
+                "testsPast": 7
+              },
+              {
+                "line": 44,
+                "kind": "if",
+                "condition": "decide(schema, events, log, \"courier\", tick, courier) == \"dispatch\"",
+                "outcome": "is true",
+                "testsAtDecision": 7,
+                "testsPast": 6
+              },
+              {
+                "line": 45,
+                "kind": "if",
+                "condition": "notice != \"lost\"",
+                "outcome": "is true",
+                "testsAtDecision": 6,
+                "testsPast": 6
+              }
+            ],
+            "reached": 3,
+            "total": 3
+          }
+        },
+        {
+          "line": 46,
+          "tests": [
+            "__main__.Responses.test_cutoff",
+            "__main__.Responses.test_information_boundary",
+            "__main__.Responses.test_notice_and_loss",
+            "__main__.Responses.test_reference",
+            "__main__.Responses.test_resource_and_recovery",
+            "__main__.Responses.test_timeout"
+          ],
+          "density": 6,
+          "depth": 3,
+          "bar": 3,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [
+              {
+                "line": 43,
+                "kind": "loop",
+                "condition": "tick in (3, 4)",
+                "outcome": "has at least one item",
+                "testsAtDecision": 7,
+                "testsPast": 7
+              },
+              {
+                "line": 44,
+                "kind": "if",
+                "condition": "decide(schema, events, log, \"courier\", tick, courier) == \"dispatch\"",
+                "outcome": "is true",
+                "testsAtDecision": 7,
+                "testsPast": 6
+              },
+              {
+                "line": 45,
+                "kind": "if",
+                "condition": "notice != \"lost\"",
+                "outcome": "is true",
+                "testsAtDecision": 6,
+                "testsPast": 6
+              }
+            ],
+            "reached": 3,
+            "total": 3
+          }
+        },
+        {
+          "line": 47,
+          "tests": [
+            "__main__.Responses.test_cutoff",
+            "__main__.Responses.test_information_boundary",
+            "__main__.Responses.test_notice_and_loss",
+            "__main__.Responses.test_reference",
+            "__main__.Responses.test_resource_and_recovery",
+            "__main__.Responses.test_timeout"
+          ],
+          "density": 6,
+          "depth": 2,
+          "bar": 2,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [
+              {
+                "line": 43,
+                "kind": "loop",
+                "condition": "tick in (3, 4)",
+                "outcome": "has at least one item",
+                "testsAtDecision": 7,
+                "testsPast": 7
+              },
+              {
+                "line": 44,
+                "kind": "if",
+                "condition": "decide(schema, events, log, \"courier\", tick, courier) == \"dispatch\"",
+                "outcome": "is true",
+                "testsAtDecision": 7,
+                "testsPast": 6
+              }
+            ],
+            "reached": 2,
+            "total": 2
+          }
+        },
+        {
+          "line": 48,
+          "tests": [
+            "__main__.Responses.test_information_boundary",
+            "__main__.Responses.test_no_unauthorized_backup",
+            "__main__.Responses.test_notice_and_loss",
+            "__main__.Responses.test_reference",
+            "__main__.Responses.test_resource_and_recovery",
+            "__main__.Responses.test_timeout"
+          ],
+          "density": 6,
+          "depth": 1,
+          "bar": 1,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [
+              {
+                "line": 48,
+                "kind": "if",
+                "condition": "notice == \"false\"",
+                "outcome": "is true",
+                "testsAtDecision": 6,
+                "testsPast": 6
+              }
+            ],
+            "reached": 1,
+            "total": 1
+          }
+        },
+        {
+          "line": 49,
+          "tests": [
+            "__main__.Responses.test_information_boundary",
+            "__main__.Responses.test_no_unauthorized_backup",
+            "__main__.Responses.test_notice_and_loss",
+            "__main__.Responses.test_reference",
+            "__main__.Responses.test_resource_and_recovery"
+          ],
+          "density": 5,
+          "depth": 1,
+          "bar": 1,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [
+              {
+                "line": 48,
+                "kind": "if",
+                "condition": "notice == \"false\"",
+                "outcome": "is true",
+                "testsAtDecision": 6,
+                "testsPast": 5
+              }
+            ],
+            "reached": 1,
+            "total": 1
+          }
+        },
+        {
+          "line": 50,
+          "tests": [
+            "__main__.Responses.test_information_boundary",
+            "__main__.Responses.test_no_unauthorized_backup",
+            "__main__.Responses.test_notice_and_loss",
+            "__main__.Responses.test_reference",
+            "__main__.Responses.test_resource_and_recovery",
+            "__main__.Responses.test_timeout"
+          ],
+          "density": 6,
+          "depth": 0,
+          "bar": 1,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [],
+            "reached": 0,
+            "total": 0
+          }
+        },
+        {
+          "line": 53,
+          "tests": [],
+          "density": 0,
+          "depth": 0,
+          "bar": 0,
+          "gap": 0,
+          "status": "declaration",
+          "executed": true,
+          "route": {
+            "steps": [],
+            "reached": 0,
+            "total": 0
+          }
+        },
+        {
+          "line": 54,
+          "tests": [
+            "__main__.Responses.test_cutoff",
+            "__main__.Responses.test_information_boundary",
+            "__main__.Responses.test_no_unauthorized_backup",
+            "__main__.Responses.test_notice_and_loss",
+            "__main__.Responses.test_reference",
+            "__main__.Responses.test_resource_and_recovery",
+            "__main__.Responses.test_timeout"
+          ],
+          "density": 7,
+          "depth": 1,
+          "bar": 1,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [
+              {
+                "line": 54,
+                "kind": "loop",
+                "condition": "tick in (5, 6, 7)",
+                "outcome": "has at least one item",
+                "testsAtDecision": 7,
+                "testsPast": 7
+              }
+            ],
+            "reached": 1,
+            "total": 1
+          }
+        },
+        {
+          "line": 55,
+          "tests": [
+            "__main__.Responses.test_cutoff",
+            "__main__.Responses.test_information_boundary",
+            "__main__.Responses.test_no_unauthorized_backup",
+            "__main__.Responses.test_notice_and_loss",
+            "__main__.Responses.test_reference",
+            "__main__.Responses.test_resource_and_recovery",
+            "__main__.Responses.test_timeout"
+          ],
+          "density": 7,
+          "depth": 2,
+          "bar": 2,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [
+              {
+                "line": 54,
+                "kind": "loop",
+                "condition": "tick in (5, 6, 7)",
+                "outcome": "has at least one item",
+                "testsAtDecision": 7,
+                "testsPast": 7
+              },
+              {
+                "line": 55,
+                "kind": "if",
+                "condition": "decide(schema, events, log, \"branch\", tick, branch, rule) == \"reserve\"",
+                "outcome": "is true",
+                "testsAtDecision": 7,
+                "testsPast": 7
+              }
+            ],
+            "reached": 2,
+            "total": 2
+          }
+        },
+        {
+          "line": 56,
+          "tests": [
+            "__main__.Responses.test_cutoff",
+            "__main__.Responses.test_information_boundary",
+            "__main__.Responses.test_no_unauthorized_backup",
+            "__main__.Responses.test_notice_and_loss",
+            "__main__.Responses.test_reference",
+            "__main__.Responses.test_resource_and_recovery",
+            "__main__.Responses.test_timeout"
+          ],
+          "density": 7,
+          "depth": 2,
+          "bar": 2,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [
+              {
+                "line": 54,
+                "kind": "loop",
+                "condition": "tick in (5, 6, 7)",
+                "outcome": "has at least one item",
+                "testsAtDecision": 7,
+                "testsPast": 7
+              },
+              {
+                "line": 55,
+                "kind": "if",
+                "condition": "decide(schema, events, log, \"branch\", tick, branch, rule) == \"reserve\"",
+                "outcome": "is true",
+                "testsAtDecision": 7,
+                "testsPast": 7
+              }
+            ],
+            "reached": 2,
+            "total": 2
+          }
+        },
+        {
+          "line": 57,
+          "tests": [
+            "__main__.Responses.test_information_boundary",
+            "__main__.Responses.test_no_unauthorized_backup",
+            "__main__.Responses.test_notice_and_loss",
+            "__main__.Responses.test_reference",
+            "__main__.Responses.test_resource_and_recovery",
+            "__main__.Responses.test_timeout"
+          ],
+          "density": 6,
+          "depth": 0,
+          "bar": 1,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [],
+            "reached": 0,
+            "total": 0
+          }
+        },
+        {
+          "line": 60,
+          "tests": [],
+          "density": 0,
+          "depth": 0,
+          "bar": 0,
+          "gap": 0,
+          "status": "declaration",
+          "executed": true,
+          "route": {
+            "steps": [],
+            "reached": 0,
+            "total": 0
+          }
+        },
+        {
+          "line": 61,
+          "tests": [
+            "__main__.Responses.test_cutoff",
+            "__main__.Responses.test_information_boundary",
+            "__main__.Responses.test_no_unauthorized_backup",
+            "__main__.Responses.test_notice_and_loss",
+            "__main__.Responses.test_original_ledger",
+            "__main__.Responses.test_reference",
+            "__main__.Responses.test_resource_and_recovery",
+            "__main__.Responses.test_timeout"
+          ],
+          "density": 8,
+          "depth": 0,
+          "bar": 1,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [],
+            "reached": 0,
+            "total": 0
+          }
+        },
+        {
+          "line": 62,
+          "tests": [
+            "__main__.Responses.test_cutoff",
+            "__main__.Responses.test_information_boundary",
+            "__main__.Responses.test_no_unauthorized_backup",
+            "__main__.Responses.test_notice_and_loss",
+            "__main__.Responses.test_original_ledger",
+            "__main__.Responses.test_reference",
+            "__main__.Responses.test_resource_and_recovery",
+            "__main__.Responses.test_timeout"
+          ],
+          "density": 8,
+          "depth": 0,
+          "bar": 1,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [],
+            "reached": 0,
+            "total": 0
+          }
+        },
+        {
+          "line": 63,
+          "tests": [
+            "__main__.Responses.test_cutoff",
+            "__main__.Responses.test_information_boundary",
+            "__main__.Responses.test_no_unauthorized_backup",
+            "__main__.Responses.test_notice_and_loss",
+            "__main__.Responses.test_original_ledger",
+            "__main__.Responses.test_reference",
+            "__main__.Responses.test_resource_and_recovery",
+            "__main__.Responses.test_timeout"
+          ],
+          "density": 8,
+          "depth": 0,
+          "bar": 1,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [],
+            "reached": 0,
+            "total": 0
+          }
+        },
+        {
+          "line": 64,
+          "tests": [
+            "__main__.Responses.test_cutoff",
+            "__main__.Responses.test_information_boundary",
+            "__main__.Responses.test_no_unauthorized_backup",
+            "__main__.Responses.test_notice_and_loss",
+            "__main__.Responses.test_original_ledger",
+            "__main__.Responses.test_reference",
+            "__main__.Responses.test_resource_and_recovery",
+            "__main__.Responses.test_timeout"
+          ],
+          "density": 8,
+          "depth": 0,
+          "bar": 1,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [],
+            "reached": 0,
+            "total": 0
+          }
+        },
+        {
+          "line": 65,
+          "tests": [
+            "__main__.Responses.test_cutoff",
+            "__main__.Responses.test_information_boundary",
+            "__main__.Responses.test_no_unauthorized_backup",
+            "__main__.Responses.test_notice_and_loss",
+            "__main__.Responses.test_original_ledger",
+            "__main__.Responses.test_reference",
+            "__main__.Responses.test_resource_and_recovery",
+            "__main__.Responses.test_timeout"
+          ],
+          "density": 8,
+          "depth": 1,
+          "bar": 1,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [
+              {
+                "line": 65,
+                "kind": "if",
+                "condition": "departure is not None",
+                "outcome": "is true",
+                "testsAtDecision": 8,
+                "testsPast": 8
+              }
+            ],
+            "reached": 1,
+            "total": 1
+          }
+        },
+        {
+          "line": 66,
+          "tests": [
+            "__main__.Responses.test_cutoff",
+            "__main__.Responses.test_information_boundary",
+            "__main__.Responses.test_notice_and_loss",
+            "__main__.Responses.test_original_ledger",
+            "__main__.Responses.test_reference",
+            "__main__.Responses.test_resource_and_recovery",
+            "__main__.Responses.test_timeout"
+          ],
+          "density": 7,
+          "depth": 1,
+          "bar": 1,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [
+              {
+                "line": 65,
+                "kind": "if",
+                "condition": "departure is not None",
+                "outcome": "is true",
+                "testsAtDecision": 8,
+                "testsPast": 7
+              }
+            ],
+            "reached": 1,
+            "total": 1
+          }
+        },
+        {
+          "line": 67,
+          "tests": [
+            "__main__.Responses.test_cutoff",
+            "__main__.Responses.test_information_boundary",
+            "__main__.Responses.test_notice_and_loss",
+            "__main__.Responses.test_original_ledger",
+            "__main__.Responses.test_reference",
+            "__main__.Responses.test_resource_and_recovery",
+            "__main__.Responses.test_timeout"
+          ],
+          "density": 7,
+          "depth": 1,
+          "bar": 1,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [
+              {
+                "line": 65,
+                "kind": "if",
+                "condition": "departure is not None",
+                "outcome": "is true",
+                "testsAtDecision": 8,
+                "testsPast": 7
+              }
+            ],
+            "reached": 1,
+            "total": 1
+          }
+        },
+        {
+          "line": 68,
+          "tests": [
+            "__main__.Responses.test_cutoff",
+            "__main__.Responses.test_information_boundary",
+            "__main__.Responses.test_notice_and_loss",
+            "__main__.Responses.test_original_ledger",
+            "__main__.Responses.test_reference",
+            "__main__.Responses.test_resource_and_recovery",
+            "__main__.Responses.test_timeout"
+          ],
+          "density": 7,
+          "depth": 1,
+          "bar": 1,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [
+              {
+                "line": 65,
+                "kind": "if",
+                "condition": "departure is not None",
+                "outcome": "is true",
+                "testsAtDecision": 8,
+                "testsPast": 7
+              }
+            ],
+            "reached": 1,
+            "total": 1
+          }
+        },
+        {
+          "line": 69,
+          "tests": [
+            "__main__.Responses.test_cutoff",
+            "__main__.Responses.test_information_boundary",
+            "__main__.Responses.test_notice_and_loss",
+            "__main__.Responses.test_original_ledger",
+            "__main__.Responses.test_reference",
+            "__main__.Responses.test_resource_and_recovery",
+            "__main__.Responses.test_timeout"
+          ],
+          "density": 7,
+          "depth": 2,
+          "bar": 2,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [
+              {
+                "line": 65,
+                "kind": "if",
+                "condition": "departure is not None",
+                "outcome": "is true",
+                "testsAtDecision": 8,
+                "testsPast": 7
+              },
+              {
+                "line": 69,
+                "kind": "if",
+                "condition": "not grant",
+                "outcome": "is true",
+                "testsAtDecision": 7,
+                "testsPast": 7
+              }
+            ],
+            "reached": 2,
+            "total": 2
+          }
+        },
+        {
+          "line": 70,
+          "tests": [
+            "__main__.Responses.test_cutoff",
+            "__main__.Responses.test_information_boundary",
+            "__main__.Responses.test_notice_and_loss",
+            "__main__.Responses.test_original_ledger",
+            "__main__.Responses.test_reference",
+            "__main__.Responses.test_resource_and_recovery",
+            "__main__.Responses.test_timeout"
+          ],
+          "density": 7,
+          "depth": 2,
+          "bar": 2,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [
+              {
+                "line": 65,
+                "kind": "if",
+                "condition": "departure is not None",
+                "outcome": "is true",
+                "testsAtDecision": 8,
+                "testsPast": 7
+              },
+              {
+                "line": 69,
+                "kind": "if",
+                "condition": "not grant",
+                "outcome": "is true",
+                "testsAtDecision": 7,
+                "testsPast": 7
+              }
+            ],
+            "reached": 2,
+            "total": 2
+          }
+        },
+        {
+          "line": 71,
+          "tests": [
+            "__main__.Responses.test_cutoff",
+            "__main__.Responses.test_information_boundary",
+            "__main__.Responses.test_no_unauthorized_backup",
+            "__main__.Responses.test_notice_and_loss",
+            "__main__.Responses.test_original_ledger",
+            "__main__.Responses.test_reference",
+            "__main__.Responses.test_resource_and_recovery",
+            "__main__.Responses.test_timeout"
+          ],
+          "density": 8,
+          "depth": 0,
+          "bar": 1,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [],
+            "reached": 0,
+            "total": 0
+          }
+        },
+        {
+          "line": 72,
+          "tests": [
+            "__main__.Responses.test_cutoff",
+            "__main__.Responses.test_information_boundary",
+            "__main__.Responses.test_no_unauthorized_backup",
+            "__main__.Responses.test_notice_and_loss",
+            "__main__.Responses.test_original_ledger",
+            "__main__.Responses.test_reference",
+            "__main__.Responses.test_resource_and_recovery",
+            "__main__.Responses.test_timeout"
+          ],
+          "density": 8,
+          "depth": 1,
+          "bar": 1,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [
+              {
+                "line": 72,
+                "kind": "ternary",
+                "condition": "grant",
+                "outcome": "is true, and separately false",
+                "testsAtDecision": 8,
+                "testsPast": 8
+              }
+            ],
+            "reached": 1,
+            "total": 1
+          }
+        },
+        {
+          "line": 73,
+          "tests": [
+            "__main__.Responses.test_cutoff",
+            "__main__.Responses.test_information_boundary",
+            "__main__.Responses.test_no_unauthorized_backup",
+            "__main__.Responses.test_notice_and_loss",
+            "__main__.Responses.test_original_ledger",
+            "__main__.Responses.test_reference",
+            "__main__.Responses.test_resource_and_recovery",
+            "__main__.Responses.test_timeout"
+          ],
+          "density": 8,
+          "depth": 1,
+          "bar": 1,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [
+              {
+                "line": 73,
+                "kind": "if",
+                "condition": "choice == \"repair\"",
+                "outcome": "is true",
+                "testsAtDecision": 8,
+                "testsPast": 8
+              }
+            ],
+            "reached": 1,
+            "total": 1
+          }
+        },
+        {
+          "line": 74,
+          "tests": [
+            "__main__.Responses.test_information_boundary",
+            "__main__.Responses.test_no_unauthorized_backup",
+            "__main__.Responses.test_notice_and_loss",
+            "__main__.Responses.test_original_ledger",
+            "__main__.Responses.test_reference",
+            "__main__.Responses.test_resource_and_recovery",
+            "__main__.Responses.test_timeout"
+          ],
+          "density": 7,
+          "depth": 1,
+          "bar": 1,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [
+              {
+                "line": 73,
+                "kind": "if",
+                "condition": "choice == \"repair\"",
+                "outcome": "is true",
+                "testsAtDecision": 8,
+                "testsPast": 7
+              }
+            ],
+            "reached": 1,
+            "total": 1
+          }
+        },
+        {
+          "line": 75,
+          "tests": [
+            "__main__.Responses.test_information_boundary",
+            "__main__.Responses.test_no_unauthorized_backup",
+            "__main__.Responses.test_notice_and_loss",
+            "__main__.Responses.test_original_ledger",
+            "__main__.Responses.test_reference",
+            "__main__.Responses.test_resource_and_recovery",
+            "__main__.Responses.test_timeout"
+          ],
+          "density": 7,
+          "depth": 1,
+          "bar": 1,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [
+              {
+                "line": 73,
+                "kind": "if",
+                "condition": "choice == \"repair\"",
+                "outcome": "is true",
+                "testsAtDecision": 8,
+                "testsPast": 7
+              }
+            ],
+            "reached": 1,
+            "total": 1
+          }
+        },
+        {
+          "line": 76,
+          "tests": [
+            "__main__.Responses.test_information_boundary",
+            "__main__.Responses.test_no_unauthorized_backup",
+            "__main__.Responses.test_notice_and_loss",
+            "__main__.Responses.test_original_ledger",
+            "__main__.Responses.test_reference",
+            "__main__.Responses.test_resource_and_recovery",
+            "__main__.Responses.test_timeout"
+          ],
+          "density": 7,
+          "depth": 1,
+          "bar": 1,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [
+              {
+                "line": 73,
+                "kind": "if",
+                "condition": "choice == \"repair\"",
+                "outcome": "is true",
+                "testsAtDecision": 8,
+                "testsPast": 7
+              }
+            ],
+            "reached": 1,
+            "total": 1
+          }
+        },
+        {
+          "line": 77,
+          "tests": [
+            "__main__.Responses.test_cutoff",
+            "__main__.Responses.test_information_boundary",
+            "__main__.Responses.test_no_unauthorized_backup",
+            "__main__.Responses.test_notice_and_loss",
+            "__main__.Responses.test_original_ledger",
+            "__main__.Responses.test_reference",
+            "__main__.Responses.test_resource_and_recovery",
+            "__main__.Responses.test_timeout"
+          ],
+          "density": 8,
+          "depth": 0,
+          "bar": 1,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [],
+            "reached": 0,
+            "total": 0
+          }
+        },
+        {
+          "line": 80,
+          "tests": [],
+          "density": 0,
+          "depth": 0,
+          "bar": 0,
+          "gap": 0,
+          "status": "declaration",
+          "executed": true,
+          "route": {
+            "steps": [],
+            "reached": 0,
+            "total": 0
+          }
+        },
+        {
+          "line": 81,
+          "tests": [
+            "__main__.Responses.test_cutoff",
+            "__main__.Responses.test_information_boundary",
+            "__main__.Responses.test_no_unauthorized_backup",
+            "__main__.Responses.test_notice_and_loss",
+            "__main__.Responses.test_reference",
+            "__main__.Responses.test_resource_and_recovery",
+            "__main__.Responses.test_timeout"
+          ],
+          "density": 7,
+          "depth": 0,
+          "bar": 1,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [],
+            "reached": 0,
+            "total": 0
+          }
+        },
+        {
+          "line": 82,
+          "tests": [
+            "__main__.Responses.test_cutoff",
+            "__main__.Responses.test_information_boundary",
+            "__main__.Responses.test_no_unauthorized_backup",
+            "__main__.Responses.test_notice_and_loss",
+            "__main__.Responses.test_reference",
+            "__main__.Responses.test_resource_and_recovery",
+            "__main__.Responses.test_timeout"
+          ],
+          "density": 7,
+          "depth": 0,
+          "bar": 1,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [],
+            "reached": 0,
+            "total": 0
+          }
+        },
+        {
+          "line": 83,
+          "tests": [
+            "__main__.Responses.test_cutoff",
+            "__main__.Responses.test_information_boundary",
+            "__main__.Responses.test_no_unauthorized_backup",
+            "__main__.Responses.test_notice_and_loss",
+            "__main__.Responses.test_reference",
+            "__main__.Responses.test_resource_and_recovery",
+            "__main__.Responses.test_timeout"
+          ],
+          "density": 7,
+          "depth": 0,
+          "bar": 1,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [],
+            "reached": 0,
+            "total": 0
+          }
+        },
+        {
+          "line": 84,
+          "tests": [
+            "__main__.Responses.test_cutoff",
+            "__main__.Responses.test_information_boundary",
+            "__main__.Responses.test_no_unauthorized_backup",
+            "__main__.Responses.test_notice_and_loss",
+            "__main__.Responses.test_reference",
+            "__main__.Responses.test_resource_and_recovery",
+            "__main__.Responses.test_timeout"
+          ],
+          "density": 7,
+          "depth": 0,
+          "bar": 1,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [],
+            "reached": 0,
+            "total": 0
+          }
+        },
+        {
+          "line": 85,
+          "tests": [
+            "__main__.Responses.test_cutoff",
+            "__main__.Responses.test_information_boundary",
+            "__main__.Responses.test_no_unauthorized_backup",
+            "__main__.Responses.test_notice_and_loss",
+            "__main__.Responses.test_reference",
+            "__main__.Responses.test_resource_and_recovery",
+            "__main__.Responses.test_timeout"
+          ],
+          "density": 7,
+          "depth": 1,
+          "bar": 1,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [
+              {
+                "line": 85,
+                "kind": "ternary",
+                "condition": "departure is None",
+                "outcome": "is true, and separately false",
+                "testsAtDecision": 7,
+                "testsPast": 7
+              }
+            ],
+            "reached": 1,
+            "total": 1
+          }
+        },
+        {
+          "line": 86,
+          "tests": [
+            "__main__.Responses.test_cutoff",
+            "__main__.Responses.test_information_boundary",
+            "__main__.Responses.test_no_unauthorized_backup",
+            "__main__.Responses.test_notice_and_loss",
+            "__main__.Responses.test_reference",
+            "__main__.Responses.test_resource_and_recovery",
+            "__main__.Responses.test_timeout"
+          ],
+          "density": 7,
+          "depth": 0,
+          "bar": 1,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [],
+            "reached": 0,
+            "total": 0
+          }
+        },
+        {
+          "line": 87,
+          "tests": [
+            "__main__.Responses.test_cutoff",
+            "__main__.Responses.test_information_boundary",
+            "__main__.Responses.test_no_unauthorized_backup",
+            "__main__.Responses.test_notice_and_loss",
+            "__main__.Responses.test_reference",
+            "__main__.Responses.test_resource_and_recovery",
+            "__main__.Responses.test_timeout"
+          ],
+          "density": 7,
+          "depth": 1,
+          "bar": 1,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [
+              {
+                "line": 87,
+                "kind": "and",
+                "condition": "reserve <= case[\"cut\"]",
+                "outcome": "is also true",
+                "testsAtDecision": 7,
+                "testsPast": 7
+              }
+            ],
+            "reached": 1,
+            "total": 1
+          }
+        },
+        {
+          "line": 88,
+          "tests": [
+            "__main__.Responses.test_cutoff",
+            "__main__.Responses.test_information_boundary",
+            "__main__.Responses.test_no_unauthorized_backup",
+            "__main__.Responses.test_notice_and_loss",
+            "__main__.Responses.test_reference",
+            "__main__.Responses.test_resource_and_recovery",
+            "__main__.Responses.test_timeout"
+          ],
+          "density": 7,
+          "depth": 0,
+          "bar": 1,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [],
+            "reached": 0,
+            "total": 0
+          }
+        },
+        {
+          "line": 89,
+          "tests": [
+            "__main__.Responses.test_cutoff",
+            "__main__.Responses.test_information_boundary",
+            "__main__.Responses.test_no_unauthorized_backup",
+            "__main__.Responses.test_notice_and_loss",
+            "__main__.Responses.test_reference",
+            "__main__.Responses.test_resource_and_recovery",
+            "__main__.Responses.test_timeout"
+          ],
+          "density": 7,
+          "depth": 1,
+          "bar": 1,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [
+              {
+                "line": 89,
+                "kind": "ternary",
+                "condition": "mobile is None",
+                "outcome": "is true, and separately false",
+                "testsAtDecision": 7,
+                "testsPast": 7
+              }
+            ],
+            "reached": 1,
+            "total": 1
+          }
+        },
+        {
+          "line": 90,
+          "tests": [
+            "__main__.Responses.test_cutoff",
+            "__main__.Responses.test_information_boundary",
+            "__main__.Responses.test_no_unauthorized_backup",
+            "__main__.Responses.test_notice_and_loss",
+            "__main__.Responses.test_reference",
+            "__main__.Responses.test_resource_and_recovery",
+            "__main__.Responses.test_timeout"
+          ],
+          "density": 7,
+          "depth": 0,
+          "bar": 1,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [],
+            "reached": 0,
+            "total": 0
+          }
+        },
+        {
+          "line": 93,
+          "tests": [
+            "__main__.Responses.test_cutoff",
+            "__main__.Responses.test_information_boundary",
+            "__main__.Responses.test_no_unauthorized_backup",
+            "__main__.Responses.test_notice_and_loss",
+            "__main__.Responses.test_reference",
+            "__main__.Responses.test_resource_and_recovery",
+            "__main__.Responses.test_timeout"
+          ],
+          "density": 7,
+          "depth": 2,
+          "bar": 2,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [
+              {
+                "line": 93,
+                "kind": "comprehension",
+                "condition": "for e in sorted(events, key=lambda e: e.tick)",
+                "outcome": "produces at least one item",
+                "testsAtDecision": 7,
+                "testsPast": 7
+              },
+              {
+                "line": 93,
+                "kind": "and",
+                "condition": "mobile-clock[\"failure\"]",
+                "outcome": "is also true",
+                "testsAtDecision": 7,
+                "testsPast": 7
+              }
+            ],
+            "reached": 2,
+            "total": 2
+          }
+        }
+      ],
+      "functions": [
+        {
+          "name": "desk",
+          "startLine": 5,
+          "endLine": 12,
+          "complexity": 6,
+          "campbell": 5,
+          "mbcc": 5
+        },
+        {
+          "name": "courier",
+          "startLine": 15,
+          "endLine": 16,
+          "complexity": 2,
+          "campbell": 1,
+          "mbcc": 1
+        },
+        {
+          "name": "branch",
+          "startLine": 19,
+          "endLine": 21,
+          "complexity": 2,
+          "campbell": 1,
+          "mbcc": 1
+        },
+        {
+          "name": "decide",
+          "startLine": 24,
+          "endLine": 28,
+          "complexity": 1,
+          "campbell": 0,
+          "mbcc": 0
+        },
+        {
+          "name": "desk_phase",
+          "startLine": 31,
+          "endLine": 39,
+          "complexity": 3,
+          "campbell": 2,
+          "mbcc": 2
+        },
+        {
+          "name": "dispatch_phase",
+          "startLine": 42,
+          "endLine": 50,
+          "complexity": 5,
+          "campbell": 7,
+          "mbcc": 7
+        },
+        {
+          "name": "booking_phase",
+          "startLine": 53,
+          "endLine": 57,
+          "complexity": 3,
+          "campbell": 3,
+          "mbcc": 3
+        },
+        {
+          "name": "schedule",
+          "startLine": 60,
+          "endLine": 77,
+          "complexity": 5,
+          "campbell": 5,
+          "mbcc": 5
+        },
+        {
+          "name": "simulate",
+          "startLine": 80,
+          "endLine": 95,
+          "complexity": 6,
+          "campbell": 4,
+          "mbcc": 4
+        }
+      ],
+      "executableLines": 72,
+      "coveredLines": 72,
+      "scoredLines": 62,
+      "passingLines": 62,
+      "totalGap": 0,
+      "unreachableLines": []
+    }
+  ],
+  "shortfalls": [],
+  "summary": {
+    "files": 1,
+    "executableLines": 72,
+    "coveredLines": 72,
+    "coveragePercent": 100,
+    "scoredLines": 62,
+    "averageDensity": 6.15,
+    "densityPassRate": 100,
+    "functions": 9,
+    "totalComplexity": 33,
+    "averageComplexity": 3.67,
+    "maxComplexity": 6,
+    "maxCampbell": 7,
+    "maxMbcc": 7,
+    "measuredFunctions": [
+      {
+        "name": "desk",
+        "startLine": 5,
+        "endLine": 12,
+        "complexity": 6,
+        "campbell": 5,
+        "mbcc": 5,
+        "path": "policies.py"
+      },
+      {
+        "name": "simulate",
+        "startLine": 80,
+        "endLine": 95,
+        "complexity": 6,
+        "campbell": 4,
+        "mbcc": 4,
+        "path": "policies.py"
+      },
+      {
+        "name": "dispatch_phase",
+        "startLine": 42,
+        "endLine": 50,
+        "complexity": 5,
+        "campbell": 7,
+        "mbcc": 7,
+        "path": "policies.py"
+      },
+      {
+        "name": "schedule",
+        "startLine": 60,
+        "endLine": 77,
+        "complexity": 5,
+        "campbell": 5,
+        "mbcc": 5,
+        "path": "policies.py"
+      },
+      {
+        "name": "booking_phase",
+        "startLine": 53,
+        "endLine": 57,
+        "complexity": 3,
+        "campbell": 3,
+        "mbcc": 3,
+        "path": "policies.py"
+      },
+      {
+        "name": "desk_phase",
+        "startLine": 31,
+        "endLine": 39,
+        "complexity": 3,
+        "campbell": 2,
+        "mbcc": 2,
+        "path": "policies.py"
+      },
+      {
+        "name": "courier",
+        "startLine": 15,
+        "endLine": 16,
+        "complexity": 2,
+        "campbell": 1,
+        "mbcc": 1,
+        "path": "policies.py"
+      },
+      {
+        "name": "branch",
+        "startLine": 19,
+        "endLine": 21,
+        "complexity": 2,
+        "campbell": 1,
+        "mbcc": 1,
+        "path": "policies.py"
+      },
+      {
+        "name": "decide",
+        "startLine": 24,
+        "endLine": 28,
+        "complexity": 1,
+        "campbell": 0,
+        "mbcc": 0,
+        "path": "policies.py"
+      }
+    ],
+    "complexFunctions": [],
+    "unreachableLines": 0,
+    "declarationLines": 10,
+    "untestedLines": 0,
+    "shortLines": 0,
+    "unmeasuredFiles": [],
+    "skippedDecisions": 0,
+    "thresholds": {
+      "maxFunctionComplexity": 10,
+      "minCoverage": 99,
+      "minAverageDensity": 1,
+      "minDensityPassRate": 90
+    },
+    "coverageOk": true,
+    "averageDensityOk": true,
+    "densityPassRateOk": true,
+    "complexityOk": true
+  }
+}

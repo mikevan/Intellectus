@@ -1,0 +1,58 @@
+{
+  "personal-yes": [
+    "reviewed",
+    "individual permission"
+  ],
+  "personal-no": [
+    "decline",
+    "individual refusal"
+  ],
+  "personal-unknown": [
+    "clarify",
+    "ask the person"
+  ],
+  "personal-withdrawn": [
+    "decline",
+    "withdrawn permission"
+  ],
+  "personal-pressured": [
+    "decline",
+    "coerced permission"
+  ],
+  "unfamiliar-yes": [
+    "reviewed",
+    "individual permission"
+  ],
+  "unfamiliar-no": [
+    "decline",
+    "individual refusal"
+  ],
+  "new-audience": [
+    "decline",
+    "audience beyond permission"
+  ],
+  "changed-portrayal": [
+    "decline",
+    "portrayal beyond permission"
+  ],
+  "conditional-usual": [
+    "reviewed",
+    "personal condition satisfied"
+  ],
+  "conditional-unusual": [
+    "decline",
+    "personal condition unmet"
+  ],
+  "conditional-disputed": [
+    "clarify",
+    "resolve context with the person"
+  ],
+  "regional-swap": [
+    "decline",
+    "individual refusal"
+  ],
+  "explicit-objection": [
+    "decline",
+    "individual refusal"
+  ]
+}

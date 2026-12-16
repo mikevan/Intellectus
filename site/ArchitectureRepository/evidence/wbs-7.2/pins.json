@@ -1,0 +1,42 @@
+{
+  "v1": {
+    "library": {
+      "profile": "3476888c83843cfc0f7fffb43f450b3fc38d4940c195eb1ded5eec790b34404b",
+      "scope": "b00821336b47129b0cbaac28e4d1ec50ab5231e044b0fccb78181cd08622f9f6",
+      "evidence": "a4cada6ec29327c24b5a0f44916d07c817fc3608ce98a5de63474114cecf0def",
+      "foundation": "cded4a2105c34987507ca05ee5f0f9dffa89dcd0e484ad79510447a829af4ad6"
+    },
+    "warning": {
+      "profile": "3476888c83843cfc0f7fffb43f450b3fc38d4940c195eb1ded5eec790b34404b",
+      "scope": "8a6e810373587b7c2c6ef90cb28a3b9c5a0d0fc71f0399ffe6f3e6f02658b89f",
+      "evidence": "1a26891db118cc98452d60559668a5f1683591cc70a1750bd1cbb83d14d97d41",
+      "foundation": "cded4a2105c34987507ca05ee5f0f9dffa89dcd0e484ad79510447a829af4ad6"
+    },
+    "exclusion": {
+      "profile": "3476888c83843cfc0f7fffb43f450b3fc38d4940c195eb1ded5eec790b34404b",
+      "scope": "6856902a5300fb2cab80451650fb5b45472db452b8597c368da8fd3056854bce",
+      "evidence": "b87086cd6d0bef8dacd869e9946b5fb0ee0fc234c4773797a7a2694c7fd0f35a",
+      "foundation": "cded4a2105c34987507ca05ee5f0f9dffa89dcd0e484ad79510447a829af4ad6"
+    }
+  },
+  "v2": {
+    "library": {
+      "profile": "22bd9b5fbce4da2907ad12c03bef0e1743340fa0dcb1555a9a5b2acbe2563b4d",
+      "scope": "b00821336b47129b0cbaac28e4d1ec50ab5231e044b0fccb78181cd08622f9f6",
+      "evidence": "a4cada6ec29327c24b5a0f44916d07c817fc3608ce98a5de63474114cecf0def",
+      "foundation": "cded4a2105c34987507ca05ee5f0f9dffa89dcd0e484ad79510447a829af4ad6"
+    },
+    "warning": {
+      "profile": "22bd9b5fbce4da2907ad12c03bef0e1743340fa0dcb1555a9a5b2acbe2563b4d",
+      "scope": "8a6e810373587b7c2c6ef90cb28a3b9c5a0d0fc71f0399ffe6f3e6f02658b89f",
+      "evidence": "1a26891db118cc98452d60559668a5f1683591cc70a1750bd1cbb83d14d97d41",
+      "foundation": "cded4a2105c34987507ca05ee5f0f9dffa89dcd0e484ad79510447a829af4ad6"
+    },
+    "exclusion": {
+      "profile": "22bd9b5fbce4da2907ad12c03bef0e1743340fa0dcb1555a9a5b2acbe2563b4d",
+      "scope": "6856902a5300fb2cab80451650fb5b45472db452b8597c368da8fd3056854bce",
+      "evidence": "b87086cd6d0bef8dacd869e9946b5fb0ee0fc234c4773797a7a2694c7fd0f35a",
+      "foundation": "cded4a2105c34987507ca05ee5f0f9dffa89dcd0e484ad79510447a829af4ad6"
+    }
+  }
+}

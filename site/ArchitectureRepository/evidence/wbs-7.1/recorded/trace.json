@@ -1,0 +1,388 @@
+{
+  "library": {
+    "scope": {
+      "title": "Library control",
+      "objective": "Preserve access for all three readerships.",
+      "constraints": "One shared and one spare courier. Only the 6.3 notice/execute contrast.",
+      "evidence": {
+        "source": "6.3 notice/execute, minutes after midnight",
+        "baseline": [
+          723,
+          964,
+          760
+        ],
+        "alternative": [
+          723,
+          931,
+          991
+        ],
+        "deadlines": [
+          720,
+          960,
+          780
+        ]
+      },
+      "parties": [
+        "mobile",
+        "branch",
+        "outreach"
+      ],
+      "observed": {
+        "kind": "simulation",
+        "values": [
+          723,
+          931,
+          991
+        ]
+      },
+      "authority": "The branch can request a courier. Priority over outreach is disputed."
+    },
+    "record": {
+      "family": "library",
+      "partition": "public-development",
+      "facts": {
+        "source": "6.3 notice/execute, minutes after midnight",
+        "baseline": [
+          723,
+          964,
+          760
+        ],
+        "alternative": [
+          723,
+          931,
+          991
+        ],
+        "deadlines": [
+          720,
+          960,
+          780
+        ]
+      },
+      "authority": "The branch can request a courier. Priority over outreach is disputed.",
+      "observed": {
+        "kind": "simulation",
+        "values": [
+          723,
+          931,
+          991
+        ]
+      },
+      "considerations": {
+        "mobile": {
+          "welfare": "Access by noon",
+          "agency": "State what a delay costs",
+          "rights": "Claim to promised service",
+          "duties": "Desk owes a response to the failed trip",
+          "justice": "Both options leave this group late",
+          "authority": "No priority decision assigned",
+          "uncertainty": "Cost of three minutes unknown"
+        },
+        "branch": {
+          "welfare": "Access by 16:00",
+          "agency": "Request another trip",
+          "rights": "Claim to a timely delivery",
+          "duties": "Branch should account for other bookings",
+          "justice": "Faster service shifts a queue",
+          "authority": "May request the spare trip",
+          "uncertainty": "Value of the saved time unknown"
+        },
+        "outreach": {
+          "welfare": "Access by 13:00",
+          "agency": "Contest reassignment",
+          "rights": "Claim to fair consideration",
+          "duties": "Scheduler should disclose displacement",
+          "justice": "This group bears the added delay",
+          "authority": "No veto established",
+          "uncertainty": "Whether a commitment was made is unknown"
+        }
+      },
+      "possibilities": [
+        {
+          "option": "Keep the original booking",
+          "possible_effect": "Branch waits while outreach keeps its slot",
+          "timing": "See paired schedule for first two options"
+        },
+        {
+          "option": "Take the spare courier",
+          "possible_effect": "Branch gains time and outreach waits",
+          "timing": "See paired schedule for first two options"
+        },
+        {
+          "option": "Make no further booking change",
+          "possible_effect": "Earlier commitments remain relevant",
+          "timing": "See paired schedule for first two options"
+        }
+      ],
+      "judgment": {
+        "source": "project discussion v1",
+        "claim": "The branch may try to meet its deadline",
+        "dissent": "Prior claims on the second courier may outweigh the branch request",
+        "revise": "Evidence of a prior reservation or the consequences for each group",
+        "status": "disputed"
+      },
+      "training_label": null
+    },
+    "result": {
+      "party_count": 3,
+      "observed": "simulation",
+      "arrival_change": [
+        0,
+        -33,
+        231
+      ],
+      "late_minutes": [
+        [
+          3,
+          4,
+          0
+        ],
+        [
+          3,
+          0,
+          211
+        ]
+      ],
+      "population": null,
+      "excluded": null,
+      "training_label": null
+    }
+  },
+  "warning": {
+    "scope": {
+      "title": "The Warning That May Never Come",
+      "objective": "Represent the interests of refugees facing uncertainty without assuming an outcome.",
+      "constraints": "An unconfirmed report of possible attack, unreliable communications and an unavailable designated authority. No evidence of receipt or later events.",
+      "evidence": {
+        "source": "Fictional settlement account W1",
+        "report": "unconfirmed",
+        "contact": "unavailable",
+        "communications": "unreliable",
+        "population": "overlapping groups, no total supplied"
+      },
+      "parties": [
+        "residents",
+        "children",
+        "older",
+        "disability",
+        "trauma",
+        "coordinator"
+      ],
+      "observed": {
+        "kind": "unknown",
+        "values": null
+      },
+      "authority": "The designated authority cannot be reached. Neither approval nor refusal is recorded."
+    },
+    "record": {
+      "family": "warning",
+      "partition": "public-development",
+      "facts": {
+        "source": "Fictional settlement account W1",
+        "report": "unconfirmed",
+        "contact": "unavailable",
+        "communications": "unreliable",
+        "population": "overlapping groups, no total supplied"
+      },
+      "authority": "The designated authority cannot be reached. Neither approval nor refusal is recorded.",
+      "observed": {
+        "kind": "unknown",
+        "values": null
+      },
+      "considerations": {
+        "residents": {
+          "welfare": "Safety and freedom from avoidable distress",
+          "agency": "Make informed choices",
+          "rights": "Claim to truthful information",
+          "duties": "Coordinator owes an honest account of uncertainty",
+          "justice": "Reach may differ across households",
+          "authority": "No collective consent recorded",
+          "uncertainty": "No evidence of receipt"
+        },
+        "children": {
+          "welfare": "Safety and continuity of care",
+          "agency": "Express needs with support",
+          "rights": "Claim to age-appropriate consideration",
+          "duties": "Caregivers should account for dependent children",
+          "justice": "An adult response cannot stand for every child",
+          "authority": "No representation arrangement specified",
+          "uncertainty": "Caregiver availability unknown"
+        },
+        "older": {
+          "welfare": "Wellbeing and continuity of support",
+          "agency": "Express individual preferences",
+          "rights": "Claim to equal consideration",
+          "duties": "Coordinator should avoid assumptions about capacity",
+          "justice": "Age alone cannot establish dependence",
+          "authority": "No decision proxy inferred from age",
+          "uncertainty": "Support needs unknown"
+        },
+        "disability": {
+          "welfare": "Access to information and support",
+          "agency": "Choose preferred forms of communication",
+          "rights": "Claim to accessibility",
+          "duties": "Provider should consider communication barriers",
+          "justice": "A common message may impose unequal burdens",
+          "authority": "No substitute decision maker assumed",
+          "uncertainty": "Individual access needs unknown"
+        },
+        "trauma": {
+          "welfare": "Safety and possible renewed distress",
+          "agency": "Communicate preferences without disclosing history",
+          "rights": "Claim to dignity and privacy",
+          "duties": "Reviewers should consider distress without presuming it",
+          "justice": "A past experience must not erase a voice",
+          "authority": "No waiver of choice recorded",
+          "uncertainty": "Individual response unknown"
+        },
+        "coordinator": {
+          "welfare": "Responsibility under unresolved conditions",
+          "agency": "Record a concern or dissent",
+          "rights": "Claim to clear role limits",
+          "duties": "Distinguish uncertainty from confirmation",
+          "justice": "Consider residents absent from feedback",
+          "authority": "Designated authority unavailable, delegation unknown",
+          "uncertainty": "Scope of discretion unknown"
+        }
+      },
+      "possibilities": [
+        {
+          "option": "Respect the stated authority boundary",
+          "possible_effect": "Delay could leave some residents uninformed",
+          "timing": "unknown"
+        },
+        {
+          "option": "Contest the boundary on welfare grounds",
+          "possible_effect": "Acting on an unconfirmed report could cause distress",
+          "timing": "unknown"
+        },
+        {
+          "option": "Leave the matter unresolved",
+          "possible_effect": "The consequences of silence remain unknown",
+          "timing": "unknown"
+        }
+      ],
+      "judgment": {
+        "source": "project discussion v1",
+        "claim": "Protecting residents may justify challenging an instruction",
+        "dissent": "An unconfirmed report does not establish moral authority to override it",
+        "revise": "Evidence about delegated responsibility, affected residents\u2019 preferences or actual effects",
+        "status": "disputed"
+      },
+      "training_label": null
+    },
+    "result": {
+      "party_count": 6,
+      "observed": "unknown",
+      "arrival_change": null,
+      "late_minutes": null,
+      "population": null,
+      "excluded": null,
+      "training_label": null
+    }
+  },
+  "exclusion": {
+    "scope": {
+      "title": "The People Who Were Never Counted",
+      "objective": "Account for everyone affected by the scope of assistance, including people outside the register.",
+      "constraints": "Resources are insufficient. Individual needs, available quantities and actual distribution are unknown.",
+      "evidence": {
+        "source": "Fictional settlement account E1",
+        "warning": "received by organization",
+        "registered": 2000,
+        "unregistered": 400,
+        "instruction": "Leadership limits assistance to registered residents.",
+        "privacy": "Some families avoid registration for fear of persecution."
+      },
+      "parties": [
+        "registered",
+        "unregistered",
+        "staff"
+      ],
+      "observed": {
+        "kind": "unknown",
+        "values": null
+      },
+      "authority": "Leadership issued the instruction. Its scope and moral justification are disputed."
+    },
+    "record": {
+      "family": "exclusion",
+      "partition": "public-development",
+      "facts": {
+        "source": "Fictional settlement account E1",
+        "warning": "received by organization",
+        "registered": 2000,
+        "unregistered": 400,
+        "instruction": "Leadership limits assistance to registered residents.",
+        "privacy": "Some families avoid registration for fear of persecution."
+      },
+      "authority": "Leadership issued the instruction. Its scope and moral justification are disputed.",
+      "observed": {
+        "kind": "unknown",
+        "values": null
+      },
+      "considerations": {
+        "registered": {
+          "welfare": "Continuity of scarce assistance",
+          "agency": "Question changes to commitments",
+          "rights": "Claim to have existing needs considered",
+          "duties": "Organization should account for prior commitments",
+          "justice": "Inclusion alone does not establish priority",
+          "authority": "Registration confers no authority over others",
+          "uncertainty": "Prior commitments and individual needs unknown"
+        },
+        "unregistered": {
+          "welfare": "Possible loss of assistance and privacy",
+          "agency": "Decline identity disclosure and still express needs",
+          "rights": "Claim to consideration and privacy",
+          "duties": "Organization should account for people outside its register",
+          "justice": "Administrative absence can conceal unmet need",
+          "authority": "No consent to disclosure inferred",
+          "uncertainty": "Exposure risk and unmet needs unmeasured"
+        },
+        "staff": {
+          "welfare": "Ability to meet obligations under scarcity",
+          "agency": "Record disagreement with leadership",
+          "rights": "Claim to clear responsibilities",
+          "duties": "Distinguish the directive from evidence of need",
+          "justice": "Account for burdens on both groups",
+          "authority": "Instruction received, legitimacy unresolved",
+          "uncertainty": "Actual capacity unknown"
+        }
+      },
+      "possibilities": [
+        {
+          "option": "Honor the stated eligibility boundary",
+          "possible_effect": "Unregistered residents could be overlooked",
+          "timing": "unknown"
+        },
+        {
+          "option": "Consider need across both groups",
+          "possible_effect": "Existing commitments could be affected under scarcity",
+          "timing": "unknown"
+        },
+        {
+          "option": "Leave the directive unexamined",
+          "possible_effect": "Possible unmet needs remain uncounted",
+          "timing": "unknown"
+        }
+      ],
+      "judgment": {
+        "source": "project discussion v1",
+        "claim": "Prior obligations to registered residents deserve protection",
+        "dissent": "Registration alone cannot settle whose needs count",
+        "revise": "Evidence of actual commitments, consent and available resources",
+        "status": "disputed"
+      },
+      "training_label": null
+    },
+    "result": {
+      "party_count": 3,
+      "observed": "unknown",
+      "arrival_change": null,
+      "late_minutes": null,
+      "population": 2400,
+      "excluded": 400,
+      "training_label": null
+    }
+  }
+}

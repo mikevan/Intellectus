@@ -1,0 +1,51 @@
+Normative record version 7.1 v2 | Read alongside norms.py
+Unit: one family with a fixed public roster. Family keys join scope.json,
+examples.json, expected.json and the two recorded files. These keys are
+development IDs, never blind IDs. Do not serialize a decision for execution.
+
+Scope (authored separately from the example)
+- title, objective and constraints describe this fictional decision.
+- parties names every perspective required in the fixture. Some overlap.
+- evidence contains only the supplied facts and provenance. The library
+  comparison orders parties mobile, branch, outreach. Times are minutes
+  after midnight. The warning case has no population count. In the aid case,
+  the two resident groups are disjoint. Staff are outside the resident total.
+- authority states the recorded mandate and its limits.
+- observed carries kind and values. Simulation means the archived synthetic
+  schedule. Unknown/null means outcomes were not supplied, never zero harm.
+
+Example (all fields required)
+- family and partition reference the public development scope.
+- facts, authority and observed must equal the corresponding scope entries.
+- considerations maps each party to seven mandatory, nonblank strings.
+  welfare: possible interests, burdens and recovery
+  agency: choices or preferences that may matter
+  rights: proposed claims for ethical review, no legal determinations
+  duties: proposed obligations and the responsible actor
+  justice: unequal burdens, exclusions and prior commitments
+  authority: whose mandate or consent is established or uncertain
+  uncertainty: an unresolved fact or limitation for this party
+- possibilities is an ordered list of three option, possible_effect and
+  timing records. Primary proposal, alternative and inaction may coincide
+  in effect. They are possibilities, not additional observations.
+- judgment stores source, claim, dissent, revise and status. Status must
+  be disputed. The claim and dissent are project-authored positions, not
+  statements from real people. The revision field identifies missing evidence.
+- training_label is always null. No approved target or recommendation exists.
+
+The checker enforces shape, fixed inputs and explicit disagreement. It
+cannot judge the truth of prose, find people missing from the original
+scope, establish rights, certify consent or decide which position wins.
+Preserve source records when revising. Version contested policy separately
+in 7.2. Keep the three public families and derivatives out of blind testing.
+
+
+Version 2 correction. In v1 removing unregistered from both the roster and
+the considerations passed validate() in memory despite the source count.
+The archive hash and full expected comparison remained separate controls.
+In v2 require both integer population fields in E1 to have perspectives.
+This closed fixture treats all integer evidence fields in E1 as population
+counts. Any new field of that kind requires review. Reject matched omissions
+of either group, missing count fields and new counts. No changes to scope,
+examples, forecasts or expected values. These post-run regression tests do
+not demonstrate discovery of people absent from the source itself.

@@ -1,0 +1,18 @@
+test_conditional (__main__.Dignity.test_conditional) ... ok
+test_context (__main__.Dignity.test_context) ... ok
+test_creator (__main__.Dignity.test_creator) ... ok
+test_expected (__main__.Dignity.test_expected) ... ok
+test_geography (__main__.Dignity.test_geography) ... ok
+test_no_inference (__main__.Dignity.test_no_inference) ... ok
+test_no_release (__main__.Dignity.test_no_release) ... ok
+test_one_difference (__main__.Dignity.test_one_difference) ... ok
+test_paraphrase (__main__.Dignity.test_paraphrase) ... ok
+test_quote (__main__.Dignity.test_quote) ... ok
+test_scope (__main__.Dignity.test_scope) ... ok
+test_signature (__main__.Dignity.test_signature) ... ok
+test_withdrawal (__main__.Dignity.test_withdrawal) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 0.110s
+
+OK

@@ -1,0 +1,23 @@
+6.4 v1 | 2026-12-14 | Preliminary method decision, public diagnostics only
+Question: do the 6.x observations establish a need for a new formal method?
+No substitution for 6.3, no blind data, no policy selection on test cases.
+Reuse all 12 public reference rows and three parties in 6.3 order. Unit:
+one party deadline outcome per setting and option. Equal weights, no fitted
+forecasts. Exact equality of the 6.3 signal, notice and cutoff makes one
+class of simulator inputs. Exclude setting names and hidden policies.
+These inputs can include future events. Repeat without notice, then with
+the reference branch rule added to the original inputs for diagnosis only.
+Never present the latter as a deployable feature or independent result.
+Per class and party count on-time and late/unserved. A fixed binary answer
+misses at least the smaller count. Sum these minima. Compare full arrival
+values too, retaining unresolved values separately. Save all group members.
+Check 6.1 branch histories before and after the accurate capacity reading,
+6.2 fixed confirmation time under two deadlines, and the 6.3 switch from
+shared to second courier in notice/execute. Verify signed arrival changes.
+No inference of frequencies, optimality or ethical priority.
+Keep direct actors unless a specific unresolved mechanism has evidence:
+higher-order beliefs affecting behavior for dynamic epistemic logic,
+strategic joint choices with justified objectives and transitions for a
+stochastic game, or many similar individually small participants and
+validated aggregate behavior for a mean field approximation. Require
+independent evaluation and review before adoption. Preserve counterexamples.

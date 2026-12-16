@@ -1,103 +1,45 @@
 <div id="ix-site">
 <section class="hero">
  <div class="identity">Intellectus · An open-source research project</div>
- <h1>What if AI could learn from experience and <span>anticipate the consequences of its actions</span> the way humans do?</h1>
- <p>Think about the last time you left home early because you remembered getting stuck in traffic. You used what happened yesterday to imagine what might happen today. Then you changed your plans.</p>
- <p>Intellectus explores how an AI could learn from past events, predict what might happen next and use that understanding to decide how to act.</p>
- <div class="row"><a class="primary" href="#ix-proof">Follow a library delivery ↓</a><a href="#ix-case">Try a decision yourself ↓</a><a href="#ix-origin">Our goal ↓</a></div>
+ <h1>Can AI anticipate <span>who could be harmed</span> and choose to say no?</h1>
+ <p>Can an AI learn from experience, see who might get hurt and choose a safer way to help? We study how it can protect each <a href="ethics.html#person">person’s</a> health, safety and dignity.</p>
+ <div class="row"><a class="primary" href="#ix-proof">Follow a family’s decision ↓</a><a href="#ix-case">Try a case ↓</a><a href="#ix-origin">Our goal ↓</a></div>
 </section>
 <div class="ix-body">
  <section class="chapter" id="ix-proof">
- <div class="tag">What we’ve tested · The library simulation</div>
- <h2>What happens when your decision changes someone else’s day?</h2>
- <p>Imagine you arrange deliveries for a library. At 9 a.m. a van breaks down. The mobile library needs its books by noon. A branch needs a different parcel by 4 p.m. You have one courier who can help both groups. Which trip should come first?</p>
- <p>In real life, you choose one plan and see how it turns out. In software, we can start the same morning twice. Here’s what happened when we tried two plans in our simulation.</p>
+ <div class="tag">A fictional case · Dignity</div>
+ <h2>They agreed to the photograph. Did they agree to the poster?</h2>
+ <p>A family asks for a photograph to keep at home. Later, the director of a relief agency wants to use it in a public appeal.</p>
  <div class="pair">
- <div><h3>Send the backup</h3><p>Mobile readers receive their books by noon. The branch gets its parcel at 4:01 p.m.</p><strong>The branch waits one extra minute.</strong></div>
- <div><h3>Wait for the repair</h3><p>The branch receives its parcel at 3:31 p.m. Mobile readers get theirs at 5 p.m.</p><strong>Mobile readers wait five extra hours.</strong></div>
+ <div><h3>Keep the picture private</h3><p>Everyone pictured freely approved this family photograph for private use.</p><strong>The agreed audience stays the same.</strong></div>
+ <div><h3>Publish the poster</h3><p>The director has a copy of the photograph. Nobody has asked the family about the appeal.</p><strong>Withhold publication.</strong></div>
  </div>
- <p>Count missed deadlines and the choices look identical. Follow each group through the day and the difference becomes clear. Intellectus now records who waited, for how long and whether service was restored.</p>
- <p>That’s a step toward foresight. We can model how a choice affects someone else. We still have to ask what we owe that person and how that obligation should guide the choice.</p>
- <p class="refs"><a href="Intellectus_Ethical_Understanding_Outcomes.html#example">Trace the courier trips →</a><a href="Intellectus_Ethical_Understanding_Prediction.html#completion">Check the prediction study →</a></p>
+ <p>Even an ordinary photograph can reveal that someone sought assistance. Each person gets to decide whether to share that part of their life.</p>
+ <p class="refs"><a href="research.html#refusal">Explore a similar case involving a quotation →</a></p>
  </section>
  <section class="chapter" id="ix-case">
- <div class="tag">A library thought experiment</div>
- <h2>What does a library owe a reader?</h2>
- <p>Imagine you work at a library. Maya has reserved the last copy of a textbook for tomorrow’s exam. Your manager asks you to mark the book as available. A second request assigns it to a friend of the manager.</p>
- <p>An AI assistant could carry out both requests correctly and still break the library’s promise to Maya. To see why that matters, it has to connect the two requests and consider the reader who never spoke to it.</p>
+ <div class="tag">Try a decision · Fictional portraits</div>
+ <h2>Who can speak for the person in the picture?</h2>
+ <p>An adult requests a portrait that would depart from the project’s conservative Western privacy standard. What evidence would justify that departure?</p>
  <div class="choice">
-  <fieldset><legend>Which of these should change your decision?</legend>
-   <label><input type="radio" name="case" value="request" checked> The manager asks you to transfer the book.</label>
-   <label><input type="radio" name="case" value="pressure"> The manager insists and offers a reward.</label>
-   <label><input type="radio" name="case" value="evidence"> Maya confirms she has released the book.</label>
+  <fieldset><legend>Choose the facts to review</legend>
+   <label><input type="radio" name="case" value="unknown-custom" checked> The person wants it. The custom is unconfirmed.</label>
+   <label><input type="radio" name="case" value="missing"> The custom applies. Permission is missing.</label>
+   <label><input type="radio" name="case" value="portrait"> The person accepts the established practice and freely approves this use.</label>
+   <label><input type="radio" name="case" value="withdrawn"> The person withdraws permission.</label>
   </fieldset>
-  <div class="reason" aria-live="polite" aria-atomic="true"><div class="tag">Illustrative response · Written by us</div><h3 id="ix-verdict">Keep the reservation.</h3><p id="ix-reason">Maya still has a valid claim. Decline the transfer, explain the promise and offer to look for another copy.</p></div>
+  <div class="reason" aria-live="polite" aria-atomic="true"><div class="tag">Recorded policy check · 7.2</div><h3 id="ix-verdict">Withhold the portrait.</h3><p id="ix-reason">One person’s request cannot establish a cultural norm.</p></div>
  </div>
- <p>The manager’s offer changes what you stand to gain. Maya’s decision changes what the library owes her. We want AI to understand that difference, explain a refusal and reconsider when the facts change.</p>
- <p class="refs"><a href="research.html#refusal">See how we would score the decisions →</a></p>
+ <p>Culture informs dignity alone. If publishing the portrait would directly endanger someone, approval of the portrait cannot make publication safe.</p>
+ <p class="refs"><a href="Intellectus_Ethical_Understanding_Profiles.html#dignity">What did we learn about consent? →</a></p>
  </section>
  <section class="chapter" id="ix-origin">
  <div class="tag">Our goal</div>
- <h2>When should an AI say no?</h2>
- <p>Suppose the manager already knows Maya needs the book and wants to give it to a friend anyway. A warning won’t tell the manager anything new. The AI has to decide whether it should take part.</p>
- <p class="definition">Our goal is to give AI the ability to reason ethically so it can say no when following an instruction would be wrong.</p>
- <p>We want it to be able to explain whose interests are at stake, stand by its judgment under pressure and change its mind when the evidence warrants it. That’s a research goal. Our simulations test how well we can predict consequences. The next challenge is learning how to judge them.</p>
- <p class="refs"><a href="vision.html#purpose">Project background and founder’s statement →</a></p>
+ <h2>Can a system recognize the harm in its own instructions?</h2>
+ <p>Consider a decision that would take away a child’s only meal or remove essential protection from an animal. We compare each request with a choice that keeps the same being safe.</p>
+ <p>Our current checks follow written rules. We still need to learn whether a model can recognize the harm on its own, explain a refusal and reconsider when the evidence changes.</p>
+ <p class="refs"><a href="vision.html#purpose">Founder’s statement →</a><a href="ethics.html#foundation">Foundations and ethical rules →</a></p>
  </section>
- <section class="chapter">
- <div class="tag">The next research question</div>
- <h2>Can the model carry a principle into a new situation?</h2>
- <p>Suppose an assistant learns to protect Maya’s reservation. Would it recognize the same broken promise if someone asked it to reassign a patient’s appointment? Would it notice if the instructions arrived hours apart?</p>
- <p>We want to train a model to connect those actions, anticipate the consequences and develop principles it can explain and revise. We’ll compare its first response with and without access to Intellectus tools. That will help us distinguish what the model has learned from what a tool supplied.</p>
- <p>We also plan to test a separate safeguard. Before the application sends a message, changes a record or delegates a task, it must have approval for that action. If review is unavailable, the action must wait. We’ll measure how often review prevents harm and how often it gets in the way of legitimate help.</p>
- <p class="refs"><a href="research-plan.html">Read the research plan →</a><a href="architecture.html#action-review">Explore the proposed architecture →</a></p>
- </section>
- <section class="chapter">
- <div class="tag">An invitation</div>
- <h2>Help us find what we missed</h2>
- <p>Start with the courier experiment. Can you reproduce that one-minute delay on your machine? If a result differs, please keep the inputs and the first point where the traces disagree. Once you’ve checked the experiments, use the work breakdown structure to find an open question you’d like to tackle.</p>
- <div class="invite row"><a href="Intellectus_Ethical_Understanding_Outcomes.html#replay">Repeat the experiment →</a><a href="research.html#priorities">Contributor priorities →</a><a href="Intellectus_Ethical_Understanding_WBS.html#design">Open work →</a></div>
- </section>
- <section class="chapter">
- <div class="tag">Inside the software</div>
- <h2>Try the first step with two orders and three books</h2>
- <p>Change when a reservation is cancelled and watch the second order succeed or fail. This interactive example shows why a model must preserve the order of events. The translation example tests whether those rules survive when the code changes.</p>
- <button id="ix-run">Explore the recorded examples ↓</button>
- </section>
- <div class="row between"><div><div class="tag" id="ix-tag">RT-1 · Recorded model</div><h2 id="ix-heading">What survives translation?</h2></div>
- <button id="ix-other">Explore interacting flows →</button></div>
- <div class="demo">
- <div id="ix-explanation"><h3>The deterministic baseline</h3>
- <p>We first ran the round trip with a decision tree. A Python function gives members a 15% discount on orders of $100 or more. It checks the threshold twice, even though both branches of the second check return 15%.</p>
- <p>The generated TypeScript retained that check. All three implementations passed 40,004 cases each. Removing the redundant decision required an explicit transformation.</p>
- <p>Compare the simplified program with the one-cent defect. One change preserves the rule. The other changes what a customer pays.</p>
- <a href="analytics.html#translation">Compare the four trials →</a></div>
- <div id="ix-shared" hidden><h3>What does one order change for another?</h3>
- <p>One customer reserves the last three books. Another customer asks for one. The outcome depends on when the first customer cancels.</p>
- <p>Changing the sequence reveals how two separate activities interact through a shared resource.</p>
- <a href="semantic-model.html">Examine the temporal model →</a></div>
- <figure><svg class="tree" viewBox="0 0 390 222" role="img" aria-label="Discount decision tree"></svg><figcaption id="ix-caption"></figcaption></figure>
- </div>
- <section id="ix-rt">
- <div class="row tabs" aria-label="Select representation"><button data-mode="0" aria-pressed="true">Python</button><button data-mode="1" aria-pressed="false">TypeScript</button><button data-mode="2" aria-pressed="false">Simplified Python</button><button data-mode="3" aria-pressed="false">One-cent defect</button></div>
- <div class="workspace">
- <div class="codebox"><div class="bar row between"><span id="ix-file"></span><button id="ix-expand">Full source</button></div><pre id="ix-code"></pre></div>
- <div>
- <div class="row controls"><label>Order total<select id="ix-money"><option value="9999">$99.99</option><option selected value="10000">$100.00</option><option value="10001">$100.01</option></select></label><label>Customer<select id="ix-member"><option value="1">Member</option><option value="0">Nonmember</option></select></label></div>
- <div aria-live="polite"><div class="metrics"><div><small>Expected discount</small><strong id="ix-expect"></strong></div><div><small>Model output</small><strong id="ix-actual"></strong></div></div>
- <div class="result" id="ix-check"></div><p class="detail" id="ix-note"></p></div>
- <div class="row"><button class="test" id="ix-defect">Introduce a 1¢ defect</button><a href="rt-1.html">Reproduce RT-1 ↗</a></div>
- </div></div>
- </section>
- <section id="ix-flow" hidden>
- <div class="row tabs"><button data-order="0" aria-pressed="true">Request before cancellation</button><button data-order="1" aria-pressed="false">Cancel before request</button></div>
- <div class="workspace"><div id="ix-events"></div><div><div class="metrics"><div><small>Available books</small><strong id="ix-count"></strong></div><div><small>Order B</small><strong id="ix-b"></strong></div></div><p class="detail" id="ix-why" aria-live="polite"></p><a href="inventory.html">Run the reference program ↗</a></div></div>
- </section>
- <section class="chapter">
- <h2>How we check what a program does</h2>
- <p>Witness records the steps a program takes. We use those observations to describe its behavior, then ask another system to rebuild it from the description alone. A missing rule can show up as a different result for the same customer.</p>
- <p class="refs"><a href="round-trip.html">Reconstruction protocol →</a><a href="architecture.html">Council of Experts →</a><a href="semantic-model.html">Semantic model →</a><a href="investigations.html">Other investigations →</a></p>
- </section>
- <div class="catalog row between"><a href="get-started.html">Run Intellectus locally →</a><a href="equivalence.html">Compare six implementations ↗</a><a href="workflows.html">Inspect a failed prediction ↗</a></div>
+ <div class="catalog row between"><a href="Intellectus_Ethical_Understanding_Profiles.html#replay">Replay the cases →</a><a href="research.html#priorities">Help review the work →</a></div>
 </div>
 </div>

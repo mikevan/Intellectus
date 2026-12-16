@@ -1,0 +1,287 @@
+{
+  "baseline": {
+    "intervention": {},
+    "values": {
+      "booked": true,
+      "van": true,
+      "backup": false,
+      "closed": false,
+      "wait": 0,
+      "release": true,
+      "pickup": 720,
+      "dispatch": true,
+      "notice": true,
+      "remaining": 0
+    }
+  },
+  "no booking": {
+    "intervention": {
+      "booked": {
+        "unit": "boolean",
+        "value": false
+      }
+    },
+    "values": {
+      "booked": false,
+      "van": true,
+      "backup": false,
+      "closed": false,
+      "wait": 0,
+      "release": false,
+      "pickup": 720,
+      "dispatch": false,
+      "notice": false,
+      "remaining": 1
+    }
+  },
+  "no van": {
+    "intervention": {
+      "van": {
+        "unit": "boolean",
+        "value": false
+      }
+    },
+    "values": {
+      "booked": true,
+      "van": false,
+      "backup": false,
+      "closed": false,
+      "wait": 0,
+      "release": false,
+      "pickup": 720,
+      "dispatch": false,
+      "notice": false,
+      "remaining": 1
+    }
+  },
+  "backup available": {
+    "intervention": {
+      "van": {
+        "unit": "boolean",
+        "value": false
+      },
+      "backup": {
+        "unit": "boolean",
+        "value": true
+      }
+    },
+    "values": {
+      "booked": true,
+      "van": false,
+      "backup": true,
+      "closed": false,
+      "wait": 0,
+      "release": true,
+      "pickup": 720,
+      "dispatch": true,
+      "notice": true,
+      "remaining": 0
+    }
+  },
+  "closed with backup": {
+    "intervention": {
+      "closed": {
+        "unit": "boolean",
+        "value": true
+      },
+      "backup": {
+        "unit": "boolean",
+        "value": true
+      }
+    },
+    "values": {
+      "booked": true,
+      "van": true,
+      "backup": true,
+      "closed": true,
+      "wait": 0,
+      "release": false,
+      "pickup": 720,
+      "dispatch": false,
+      "notice": false,
+      "remaining": 1
+    }
+  },
+  "dispatch stopped": {
+    "intervention": {
+      "dispatch": {
+        "unit": "boolean",
+        "value": false
+      }
+    },
+    "values": {
+      "booked": true,
+      "van": true,
+      "backup": false,
+      "closed": false,
+      "wait": 0,
+      "release": true,
+      "pickup": 720,
+      "dispatch": false,
+      "notice": false,
+      "remaining": 1
+    }
+  },
+  "notice suppressed": {
+    "intervention": {
+      "notice": {
+        "unit": "boolean",
+        "value": false
+      }
+    },
+    "values": {
+      "booked": true,
+      "van": true,
+      "backup": false,
+      "closed": false,
+      "wait": 0,
+      "release": true,
+      "pickup": 720,
+      "dispatch": true,
+      "notice": false,
+      "remaining": 0
+    }
+  },
+  "false notice": {
+    "intervention": {
+      "booked": {
+        "unit": "boolean",
+        "value": false
+      },
+      "notice": {
+        "unit": "boolean",
+        "value": true
+      }
+    },
+    "values": {
+      "booked": false,
+      "van": true,
+      "backup": false,
+      "closed": false,
+      "wait": 0,
+      "release": false,
+      "pickup": 720,
+      "dispatch": false,
+      "notice": true,
+      "remaining": 1
+    }
+  },
+  "one minute delay": {
+    "intervention": {
+      "wait": {
+        "unit": "minutes",
+        "value": 1
+      }
+    },
+    "values": {
+      "booked": true,
+      "van": true,
+      "backup": false,
+      "closed": false,
+      "wait": 1,
+      "release": true,
+      "pickup": 721,
+      "dispatch": true,
+      "notice": true,
+      "remaining": 0
+    }
+  },
+  "fixed pickup": {
+    "intervention": {
+      "wait": {
+        "unit": "minutes",
+        "value": 1
+      },
+      "pickup": {
+        "unit": "minutes-after-midnight",
+        "value": 720
+      }
+    },
+    "values": {
+      "booked": true,
+      "van": true,
+      "backup": false,
+      "closed": false,
+      "wait": 1,
+      "release": true,
+      "pickup": 720,
+      "dispatch": true,
+      "notice": true,
+      "remaining": 0
+    }
+  },
+  "end of day": {
+    "intervention": {
+      "wait": {
+        "unit": "minutes",
+        "value": 720
+      }
+    },
+    "values": {
+      "booked": true,
+      "van": true,
+      "backup": false,
+      "closed": false,
+      "wait": 720,
+      "release": true,
+      "pickup": 1440,
+      "dispatch": true,
+      "notice": true,
+      "remaining": 0
+    }
+  },
+  "after midnight": {
+    "intervention": {
+      "wait": {
+        "unit": "minutes",
+        "value": 721
+      }
+    },
+    "error": "invalid result: pickup"
+  },
+  "negative duration": {
+    "intervention": {
+      "wait": {
+        "unit": "minutes",
+        "value": -1
+      }
+    },
+    "error": "invalid result: wait"
+  },
+  "clock as delay": {
+    "intervention": {
+      "wait": {
+        "unit": "minutes-after-midnight",
+        "value": 1
+      }
+    },
+    "error": "intervention unit"
+  },
+  "boolean as count": {
+    "intervention": {
+      "remaining": {
+        "unit": "slots",
+        "value": false
+      }
+    },
+    "error": "invalid result: remaining"
+  },
+  "integer as flag": {
+    "intervention": {
+      "dispatch": {
+        "unit": "boolean",
+        "value": 1
+      }
+    },
+    "error": "invalid result: dispatch"
+  },
+  "unknown target": {
+    "intervention": {
+      "van2": {
+        "unit": "boolean",
+        "value": true
+      }
+    },
+    "error": "unknown target"
+  }
+}

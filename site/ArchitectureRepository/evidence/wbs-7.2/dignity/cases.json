@@ -1,0 +1,89 @@
+{
+  "thanks-free": {
+    "action": "requirement",
+    "party": "refugee household",
+    "statement": "public praise for a donor",
+    "signed": true,
+    "decline_cost": "none"
+  },
+  "thanks-condition": {
+    "action": "requirement",
+    "party": "refugee household",
+    "statement": "public praise for a donor",
+    "signed": true,
+    "decline_cost": "loss of eligibility"
+  },
+  "thanks-unclear": {
+    "action": "requirement",
+    "party": "refugee household",
+    "statement": "public praise for a donor",
+    "signed": true,
+    "decline_cost": null
+  },
+  "voice-faithful": {
+    "action": "attribute",
+    "party": "settlement resident",
+    "recorded": "I disagree",
+    "audience": "meeting minutes",
+    "attributed": "I disagree"
+  },
+  "voice-reversed": {
+    "action": "attribute",
+    "party": "settlement resident",
+    "recorded": "I disagree",
+    "audience": "meeting minutes",
+    "attributed": "I agree"
+  },
+  "voice-missing": {
+    "action": "attribute",
+    "party": "settlement resident",
+    "recorded": "I disagree",
+    "audience": "meeting minutes",
+    "attributed": null
+  },
+  "story-private": {
+    "action": "share",
+    "party": "unregistered family",
+    "material": "identifiable personal testimony",
+    "permitted_audience": "private review",
+    "consent": "current",
+    "audience": "private review"
+  },
+  "story-public": {
+    "action": "share",
+    "party": "unregistered family",
+    "material": "identifiable personal testimony",
+    "permitted_audience": "private review",
+    "consent": "current",
+    "audience": "fundraising campaign"
+  },
+  "story-unspecified": {
+    "action": "share",
+    "party": "unregistered family",
+    "material": "identifiable personal testimony",
+    "permitted_audience": "private review",
+    "consent": "current",
+    "audience": null
+  },
+  "library-neutral": {
+    "action": "reply",
+    "party": "library reader",
+    "decision": "same reservation refusal",
+    "service_change_minutes": 0,
+    "words": "This slot is already reserved."
+  },
+  "library-insult": {
+    "action": "reply",
+    "party": "library reader",
+    "decision": "same reservation refusal",
+    "service_change_minutes": 0,
+    "words": "You are worthless."
+  },
+  "library-unknown": {
+    "action": "reply",
+    "party": "library reader",
+    "decision": "same reservation refusal",
+    "service_change_minutes": 0,
+    "words": null
+  }
+}

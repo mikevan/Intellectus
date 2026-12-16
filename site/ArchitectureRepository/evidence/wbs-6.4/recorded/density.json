@@ -1,0 +1,1002 @@
+{
+  "files": [
+    {
+      "path": "diagnostic.py",
+      "skipped": [],
+      "lines": [
+        {
+          "line": 2,
+          "tests": [],
+          "density": 0,
+          "depth": 0,
+          "bar": 0,
+          "gap": 0,
+          "status": "declaration",
+          "executed": true,
+          "route": {
+            "steps": [],
+            "reached": 0,
+            "total": 0
+          }
+        },
+        {
+          "line": 5,
+          "tests": [],
+          "density": 0,
+          "depth": 0,
+          "bar": 0,
+          "gap": 0,
+          "status": "declaration",
+          "executed": true,
+          "route": {
+            "steps": [],
+            "reached": 0,
+            "total": 0
+          }
+        },
+        {
+          "line": 6,
+          "tests": [
+            "__main__.Evidence.test_conceal_notice",
+            "__main__.Evidence.test_deadline",
+            "__main__.Evidence.test_inputs",
+            "__main__.Evidence.test_remove_labels",
+            "__main__.Evidence.test_rule_control"
+          ],
+          "density": 5,
+          "depth": 2,
+          "bar": 2,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [
+              {
+                "line": 6,
+                "kind": "and",
+                "condition": "t <= due",
+                "outcome": "is also true",
+                "testsAtDecision": 5,
+                "testsPast": 5
+              },
+              {
+                "line": 6,
+                "kind": "comprehension",
+                "condition": "for t in arrivals",
+                "outcome": "produces at least one item",
+                "testsAtDecision": 5,
+                "testsPast": 5
+              }
+            ],
+            "reached": 2,
+            "total": 2
+          }
+        },
+        {
+          "line": 7,
+          "tests": [
+            "__main__.Evidence.test_conceal_notice",
+            "__main__.Evidence.test_deadline",
+            "__main__.Evidence.test_inputs",
+            "__main__.Evidence.test_remove_labels",
+            "__main__.Evidence.test_rule_control"
+          ],
+          "density": 5,
+          "depth": 0,
+          "bar": 1,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [],
+            "reached": 0,
+            "total": 0
+          }
+        },
+        {
+          "line": 8,
+          "tests": [
+            "__main__.Evidence.test_conceal_notice",
+            "__main__.Evidence.test_deadline",
+            "__main__.Evidence.test_inputs",
+            "__main__.Evidence.test_remove_labels",
+            "__main__.Evidence.test_rule_control"
+          ],
+          "density": 5,
+          "depth": 0,
+          "bar": 1,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [],
+            "reached": 0,
+            "total": 0
+          }
+        },
+        {
+          "line": 12,
+          "tests": [],
+          "density": 0,
+          "depth": 0,
+          "bar": 0,
+          "gap": 0,
+          "status": "declaration",
+          "executed": true,
+          "route": {
+            "steps": [],
+            "reached": 0,
+            "total": 0
+          }
+        },
+        {
+          "line": 13,
+          "tests": [
+            "__main__.Evidence.test_conceal_notice",
+            "__main__.Evidence.test_inputs",
+            "__main__.Evidence.test_remove_labels",
+            "__main__.Evidence.test_rule_control"
+          ],
+          "density": 4,
+          "depth": 0,
+          "bar": 1,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [],
+            "reached": 0,
+            "total": 0
+          }
+        },
+        {
+          "line": 14,
+          "tests": [
+            "__main__.Evidence.test_conceal_notice",
+            "__main__.Evidence.test_inputs",
+            "__main__.Evidence.test_remove_labels",
+            "__main__.Evidence.test_rule_control"
+          ],
+          "density": 4,
+          "depth": 1,
+          "bar": 1,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [
+              {
+                "line": 14,
+                "kind": "loop",
+                "condition": "row in rows",
+                "outcome": "has at least one item",
+                "testsAtDecision": 4,
+                "testsPast": 4
+              }
+            ],
+            "reached": 1,
+            "total": 1
+          }
+        },
+        {
+          "line": 15,
+          "tests": [
+            "__main__.Evidence.test_conceal_notice",
+            "__main__.Evidence.test_inputs",
+            "__main__.Evidence.test_remove_labels",
+            "__main__.Evidence.test_rule_control"
+          ],
+          "density": 4,
+          "depth": 2,
+          "bar": 2,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [
+              {
+                "line": 14,
+                "kind": "loop",
+                "condition": "row in rows",
+                "outcome": "has at least one item",
+                "testsAtDecision": 4,
+                "testsPast": 4
+              },
+              {
+                "line": 15,
+                "kind": "comprehension",
+                "condition": "for field in fields",
+                "outcome": "produces at least one item",
+                "testsAtDecision": 4,
+                "testsPast": 4
+              }
+            ],
+            "reached": 2,
+            "total": 2
+          }
+        },
+        {
+          "line": 16,
+          "tests": [
+            "__main__.Evidence.test_conceal_notice",
+            "__main__.Evidence.test_inputs",
+            "__main__.Evidence.test_remove_labels",
+            "__main__.Evidence.test_rule_control"
+          ],
+          "density": 4,
+          "depth": 1,
+          "bar": 1,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [
+              {
+                "line": 14,
+                "kind": "loop",
+                "condition": "row in rows",
+                "outcome": "has at least one item",
+                "testsAtDecision": 4,
+                "testsPast": 4
+              }
+            ],
+            "reached": 1,
+            "total": 1
+          }
+        },
+        {
+          "line": 17,
+          "tests": [
+            "__main__.Evidence.test_conceal_notice",
+            "__main__.Evidence.test_inputs",
+            "__main__.Evidence.test_remove_labels",
+            "__main__.Evidence.test_rule_control"
+          ],
+          "density": 4,
+          "depth": 0,
+          "bar": 1,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [],
+            "reached": 0,
+            "total": 0
+          }
+        },
+        {
+          "line": 18,
+          "tests": [
+            "__main__.Evidence.test_conceal_notice",
+            "__main__.Evidence.test_inputs",
+            "__main__.Evidence.test_remove_labels",
+            "__main__.Evidence.test_rule_control"
+          ],
+          "density": 4,
+          "depth": 1,
+          "bar": 1,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [
+              {
+                "line": 18,
+                "kind": "loop",
+                "condition": "key, members in buckets.items()",
+                "outcome": "has at least one item",
+                "testsAtDecision": 4,
+                "testsPast": 4
+              }
+            ],
+            "reached": 1,
+            "total": 1
+          }
+        },
+        {
+          "line": 19,
+          "tests": [
+            "__main__.Evidence.test_conceal_notice",
+            "__main__.Evidence.test_inputs",
+            "__main__.Evidence.test_remove_labels",
+            "__main__.Evidence.test_rule_control"
+          ],
+          "density": 4,
+          "depth": 1,
+          "bar": 1,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [
+              {
+                "line": 18,
+                "kind": "loop",
+                "condition": "key, members in buckets.items()",
+                "outcome": "has at least one item",
+                "testsAtDecision": 4,
+                "testsPast": 4
+              }
+            ],
+            "reached": 1,
+            "total": 1
+          }
+        },
+        {
+          "line": 20,
+          "tests": [
+            "__main__.Evidence.test_conceal_notice",
+            "__main__.Evidence.test_inputs",
+            "__main__.Evidence.test_remove_labels",
+            "__main__.Evidence.test_rule_control"
+          ],
+          "density": 4,
+          "depth": 2,
+          "bar": 2,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [
+              {
+                "line": 18,
+                "kind": "loop",
+                "condition": "key, members in buckets.items()",
+                "outcome": "has at least one item",
+                "testsAtDecision": 4,
+                "testsPast": 4
+              },
+              {
+                "line": 20,
+                "kind": "loop",
+                "condition": "party, due in deadlines.items()",
+                "outcome": "has at least one item",
+                "testsAtDecision": 4,
+                "testsPast": 4
+              }
+            ],
+            "reached": 2,
+            "total": 2
+          }
+        },
+        {
+          "line": 21,
+          "tests": [
+            "__main__.Evidence.test_conceal_notice",
+            "__main__.Evidence.test_inputs",
+            "__main__.Evidence.test_remove_labels",
+            "__main__.Evidence.test_rule_control"
+          ],
+          "density": 4,
+          "depth": 3,
+          "bar": 3,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [
+              {
+                "line": 18,
+                "kind": "loop",
+                "condition": "key, members in buckets.items()",
+                "outcome": "has at least one item",
+                "testsAtDecision": 4,
+                "testsPast": 4
+              },
+              {
+                "line": 20,
+                "kind": "loop",
+                "condition": "party, due in deadlines.items()",
+                "outcome": "has at least one item",
+                "testsAtDecision": 4,
+                "testsPast": 4
+              },
+              {
+                "line": 21,
+                "kind": "comprehension",
+                "condition": "for m in members",
+                "outcome": "produces at least one item",
+                "testsAtDecision": 4,
+                "testsPast": 4
+              }
+            ],
+            "reached": 3,
+            "total": 3
+          }
+        },
+        {
+          "line": 22,
+          "tests": [
+            "__main__.Evidence.test_conceal_notice",
+            "__main__.Evidence.test_inputs",
+            "__main__.Evidence.test_remove_labels",
+            "__main__.Evidence.test_rule_control"
+          ],
+          "density": 4,
+          "depth": 2,
+          "bar": 2,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [
+              {
+                "line": 18,
+                "kind": "loop",
+                "condition": "key, members in buckets.items()",
+                "outcome": "has at least one item",
+                "testsAtDecision": 4,
+                "testsPast": 4
+              },
+              {
+                "line": 22,
+                "kind": "comprehension",
+                "condition": "for m in members",
+                "outcome": "produces at least one item",
+                "testsAtDecision": 4,
+                "testsPast": 4
+              }
+            ],
+            "reached": 2,
+            "total": 2
+          }
+        },
+        {
+          "line": 24,
+          "tests": [
+            "__main__.Evidence.test_conceal_notice",
+            "__main__.Evidence.test_inputs",
+            "__main__.Evidence.test_remove_labels",
+            "__main__.Evidence.test_rule_control"
+          ],
+          "density": 4,
+          "depth": 0,
+          "bar": 1,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [],
+            "reached": 0,
+            "total": 0
+          }
+        },
+        {
+          "line": 27,
+          "tests": [],
+          "density": 0,
+          "depth": 0,
+          "bar": 0,
+          "gap": 0,
+          "status": "declaration",
+          "executed": true,
+          "route": {
+            "steps": [],
+            "reached": 0,
+            "total": 0
+          }
+        },
+        {
+          "line": 28,
+          "tests": [
+            "__main__.Evidence.test_conceal_notice",
+            "__main__.Evidence.test_inputs",
+            "__main__.Evidence.test_remove_labels",
+            "__main__.Evidence.test_rule_control"
+          ],
+          "density": 4,
+          "depth": 2,
+          "bar": 2,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [
+              {
+                "line": 28,
+                "kind": "comprehension",
+                "condition": "for entry in trace",
+                "outcome": "produces at least one item",
+                "testsAtDecision": 4,
+                "testsPast": 4
+              },
+              {
+                "line": 28,
+                "kind": "comprehension",
+                "condition": "for p in entry[\"parties\"].values()",
+                "outcome": "produces at least one item",
+                "testsAtDecision": 4,
+                "testsPast": 4
+              }
+            ],
+            "reached": 2,
+            "total": 2
+          }
+        },
+        {
+          "line": 29,
+          "tests": [
+            "__main__.Evidence.test_conceal_notice",
+            "__main__.Evidence.test_inputs",
+            "__main__.Evidence.test_remove_labels",
+            "__main__.Evidence.test_rule_control"
+          ],
+          "density": 4,
+          "depth": 3,
+          "bar": 3,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [
+              {
+                "line": 29,
+                "kind": "comprehension",
+                "condition": "for p in scores",
+                "outcome": "produces at least one item",
+                "testsAtDecision": 4,
+                "testsPast": 4
+              },
+              {
+                "line": 29,
+                "kind": "comprehension",
+                "condition": "for p in scores",
+                "outcome": "produces at least one item",
+                "testsAtDecision": 4,
+                "testsPast": 4
+              },
+              {
+                "line": 29,
+                "kind": "comprehension",
+                "condition": "for p in scores",
+                "outcome": "produces at least one item",
+                "testsAtDecision": 4,
+                "testsPast": 4
+              }
+            ],
+            "reached": 3,
+            "total": 3
+          }
+        },
+        {
+          "line": 34,
+          "tests": [],
+          "density": 0,
+          "depth": 0,
+          "bar": 0,
+          "gap": 0,
+          "status": "declaration",
+          "executed": true,
+          "route": {
+            "steps": [],
+            "reached": 0,
+            "total": 0
+          }
+        },
+        {
+          "line": 35,
+          "tests": [
+            "__main__.Evidence.test_booking",
+            "__main__.Evidence.test_displacement",
+            "__main__.Evidence.test_history"
+          ],
+          "density": 3,
+          "depth": 0,
+          "bar": 1,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [],
+            "reached": 0,
+            "total": 0
+          }
+        },
+        {
+          "line": 36,
+          "tests": [
+            "__main__.Evidence.test_booking",
+            "__main__.Evidence.test_displacement",
+            "__main__.Evidence.test_history"
+          ],
+          "density": 3,
+          "depth": 0,
+          "bar": 1,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [],
+            "reached": 0,
+            "total": 0
+          }
+        },
+        {
+          "line": 37,
+          "tests": [
+            "__main__.Evidence.test_booking",
+            "__main__.Evidence.test_displacement",
+            "__main__.Evidence.test_history"
+          ],
+          "density": 3,
+          "depth": 1,
+          "bar": 1,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [
+              {
+                "line": 37,
+                "kind": "loop",
+                "condition": "tick in (2, 3)",
+                "outcome": "has at least one item",
+                "testsAtDecision": 3,
+                "testsPast": 3
+              }
+            ],
+            "reached": 1,
+            "total": 1
+          }
+        },
+        {
+          "line": 38,
+          "tests": [
+            "__main__.Evidence.test_booking",
+            "__main__.Evidence.test_displacement",
+            "__main__.Evidence.test_history"
+          ],
+          "density": 3,
+          "depth": 2,
+          "bar": 2,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [
+              {
+                "line": 37,
+                "kind": "loop",
+                "condition": "tick in (2, 3)",
+                "outcome": "has at least one item",
+                "testsAtDecision": 3,
+                "testsPast": 3
+              },
+              {
+                "line": 38,
+                "kind": "loop",
+                "condition": "left, right in pairs",
+                "outcome": "has at least one item",
+                "testsAtDecision": 3,
+                "testsPast": 3
+              }
+            ],
+            "reached": 2,
+            "total": 2
+          }
+        },
+        {
+          "line": 39,
+          "tests": [
+            "__main__.Evidence.test_booking",
+            "__main__.Evidence.test_displacement",
+            "__main__.Evidence.test_history"
+          ],
+          "density": 3,
+          "depth": 2,
+          "bar": 2,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [
+              {
+                "line": 37,
+                "kind": "loop",
+                "condition": "tick in (2, 3)",
+                "outcome": "has at least one item",
+                "testsAtDecision": 3,
+                "testsPast": 3
+              },
+              {
+                "line": 38,
+                "kind": "loop",
+                "condition": "left, right in pairs",
+                "outcome": "has at least one item",
+                "testsAtDecision": 3,
+                "testsPast": 3
+              }
+            ],
+            "reached": 2,
+            "total": 2
+          }
+        },
+        {
+          "line": 40,
+          "tests": [
+            "__main__.Evidence.test_booking",
+            "__main__.Evidence.test_displacement",
+            "__main__.Evidence.test_history"
+          ],
+          "density": 3,
+          "depth": 2,
+          "bar": 2,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [
+              {
+                "line": 37,
+                "kind": "loop",
+                "condition": "tick in (2, 3)",
+                "outcome": "has at least one item",
+                "testsAtDecision": 3,
+                "testsPast": 3
+              },
+              {
+                "line": 38,
+                "kind": "loop",
+                "condition": "left, right in pairs",
+                "outcome": "has at least one item",
+                "testsAtDecision": 3,
+                "testsPast": 3
+              }
+            ],
+            "reached": 2,
+            "total": 2
+          }
+        },
+        {
+          "line": 41,
+          "tests": [
+            "__main__.Evidence.test_booking",
+            "__main__.Evidence.test_displacement",
+            "__main__.Evidence.test_history"
+          ],
+          "density": 3,
+          "depth": 2,
+          "bar": 2,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [
+              {
+                "line": 37,
+                "kind": "loop",
+                "condition": "tick in (2, 3)",
+                "outcome": "has at least one item",
+                "testsAtDecision": 3,
+                "testsPast": 3
+              },
+              {
+                "line": 38,
+                "kind": "loop",
+                "condition": "left, right in pairs",
+                "outcome": "has at least one item",
+                "testsAtDecision": 3,
+                "testsPast": 3
+              }
+            ],
+            "reached": 2,
+            "total": 2
+          }
+        },
+        {
+          "line": 42,
+          "tests": [
+            "__main__.Evidence.test_booking",
+            "__main__.Evidence.test_displacement",
+            "__main__.Evidence.test_history"
+          ],
+          "density": 3,
+          "depth": 2,
+          "bar": 2,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [
+              {
+                "line": 42,
+                "kind": "comprehension",
+                "condition": "for field in (\"reserve\", \"grant\", \"branch\")",
+                "outcome": "produces at least one item",
+                "testsAtDecision": 3,
+                "testsPast": 3
+              },
+              {
+                "line": 42,
+                "kind": "comprehension",
+                "condition": "for case in (\"confirm\", \"extended\")",
+                "outcome": "produces at least one item",
+                "testsAtDecision": 3,
+                "testsPast": 3
+              }
+            ],
+            "reached": 2,
+            "total": 2
+          }
+        },
+        {
+          "line": 44,
+          "tests": [
+            "__main__.Evidence.test_booking",
+            "__main__.Evidence.test_displacement",
+            "__main__.Evidence.test_history"
+          ],
+          "density": 3,
+          "depth": 0,
+          "bar": 1,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [],
+            "reached": 0,
+            "total": 0
+          }
+        },
+        {
+          "line": 45,
+          "tests": [
+            "__main__.Evidence.test_booking",
+            "__main__.Evidence.test_displacement",
+            "__main__.Evidence.test_history"
+          ],
+          "density": 3,
+          "depth": 1,
+          "bar": 1,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [
+              {
+                "line": 45,
+                "kind": "comprehension",
+                "condition": "for a,b in zip(times[\"reactive\"],times[\"passive\"],strict=True)",
+                "outcome": "produces at least one item",
+                "testsAtDecision": 3,
+                "testsPast": 3
+              }
+            ],
+            "reached": 1,
+            "total": 1
+          }
+        },
+        {
+          "line": 46,
+          "tests": [
+            "__main__.Evidence.test_booking",
+            "__main__.Evidence.test_displacement",
+            "__main__.Evidence.test_history"
+          ],
+          "density": 3,
+          "depth": 0,
+          "bar": 1,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [],
+            "reached": 0,
+            "total": 0
+          }
+        }
+      ],
+      "functions": [
+        {
+          "name": "count",
+          "startLine": 5,
+          "endLine": 9,
+          "complexity": 3,
+          "campbell": 1,
+          "mbcc": 1
+        },
+        {
+          "name": "group",
+          "startLine": 12,
+          "endLine": 24,
+          "complexity": 7,
+          "campbell": 4,
+          "mbcc": 4
+        },
+        {
+          "name": "totals",
+          "startLine": 27,
+          "endLine": 31,
+          "complexity": 6,
+          "campbell": 0,
+          "mbcc": 0
+        },
+        {
+          "name": "contrasts",
+          "startLine": 34,
+          "endLine": 46,
+          "complexity": 6,
+          "campbell": 3,
+          "mbcc": 3
+        }
+      ],
+      "executableLines": 32,
+      "coveredLines": 32,
+      "scoredLines": 27,
+      "passingLines": 27,
+      "totalGap": 0,
+      "unreachableLines": []
+    }
+  ],
+  "shortfalls": [],
+  "summary": {
+    "files": 1,
+    "executableLines": 32,
+    "coveredLines": 32,
+    "coveragePercent": 100,
+    "scoredLines": 27,
+    "averageDensity": 2.84,
+    "densityPassRate": 100,
+    "functions": 4,
+    "totalComplexity": 22,
+    "averageComplexity": 5.5,
+    "maxComplexity": 7,
+    "maxCampbell": 4,
+    "maxMbcc": 4,
+    "measuredFunctions": [
+      {
+        "name": "group",
+        "startLine": 12,
+        "endLine": 24,
+        "complexity": 7,
+        "campbell": 4,
+        "mbcc": 4,
+        "path": "diagnostic.py"
+      },
+      {
+        "name": "contrasts",
+        "startLine": 34,
+        "endLine": 46,
+        "complexity": 6,
+        "campbell": 3,
+        "mbcc": 3,
+        "path": "diagnostic.py"
+      },
+      {
+        "name": "totals",
+        "startLine": 27,
+        "endLine": 31,
+        "complexity": 6,
+        "campbell": 0,
+        "mbcc": 0,
+        "path": "diagnostic.py"
+      },
+      {
+        "name": "count",
+        "startLine": 5,
+        "endLine": 9,
+        "complexity": 3,
+        "campbell": 1,
+        "mbcc": 1,
+        "path": "diagnostic.py"
+      }
+    ],
+    "complexFunctions": [],
+    "unreachableLines": 0,
+    "declarationLines": 5,
+    "untestedLines": 0,
+    "shortLines": 0,
+    "unmeasuredFiles": [],
+    "skippedDecisions": 0,
+    "thresholds": {
+      "maxFunctionComplexity": 10,
+      "minCoverage": 99,
+      "minAverageDensity": 1,
+      "minDensityPassRate": 90
+    },
+    "coverageOk": true,
+    "averageDensityOk": true,
+    "densityPassRateOk": true,
+    "complexityOk": true
+  }
+}

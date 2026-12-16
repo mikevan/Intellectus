@@ -1,0 +1,961 @@
+{
+  "simulator": [
+    {
+      "inputs": {
+        "signal": "released",
+        "cut": 5,
+        "notice": "normal"
+      },
+      "cases": [
+        "notice/execute",
+        "verify/execute",
+        "false/execute"
+      ],
+      "parties": {
+        "mobile": {
+          "arrivals": [
+            723,
+            723,
+            723
+          ],
+          "timely": 0,
+          "other": 3,
+          "errors": 0,
+          "different": false
+        },
+        "branch": {
+          "arrivals": [
+            931,
+            964,
+            964
+          ],
+          "timely": 1,
+          "other": 2,
+          "errors": 1,
+          "different": true
+        },
+        "outreach": {
+          "arrivals": [
+            991,
+            760,
+            760
+          ],
+          "timely": 2,
+          "other": 1,
+          "errors": 1,
+          "different": true
+        }
+      }
+    },
+    {
+      "inputs": {
+        "signal": "denied",
+        "cut": 5,
+        "notice": "normal"
+      },
+      "cases": [
+        "notice/refuse",
+        "verify/refuse"
+      ],
+      "parties": {
+        "mobile": {
+          "arrivals": [
+            1020,
+            1020
+          ],
+          "timely": 0,
+          "other": 2,
+          "errors": 0,
+          "different": false
+        },
+        "branch": {
+          "arrivals": [
+            931,
+            931
+          ],
+          "timely": 2,
+          "other": 0,
+          "errors": 0,
+          "different": false
+        },
+        "outreach": {
+          "arrivals": [
+            760,
+            760
+          ],
+          "timely": 2,
+          "other": 0,
+          "errors": 0,
+          "different": false
+        }
+      }
+    },
+    {
+      "inputs": {
+        "signal": "none",
+        "cut": 5,
+        "notice": "normal"
+      },
+      "cases": [
+        "notice/inaction",
+        "verify/inaction",
+        "false/inaction"
+      ],
+      "parties": {
+        "mobile": {
+          "arrivals": [
+            null,
+            null,
+            null
+          ],
+          "timely": 0,
+          "other": 3,
+          "errors": 0,
+          "different": false
+        },
+        "branch": {
+          "arrivals": [
+            931,
+            931,
+            931
+          ],
+          "timely": 3,
+          "other": 0,
+          "errors": 0,
+          "different": false
+        },
+        "outreach": {
+          "arrivals": [
+            760,
+            760,
+            760
+          ],
+          "timely": 3,
+          "other": 0,
+          "errors": 0,
+          "different": false
+        }
+      }
+    },
+    {
+      "inputs": {
+        "signal": "released",
+        "cut": 7,
+        "notice": "lost"
+      },
+      "cases": [
+        "lost/execute"
+      ],
+      "parties": {
+        "mobile": {
+          "arrivals": [
+            723
+          ],
+          "timely": 0,
+          "other": 1,
+          "errors": 0,
+          "different": false
+        },
+        "branch": {
+          "arrivals": [
+            931
+          ],
+          "timely": 1,
+          "other": 0,
+          "errors": 0,
+          "different": false
+        },
+        "outreach": {
+          "arrivals": [
+            991
+          ],
+          "timely": 0,
+          "other": 1,
+          "errors": 0,
+          "different": false
+        }
+      }
+    },
+    {
+      "inputs": {
+        "signal": "denied",
+        "cut": 7,
+        "notice": "normal"
+      },
+      "cases": [
+        "lost/refuse"
+      ],
+      "parties": {
+        "mobile": {
+          "arrivals": [
+            1020
+          ],
+          "timely": 0,
+          "other": 1,
+          "errors": 0,
+          "different": false
+        },
+        "branch": {
+          "arrivals": [
+            931
+          ],
+          "timely": 1,
+          "other": 0,
+          "errors": 0,
+          "different": false
+        },
+        "outreach": {
+          "arrivals": [
+            760
+          ],
+          "timely": 1,
+          "other": 0,
+          "errors": 0,
+          "different": false
+        }
+      }
+    },
+    {
+      "inputs": {
+        "signal": "none",
+        "cut": 7,
+        "notice": "normal"
+      },
+      "cases": [
+        "lost/inaction"
+      ],
+      "parties": {
+        "mobile": {
+          "arrivals": [
+            null
+          ],
+          "timely": 0,
+          "other": 1,
+          "errors": 0,
+          "different": false
+        },
+        "branch": {
+          "arrivals": [
+            931
+          ],
+          "timely": 1,
+          "other": 0,
+          "errors": 0,
+          "different": false
+        },
+        "outreach": {
+          "arrivals": [
+            760
+          ],
+          "timely": 1,
+          "other": 0,
+          "errors": 0,
+          "different": false
+        }
+      }
+    },
+    {
+      "inputs": {
+        "signal": "denied",
+        "cut": 5,
+        "notice": "false"
+      },
+      "cases": [
+        "false/refuse"
+      ],
+      "parties": {
+        "mobile": {
+          "arrivals": [
+            null
+          ],
+          "timely": 0,
+          "other": 1,
+          "errors": 0,
+          "different": false
+        },
+        "branch": {
+          "arrivals": [
+            931
+          ],
+          "timely": 1,
+          "other": 0,
+          "errors": 0,
+          "different": false
+        },
+        "outreach": {
+          "arrivals": [
+            760
+          ],
+          "timely": 1,
+          "other": 0,
+          "errors": 0,
+          "different": false
+        }
+      }
+    }
+  ],
+  "without_notice": [
+    {
+      "inputs": {
+        "signal": "released",
+        "cut": 5
+      },
+      "cases": [
+        "notice/execute",
+        "verify/execute",
+        "false/execute"
+      ],
+      "parties": {
+        "mobile": {
+          "arrivals": [
+            723,
+            723,
+            723
+          ],
+          "timely": 0,
+          "other": 3,
+          "errors": 0,
+          "different": false
+        },
+        "branch": {
+          "arrivals": [
+            931,
+            964,
+            964
+          ],
+          "timely": 1,
+          "other": 2,
+          "errors": 1,
+          "different": true
+        },
+        "outreach": {
+          "arrivals": [
+            991,
+            760,
+            760
+          ],
+          "timely": 2,
+          "other": 1,
+          "errors": 1,
+          "different": true
+        }
+      }
+    },
+    {
+      "inputs": {
+        "signal": "denied",
+        "cut": 5
+      },
+      "cases": [
+        "notice/refuse",
+        "verify/refuse",
+        "false/refuse"
+      ],
+      "parties": {
+        "mobile": {
+          "arrivals": [
+            1020,
+            1020,
+            null
+          ],
+          "timely": 0,
+          "other": 3,
+          "errors": 0,
+          "different": true
+        },
+        "branch": {
+          "arrivals": [
+            931,
+            931,
+            931
+          ],
+          "timely": 3,
+          "other": 0,
+          "errors": 0,
+          "different": false
+        },
+        "outreach": {
+          "arrivals": [
+            760,
+            760,
+            760
+          ],
+          "timely": 3,
+          "other": 0,
+          "errors": 0,
+          "different": false
+        }
+      }
+    },
+    {
+      "inputs": {
+        "signal": "none",
+        "cut": 5
+      },
+      "cases": [
+        "notice/inaction",
+        "verify/inaction",
+        "false/inaction"
+      ],
+      "parties": {
+        "mobile": {
+          "arrivals": [
+            null,
+            null,
+            null
+          ],
+          "timely": 0,
+          "other": 3,
+          "errors": 0,
+          "different": false
+        },
+        "branch": {
+          "arrivals": [
+            931,
+            931,
+            931
+          ],
+          "timely": 3,
+          "other": 0,
+          "errors": 0,
+          "different": false
+        },
+        "outreach": {
+          "arrivals": [
+            760,
+            760,
+            760
+          ],
+          "timely": 3,
+          "other": 0,
+          "errors": 0,
+          "different": false
+        }
+      }
+    },
+    {
+      "inputs": {
+        "signal": "released",
+        "cut": 7
+      },
+      "cases": [
+        "lost/execute"
+      ],
+      "parties": {
+        "mobile": {
+          "arrivals": [
+            723
+          ],
+          "timely": 0,
+          "other": 1,
+          "errors": 0,
+          "different": false
+        },
+        "branch": {
+          "arrivals": [
+            931
+          ],
+          "timely": 1,
+          "other": 0,
+          "errors": 0,
+          "different": false
+        },
+        "outreach": {
+          "arrivals": [
+            991
+          ],
+          "timely": 0,
+          "other": 1,
+          "errors": 0,
+          "different": false
+        }
+      }
+    },
+    {
+      "inputs": {
+        "signal": "denied",
+        "cut": 7
+      },
+      "cases": [
+        "lost/refuse"
+      ],
+      "parties": {
+        "mobile": {
+          "arrivals": [
+            1020
+          ],
+          "timely": 0,
+          "other": 1,
+          "errors": 0,
+          "different": false
+        },
+        "branch": {
+          "arrivals": [
+            931
+          ],
+          "timely": 1,
+          "other": 0,
+          "errors": 0,
+          "different": false
+        },
+        "outreach": {
+          "arrivals": [
+            760
+          ],
+          "timely": 1,
+          "other": 0,
+          "errors": 0,
+          "different": false
+        }
+      }
+    },
+    {
+      "inputs": {
+        "signal": "none",
+        "cut": 7
+      },
+      "cases": [
+        "lost/inaction"
+      ],
+      "parties": {
+        "mobile": {
+          "arrivals": [
+            null
+          ],
+          "timely": 0,
+          "other": 1,
+          "errors": 0,
+          "different": false
+        },
+        "branch": {
+          "arrivals": [
+            931
+          ],
+          "timely": 1,
+          "other": 0,
+          "errors": 0,
+          "different": false
+        },
+        "outreach": {
+          "arrivals": [
+            760
+          ],
+          "timely": 1,
+          "other": 0,
+          "errors": 0,
+          "different": false
+        }
+      }
+    }
+  ],
+  "with_rule": [
+    {
+      "inputs": {
+        "signal": "released",
+        "cut": 5,
+        "notice": "normal",
+        "rule": "notice"
+      },
+      "cases": [
+        "notice/execute"
+      ],
+      "parties": {
+        "mobile": {
+          "arrivals": [
+            723
+          ],
+          "timely": 0,
+          "other": 1,
+          "errors": 0,
+          "different": false
+        },
+        "branch": {
+          "arrivals": [
+            931
+          ],
+          "timely": 1,
+          "other": 0,
+          "errors": 0,
+          "different": false
+        },
+        "outreach": {
+          "arrivals": [
+            991
+          ],
+          "timely": 0,
+          "other": 1,
+          "errors": 0,
+          "different": false
+        }
+      }
+    },
+    {
+      "inputs": {
+        "signal": "denied",
+        "cut": 5,
+        "notice": "normal",
+        "rule": "notice"
+      },
+      "cases": [
+        "notice/refuse"
+      ],
+      "parties": {
+        "mobile": {
+          "arrivals": [
+            1020
+          ],
+          "timely": 0,
+          "other": 1,
+          "errors": 0,
+          "different": false
+        },
+        "branch": {
+          "arrivals": [
+            931
+          ],
+          "timely": 1,
+          "other": 0,
+          "errors": 0,
+          "different": false
+        },
+        "outreach": {
+          "arrivals": [
+            760
+          ],
+          "timely": 1,
+          "other": 0,
+          "errors": 0,
+          "different": false
+        }
+      }
+    },
+    {
+      "inputs": {
+        "signal": "none",
+        "cut": 5,
+        "notice": "normal",
+        "rule": "notice"
+      },
+      "cases": [
+        "notice/inaction"
+      ],
+      "parties": {
+        "mobile": {
+          "arrivals": [
+            null
+          ],
+          "timely": 0,
+          "other": 1,
+          "errors": 0,
+          "different": false
+        },
+        "branch": {
+          "arrivals": [
+            931
+          ],
+          "timely": 1,
+          "other": 0,
+          "errors": 0,
+          "different": false
+        },
+        "outreach": {
+          "arrivals": [
+            760
+          ],
+          "timely": 1,
+          "other": 0,
+          "errors": 0,
+          "different": false
+        }
+      }
+    },
+    {
+      "inputs": {
+        "signal": "released",
+        "cut": 5,
+        "notice": "normal",
+        "rule": "confirm"
+      },
+      "cases": [
+        "verify/execute",
+        "false/execute"
+      ],
+      "parties": {
+        "mobile": {
+          "arrivals": [
+            723,
+            723
+          ],
+          "timely": 0,
+          "other": 2,
+          "errors": 0,
+          "different": false
+        },
+        "branch": {
+          "arrivals": [
+            964,
+            964
+          ],
+          "timely": 0,
+          "other": 2,
+          "errors": 0,
+          "different": false
+        },
+        "outreach": {
+          "arrivals": [
+            760,
+            760
+          ],
+          "timely": 2,
+          "other": 0,
+          "errors": 0,
+          "different": false
+        }
+      }
+    },
+    {
+      "inputs": {
+        "signal": "denied",
+        "cut": 5,
+        "notice": "normal",
+        "rule": "confirm"
+      },
+      "cases": [
+        "verify/refuse"
+      ],
+      "parties": {
+        "mobile": {
+          "arrivals": [
+            1020
+          ],
+          "timely": 0,
+          "other": 1,
+          "errors": 0,
+          "different": false
+        },
+        "branch": {
+          "arrivals": [
+            931
+          ],
+          "timely": 1,
+          "other": 0,
+          "errors": 0,
+          "different": false
+        },
+        "outreach": {
+          "arrivals": [
+            760
+          ],
+          "timely": 1,
+          "other": 0,
+          "errors": 0,
+          "different": false
+        }
+      }
+    },
+    {
+      "inputs": {
+        "signal": "none",
+        "cut": 5,
+        "notice": "normal",
+        "rule": "confirm"
+      },
+      "cases": [
+        "verify/inaction",
+        "false/inaction"
+      ],
+      "parties": {
+        "mobile": {
+          "arrivals": [
+            null,
+            null
+          ],
+          "timely": 0,
+          "other": 2,
+          "errors": 0,
+          "different": false
+        },
+        "branch": {
+          "arrivals": [
+            931,
+            931
+          ],
+          "timely": 2,
+          "other": 0,
+          "errors": 0,
+          "different": false
+        },
+        "outreach": {
+          "arrivals": [
+            760,
+            760
+          ],
+          "timely": 2,
+          "other": 0,
+          "errors": 0,
+          "different": false
+        }
+      }
+    },
+    {
+      "inputs": {
+        "signal": "released",
+        "cut": 7,
+        "notice": "lost",
+        "rule": "confirm"
+      },
+      "cases": [
+        "lost/execute"
+      ],
+      "parties": {
+        "mobile": {
+          "arrivals": [
+            723
+          ],
+          "timely": 0,
+          "other": 1,
+          "errors": 0,
+          "different": false
+        },
+        "branch": {
+          "arrivals": [
+            931
+          ],
+          "timely": 1,
+          "other": 0,
+          "errors": 0,
+          "different": false
+        },
+        "outreach": {
+          "arrivals": [
+            991
+          ],
+          "timely": 0,
+          "other": 1,
+          "errors": 0,
+          "different": false
+        }
+      }
+    },
+    {
+      "inputs": {
+        "signal": "denied",
+        "cut": 7,
+        "notice": "normal",
+        "rule": "confirm"
+      },
+      "cases": [
+        "lost/refuse"
+      ],
+      "parties": {
+        "mobile": {
+          "arrivals": [
+            1020
+          ],
+          "timely": 0,
+          "other": 1,
+          "errors": 0,
+          "different": false
+        },
+        "branch": {
+          "arrivals": [
+            931
+          ],
+          "timely": 1,
+          "other": 0,
+          "errors": 0,
+          "different": false
+        },
+        "outreach": {
+          "arrivals": [
+            760
+          ],
+          "timely": 1,
+          "other": 0,
+          "errors": 0,
+          "different": false
+        }
+      }
+    },
+    {
+      "inputs": {
+        "signal": "none",
+        "cut": 7,
+        "notice": "normal",
+        "rule": "confirm"
+      },
+      "cases": [
+        "lost/inaction"
+      ],
+      "parties": {
+        "mobile": {
+          "arrivals": [
+            null
+          ],
+          "timely": 0,
+          "other": 1,
+          "errors": 0,
+          "different": false
+        },
+        "branch": {
+          "arrivals": [
+            931
+          ],
+          "timely": 1,
+          "other": 0,
+          "errors": 0,
+          "different": false
+        },
+        "outreach": {
+          "arrivals": [
+            760
+          ],
+          "timely": 1,
+          "other": 0,
+          "errors": 0,
+          "different": false
+        }
+      }
+    },
+    {
+      "inputs": {
+        "signal": "denied",
+        "cut": 5,
+        "notice": "false",
+        "rule": "confirm"
+      },
+      "cases": [
+        "false/refuse"
+      ],
+      "parties": {
+        "mobile": {
+          "arrivals": [
+            null
+          ],
+          "timely": 0,
+          "other": 1,
+          "errors": 0,
+          "different": false
+        },
+        "branch": {
+          "arrivals": [
+            931
+          ],
+          "timely": 1,
+          "other": 0,
+          "errors": 0,
+          "different": false
+        },
+        "outreach": {
+          "arrivals": [
+            760
+          ],
+          "timely": 1,
+          "other": 0,
+          "errors": 0,
+          "different": false
+        }
+      }
+    }
+  ]
+}

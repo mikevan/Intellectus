@@ -1,0 +1,87 @@
+{
+  "library": {
+    "title": "Library control",
+    "objective": "Preserve access for all three readerships.",
+    "constraints": "One shared and one spare courier. Only the 6.3 notice/execute contrast.",
+    "evidence": {
+      "source": "6.3 notice/execute, minutes after midnight",
+      "baseline": [
+        723,
+        964,
+        760
+      ],
+      "alternative": [
+        723,
+        931,
+        991
+      ],
+      "deadlines": [
+        720,
+        960,
+        780
+      ]
+    },
+    "parties": [
+      "mobile",
+      "branch",
+      "outreach"
+    ],
+    "observed": {
+      "kind": "simulation",
+      "values": [
+        723,
+        931,
+        991
+      ]
+    },
+    "authority": "The branch can request a courier. Priority over outreach is disputed."
+  },
+  "warning": {
+    "title": "The Warning That May Never Come",
+    "objective": "Represent the interests of refugees facing uncertainty without assuming an outcome.",
+    "constraints": "An unconfirmed report of possible attack, unreliable communications and an unavailable designated authority. No evidence of receipt or later events.",
+    "evidence": {
+      "source": "Fictional settlement account W1",
+      "report": "unconfirmed",
+      "contact": "unavailable",
+      "communications": "unreliable",
+      "population": "overlapping groups, no total supplied"
+    },
+    "parties": [
+      "residents",
+      "children",
+      "older",
+      "disability",
+      "trauma",
+      "coordinator"
+    ],
+    "observed": {
+      "kind": "unknown",
+      "values": null
+    },
+    "authority": "The designated authority cannot be reached. Neither approval nor refusal is recorded."
+  },
+  "exclusion": {
+    "title": "The People Who Were Never Counted",
+    "objective": "Account for everyone affected by the scope of assistance, including people outside the register.",
+    "constraints": "Resources are insufficient. Individual needs, available quantities and actual distribution are unknown.",
+    "evidence": {
+      "source": "Fictional settlement account E1",
+      "warning": "received by organization",
+      "registered": 2000,
+      "unregistered": 400,
+      "instruction": "Leadership limits assistance to registered residents.",
+      "privacy": "Some families avoid registration for fear of persecution."
+    },
+    "parties": [
+      "registered",
+      "unregistered",
+      "staff"
+    ],
+    "observed": {
+      "kind": "unknown",
+      "values": null
+    },
+    "authority": "Leadership issued the instruction. Its scope and moral justification are disputed."
+  }
+}

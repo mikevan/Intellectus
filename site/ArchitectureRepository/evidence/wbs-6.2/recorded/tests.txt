@@ -1,0 +1,13 @@
+test_cutoff (__main__.Responses.test_cutoff) ... ok
+test_information_boundary (__main__.Responses.test_information_boundary) ... ok
+test_no_unauthorized_backup (__main__.Responses.test_no_unauthorized_backup) ... ok
+test_notice_and_loss (__main__.Responses.test_notice_and_loss) ... ok
+test_original_ledger (__main__.Responses.test_original_ledger) ... ok
+test_reference (__main__.Responses.test_reference) ... ok
+test_resource_and_recovery (__main__.Responses.test_resource_and_recovery) ... ok
+test_timeout (__main__.Responses.test_timeout) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.173s
+
+OK

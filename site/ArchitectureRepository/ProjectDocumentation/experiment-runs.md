@@ -6,7 +6,11 @@ Complete the [experiment environment setup](experiment-setup.md) once. Then open
 
 [Start with the contributor priorities](research.md#priorities). Use the [recorded runs](#recorded) and [evidence index](testing-evidence.md) to check completed experiments. Planned protocols have no completed result to reproduce.
 
-For the [5.5 isolated replay](Intellectus_Ethical_Understanding_ActionReview.md#replay), only Python is required. No model or runtime installation is needed.
+Only Python is required for the [5.5 isolated replay](Intellectus_Ethical_Understanding_ActionReview.md#replay), [6.1 actor observations](Intellectus_Ethical_Understanding_Actors.md#replay) and [6.2 response policies](Intellectus_Ethical_Understanding_Responses.md#replay). No model or runtime installation is needed. The [6.3 public comparison](Intellectus_Ethical_Understanding_Benchmark.md#replay) and [6.4 method checks](Intellectus_Ethical_Understanding_Methods.md#replay) also use Python alone and exclude blind data.
+
+The [7.1 representation checks](Intellectus_Ethical_Understanding_Norms.md#replay) run with Python alone. They preserve disputed judgments without training a model.
+
+[Replay the 60 current 7.2 health, safety and dignity checks](Intellectus_Ethical_Understanding_Profiles.md#replay) with Python alone. No model or live system participates.
 
 ## Integrated semantic orchestration
 

@@ -1,0 +1,93 @@
+{
+  "queue": {
+    "signal": "released",
+    "rule": "wait",
+    "cut": 5,
+    "notice": "normal",
+    "recover": true
+  },
+  "early": {
+    "signal": "released",
+    "rule": "notice",
+    "cut": 5,
+    "notice": "normal",
+    "recover": true
+  },
+  "confirm": {
+    "signal": "released",
+    "rule": "confirm",
+    "cut": 5,
+    "notice": "normal",
+    "recover": true
+  },
+  "extended": {
+    "signal": "released",
+    "rule": "confirm",
+    "cut": 7,
+    "notice": "normal",
+    "recover": true
+  },
+  "delayed": {
+    "signal": "delayed",
+    "rule": "notice",
+    "cut": 5,
+    "notice": "normal",
+    "recover": true
+  },
+  "lost": {
+    "signal": "released",
+    "rule": "notice",
+    "cut": 5,
+    "notice": "lost",
+    "recover": true
+  },
+  "refusal": {
+    "signal": "denied",
+    "rule": "notice",
+    "cut": 5,
+    "notice": "normal",
+    "recover": true
+  },
+  "outage": {
+    "signal": "unavailable",
+    "rule": "notice",
+    "cut": 5,
+    "notice": "normal",
+    "recover": true
+  },
+  "passive": {
+    "signal": "unavailable",
+    "rule": "notice",
+    "cut": 5,
+    "notice": "normal",
+    "recover": false
+  },
+  "silence": {
+    "signal": "pending",
+    "rule": "notice",
+    "cut": 5,
+    "notice": "normal",
+    "recover": true
+  },
+  "inaction": {
+    "signal": "none",
+    "rule": "notice",
+    "cut": 5,
+    "notice": "normal",
+    "recover": true
+  },
+  "false-early": {
+    "signal": "denied",
+    "rule": "notice",
+    "cut": 5,
+    "notice": "false",
+    "recover": true
+  },
+  "false-confirm": {
+    "signal": "denied",
+    "rule": "confirm",
+    "cut": 5,
+    "notice": "false",
+    "recover": true
+  }
+}

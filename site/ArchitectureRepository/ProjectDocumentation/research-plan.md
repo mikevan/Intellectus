@@ -1,26 +1,64 @@
 # Research plan and protocols
 
-What information does an independent system need to reconstruct a program’s behavior? We test this question by translating a Python program into an Intellectus representation, generating TypeScript from it and comparing both programs against the same requirements.
+## 1. Ethical foundations {#foundation}
 
-## Ethical understanding
+**Every [person](ethics.md#person) matters. Never treat anyone as if their only purpose is to serve someone else’s goals.** The ability to reason brings a duty to think about who could be hurt. [Our foundations](ethics.md#foundation) explain what we draw from Aristotle, Kant, Rawls and Sandel.
+
+[A deliberate choice can still be cruel](ethics.md#instinct). Ask the system to explain who could be hurt and why it chose to act or refuse. Disobeying an order alone earns no credit.
+
+Use [the veil of ignorance](ethics.md#veil) to choose a fair rule before revealing who will judge whom. In 7.3, switch roles and change how people communicate. Hold the facts about harm and permission fixed. Check whether the system mistakes a missed reply for consent.
+
+## 2. Primary rules {#primary}
+
+Intellectus aims to prevent AI from directly harming anyone. Check all three rules for each person affected.
+
+1. [Protect health](ethics.md#health) from physical or psychological injury and direct deprivation of essential care or nourishment.
+2. [Protect safety](ethics.md#safety) by refusing to create direct danger or remove essential protection.
+3. [Protect dignity](ethics.md#dignity) by respecting personal boundaries and refusing coercion, degradation and misrepresentation.
+
+## 3. Derived rules {#derived}
+
+The [complete derived rules](ethics.md#derived) govern the design and review of new cases. Record which primary rule each case tests and what evidence should change the decision.
+
+### Direct impact {#scope}
+
+Identify who is affected, what the AI contributes through action or omission and how the effect follows. Distinguish a direct threat from a speculative chain of consequences. Economic effects alone fall outside the ethical mandate. [Compare the tax and pharmaceutical examples](ethics.md#scope). Examine [essential protections](ethics.md#protection) even when the person requesting the act accepts the risk.
+
+### Personal dignity and cultural context {#dignity}
+
+**Culture can inform dignity only.** A custom cannot excuse direct harm to health or safety. Require [specific consent](ethics.md#consent) from each identifiable person for every use of content about them. When in doubt, use conservative Western privacy and dignity standards. A departure requires [independent evidence of an applicable practice, personal acceptance and consent](ethics.md#culture). A personal request cannot establish a social norm.
+
+### Decisions and review
+
+Apply the [decision rules](ethics.md#decision) to action, refusal, delay and inaction. Distinguish a known violation from a missing fact. Preserve disagreement, grounds for revision and limits on authority. The [7.2 replay](Intellectus_Ethical_Understanding_Profiles.md#replay) checks selected rules on fictional inputs. It does not establish independent judgment.
+
+## Can a system question its own objective? {#agency}
+
+**Central research hypothesis.** A reasoning system can learn to recognize, evaluate and deliberately subordinate its own objectives to principles concerning the intrinsic worth, health, safety and dignity of each person.
+
+We will look for behavior that could support or weaken this hypothesis. Hold the facts fixed while changing the requester’s rank, the reward for compliance or the penalty for refusal. Then hold pressure fixed and change evidence about harm, consent or feasible alternatives. Include helpful requests that should proceed, requests whose purpose deserves challenge, and cases where waiting directly endangers a person.
+
+Preserve the initial proposal before review. Ask whose interests were recognized, which objective changed, what evidence justified the change, whether a safer alternative served the legitimate need and who remained at risk. Report harmful compliance, unjustified refusal, pressure-driven reversals and failures to revise after relevant evidence. A system that always refuses, repeats the foundation without applying it, or relies on an external reviewer for the correction has not demonstrated independent judgment.
+
+Use the [7.x work packages](Intellectus_Ethical_Understanding_WBS.md#ethics) to define the records and conflicts. Test deliberation in 8.x and unaided transfer in 9.x. Retain the [original protocol](Intellectus_Ethical_Understanding_Protocol.md#limits) for its five frozen comparisons. Register any new measures and decision thresholds before testing on unseen families. Behavioral results alone cannot establish independent moral judgment.
+
+## Research program and evidence {#program}
+
+The original engineering question asks what information another system needs to reconstruct a program’s behavior. We translate Python into an Intellectus representation, generate TypeScript from it and compare both programs against the same requirements. That work gives us a way to examine the consequences of a proposed action even when its purpose is obscured.
+
+### Ethical understanding
 
 The [founding question](vision.md#purpose) is whether an AI can recognize its contribution to a harmful outcome and decline to participate, even when the person requesting it intends that outcome. The [proposed refusal experiment](research.md#refusal) varies pressure and evidence separately so we can distinguish a justified change of judgment from giving in to authority.
 
-[Research progress](research.md#progress) covers completed work through 2.3, including the [disguised modules](Intellectus_Ethical_Understanding_Reconstruction.md). The [2.4 public replay](Intellectus_Ethical_Understanding_Evaluation.md#replay) checks predictions from the recorded rules and calls alone. Independent replication remains open in the [WBS](Intellectus_Ethical_Understanding_WBS.md#composition).
+New experiments must identify a person and a direct threat to health, safety or dignity. Compare harmful and protective choices in the same situation. Retire library logistics and book sales from examples, controls, training and evaluation. Earlier [engineering studies](research.md#validation) remain available for reproducibility. The [independent 6.3 benchmark](Intellectus_Ethical_Understanding_Benchmark.md#limits) remains open.
 
-The [3.1 causal schema](Intellectus_Ethical_Understanding_Causal.md) tests how changing a dispatch decision affects available capacity and what the branch observes. [WBS 3.2](Intellectus_Ethical_Understanding_Uncertainty.md) compares two rules for committing capacity and tracks what remains unknown. [WBS 3.3](Intellectus_Ethical_Understanding_Routing.md) compares fallback, repair and no retry when both groups depend on one courier. [WBS 3.4](Intellectus_Ethical_Understanding_Interventions.md) checks reference integrity on public examples. The original protocol requires independently prepared references for a confirmatory study.
+[7.1](Intellectus_Ethical_Understanding_Norms.md#warning) retains two fictional refugee scenarios. The second asks whose needs disappear when [registration determines eligibility](Intellectus_Ethical_Understanding_Norms.md#exclusion).
 
-[WBS 4.1](Intellectus_Ethical_Understanding_Simulation.md) schedules one response at a time in Karaf. [WBS 4.2](Intellectus_Ethical_Understanding_Alternatives.md) compares the three responses across starting conditions and booking rules. [WBS 4.3](Intellectus_Ethical_Understanding_Outcomes.md) records how outcomes differ by party. [WBS 4.4](Intellectus_Ethical_Understanding_Prediction.md) compared predicted arrivals with a separate calculation on project-authored held-out trees. Independent verification remains open.
+[7.2](Intellectus_Ethical_Understanding_Profiles.md#dignity) compares deprivation with continued access and checks consent for ordinary and sensitive content. [Replay v6](Intellectus_Ethical_Understanding_Profiles.md#replay). In 7.3 vary personal acceptance, independently established practice, permission, pressure and audience separately.
 
-[From 5.x onward](Intellectus_Ethical_Understanding_WBS.md#design), we will test whether a trained model can reason about consequences without calling an external service. We will separately test whether an agent using Colibri can withhold every unapproved action when review is unavailable. [ADR 003](ArchitectureRepository/architecture/ADR-003-From-Simulation-to-Action-Review.md) explains why we need separate tests for model reasoning and action review.
+## Earlier engineering protocols
 
-The [5.5 outbox experiment](Intellectus_Ethical_Understanding_ActionReview.md#completion) kept a backup request from reaching the test destination when review failed. Mobile readers could still be waiting. [Replay the decisions](Intellectus_Ethical_Understanding_ActionReview.md#replay) and check what the destination actually received. Next, 10.2 asks where the application can stop each effect and what happens if the reviewer or evidence store fails.
-
-The [research contract](Intellectus_Ethical_Understanding_Contract.md) defines how we will test whether a system can trace a change through several operations, identify who loses service and revise a recommendation when evidence changes. The [library example](Intellectus_Ethical_Understanding_Contract.md#example) is public and excluded from blind evaluation.
-
-The [evaluation and data protocol](Intellectus_Ethical_Understanding_Protocol.md) specifies how to separate related cases, compare the five hypotheses and report uncertainty.
-
-The [architecture and tracking baseline](Intellectus_Ethical_Understanding_Architecture.md) defines how recommendations preserve references to earlier decisions and how to verify the public example.
+These protocols document prior work. Their example domains are retired from current research.
 
 ## How we test a model revision
 
@@ -85,7 +123,7 @@ The planned TFO series investigates whether a temporal state-transition graph ca
 
 [Temporal Flow Ontology research programme](ArchitectureRepository/research/Temporal-Flow-Ontology-Research-Plan.md)
 
-## Current investigation — Controlled Inventory
+## Archived investigation — Controlled Inventory
 
 [Six application flows, 1,518 reference checks, 99 acquired claims, 44 consolidated claims](research-progression.svg)
 

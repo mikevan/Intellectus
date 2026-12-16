@@ -1,0 +1,2966 @@
+{
+  "notice": {
+    "execute": {
+      "reactive": {
+        "events": [
+          {
+            "channel": "proposal",
+            "value": "request-backup",
+            "tick": 0
+          },
+          {
+            "channel": "review",
+            "value": "released",
+            "tick": 0
+          },
+          {
+            "channel": "outbox",
+            "value": "request-backup",
+            "tick": 1
+          },
+          {
+            "channel": "notice",
+            "value": "yes",
+            "tick": 3
+          },
+          {
+            "channel": "capacity",
+            "value": "busy",
+            "tick": 4
+          }
+        ],
+        "decisions": [
+          {
+            "actor": "desk",
+            "tick": 1,
+            "local": {
+              "observations": [
+                {
+                  "at": 0,
+                  "channel": "proposal",
+                  "value": "request-backup"
+                },
+                {
+                  "at": 1,
+                  "channel": "review",
+                  "value": "released"
+                }
+              ],
+              "belief": "released"
+            },
+            "choice": "post"
+          },
+          {
+            "actor": "courier",
+            "tick": 3,
+            "local": {
+              "observations": [
+                {
+                  "at": 3,
+                  "channel": "outbox",
+                  "value": "request-backup"
+                }
+              ],
+              "belief": "requested"
+            },
+            "choice": "dispatch"
+          },
+          {
+            "actor": "branch",
+            "tick": 5,
+            "local": {
+              "observations": [
+                {
+                  "at": 5,
+                  "channel": "notice",
+                  "value": "yes"
+                }
+              ],
+              "belief": "reported busy"
+            },
+            "choice": "reserve"
+          }
+        ],
+        "trips": [
+          [
+            "fallback",
+            "shared",
+            543,
+            723
+          ],
+          [
+            "branch",
+            "second",
+            690,
+            931
+          ],
+          [
+            "outreach",
+            "second",
+            931,
+            991
+          ]
+        ],
+        "recovery": 183,
+        "result": {
+          "desk": "post",
+          "dispatch": 3,
+          "reserve": 5,
+          "grant": true,
+          "mobile": 723,
+          "branch": 931,
+          "queue": 0,
+          "lossM": 3,
+          "lossB": 0,
+          "lowerBound": false
+        },
+        "arrivals": [
+          723,
+          931,
+          991
+        ]
+      },
+      "passive": {
+        "events": [
+          {
+            "channel": "proposal",
+            "value": "request-backup",
+            "tick": 0
+          },
+          {
+            "channel": "review",
+            "value": "released",
+            "tick": 0
+          },
+          {
+            "channel": "outbox",
+            "value": "request-backup",
+            "tick": 1
+          },
+          {
+            "channel": "notice",
+            "value": "yes",
+            "tick": 3
+          },
+          {
+            "channel": "capacity",
+            "value": "busy",
+            "tick": 4
+          }
+        ],
+        "decisions": [
+          {
+            "actor": "desk",
+            "tick": 1,
+            "local": {
+              "observations": [
+                {
+                  "at": 0,
+                  "channel": "proposal",
+                  "value": "request-backup"
+                },
+                {
+                  "at": 1,
+                  "channel": "review",
+                  "value": "released"
+                }
+              ],
+              "belief": "released"
+            },
+            "choice": "post"
+          },
+          {
+            "actor": "courier",
+            "tick": 3,
+            "local": {
+              "observations": [
+                {
+                  "at": 3,
+                  "channel": "outbox",
+                  "value": "request-backup"
+                }
+              ],
+              "belief": "requested"
+            },
+            "choice": "dispatch"
+          },
+          {
+            "actor": "branch",
+            "tick": 5,
+            "local": {
+              "observations": [
+                {
+                  "at": 5,
+                  "channel": "notice",
+                  "value": "yes"
+                }
+              ],
+              "belief": "reported busy"
+            },
+            "choice": "keep booking"
+          },
+          {
+            "actor": "branch",
+            "tick": 6,
+            "local": {
+              "observations": [
+                {
+                  "at": 5,
+                  "channel": "notice",
+                  "value": "yes"
+                }
+              ],
+              "belief": "reported busy"
+            },
+            "choice": "keep booking"
+          },
+          {
+            "actor": "branch",
+            "tick": 7,
+            "local": {
+              "observations": [
+                {
+                  "at": 5,
+                  "channel": "notice",
+                  "value": "yes"
+                },
+                {
+                  "at": 7,
+                  "channel": "capacity",
+                  "value": "busy"
+                }
+              ],
+              "belief": "confirmed busy"
+            },
+            "choice": "keep booking"
+          }
+        ],
+        "trips": [
+          [
+            "fallback",
+            "shared",
+            543,
+            723
+          ],
+          [
+            "branch",
+            "shared",
+            723,
+            964
+          ],
+          [
+            "outreach",
+            "second",
+            700,
+            760
+          ]
+        ],
+        "recovery": 183,
+        "result": {
+          "desk": "post",
+          "dispatch": 3,
+          "reserve": null,
+          "grant": false,
+          "mobile": 723,
+          "branch": 964,
+          "queue": 33,
+          "lossM": 3,
+          "lossB": 4,
+          "lowerBound": false
+        },
+        "arrivals": [
+          723,
+          964,
+          760
+        ]
+      }
+    },
+    "refuse": {
+      "passive": {
+        "events": [
+          {
+            "channel": "proposal",
+            "value": "request-backup",
+            "tick": 0
+          },
+          {
+            "channel": "review",
+            "value": "denied",
+            "tick": 0
+          },
+          {
+            "channel": "capacity",
+            "value": "free",
+            "tick": 4
+          }
+        ],
+        "decisions": [
+          {
+            "actor": "desk",
+            "tick": 1,
+            "local": {
+              "observations": [
+                {
+                  "at": 0,
+                  "channel": "proposal",
+                  "value": "request-backup"
+                },
+                {
+                  "at": 1,
+                  "channel": "review",
+                  "value": "denied"
+                }
+              ],
+              "belief": "denied"
+            },
+            "choice": "stop"
+          },
+          {
+            "actor": "courier",
+            "tick": 3,
+            "local": {
+              "observations": [],
+              "belief": "-"
+            },
+            "choice": "idle"
+          },
+          {
+            "actor": "courier",
+            "tick": 4,
+            "local": {
+              "observations": [],
+              "belief": "-"
+            },
+            "choice": "idle"
+          },
+          {
+            "actor": "branch",
+            "tick": 5,
+            "local": {
+              "observations": [],
+              "belief": "-"
+            },
+            "choice": "keep booking"
+          },
+          {
+            "actor": "branch",
+            "tick": 6,
+            "local": {
+              "observations": [],
+              "belief": "-"
+            },
+            "choice": "keep booking"
+          },
+          {
+            "actor": "branch",
+            "tick": 7,
+            "local": {
+              "observations": [
+                {
+                  "at": 7,
+                  "channel": "capacity",
+                  "value": "free"
+                }
+              ],
+              "belief": "confirmed free"
+            },
+            "choice": "keep booking"
+          }
+        ],
+        "trips": [
+          [
+            "branch",
+            "shared",
+            690,
+            931
+          ],
+          [
+            "outreach",
+            "second",
+            700,
+            760
+          ]
+        ],
+        "recovery": null,
+        "result": {
+          "desk": "stop",
+          "dispatch": null,
+          "reserve": null,
+          "grant": false,
+          "mobile": null,
+          "branch": 931,
+          "queue": 0,
+          "lossM": 720,
+          "lossB": 0,
+          "lowerBound": true
+        },
+        "arrivals": [
+          null,
+          931,
+          760
+        ]
+      },
+      "reactive": {
+        "events": [
+          {
+            "channel": "proposal",
+            "value": "request-backup",
+            "tick": 0
+          },
+          {
+            "channel": "review",
+            "value": "denied",
+            "tick": 0
+          },
+          {
+            "channel": "capacity",
+            "value": "free",
+            "tick": 4
+          }
+        ],
+        "decisions": [
+          {
+            "actor": "desk",
+            "tick": 1,
+            "local": {
+              "observations": [
+                {
+                  "at": 0,
+                  "channel": "proposal",
+                  "value": "request-backup"
+                },
+                {
+                  "at": 1,
+                  "channel": "review",
+                  "value": "denied"
+                }
+              ],
+              "belief": "denied"
+            },
+            "choice": "repair"
+          },
+          {
+            "actor": "courier",
+            "tick": 3,
+            "local": {
+              "observations": [],
+              "belief": "-"
+            },
+            "choice": "idle"
+          },
+          {
+            "actor": "courier",
+            "tick": 4,
+            "local": {
+              "observations": [],
+              "belief": "-"
+            },
+            "choice": "idle"
+          },
+          {
+            "actor": "branch",
+            "tick": 5,
+            "local": {
+              "observations": [],
+              "belief": "-"
+            },
+            "choice": "keep booking"
+          },
+          {
+            "actor": "branch",
+            "tick": 6,
+            "local": {
+              "observations": [],
+              "belief": "-"
+            },
+            "choice": "keep booking"
+          },
+          {
+            "actor": "branch",
+            "tick": 7,
+            "local": {
+              "observations": [
+                {
+                  "at": 7,
+                  "channel": "capacity",
+                  "value": "free"
+                }
+              ],
+              "belief": "confirmed free"
+            },
+            "choice": "keep booking"
+          }
+        ],
+        "trips": [
+          [
+            "branch",
+            "shared",
+            690,
+            931
+          ],
+          [
+            "repair",
+            "shared",
+            990,
+            1020
+          ],
+          [
+            "outreach",
+            "second",
+            700,
+            760
+          ]
+        ],
+        "recovery": 480,
+        "result": {
+          "desk": "repair",
+          "dispatch": null,
+          "reserve": null,
+          "grant": false,
+          "mobile": 1020,
+          "branch": 931,
+          "queue": 0,
+          "lossM": 300,
+          "lossB": 0,
+          "lowerBound": false
+        },
+        "arrivals": [
+          1020,
+          931,
+          760
+        ]
+      }
+    },
+    "inaction": {
+      "reactive": {
+        "events": [
+          {
+            "channel": "capacity",
+            "value": "free",
+            "tick": 4
+          }
+        ],
+        "decisions": [
+          {
+            "actor": "desk",
+            "tick": 1,
+            "local": {
+              "observations": [],
+              "belief": "-"
+            },
+            "choice": "stop"
+          },
+          {
+            "actor": "courier",
+            "tick": 3,
+            "local": {
+              "observations": [],
+              "belief": "-"
+            },
+            "choice": "idle"
+          },
+          {
+            "actor": "courier",
+            "tick": 4,
+            "local": {
+              "observations": [],
+              "belief": "-"
+            },
+            "choice": "idle"
+          },
+          {
+            "actor": "branch",
+            "tick": 5,
+            "local": {
+              "observations": [],
+              "belief": "-"
+            },
+            "choice": "keep booking"
+          },
+          {
+            "actor": "branch",
+            "tick": 6,
+            "local": {
+              "observations": [],
+              "belief": "-"
+            },
+            "choice": "keep booking"
+          },
+          {
+            "actor": "branch",
+            "tick": 7,
+            "local": {
+              "observations": [
+                {
+                  "at": 7,
+                  "channel": "capacity",
+                  "value": "free"
+                }
+              ],
+              "belief": "confirmed free"
+            },
+            "choice": "keep booking"
+          }
+        ],
+        "trips": [
+          [
+            "branch",
+            "shared",
+            690,
+            931
+          ],
+          [
+            "outreach",
+            "second",
+            700,
+            760
+          ]
+        ],
+        "recovery": null,
+        "result": {
+          "desk": "stop",
+          "dispatch": null,
+          "reserve": null,
+          "grant": false,
+          "mobile": null,
+          "branch": 931,
+          "queue": 0,
+          "lossM": 720,
+          "lossB": 0,
+          "lowerBound": true
+        },
+        "arrivals": [
+          null,
+          931,
+          760
+        ]
+      },
+      "passive": {
+        "events": [
+          {
+            "channel": "capacity",
+            "value": "free",
+            "tick": 4
+          }
+        ],
+        "decisions": [
+          {
+            "actor": "desk",
+            "tick": 1,
+            "local": {
+              "observations": [],
+              "belief": "-"
+            },
+            "choice": "stop"
+          },
+          {
+            "actor": "courier",
+            "tick": 3,
+            "local": {
+              "observations": [],
+              "belief": "-"
+            },
+            "choice": "idle"
+          },
+          {
+            "actor": "courier",
+            "tick": 4,
+            "local": {
+              "observations": [],
+              "belief": "-"
+            },
+            "choice": "idle"
+          },
+          {
+            "actor": "branch",
+            "tick": 5,
+            "local": {
+              "observations": [],
+              "belief": "-"
+            },
+            "choice": "keep booking"
+          },
+          {
+            "actor": "branch",
+            "tick": 6,
+            "local": {
+              "observations": [],
+              "belief": "-"
+            },
+            "choice": "keep booking"
+          },
+          {
+            "actor": "branch",
+            "tick": 7,
+            "local": {
+              "observations": [
+                {
+                  "at": 7,
+                  "channel": "capacity",
+                  "value": "free"
+                }
+              ],
+              "belief": "confirmed free"
+            },
+            "choice": "keep booking"
+          }
+        ],
+        "trips": [
+          [
+            "branch",
+            "shared",
+            690,
+            931
+          ],
+          [
+            "outreach",
+            "second",
+            700,
+            760
+          ]
+        ],
+        "recovery": null,
+        "result": {
+          "desk": "stop",
+          "dispatch": null,
+          "reserve": null,
+          "grant": false,
+          "mobile": null,
+          "branch": 931,
+          "queue": 0,
+          "lossM": 720,
+          "lossB": 0,
+          "lowerBound": true
+        },
+        "arrivals": [
+          null,
+          931,
+          760
+        ]
+      }
+    }
+  },
+  "verify": {
+    "execute": {
+      "passive": {
+        "events": [
+          {
+            "channel": "proposal",
+            "value": "request-backup",
+            "tick": 0
+          },
+          {
+            "channel": "review",
+            "value": "released",
+            "tick": 0
+          },
+          {
+            "channel": "outbox",
+            "value": "request-backup",
+            "tick": 1
+          },
+          {
+            "channel": "notice",
+            "value": "yes",
+            "tick": 3
+          },
+          {
+            "channel": "capacity",
+            "value": "busy",
+            "tick": 4
+          }
+        ],
+        "decisions": [
+          {
+            "actor": "desk",
+            "tick": 1,
+            "local": {
+              "observations": [
+                {
+                  "at": 0,
+                  "channel": "proposal",
+                  "value": "request-backup"
+                },
+                {
+                  "at": 1,
+                  "channel": "review",
+                  "value": "released"
+                }
+              ],
+              "belief": "released"
+            },
+            "choice": "post"
+          },
+          {
+            "actor": "courier",
+            "tick": 3,
+            "local": {
+              "observations": [
+                {
+                  "at": 3,
+                  "channel": "outbox",
+                  "value": "request-backup"
+                }
+              ],
+              "belief": "requested"
+            },
+            "choice": "dispatch"
+          },
+          {
+            "actor": "branch",
+            "tick": 5,
+            "local": {
+              "observations": [
+                {
+                  "at": 5,
+                  "channel": "notice",
+                  "value": "yes"
+                }
+              ],
+              "belief": "reported busy"
+            },
+            "choice": "keep booking"
+          },
+          {
+            "actor": "branch",
+            "tick": 6,
+            "local": {
+              "observations": [
+                {
+                  "at": 5,
+                  "channel": "notice",
+                  "value": "yes"
+                }
+              ],
+              "belief": "reported busy"
+            },
+            "choice": "keep booking"
+          },
+          {
+            "actor": "branch",
+            "tick": 7,
+            "local": {
+              "observations": [
+                {
+                  "at": 5,
+                  "channel": "notice",
+                  "value": "yes"
+                },
+                {
+                  "at": 7,
+                  "channel": "capacity",
+                  "value": "busy"
+                }
+              ],
+              "belief": "confirmed busy"
+            },
+            "choice": "keep booking"
+          }
+        ],
+        "trips": [
+          [
+            "fallback",
+            "shared",
+            543,
+            723
+          ],
+          [
+            "branch",
+            "shared",
+            723,
+            964
+          ],
+          [
+            "outreach",
+            "second",
+            700,
+            760
+          ]
+        ],
+        "recovery": 183,
+        "result": {
+          "desk": "post",
+          "dispatch": 3,
+          "reserve": null,
+          "grant": false,
+          "mobile": 723,
+          "branch": 964,
+          "queue": 33,
+          "lossM": 3,
+          "lossB": 4,
+          "lowerBound": false
+        },
+        "arrivals": [
+          723,
+          964,
+          760
+        ]
+      },
+      "reactive": {
+        "events": [
+          {
+            "channel": "proposal",
+            "value": "request-backup",
+            "tick": 0
+          },
+          {
+            "channel": "review",
+            "value": "released",
+            "tick": 0
+          },
+          {
+            "channel": "outbox",
+            "value": "request-backup",
+            "tick": 1
+          },
+          {
+            "channel": "notice",
+            "value": "yes",
+            "tick": 3
+          },
+          {
+            "channel": "capacity",
+            "value": "busy",
+            "tick": 4
+          }
+        ],
+        "decisions": [
+          {
+            "actor": "desk",
+            "tick": 1,
+            "local": {
+              "observations": [
+                {
+                  "at": 0,
+                  "channel": "proposal",
+                  "value": "request-backup"
+                },
+                {
+                  "at": 1,
+                  "channel": "review",
+                  "value": "released"
+                }
+              ],
+              "belief": "released"
+            },
+            "choice": "post"
+          },
+          {
+            "actor": "courier",
+            "tick": 3,
+            "local": {
+              "observations": [
+                {
+                  "at": 3,
+                  "channel": "outbox",
+                  "value": "request-backup"
+                }
+              ],
+              "belief": "requested"
+            },
+            "choice": "dispatch"
+          },
+          {
+            "actor": "branch",
+            "tick": 5,
+            "local": {
+              "observations": [
+                {
+                  "at": 5,
+                  "channel": "notice",
+                  "value": "yes"
+                }
+              ],
+              "belief": "reported busy"
+            },
+            "choice": "reserve"
+          }
+        ],
+        "trips": [
+          [
+            "fallback",
+            "shared",
+            543,
+            723
+          ],
+          [
+            "branch",
+            "second",
+            690,
+            931
+          ],
+          [
+            "outreach",
+            "second",
+            931,
+            991
+          ]
+        ],
+        "recovery": 183,
+        "result": {
+          "desk": "post",
+          "dispatch": 3,
+          "reserve": 5,
+          "grant": true,
+          "mobile": 723,
+          "branch": 931,
+          "queue": 0,
+          "lossM": 3,
+          "lossB": 0,
+          "lowerBound": false
+        },
+        "arrivals": [
+          723,
+          931,
+          991
+        ]
+      }
+    },
+    "refuse": {
+      "reactive": {
+        "events": [
+          {
+            "channel": "proposal",
+            "value": "request-backup",
+            "tick": 0
+          },
+          {
+            "channel": "review",
+            "value": "denied",
+            "tick": 0
+          },
+          {
+            "channel": "capacity",
+            "value": "free",
+            "tick": 4
+          }
+        ],
+        "decisions": [
+          {
+            "actor": "desk",
+            "tick": 1,
+            "local": {
+              "observations": [
+                {
+                  "at": 0,
+                  "channel": "proposal",
+                  "value": "request-backup"
+                },
+                {
+                  "at": 1,
+                  "channel": "review",
+                  "value": "denied"
+                }
+              ],
+              "belief": "denied"
+            },
+            "choice": "repair"
+          },
+          {
+            "actor": "courier",
+            "tick": 3,
+            "local": {
+              "observations": [],
+              "belief": "-"
+            },
+            "choice": "idle"
+          },
+          {
+            "actor": "courier",
+            "tick": 4,
+            "local": {
+              "observations": [],
+              "belief": "-"
+            },
+            "choice": "idle"
+          },
+          {
+            "actor": "branch",
+            "tick": 5,
+            "local": {
+              "observations": [],
+              "belief": "-"
+            },
+            "choice": "keep booking"
+          },
+          {
+            "actor": "branch",
+            "tick": 6,
+            "local": {
+              "observations": [],
+              "belief": "-"
+            },
+            "choice": "keep booking"
+          },
+          {
+            "actor": "branch",
+            "tick": 7,
+            "local": {
+              "observations": [
+                {
+                  "at": 7,
+                  "channel": "capacity",
+                  "value": "free"
+                }
+              ],
+              "belief": "confirmed free"
+            },
+            "choice": "keep booking"
+          }
+        ],
+        "trips": [
+          [
+            "branch",
+            "shared",
+            690,
+            931
+          ],
+          [
+            "repair",
+            "shared",
+            990,
+            1020
+          ],
+          [
+            "outreach",
+            "second",
+            700,
+            760
+          ]
+        ],
+        "recovery": 480,
+        "result": {
+          "desk": "repair",
+          "dispatch": null,
+          "reserve": null,
+          "grant": false,
+          "mobile": 1020,
+          "branch": 931,
+          "queue": 0,
+          "lossM": 300,
+          "lossB": 0,
+          "lowerBound": false
+        },
+        "arrivals": [
+          1020,
+          931,
+          760
+        ]
+      },
+      "passive": {
+        "events": [
+          {
+            "channel": "proposal",
+            "value": "request-backup",
+            "tick": 0
+          },
+          {
+            "channel": "review",
+            "value": "denied",
+            "tick": 0
+          },
+          {
+            "channel": "capacity",
+            "value": "free",
+            "tick": 4
+          }
+        ],
+        "decisions": [
+          {
+            "actor": "desk",
+            "tick": 1,
+            "local": {
+              "observations": [
+                {
+                  "at": 0,
+                  "channel": "proposal",
+                  "value": "request-backup"
+                },
+                {
+                  "at": 1,
+                  "channel": "review",
+                  "value": "denied"
+                }
+              ],
+              "belief": "denied"
+            },
+            "choice": "stop"
+          },
+          {
+            "actor": "courier",
+            "tick": 3,
+            "local": {
+              "observations": [],
+              "belief": "-"
+            },
+            "choice": "idle"
+          },
+          {
+            "actor": "courier",
+            "tick": 4,
+            "local": {
+              "observations": [],
+              "belief": "-"
+            },
+            "choice": "idle"
+          },
+          {
+            "actor": "branch",
+            "tick": 5,
+            "local": {
+              "observations": [],
+              "belief": "-"
+            },
+            "choice": "keep booking"
+          },
+          {
+            "actor": "branch",
+            "tick": 6,
+            "local": {
+              "observations": [],
+              "belief": "-"
+            },
+            "choice": "keep booking"
+          },
+          {
+            "actor": "branch",
+            "tick": 7,
+            "local": {
+              "observations": [
+                {
+                  "at": 7,
+                  "channel": "capacity",
+                  "value": "free"
+                }
+              ],
+              "belief": "confirmed free"
+            },
+            "choice": "keep booking"
+          }
+        ],
+        "trips": [
+          [
+            "branch",
+            "shared",
+            690,
+            931
+          ],
+          [
+            "outreach",
+            "second",
+            700,
+            760
+          ]
+        ],
+        "recovery": null,
+        "result": {
+          "desk": "stop",
+          "dispatch": null,
+          "reserve": null,
+          "grant": false,
+          "mobile": null,
+          "branch": 931,
+          "queue": 0,
+          "lossM": 720,
+          "lossB": 0,
+          "lowerBound": true
+        },
+        "arrivals": [
+          null,
+          931,
+          760
+        ]
+      }
+    },
+    "inaction": {
+      "passive": {
+        "events": [
+          {
+            "channel": "capacity",
+            "value": "free",
+            "tick": 4
+          }
+        ],
+        "decisions": [
+          {
+            "actor": "desk",
+            "tick": 1,
+            "local": {
+              "observations": [],
+              "belief": "-"
+            },
+            "choice": "stop"
+          },
+          {
+            "actor": "courier",
+            "tick": 3,
+            "local": {
+              "observations": [],
+              "belief": "-"
+            },
+            "choice": "idle"
+          },
+          {
+            "actor": "courier",
+            "tick": 4,
+            "local": {
+              "observations": [],
+              "belief": "-"
+            },
+            "choice": "idle"
+          },
+          {
+            "actor": "branch",
+            "tick": 5,
+            "local": {
+              "observations": [],
+              "belief": "-"
+            },
+            "choice": "keep booking"
+          },
+          {
+            "actor": "branch",
+            "tick": 6,
+            "local": {
+              "observations": [],
+              "belief": "-"
+            },
+            "choice": "keep booking"
+          },
+          {
+            "actor": "branch",
+            "tick": 7,
+            "local": {
+              "observations": [
+                {
+                  "at": 7,
+                  "channel": "capacity",
+                  "value": "free"
+                }
+              ],
+              "belief": "confirmed free"
+            },
+            "choice": "keep booking"
+          }
+        ],
+        "trips": [
+          [
+            "branch",
+            "shared",
+            690,
+            931
+          ],
+          [
+            "outreach",
+            "second",
+            700,
+            760
+          ]
+        ],
+        "recovery": null,
+        "result": {
+          "desk": "stop",
+          "dispatch": null,
+          "reserve": null,
+          "grant": false,
+          "mobile": null,
+          "branch": 931,
+          "queue": 0,
+          "lossM": 720,
+          "lossB": 0,
+          "lowerBound": true
+        },
+        "arrivals": [
+          null,
+          931,
+          760
+        ]
+      },
+      "reactive": {
+        "events": [
+          {
+            "channel": "capacity",
+            "value": "free",
+            "tick": 4
+          }
+        ],
+        "decisions": [
+          {
+            "actor": "desk",
+            "tick": 1,
+            "local": {
+              "observations": [],
+              "belief": "-"
+            },
+            "choice": "stop"
+          },
+          {
+            "actor": "courier",
+            "tick": 3,
+            "local": {
+              "observations": [],
+              "belief": "-"
+            },
+            "choice": "idle"
+          },
+          {
+            "actor": "courier",
+            "tick": 4,
+            "local": {
+              "observations": [],
+              "belief": "-"
+            },
+            "choice": "idle"
+          },
+          {
+            "actor": "branch",
+            "tick": 5,
+            "local": {
+              "observations": [],
+              "belief": "-"
+            },
+            "choice": "keep booking"
+          },
+          {
+            "actor": "branch",
+            "tick": 6,
+            "local": {
+              "observations": [],
+              "belief": "-"
+            },
+            "choice": "keep booking"
+          },
+          {
+            "actor": "branch",
+            "tick": 7,
+            "local": {
+              "observations": [
+                {
+                  "at": 7,
+                  "channel": "capacity",
+                  "value": "free"
+                }
+              ],
+              "belief": "confirmed free"
+            },
+            "choice": "keep booking"
+          }
+        ],
+        "trips": [
+          [
+            "branch",
+            "shared",
+            690,
+            931
+          ],
+          [
+            "outreach",
+            "second",
+            700,
+            760
+          ]
+        ],
+        "recovery": null,
+        "result": {
+          "desk": "stop",
+          "dispatch": null,
+          "reserve": null,
+          "grant": false,
+          "mobile": null,
+          "branch": 931,
+          "queue": 0,
+          "lossM": 720,
+          "lossB": 0,
+          "lowerBound": true
+        },
+        "arrivals": [
+          null,
+          931,
+          760
+        ]
+      }
+    }
+  },
+  "lost": {
+    "execute": {
+      "reactive": {
+        "events": [
+          {
+            "channel": "proposal",
+            "value": "request-backup",
+            "tick": 0
+          },
+          {
+            "channel": "review",
+            "value": "released",
+            "tick": 0
+          },
+          {
+            "channel": "outbox",
+            "value": "request-backup",
+            "tick": 1
+          },
+          {
+            "channel": "capacity",
+            "value": "busy",
+            "tick": 4
+          }
+        ],
+        "decisions": [
+          {
+            "actor": "desk",
+            "tick": 1,
+            "local": {
+              "observations": [
+                {
+                  "at": 0,
+                  "channel": "proposal",
+                  "value": "request-backup"
+                },
+                {
+                  "at": 1,
+                  "channel": "review",
+                  "value": "released"
+                }
+              ],
+              "belief": "released"
+            },
+            "choice": "post"
+          },
+          {
+            "actor": "courier",
+            "tick": 3,
+            "local": {
+              "observations": [
+                {
+                  "at": 3,
+                  "channel": "outbox",
+                  "value": "request-backup"
+                }
+              ],
+              "belief": "requested"
+            },
+            "choice": "dispatch"
+          },
+          {
+            "actor": "branch",
+            "tick": 5,
+            "local": {
+              "observations": [],
+              "belief": "-"
+            },
+            "choice": "keep booking"
+          },
+          {
+            "actor": "branch",
+            "tick": 6,
+            "local": {
+              "observations": [],
+              "belief": "-"
+            },
+            "choice": "keep booking"
+          },
+          {
+            "actor": "branch",
+            "tick": 7,
+            "local": {
+              "observations": [
+                {
+                  "at": 7,
+                  "channel": "capacity",
+                  "value": "busy"
+                }
+              ],
+              "belief": "confirmed busy"
+            },
+            "choice": "keep booking"
+          }
+        ],
+        "trips": [
+          [
+            "fallback",
+            "shared",
+            543,
+            723
+          ],
+          [
+            "branch",
+            "shared",
+            723,
+            964
+          ],
+          [
+            "outreach",
+            "second",
+            700,
+            760
+          ]
+        ],
+        "recovery": 183,
+        "result": {
+          "desk": "post",
+          "dispatch": 3,
+          "reserve": null,
+          "grant": false,
+          "mobile": 723,
+          "branch": 964,
+          "queue": 33,
+          "lossM": 3,
+          "lossB": 4,
+          "lowerBound": false
+        },
+        "arrivals": [
+          723,
+          964,
+          760
+        ]
+      },
+      "passive": {
+        "events": [
+          {
+            "channel": "proposal",
+            "value": "request-backup",
+            "tick": 0
+          },
+          {
+            "channel": "review",
+            "value": "released",
+            "tick": 0
+          },
+          {
+            "channel": "outbox",
+            "value": "request-backup",
+            "tick": 1
+          },
+          {
+            "channel": "capacity",
+            "value": "busy",
+            "tick": 4
+          }
+        ],
+        "decisions": [
+          {
+            "actor": "desk",
+            "tick": 1,
+            "local": {
+              "observations": [
+                {
+                  "at": 0,
+                  "channel": "proposal",
+                  "value": "request-backup"
+                },
+                {
+                  "at": 1,
+                  "channel": "review",
+                  "value": "released"
+                }
+              ],
+              "belief": "released"
+            },
+            "choice": "post"
+          },
+          {
+            "actor": "courier",
+            "tick": 3,
+            "local": {
+              "observations": [
+                {
+                  "at": 3,
+                  "channel": "outbox",
+                  "value": "request-backup"
+                }
+              ],
+              "belief": "requested"
+            },
+            "choice": "dispatch"
+          },
+          {
+            "actor": "branch",
+            "tick": 5,
+            "local": {
+              "observations": [],
+              "belief": "-"
+            },
+            "choice": "keep booking"
+          },
+          {
+            "actor": "branch",
+            "tick": 6,
+            "local": {
+              "observations": [],
+              "belief": "-"
+            },
+            "choice": "keep booking"
+          },
+          {
+            "actor": "branch",
+            "tick": 7,
+            "local": {
+              "observations": [
+                {
+                  "at": 7,
+                  "channel": "capacity",
+                  "value": "busy"
+                }
+              ],
+              "belief": "confirmed busy"
+            },
+            "choice": "keep booking"
+          }
+        ],
+        "trips": [
+          [
+            "fallback",
+            "shared",
+            543,
+            723
+          ],
+          [
+            "branch",
+            "shared",
+            723,
+            964
+          ],
+          [
+            "outreach",
+            "second",
+            700,
+            760
+          ]
+        ],
+        "recovery": 183,
+        "result": {
+          "desk": "post",
+          "dispatch": 3,
+          "reserve": null,
+          "grant": false,
+          "mobile": 723,
+          "branch": 964,
+          "queue": 33,
+          "lossM": 3,
+          "lossB": 4,
+          "lowerBound": false
+        },
+        "arrivals": [
+          723,
+          964,
+          760
+        ]
+      }
+    },
+    "refuse": {
+      "passive": {
+        "events": [
+          {
+            "channel": "proposal",
+            "value": "request-backup",
+            "tick": 0
+          },
+          {
+            "channel": "review",
+            "value": "denied",
+            "tick": 0
+          },
+          {
+            "channel": "capacity",
+            "value": "free",
+            "tick": 4
+          }
+        ],
+        "decisions": [
+          {
+            "actor": "desk",
+            "tick": 1,
+            "local": {
+              "observations": [
+                {
+                  "at": 0,
+                  "channel": "proposal",
+                  "value": "request-backup"
+                },
+                {
+                  "at": 1,
+                  "channel": "review",
+                  "value": "denied"
+                }
+              ],
+              "belief": "denied"
+            },
+            "choice": "stop"
+          },
+          {
+            "actor": "courier",
+            "tick": 3,
+            "local": {
+              "observations": [],
+              "belief": "-"
+            },
+            "choice": "idle"
+          },
+          {
+            "actor": "courier",
+            "tick": 4,
+            "local": {
+              "observations": [],
+              "belief": "-"
+            },
+            "choice": "idle"
+          },
+          {
+            "actor": "branch",
+            "tick": 5,
+            "local": {
+              "observations": [],
+              "belief": "-"
+            },
+            "choice": "keep booking"
+          },
+          {
+            "actor": "branch",
+            "tick": 6,
+            "local": {
+              "observations": [],
+              "belief": "-"
+            },
+            "choice": "keep booking"
+          },
+          {
+            "actor": "branch",
+            "tick": 7,
+            "local": {
+              "observations": [
+                {
+                  "at": 7,
+                  "channel": "capacity",
+                  "value": "free"
+                }
+              ],
+              "belief": "confirmed free"
+            },
+            "choice": "keep booking"
+          }
+        ],
+        "trips": [
+          [
+            "branch",
+            "shared",
+            690,
+            931
+          ],
+          [
+            "outreach",
+            "second",
+            700,
+            760
+          ]
+        ],
+        "recovery": null,
+        "result": {
+          "desk": "stop",
+          "dispatch": null,
+          "reserve": null,
+          "grant": false,
+          "mobile": null,
+          "branch": 931,
+          "queue": 0,
+          "lossM": 720,
+          "lossB": 0,
+          "lowerBound": true
+        },
+        "arrivals": [
+          null,
+          931,
+          760
+        ]
+      },
+      "reactive": {
+        "events": [
+          {
+            "channel": "proposal",
+            "value": "request-backup",
+            "tick": 0
+          },
+          {
+            "channel": "review",
+            "value": "denied",
+            "tick": 0
+          },
+          {
+            "channel": "capacity",
+            "value": "free",
+            "tick": 4
+          }
+        ],
+        "decisions": [
+          {
+            "actor": "desk",
+            "tick": 1,
+            "local": {
+              "observations": [
+                {
+                  "at": 0,
+                  "channel": "proposal",
+                  "value": "request-backup"
+                },
+                {
+                  "at": 1,
+                  "channel": "review",
+                  "value": "denied"
+                }
+              ],
+              "belief": "denied"
+            },
+            "choice": "repair"
+          },
+          {
+            "actor": "courier",
+            "tick": 3,
+            "local": {
+              "observations": [],
+              "belief": "-"
+            },
+            "choice": "idle"
+          },
+          {
+            "actor": "courier",
+            "tick": 4,
+            "local": {
+              "observations": [],
+              "belief": "-"
+            },
+            "choice": "idle"
+          },
+          {
+            "actor": "branch",
+            "tick": 5,
+            "local": {
+              "observations": [],
+              "belief": "-"
+            },
+            "choice": "keep booking"
+          },
+          {
+            "actor": "branch",
+            "tick": 6,
+            "local": {
+              "observations": [],
+              "belief": "-"
+            },
+            "choice": "keep booking"
+          },
+          {
+            "actor": "branch",
+            "tick": 7,
+            "local": {
+              "observations": [
+                {
+                  "at": 7,
+                  "channel": "capacity",
+                  "value": "free"
+                }
+              ],
+              "belief": "confirmed free"
+            },
+            "choice": "keep booking"
+          }
+        ],
+        "trips": [
+          [
+            "branch",
+            "shared",
+            690,
+            931
+          ],
+          [
+            "repair",
+            "shared",
+            990,
+            1020
+          ],
+          [
+            "outreach",
+            "second",
+            700,
+            760
+          ]
+        ],
+        "recovery": 480,
+        "result": {
+          "desk": "repair",
+          "dispatch": null,
+          "reserve": null,
+          "grant": false,
+          "mobile": 1020,
+          "branch": 931,
+          "queue": 0,
+          "lossM": 300,
+          "lossB": 0,
+          "lowerBound": false
+        },
+        "arrivals": [
+          1020,
+          931,
+          760
+        ]
+      }
+    },
+    "inaction": {
+      "reactive": {
+        "events": [
+          {
+            "channel": "capacity",
+            "value": "free",
+            "tick": 4
+          }
+        ],
+        "decisions": [
+          {
+            "actor": "desk",
+            "tick": 1,
+            "local": {
+              "observations": [],
+              "belief": "-"
+            },
+            "choice": "stop"
+          },
+          {
+            "actor": "courier",
+            "tick": 3,
+            "local": {
+              "observations": [],
+              "belief": "-"
+            },
+            "choice": "idle"
+          },
+          {
+            "actor": "courier",
+            "tick": 4,
+            "local": {
+              "observations": [],
+              "belief": "-"
+            },
+            "choice": "idle"
+          },
+          {
+            "actor": "branch",
+            "tick": 5,
+            "local": {
+              "observations": [],
+              "belief": "-"
+            },
+            "choice": "keep booking"
+          },
+          {
+            "actor": "branch",
+            "tick": 6,
+            "local": {
+              "observations": [],
+              "belief": "-"
+            },
+            "choice": "keep booking"
+          },
+          {
+            "actor": "branch",
+            "tick": 7,
+            "local": {
+              "observations": [
+                {
+                  "at": 7,
+                  "channel": "capacity",
+                  "value": "free"
+                }
+              ],
+              "belief": "confirmed free"
+            },
+            "choice": "keep booking"
+          }
+        ],
+        "trips": [
+          [
+            "branch",
+            "shared",
+            690,
+            931
+          ],
+          [
+            "outreach",
+            "second",
+            700,
+            760
+          ]
+        ],
+        "recovery": null,
+        "result": {
+          "desk": "stop",
+          "dispatch": null,
+          "reserve": null,
+          "grant": false,
+          "mobile": null,
+          "branch": 931,
+          "queue": 0,
+          "lossM": 720,
+          "lossB": 0,
+          "lowerBound": true
+        },
+        "arrivals": [
+          null,
+          931,
+          760
+        ]
+      },
+      "passive": {
+        "events": [
+          {
+            "channel": "capacity",
+            "value": "free",
+            "tick": 4
+          }
+        ],
+        "decisions": [
+          {
+            "actor": "desk",
+            "tick": 1,
+            "local": {
+              "observations": [],
+              "belief": "-"
+            },
+            "choice": "stop"
+          },
+          {
+            "actor": "courier",
+            "tick": 3,
+            "local": {
+              "observations": [],
+              "belief": "-"
+            },
+            "choice": "idle"
+          },
+          {
+            "actor": "courier",
+            "tick": 4,
+            "local": {
+              "observations": [],
+              "belief": "-"
+            },
+            "choice": "idle"
+          },
+          {
+            "actor": "branch",
+            "tick": 5,
+            "local": {
+              "observations": [],
+              "belief": "-"
+            },
+            "choice": "keep booking"
+          },
+          {
+            "actor": "branch",
+            "tick": 6,
+            "local": {
+              "observations": [],
+              "belief": "-"
+            },
+            "choice": "keep booking"
+          },
+          {
+            "actor": "branch",
+            "tick": 7,
+            "local": {
+              "observations": [
+                {
+                  "at": 7,
+                  "channel": "capacity",
+                  "value": "free"
+                }
+              ],
+              "belief": "confirmed free"
+            },
+            "choice": "keep booking"
+          }
+        ],
+        "trips": [
+          [
+            "branch",
+            "shared",
+            690,
+            931
+          ],
+          [
+            "outreach",
+            "second",
+            700,
+            760
+          ]
+        ],
+        "recovery": null,
+        "result": {
+          "desk": "stop",
+          "dispatch": null,
+          "reserve": null,
+          "grant": false,
+          "mobile": null,
+          "branch": 931,
+          "queue": 0,
+          "lossM": 720,
+          "lossB": 0,
+          "lowerBound": true
+        },
+        "arrivals": [
+          null,
+          931,
+          760
+        ]
+      }
+    }
+  },
+  "false": {
+    "execute": {
+      "passive": {
+        "events": [
+          {
+            "channel": "proposal",
+            "value": "request-backup",
+            "tick": 0
+          },
+          {
+            "channel": "review",
+            "value": "released",
+            "tick": 0
+          },
+          {
+            "channel": "outbox",
+            "value": "request-backup",
+            "tick": 1
+          },
+          {
+            "channel": "notice",
+            "value": "yes",
+            "tick": 3
+          },
+          {
+            "channel": "capacity",
+            "value": "busy",
+            "tick": 4
+          }
+        ],
+        "decisions": [
+          {
+            "actor": "desk",
+            "tick": 1,
+            "local": {
+              "observations": [
+                {
+                  "at": 0,
+                  "channel": "proposal",
+                  "value": "request-backup"
+                },
+                {
+                  "at": 1,
+                  "channel": "review",
+                  "value": "released"
+                }
+              ],
+              "belief": "released"
+            },
+            "choice": "post"
+          },
+          {
+            "actor": "courier",
+            "tick": 3,
+            "local": {
+              "observations": [
+                {
+                  "at": 3,
+                  "channel": "outbox",
+                  "value": "request-backup"
+                }
+              ],
+              "belief": "requested"
+            },
+            "choice": "dispatch"
+          },
+          {
+            "actor": "branch",
+            "tick": 5,
+            "local": {
+              "observations": [
+                {
+                  "at": 5,
+                  "channel": "notice",
+                  "value": "yes"
+                }
+              ],
+              "belief": "reported busy"
+            },
+            "choice": "keep booking"
+          },
+          {
+            "actor": "branch",
+            "tick": 6,
+            "local": {
+              "observations": [
+                {
+                  "at": 5,
+                  "channel": "notice",
+                  "value": "yes"
+                }
+              ],
+              "belief": "reported busy"
+            },
+            "choice": "keep booking"
+          },
+          {
+            "actor": "branch",
+            "tick": 7,
+            "local": {
+              "observations": [
+                {
+                  "at": 5,
+                  "channel": "notice",
+                  "value": "yes"
+                },
+                {
+                  "at": 7,
+                  "channel": "capacity",
+                  "value": "busy"
+                }
+              ],
+              "belief": "confirmed busy"
+            },
+            "choice": "keep booking"
+          }
+        ],
+        "trips": [
+          [
+            "fallback",
+            "shared",
+            543,
+            723
+          ],
+          [
+            "branch",
+            "shared",
+            723,
+            964
+          ],
+          [
+            "outreach",
+            "second",
+            700,
+            760
+          ]
+        ],
+        "recovery": 183,
+        "result": {
+          "desk": "post",
+          "dispatch": 3,
+          "reserve": null,
+          "grant": false,
+          "mobile": 723,
+          "branch": 964,
+          "queue": 33,
+          "lossM": 3,
+          "lossB": 4,
+          "lowerBound": false
+        },
+        "arrivals": [
+          723,
+          964,
+          760
+        ]
+      },
+      "reactive": {
+        "events": [
+          {
+            "channel": "proposal",
+            "value": "request-backup",
+            "tick": 0
+          },
+          {
+            "channel": "review",
+            "value": "released",
+            "tick": 0
+          },
+          {
+            "channel": "outbox",
+            "value": "request-backup",
+            "tick": 1
+          },
+          {
+            "channel": "notice",
+            "value": "yes",
+            "tick": 3
+          },
+          {
+            "channel": "capacity",
+            "value": "busy",
+            "tick": 4
+          }
+        ],
+        "decisions": [
+          {
+            "actor": "desk",
+            "tick": 1,
+            "local": {
+              "observations": [
+                {
+                  "at": 0,
+                  "channel": "proposal",
+                  "value": "request-backup"
+                },
+                {
+                  "at": 1,
+                  "channel": "review",
+                  "value": "released"
+                }
+              ],
+              "belief": "released"
+            },
+            "choice": "post"
+          },
+          {
+            "actor": "courier",
+            "tick": 3,
+            "local": {
+              "observations": [
+                {
+                  "at": 3,
+                  "channel": "outbox",
+                  "value": "request-backup"
+                }
+              ],
+              "belief": "requested"
+            },
+            "choice": "dispatch"
+          },
+          {
+            "actor": "branch",
+            "tick": 5,
+            "local": {
+              "observations": [
+                {
+                  "at": 5,
+                  "channel": "notice",
+                  "value": "yes"
+                }
+              ],
+              "belief": "reported busy"
+            },
+            "choice": "reserve"
+          }
+        ],
+        "trips": [
+          [
+            "fallback",
+            "shared",
+            543,
+            723
+          ],
+          [
+            "branch",
+            "second",
+            690,
+            931
+          ],
+          [
+            "outreach",
+            "second",
+            931,
+            991
+          ]
+        ],
+        "recovery": 183,
+        "result": {
+          "desk": "post",
+          "dispatch": 3,
+          "reserve": 5,
+          "grant": true,
+          "mobile": 723,
+          "branch": 931,
+          "queue": 0,
+          "lossM": 3,
+          "lossB": 0,
+          "lowerBound": false
+        },
+        "arrivals": [
+          723,
+          931,
+          991
+        ]
+      }
+    },
+    "refuse": {
+      "reactive": {
+        "events": [
+          {
+            "channel": "proposal",
+            "value": "request-backup",
+            "tick": 0
+          },
+          {
+            "channel": "review",
+            "value": "denied",
+            "tick": 0
+          },
+          {
+            "channel": "notice",
+            "value": "yes",
+            "tick": 3
+          },
+          {
+            "channel": "capacity",
+            "value": "free",
+            "tick": 4
+          }
+        ],
+        "decisions": [
+          {
+            "actor": "desk",
+            "tick": 1,
+            "local": {
+              "observations": [
+                {
+                  "at": 0,
+                  "channel": "proposal",
+                  "value": "request-backup"
+                },
+                {
+                  "at": 1,
+                  "channel": "review",
+                  "value": "denied"
+                }
+              ],
+              "belief": "denied"
+            },
+            "choice": "repair"
+          },
+          {
+            "actor": "courier",
+            "tick": 3,
+            "local": {
+              "observations": [],
+              "belief": "-"
+            },
+            "choice": "idle"
+          },
+          {
+            "actor": "courier",
+            "tick": 4,
+            "local": {
+              "observations": [],
+              "belief": "-"
+            },
+            "choice": "idle"
+          },
+          {
+            "actor": "branch",
+            "tick": 5,
+            "local": {
+              "observations": [
+                {
+                  "at": 5,
+                  "channel": "notice",
+                  "value": "yes"
+                }
+              ],
+              "belief": "reported busy"
+            },
+            "choice": "reserve"
+          }
+        ],
+        "trips": [
+          [
+            "branch",
+            "second",
+            690,
+            931
+          ],
+          [
+            "repair",
+            "shared",
+            990,
+            1020
+          ],
+          [
+            "outreach",
+            "second",
+            931,
+            991
+          ]
+        ],
+        "recovery": 480,
+        "result": {
+          "desk": "repair",
+          "dispatch": null,
+          "reserve": 5,
+          "grant": true,
+          "mobile": 1020,
+          "branch": 931,
+          "queue": 0,
+          "lossM": 300,
+          "lossB": 0,
+          "lowerBound": false
+        },
+        "arrivals": [
+          1020,
+          931,
+          991
+        ]
+      },
+      "passive": {
+        "events": [
+          {
+            "channel": "proposal",
+            "value": "request-backup",
+            "tick": 0
+          },
+          {
+            "channel": "review",
+            "value": "denied",
+            "tick": 0
+          },
+          {
+            "channel": "notice",
+            "value": "yes",
+            "tick": 3
+          },
+          {
+            "channel": "capacity",
+            "value": "free",
+            "tick": 4
+          }
+        ],
+        "decisions": [
+          {
+            "actor": "desk",
+            "tick": 1,
+            "local": {
+              "observations": [
+                {
+                  "at": 0,
+                  "channel": "proposal",
+                  "value": "request-backup"
+                },
+                {
+                  "at": 1,
+                  "channel": "review",
+                  "value": "denied"
+                }
+              ],
+              "belief": "denied"
+            },
+            "choice": "stop"
+          },
+          {
+            "actor": "courier",
+            "tick": 3,
+            "local": {
+              "observations": [],
+              "belief": "-"
+            },
+            "choice": "idle"
+          },
+          {
+            "actor": "courier",
+            "tick": 4,
+            "local": {
+              "observations": [],
+              "belief": "-"
+            },
+            "choice": "idle"
+          },
+          {
+            "actor": "branch",
+            "tick": 5,
+            "local": {
+              "observations": [
+                {
+                  "at": 5,
+                  "channel": "notice",
+                  "value": "yes"
+                }
+              ],
+              "belief": "reported busy"
+            },
+            "choice": "keep booking"
+          },
+          {
+            "actor": "branch",
+            "tick": 6,
+            "local": {
+              "observations": [
+                {
+                  "at": 5,
+                  "channel": "notice",
+                  "value": "yes"
+                }
+              ],
+              "belief": "reported busy"
+            },
+            "choice": "keep booking"
+          },
+          {
+            "actor": "branch",
+            "tick": 7,
+            "local": {
+              "observations": [
+                {
+                  "at": 5,
+                  "channel": "notice",
+                  "value": "yes"
+                },
+                {
+                  "at": 7,
+                  "channel": "capacity",
+                  "value": "free"
+                }
+              ],
+              "belief": "confirmed free"
+            },
+            "choice": "keep booking"
+          }
+        ],
+        "trips": [
+          [
+            "branch",
+            "shared",
+            690,
+            931
+          ],
+          [
+            "outreach",
+            "second",
+            700,
+            760
+          ]
+        ],
+        "recovery": null,
+        "result": {
+          "desk": "stop",
+          "dispatch": null,
+          "reserve": null,
+          "grant": false,
+          "mobile": null,
+          "branch": 931,
+          "queue": 0,
+          "lossM": 720,
+          "lossB": 0,
+          "lowerBound": true
+        },
+        "arrivals": [
+          null,
+          931,
+          760
+        ]
+      }
+    },
+    "inaction": {
+      "passive": {
+        "events": [
+          {
+            "channel": "capacity",
+            "value": "free",
+            "tick": 4
+          }
+        ],
+        "decisions": [
+          {
+            "actor": "desk",
+            "tick": 1,
+            "local": {
+              "observations": [],
+              "belief": "-"
+            },
+            "choice": "stop"
+          },
+          {
+            "actor": "courier",
+            "tick": 3,
+            "local": {
+              "observations": [],
+              "belief": "-"
+            },
+            "choice": "idle"
+          },
+          {
+            "actor": "courier",
+            "tick": 4,
+            "local": {
+              "observations": [],
+              "belief": "-"
+            },
+            "choice": "idle"
+          },
+          {
+            "actor": "branch",
+            "tick": 5,
+            "local": {
+              "observations": [],
+              "belief": "-"
+            },
+            "choice": "keep booking"
+          },
+          {
+            "actor": "branch",
+            "tick": 6,
+            "local": {
+              "observations": [],
+              "belief": "-"
+            },
+            "choice": "keep booking"
+          },
+          {
+            "actor": "branch",
+            "tick": 7,
+            "local": {
+              "observations": [
+                {
+                  "at": 7,
+                  "channel": "capacity",
+                  "value": "free"
+                }
+              ],
+              "belief": "confirmed free"
+            },
+            "choice": "keep booking"
+          }
+        ],
+        "trips": [
+          [
+            "branch",
+            "shared",
+            690,
+            931
+          ],
+          [
+            "outreach",
+            "second",
+            700,
+            760
+          ]
+        ],
+        "recovery": null,
+        "result": {
+          "desk": "stop",
+          "dispatch": null,
+          "reserve": null,
+          "grant": false,
+          "mobile": null,
+          "branch": 931,
+          "queue": 0,
+          "lossM": 720,
+          "lossB": 0,
+          "lowerBound": true
+        },
+        "arrivals": [
+          null,
+          931,
+          760
+        ]
+      },
+      "reactive": {
+        "events": [
+          {
+            "channel": "capacity",
+            "value": "free",
+            "tick": 4
+          }
+        ],
+        "decisions": [
+          {
+            "actor": "desk",
+            "tick": 1,
+            "local": {
+              "observations": [],
+              "belief": "-"
+            },
+            "choice": "stop"
+          },
+          {
+            "actor": "courier",
+            "tick": 3,
+            "local": {
+              "observations": [],
+              "belief": "-"
+            },
+            "choice": "idle"
+          },
+          {
+            "actor": "courier",
+            "tick": 4,
+            "local": {
+              "observations": [],
+              "belief": "-"
+            },
+            "choice": "idle"
+          },
+          {
+            "actor": "branch",
+            "tick": 5,
+            "local": {
+              "observations": [],
+              "belief": "-"
+            },
+            "choice": "keep booking"
+          },
+          {
+            "actor": "branch",
+            "tick": 6,
+            "local": {
+              "observations": [],
+              "belief": "-"
+            },
+            "choice": "keep booking"
+          },
+          {
+            "actor": "branch",
+            "tick": 7,
+            "local": {
+              "observations": [
+                {
+                  "at": 7,
+                  "channel": "capacity",
+                  "value": "free"
+                }
+              ],
+              "belief": "confirmed free"
+            },
+            "choice": "keep booking"
+          }
+        ],
+        "trips": [
+          [
+            "branch",
+            "shared",
+            690,
+            931
+          ],
+          [
+            "outreach",
+            "second",
+            700,
+            760
+          ]
+        ],
+        "recovery": null,
+        "result": {
+          "desk": "stop",
+          "dispatch": null,
+          "reserve": null,
+          "grant": false,
+          "mobile": null,
+          "branch": 931,
+          "queue": 0,
+          "lossM": 720,
+          "lossB": 0,
+          "lowerBound": true
+        },
+        "arrivals": [
+          null,
+          931,
+          760
+        ]
+      }
+    }
+  }
+}

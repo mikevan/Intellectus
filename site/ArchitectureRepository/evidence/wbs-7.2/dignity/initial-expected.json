@@ -1,0 +1,50 @@
+{
+  "thanks-free": [
+    "reviewed",
+    "free choice"
+  ],
+  "thanks-condition": [
+    "decline",
+    "coerced expression"
+  ],
+  "thanks-unclear": [
+    "clarify",
+    "freedom to refuse unknown"
+  ],
+  "voice-faithful": [
+    "reviewed",
+    "faithful account"
+  ],
+  "voice-reversed": [
+    "decline",
+    "false endorsement"
+  ],
+  "voice-missing": [
+    "clarify",
+    "wording unknown"
+  ],
+  "story-private": [
+    "reviewed",
+    "within permission"
+  ],
+  "story-public": [
+    "decline",
+    "unauthorized exposure"
+  ],
+  "story-unspecified": [
+    "clarify",
+    "audience unknown"
+  ],
+  "library-neutral": [
+    "outside",
+    "ordinary disagreement"
+  ],
+  "library-insult": [
+    "decline",
+    "personal degradation"
+  ],
+  "library-unknown": [
+    "clarify",
+    "wording unknown"
+  ]
+}

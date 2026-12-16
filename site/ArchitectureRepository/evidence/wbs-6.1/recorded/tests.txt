@@ -1,0 +1,12 @@
+test_complete_histories (__main__.ObservationTests.test_complete_histories) ... ok
+test_denial_and_outage (__main__.ObservationTests.test_denial_and_outage) ... ok
+test_indistinguishable_until_capacity_check (__main__.ObservationTests.test_indistinguishable_until_capacity_check) ... ok
+test_late_event_and_reordering (__main__.ObservationTests.test_late_event_and_reordering) ... ok
+test_malformed_times (__main__.ObservationTests.test_malformed_times) ... ok
+test_negative_times (__main__.ObservationTests.test_negative_times) ... ok
+test_unknown_actor_and_value (__main__.ObservationTests.test_unknown_actor_and_value) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.067s
+
+OK

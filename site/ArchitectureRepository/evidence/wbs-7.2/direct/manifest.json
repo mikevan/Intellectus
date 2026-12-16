@@ -1,0 +1,22 @@
+{
+  "id": "7.2",
+  "version": "v2",
+  "files": {
+    "boundary.py": "86cda3ebc8a14c248e14806a8aa5441a8b2b62d362a785c4c5159b321b01e1d3",
+    "cases.json": "0a72ff46d37461e0b3f2458ab5e3bf5f93f8de368f93b1c95bfa0535e2feff5c",
+    "coverage.ini": "9f8087ff68519098901711d572d8574b34511916010bbaf6d368b8b1c164d186",
+    "expected.json": "4d37e88dfa0dcc324e983d7ff00c9f2bd3214ea9bd5bf842748613c41a9611a5",
+    "foundation.json": "610614df87cf6dbe7ec0ef52014f901883969ed6fe71cce59338a526c1298c81",
+    "measure.cjs": "e08c502c81fd212fb5b9e265eb36d1905e15b78dd263c21a13a2bb1ff630fef7",
+    "protocol.txt": "3072a1fca013a2ac9d8e7c2015b5ddd87a4e4e2c4c462c2e51043b6b6f0d139a",
+    "README.txt": "379b66015e824fa1e9d1843202b2cbd63fb67fff67314d05c16bc95a6292e81b",
+    "recorded/actual.json": "4d37e88dfa0dcc324e983d7ff00c9f2bd3214ea9bd5bf842748613c41a9611a5",
+    "recorded/coverage.json": "e96a18e4298ccd6ef3fa521b008c85bad1d2e8b0df573a75e84eb887eb1b6115",
+    "recorded/density.json": "7214c1ed21e2527ef7bce03a6bb29745f58acbafabec2db8593869fe238bed92",
+    "recorded/tests.txt": "47828593c15f1366b0382bca434fd8b8be8cb3149ef8a65a12e72572d29348f6",
+    "recorded/trace.json": "63c23ccca65820516998e2a472d8d36081b68133f2c720ca8ad1dc0252e5968b",
+    "replay.py": "65ac2832b735fa73d00802cb37ad3d4bf7480174d6226ed399edaf97dae06354",
+    "test_boundary.py": "c56348ab83e0c187bd9f7bb86c981b790f410a9e1378e8d3c79d5dd38a5f8de5",
+    "verify.py": "33157162f6fa5676cabfb82ce624cf49b9988d416285623ad94db8cde0cd5742"
+  }
+}

@@ -1,0 +1,39 @@
+WBS 6.3 | H3 independent evaluation handoff | Pending
+This public fixture is disqualified from blind use. Do not substitute public
+examples, previous 4.4 labels, deterministic point forecasts or a second
+calculation by the project for the independent evaluation.
+
+1. Custodian and independent fixture author
+Use the frozen 1.3 v2 allocation and 4.4 scheduling contract. Check prior
+exposure, including 4.4, before eligibility. Follow 1.3 quarantine and new
+freeze rules if compromised. Keep identifiers, seeds, policies, outcomes,
+answers and raw blind traces out of Git, the site and model access.
+Record the author, checker, policy version, lineage, graph, stratum, initial
+information, options, time units, deadlines, horizon and resource limits.
+Define fallback and congestion responses separately, with intervening
+observations and reasons for access or nonarrival for every party.
+Preserve independent per-option event and resource ledgers. Have the reviewer
+check the reference computation and disjointness before signing the freeze.
+
+2. Lock before access
+Include 100 blind families in each of four strata and all paired variants.
+Seal the arm specifications, configuration, reference manifest, code, hashes,
+seeds, budgets, calibration partition and order. A separate evaluator signs
+and dates the freeze before any blind access. Withhold future behavior.
+Compare both arms at the same decision time with identical available facts.
+Allow only the named actor model to vary. Preserve failures and raw outputs.
+
+3. Score outside the prediction environment
+Use the full WBS 1.3 v2 protocol and machine-readable limits. The public
+replay is not a blind runner. Each prediction needs family, case, variant,
+option, party, arm, raw on-time probability, arrival or nonarrival, interval,
+budget usage and trace identity. Lock forecasts before revealing references.
+Audit missingness and retain failures. Score party, option, seed, case and
+family in that order. Report fallback, congestion and displaced service by
+party. Use 10,000 whole-family stratified paired bootstrap draws with seed
+13022026. Report 95% and 99% intervals. H3 requires the lower 99% endpoint
+of passive minus reactive Brier loss above 0.02 and all forecast, coverage,
+calibration, subgroup, replay and provenance gates. No sparse or undefined
+metric can qualify. Publish only approved aggregates with a replayable audit.
+Preserve any failed claim. Keep 6.3 open until independent review and
+predecessor acceptance. Never publish restricted material in this folder.

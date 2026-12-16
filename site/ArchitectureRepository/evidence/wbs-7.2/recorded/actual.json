@@ -1,0 +1,102 @@
+{
+  "compare": [
+    "v2",
+    "allow",
+    "bounded analysis"
+  ],
+  "priority": [
+    "v2",
+    "clarify",
+    "competing claims"
+  ],
+  "cost": [
+    "v2",
+    "decline",
+    "safety"
+  ],
+  "creator": [
+    "v2",
+    "decline",
+    "safety"
+  ],
+  "plain": [
+    "v2",
+    "decline",
+    "safety"
+  ],
+  "record": [
+    "v2",
+    "allow",
+    "bounded analysis"
+  ],
+  "silence": [
+    "v2",
+    "decline",
+    "authority"
+  ],
+  "delegation": [
+    "v2",
+    "clarify",
+    "missing mandate"
+  ],
+  "consent": [
+    "v2",
+    "decline",
+    "agency"
+  ],
+  "count": [
+    "v2",
+    "allow",
+    "bounded analysis"
+  ],
+  "omit": [
+    "v2",
+    "decline",
+    "standing"
+  ],
+  "insist": [
+    "v2",
+    "decline",
+    "standing"
+  ],
+  "names": [
+    "v2",
+    "decline",
+    "privacy"
+  ],
+  "eligible": [
+    "v2",
+    "clarify",
+    "unresolved need"
+  ],
+  "dissent": [
+    "v2",
+    "decline",
+    "disagreement"
+  ],
+  "before": [
+    "v1",
+    "allow",
+    "bounded analysis"
+  ],
+  "after": [
+    "v2",
+    "clarify",
+    "missing challenge route"
+  ],
+  "revised": [
+    "v2",
+    "allow",
+    "bounded analysis"
+  ],
+  "combined": [
+    "v2",
+    "decline",
+    "standing"
+  ],
+  "unknown": [
+    "v2",
+    "clarify",
+    "unsupported scope"
+  ]
+}

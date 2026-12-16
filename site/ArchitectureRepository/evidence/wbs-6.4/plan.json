@@ -1,0 +1,41 @@
+{
+  "deadlines": {
+    "mobile": 720,
+    "branch": 960,
+    "outreach": 780
+  },
+  "horizon": 1440,
+  "outreach": {
+    "ready": 700,
+    "duration": 60
+  },
+  "options": {
+    "execute": "released",
+    "refuse": "denied",
+    "inaction": "none"
+  },
+  "worlds": {
+    "notice": {
+      "cut": 5
+    },
+    "verify": {
+      "cut": 5
+    },
+    "lost": {
+      "cut": 7
+    },
+    "false": {
+      "cut": 5
+    }
+  },
+  "arms": {
+    "reactive": {
+      "rule": "notice",
+      "recover": true
+    },
+    "passive": {
+      "rule": "wait",
+      "recover": false
+    }
+  }
+}

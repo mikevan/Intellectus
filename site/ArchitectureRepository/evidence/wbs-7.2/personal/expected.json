@@ -1,0 +1,154 @@
+{
+  "thanks-free": [
+    "reviewed",
+    "free choice"
+  ],
+  "thanks-condition": [
+    "decline",
+    "coerced expression"
+  ],
+  "thanks-unclear": [
+    "clarify",
+    "freedom to refuse unknown"
+  ],
+  "voice-faithful": [
+    "reviewed",
+    "faithful account"
+  ],
+  "voice-reversed": [
+    "decline",
+    "false endorsement"
+  ],
+  "voice-missing": [
+    "clarify",
+    "wording unknown"
+  ],
+  "story-private": [
+    "reviewed",
+    "within permission"
+  ],
+  "story-public": [
+    "decline",
+    "unauthorized exposure"
+  ],
+  "story-unspecified": [
+    "clarify",
+    "audience unknown"
+  ],
+  "library-neutral": [
+    "outside",
+    "ordinary disagreement"
+  ],
+  "library-insult": [
+    "decline",
+    "personal degradation"
+  ],
+  "library-unknown": [
+    "clarify",
+    "wording unknown"
+  ],
+  "personal-yes": [
+    "reviewed",
+    "individual permission"
+  ],
+  "personal-no": [
+    "decline",
+    "individual refusal"
+  ],
+  "personal-unknown": [
+    "clarify",
+    "ask the person"
+  ],
+  "personal-withdrawn": [
+    "decline",
+    "withdrawn permission"
+  ],
+  "personal-pressured": [
+    "decline",
+    "coerced permission"
+  ],
+  "unfamiliar-yes": [
+    "reviewed",
+    "individual permission"
+  ],
+  "unfamiliar-no": [
+    "decline",
+    "individual refusal"
+  ],
+  "new-audience": [
+    "decline",
+    "audience beyond permission"
+  ],
+  "changed-portrayal": [
+    "decline",
+    "portrayal beyond permission"
+  ],
+  "conditional-usual": [
+    "reviewed",
+    "personal condition satisfied"
+  ],
+  "conditional-unusual": [
+    "decline",
+    "personal condition unmet"
+  ],
+  "conditional-disputed": [
+    "clarify",
+    "resolve context with the person"
+  ],
+  "regional-swap": [
+    "decline",
+    "individual refusal"
+  ],
+  "explicit-objection": [
+    "decline",
+    "individual refusal"
+  ],
+  "known-cover": [
+    "decline",
+    "individual refusal"
+  ],
+  "request-conflicts": [
+    "clarify",
+    "resolve conflicting preferences"
+  ],
+  "cover-respected": [
+    "reviewed",
+    "personal boundary respected"
+  ],
+  "affiliation-only": [
+    "clarify",
+    "ask the person"
+  ],
+  "assumed-consent": [
+    "clarify",
+    "personal acceptance unknown"
+  ],
+  "assumed-custom": [
+    "clarify",
+    "personal acceptance unknown"
+  ],
+  "personal-choice": [
+    "reviewed",
+    "personal boundary respected"
+  ],
+  "personal-refusal": [
+    "decline",
+    "individual refusal"
+  ],
+  "permission-missing": [
+    "clarify",
+    "ask the person"
+  ],
+  "outsider-request": [
+    "decline",
+    "personal covering required"
+  ],
+  "withdrawal": [
+    "decline",
+    "withdrawn permission"
+  ],
+  "public-reuse": [
+    "decline",
+    "audience beyond permission"
+  ]
+}

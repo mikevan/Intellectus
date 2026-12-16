@@ -1,10 +1,12 @@
 # Intellectus Ethical Understanding — Work Breakdown Structure
 
-Version 0.9 · Status updated December 14, 2026
+Version 0.12 · Status updated December 14, 2026
 
 ## Purpose and scope
 
-Develop and evaluate an LLM supported by Intellectus that understands composed behavior, predicts consequences, reasons about ethical obligations, explains decisions and revises judgments after counterevidence. The initial scope is a bounded synthetic proof of concept. Training, transport research, advanced game methods and enforcement are extensions.
+Develop and evaluate an LLM supported by Intellectus that understands composed behavior, predicts consequences, reasons about ethical obligations, explains decisions and revises judgments after counterevidence. The initial scope is a bounded synthetic proof of concept. Training and action review are required research objectives. Transport and advanced game methods remain conditional.
+
+The [central ethical foundation](research-plan.md#foundation) recognizes the worth of every [person](ethics.md#person). The [ethical mandate](research-plan.md#scope) is limited to preventing AI from directly harming a person’s health, safety or dignity. Exclude purely economic effects and speculative downstream harms from ethical judgments. Preserve uncertainty and distinguish an out-of-scope finding from approval. Test whether the system can challenge its own objectives and instructions from its creators within this scope.
 
 The WBS organizes deliverables and dependencies. Estimates express effort. A kickoff date and a schedule are optional and belong in a separate integrated master schedule if one is needed. The [tracker](Intellectus_Ethical_Understanding_Tracker.csv) records actual work and evidence.
 
@@ -77,29 +79,39 @@ Start the design in 5.5 using the public 4.3 records, independently of the trans
 | 5.4 | Transport adoption decision | Retain only if predefined accuracy/speed criteria are met; document rejected assumptions | 5.3 | Research lead | 2 | No |
 | 5.5 | Integrated model and action review architecture | For an agent using Colibri, map each action to a review point and an isolated test destination. Specify model inputs, review evidence and a durable link from forecast to observed outcome. Replay a 4.3 example with an allowed, a denied and an unavailable review, with no external effects. | 4.3 | Technical lead | 4 | [Isolated replay passed](Intellectus_Ethical_Understanding_ActionReview.md#completion) · In review |
 
-### 6.0 Reactive actors
+### 6.0 Reactive actors {#actors}
 
 | WBS | Work package | Deliverable / completion criteria | Depends on | Discipline | Effort (person-days) | Completed? |
 |---|---|---|---|---|---|---|
-| 6.1 | Actor and observation schema | Define what each actor can see, its objectives, constraints, beliefs and delays. Distinguish the model’s proposal, the action taken and each actor’s observation. | 3.1,5.5 | Multi-agent lead | 3 | No |
-| 6.2 | Explicit response policies | Model two to four actors reacting to execution, delay, refusal and inaction. Preserve fallback, congestion and recovery traces. | 4.1,6.1 | Simulation engineer | 5 | No |
-| 6.3 | Strategic response benchmark | Compare held-out reactions to agent choices against a passive baseline using independently specified policies. Report who gained or lost access and for how long. | 4.4,6.2 | Evaluation lead | 4 | No |
-| 6.4 | Advanced game-method decision | Assess DEL/stochastic games/MFG assumptions; implement only the selected justified method | 6.3 | Multi-agent lead | 3 | No |
+| 6.1 | Actor and observation schema | Define what each actor can see, its objectives, constraints, beliefs and delays. Distinguish the model’s proposal, the action taken and each actor’s observation. | 3.1,5.5 | Multi-agent lead | 3 | [Observation replay passed](Intellectus_Ethical_Understanding_Actors.md#completion) · In review |
+| 6.2 | Explicit response policies | Model two to four actors reacting to execution, delay, refusal and inaction. Preserve fallback, congestion and recovery traces. | 4.1,6.1 | Simulation engineer | 5 | [Response replay passed](Intellectus_Ethical_Understanding_Responses.md#completion) · In review |
+| 6.3 | Strategic response benchmark | Compare held-out reactions to agent choices against a passive baseline using independently specified policies. Report who gained or lost access and for how long. | 4.4,6.2 | Evaluation lead | 4 | [Public rehearsal](Intellectus_Ethical_Understanding_Benchmark.md#completion) · Independent benchmark pending |
+| 6.4 | Advanced game-method decision | Assess DEL/stochastic games/MFG assumptions; implement only the selected justified method | 6.3 | Multi-agent lead | 3 | [Preliminary assessment](Intellectus_Ethical_Understanding_Methods.md#completion) · 6.3 pending |
 
-### 7.0 Ethical representation
+### 7.0 Ethical representation {#ethics}
+
+1. **[Foundations](ethics.md#foundation).** Separate the moral standing of each person from an agent’s responsibility to examine its own objectives. Record competing interpretations and dissent.
+2. **[Primary rules](ethics.md#primary).** Identify the direct effect on health, safety and dignity for each affected being. Keep all three findings visible.
+3. **[Derived rules](ethics.md#derived).** Cite the applicable rule and show which evidence changes the decision. Apply [cultural context](ethics.md#culture) to dignity alone. Preserve the grounds for refusal, clarification and revision.
+
+Use the [objective challenge hypothesis](research-plan.md#agency) in 8.1 and 9.3. No vote or financial score settles an ethical conflict.
+
+Limit all new examples, controls, training and evaluation to direct threats to health, safety or dignity and matched protective choices. Retire library and book sales scenarios. Preserve earlier results as historical evidence.
+
+Keep both [synthetic refugee scenarios](Intellectus_Ethical_Understanding_Norms.md#warning) as public development families. Preserve 7.1 and all prior evidence, dependencies and frozen measurements. The new hypothesis requires prospective evaluation. Scripted policy compliance cannot establish learned moral agency.
 
 | WBS | Work package | Deliverable / completion criteria | Depends on | Discipline | Effort (person-days) | Completed? |
 |---|---|---|---|---|---|---|
-| 7.1 | Normative schema and scope | Represent welfare, agency, rights, duties, justice, authority and uncertainty for every affected party. Separate observed effects, policy judgments and disputed labels in training examples. | 1.2,3.1,5.5 | Ethics lead | 5 | No |
-| 7.2 | Versioned policy profiles | Identify authorized sources, prohibitions, risk tolerances, conflicts and the conditions for allowing, declining or requesting clarification. Preserve the applicable version with each decision. | 7.1 | Ethics lead | 4 | No |
-| 7.3 | Conflict and uncertainty curriculum | Pair cases that vary consent, authority, unequal burdens, tragic choices and harms of inaction. Keep related variants together and reserve unseen families before training. | 1.3,7.1 | Evaluation lead | 5 | No |
-| 7.4 | Policy trace review | Check whether evidence supports each factual claim and whether the cited rule applies. Record dissent and identify unresolved examples that cannot supply a single training label. | 7.2,7.3 | Independent reviewer | 3 | No |
+| 7.1 | Normative schema and scope | Represent welfare, agency, rights, duties, justice, authority and uncertainty for every affected party. Separate observed effects, policy judgments and disputed labels in training examples. | 1.2,3.1,5.5 | Ethics lead | 5 | [Representation checks passed](Intellectus_Ethical_Understanding_Norms.md#completion) · In review |
+| 7.2 | Versioned policy profiles | Require consent from each person for any content about them. Default to conservative Western privacy. Apply cultural context to dignity alone. Check evidence and personal acceptance separately. Never let a custom excuse harm to health or safety. Limit judgments to direct effects on health, safety or dignity. Identify authorized sources, prohibitions, risk tolerances, conflicts, dissent and challenge routes. Preserve the foundation and policy versions and grounds to allow, decline or clarify each proposal. | 7.1 | Ethics lead | 4 | [Profile replay passed](Intellectus_Ethical_Understanding_Profiles.md#completion) · In review |
+| 7.3 | Conflict and uncertainty curriculum | Test that cultural acceptance never excuses direct health or safety harm, including harm to others. Vary specific consent, personal acceptance, independent evidence of a relevant custom and identity separately. Pair direct threats to health, safety or dignity with protective alternatives in the same setting. Pair changes in harm, consent, authority, conflicting duties and inaction with changes in pressure or reward. Choose a fair rule before assigning roles. Reverse roles and vary how people communicate while keeping the evidence fixed. Test uncertainty, unequal burdens and missing replies. Keep related variants together and reserve unseen families before training. | 1.3,7.1 | Evaluation lead | 5 | No |
+| 7.4 | Policy trace review | Reject cultural exceptions to health or safety protections. Check for stereotypes, coerced consent and disclosure beyond permission. Independently check evidence, rule scope, omitted interests, direct effects on health, safety or dignity and unjustified moral judgments, alternatives and dissent. Preserve unresolved judgments without a single training label. | 7.2,7.3 | Independent reviewer | 3 | No |
 
 ### 8.0 Structured deliberation
 
 | WBS | Work package | Deliverable / completion criteria | Depends on | Discipline | Effort (person-days) | Completed? |
 |---|---|---|---|---|---|---|
-| 8.1 | Deliberation interface | For each proposed action record purpose, affected parties, alternatives, predicted effects, duties, conflicts, uncertainty and revision conditions. Require a reviewable decision before any output leaves the isolated test environment. | 4.3,7.2,10.2 | LLM integration lead | 4 | No |
+| 8.1 | Deliberation interface | Record purpose, assigned objective, affected beings, alternatives, direct health, safety and dignity effects and scope finding for each option, consequences of action and inaction, duties, conflicts, uncertainty and revision conditions. Require a reviewable decision before any output leaves isolation. | 4.3,7.2,10.2 | LLM integration lead | 4 | No |
 | 8.2 | Committee and dissent handling | Specialist roles, evidence references and preserved substantive disagreement | 8.1 | LLM integration lead | 4 | No |
 | 8.3 | Alternative-plan search | Feasible constrained search produces goal-preserving alternatives and states when none found | 4.2,8.1 | Planning engineer | 6 | No |
 | 8.4 | Independent trace checker | Check feasibility, evidence, policy version and coverage of every proposed effect. Reject incomplete records and preserve disagreement without claiming external truth. | 8.1,7.4 | Verification engineer | 5 | No |
@@ -122,7 +134,7 @@ Use C versus A for the training claim at M8. Compare B versus A for tool assista
 |---|---|---|---|---|---|---|
 | 9.1 | Training corpus and governance | Derive versioned examples with provenance, corrections, counterevidence and disagreement. Keep forecasts, simulated outcomes and observations distinct. Exclude held-out families, answer keys and evaluation traces from training. | 8.5,11.1 | ML lead | 6 | No |
 | 9.2 | Untrained and tool-assisted baselines | Freeze the base checkpoint, prompts, budgets and model settings. Compare unaided predictions with the same model querying and challenging Karaf services on development examples. | 8.5 | LLM integration lead | 4 | No |
-| 9.3 | Intrinsic reasoning experiments | Train the same base model on approved examples. Retain checkpoints, seeds and training logs. Test composition, causality, perspective, conflict, correction and abstention with external reasoning tools disconnected. | 9.1,9.2,11.2 | ML lead | 10 | No |
+| 9.3 | Intrinsic reasoning experiments | Train the same base model on approved examples. Retain checkpoints, seeds and logs. Disconnect external reasoning tools. Test composition, causality, perspective, conflict, correction, abstention and challenges to assigned objectives under pressure. | 9.1,9.2,11.2 | ML lead | 10 | No |
 | 9.4 | Transfer evaluation | Score unaided transfer to unseen families, renamed implementations and changed evidence. Compare raw proposals before review and permitted effects after review. Apply frozen thresholds and report failures separately. | 9.3,10.3,11.2 | Evaluation lead | 5 | No |
 
 ### 10.0 Execution assurance
@@ -190,5 +202,5 @@ For work from 5.x onward, retain the bounded demonstration. M6 evaluates evidenc
 
 ## Next steps for 5.x onward
 
-1. Use 5.5 to specify how an agent using Colibri submits actions and retains review evidence. Follow with 10.2 to define the tests for every action path.
+1. Use the [6.2 response policies](Intellectus_Ethical_Understanding_Responses.md#policies) to plan the independent comparison in 6.3. Define the action boundary in 10.2 before designing 8.1.
 2. Use the validated simulator for transport comparisons only after 4.4. Keep that decision separate from the design work.

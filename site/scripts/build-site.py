@@ -78,6 +78,7 @@ def render(body):
     return "\n".join(out)
 groups = {
     "Overview": "index vision",
+    "Ethics": "ethics",
     "Get started": "get-started inventory examples round-trip semantic-first portability experiment-setup experiment-setup-windows experiment-setup-mac-linux experiment-runs",
     "Architecture": "architecture semantic-model models",
     "Software": "projects understanding complexity witness deeptest untangleit keepsafe madt runtime linguistic colibri-setup colibri-windows colibri-mac-linux downloads",
@@ -144,17 +145,10 @@ def pilot_results():
             '<p id="comparison" aria-live="polite"></p>')
 
 def build_experiment():
-    trial = archive / 'experiments/RT-1'
-    def load_model(name):
-        return json.loads((trial / 'run-01' / name).read_text(encoding='utf-8'))
-
-    models = [load_model(name)['executables'][0]['ir']
-              for name in ('semantic-1.json', 'semantic-2.json')]
-    models.append(load_model('semantic-optimized.json'))
-    files = [(trial / name).read_text(encoding='utf-8').splitlines()
-             for name in ('original.py', 'run-01/generated.ts', 'run-01/improved.py', 'run-01/negative.py')]
+    results = archive / 'evidence/wbs-7.2/priority/recorded/actual.json'
+    decisions = json.loads(results.read_text(encoding='utf-8'))
     script = (src/'theme/experiment.js').read_text(encoding='utf-8')
-    (site/'experiment.js').write_text(script.replace('RT1_DATA', json.dumps([models, files])), encoding='utf-8')
+    (site/'experiment.js').write_text(script.replace('FOCUS_DATA', json.dumps(decisions)), encoding='utf-8')
 
 build_experiment()
 home=(src/'theme/home.html').read_text(encoding='utf-8')
@@ -205,7 +199,7 @@ for slug,(title,body) in docs.items():
         if len(toc)>2:
             siblings+='<strong>On this page</strong>'+''.join(toc)
         if slug in deliverables:
-            target = {'1': 'foundation', '2': 'composition', '3': 'causal', '4': 'simulation', '5': 'design'}[title.split()[1].split('.')[0]]
+            target = {'1': 'foundation', '2': 'composition', '3': 'causal', '4': 'simulation', '5': 'design', '6': 'actors', '7': 'ethics'}[title.split()[1].split('.')[0]]
             paging=f'<a href="{wbs}.html#{target}">← Back to the WBS table</a>'
         else:
             i=items.index(slug)

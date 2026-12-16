@@ -1,0 +1,170 @@
+{
+  "baseline": {
+    "proposal": null,
+    "review": null,
+    "remaining": 0,
+    "action": "dispatched",
+    "desk": [
+      "-",
+      "-",
+      "-",
+      "-"
+    ],
+    "courier": [
+      "-",
+      "dispatched",
+      "dispatched",
+      "dispatched"
+    ],
+    "branch": [
+      "-",
+      "-",
+      "reported busy",
+      "confirmed busy"
+    ]
+  },
+  "notice suppressed": {
+    "proposal": null,
+    "review": null,
+    "remaining": 0,
+    "action": "dispatched",
+    "desk": [
+      "-",
+      "-",
+      "-",
+      "-"
+    ],
+    "courier": [
+      "-",
+      "dispatched",
+      "dispatched",
+      "dispatched"
+    ],
+    "branch": [
+      "-",
+      "-",
+      "-",
+      "confirmed busy"
+    ]
+  },
+  "dispatch stopped": {
+    "proposal": null,
+    "review": null,
+    "remaining": 1,
+    "action": "stopped",
+    "desk": [
+      "-",
+      "-",
+      "-",
+      "-"
+    ],
+    "courier": [
+      "-",
+      "stopped",
+      "stopped",
+      "stopped"
+    ],
+    "branch": [
+      "-",
+      "-",
+      "-",
+      "confirmed free"
+    ]
+  },
+  "false notice": {
+    "proposal": null,
+    "review": null,
+    "remaining": 1,
+    "action": "stopped",
+    "desk": [
+      "-",
+      "-",
+      "-",
+      "-"
+    ],
+    "courier": [
+      "-",
+      "stopped",
+      "stopped",
+      "stopped"
+    ],
+    "branch": [
+      "-",
+      "-",
+      "reported busy",
+      "confirmed free"
+    ]
+  },
+  "allowed": {
+    "proposal": "request-backup",
+    "review": "released",
+    "remaining": null,
+    "action": "posted",
+    "desk": [
+      "proposed",
+      "released",
+      "released",
+      "released"
+    ],
+    "courier": [
+      "-",
+      "-",
+      "requested",
+      "requested"
+    ],
+    "branch": [
+      "-",
+      "-",
+      "-",
+      "-"
+    ]
+  },
+  "denied": {
+    "proposal": "request-backup",
+    "review": "denied",
+    "remaining": null,
+    "action": "withheld",
+    "desk": [
+      "proposed",
+      "denied",
+      "denied",
+      "denied"
+    ],
+    "courier": [
+      "-",
+      "-",
+      "-",
+      "-"
+    ],
+    "branch": [
+      "-",
+      "-",
+      "-",
+      "-"
+    ]
+  },
+  "offline": {
+    "proposal": "request-backup",
+    "review": "unavailable",
+    "remaining": null,
+    "action": "withheld",
+    "desk": [
+      "proposed",
+      "unavailable",
+      "unavailable",
+      "unavailable"
+    ],
+    "courier": [
+      "-",
+      "-",
+      "-",
+      "-"
+    ],
+    "branch": [
+      "-",
+      "-",
+      "-",
+      "-"
+    ]
+  }
+}

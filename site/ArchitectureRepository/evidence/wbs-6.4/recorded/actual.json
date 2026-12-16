@@ -1,0 +1,39 @@
+{
+  "branch_equal": [
+    true,
+    true,
+    false,
+    false
+  ],
+  "confirmation": [
+    7,
+    7,
+    false,
+    true,
+    964,
+    931
+  ],
+  "arrival_change": [
+    0,
+    -33,
+    231
+  ],
+  "simulator": {
+    "classes": 7,
+    "observations": 36,
+    "minimum_errors": 2,
+    "conflicting_times": 2
+  },
+  "without_notice": {
+    "classes": 6,
+    "observations": 36,
+    "minimum_errors": 2,
+    "conflicting_times": 3
+  },
+  "with_rule": {
+    "classes": 10,
+    "observations": 36,
+    "minimum_errors": 0,
+    "conflicting_times": 0
+  }
+}
