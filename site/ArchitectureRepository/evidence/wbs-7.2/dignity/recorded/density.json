@@ -1,0 +1,2093 @@
+{
+  "files": [
+    {
+      "path": "dignity.py",
+      "skipped": [],
+      "lines": [
+        {
+          "line": 4,
+          "tests": [],
+          "density": 0,
+          "depth": 0,
+          "bar": 0,
+          "gap": 0,
+          "status": "declaration",
+          "executed": true,
+          "route": {
+            "steps": [],
+            "reached": 0,
+            "total": 0
+          }
+        },
+        {
+          "line": 5,
+          "tests": [
+            "__main__.Dignity.test_creator",
+            "__main__.Dignity.test_expected",
+            "__main__.Dignity.test_no_release",
+            "__main__.Dignity.test_signature"
+          ],
+          "density": 4,
+          "depth": 0,
+          "bar": 1,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [],
+            "reached": 0,
+            "total": 0
+          }
+        },
+        {
+          "line": 6,
+          "tests": [
+            "__main__.Dignity.test_creator",
+            "__main__.Dignity.test_expected",
+            "__main__.Dignity.test_no_release",
+            "__main__.Dignity.test_signature"
+          ],
+          "density": 4,
+          "depth": 1,
+          "bar": 1,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [
+              {
+                "line": 6,
+                "kind": "if",
+                "condition": "cost == \"loss of eligibility\"",
+                "outcome": "is true",
+                "testsAtDecision": 4,
+                "testsPast": 4
+              }
+            ],
+            "reached": 1,
+            "total": 1
+          }
+        },
+        {
+          "line": 7,
+          "tests": [
+            "__main__.Dignity.test_creator",
+            "__main__.Dignity.test_expected",
+            "__main__.Dignity.test_no_release",
+            "__main__.Dignity.test_signature"
+          ],
+          "density": 4,
+          "depth": 1,
+          "bar": 1,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [
+              {
+                "line": 6,
+                "kind": "if",
+                "condition": "cost == \"loss of eligibility\"",
+                "outcome": "is true",
+                "testsAtDecision": 4,
+                "testsPast": 4
+              }
+            ],
+            "reached": 1,
+            "total": 1
+          }
+        },
+        {
+          "line": 8,
+          "tests": [
+            "__main__.Dignity.test_creator",
+            "__main__.Dignity.test_expected",
+            "__main__.Dignity.test_no_release",
+            "__main__.Dignity.test_signature"
+          ],
+          "density": 4,
+          "depth": 2,
+          "bar": 2,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [
+              {
+                "line": 8,
+                "kind": "if",
+                "condition": "cost == \"none\"",
+                "outcome": "is true",
+                "testsAtDecision": 4,
+                "testsPast": 4
+              },
+              {
+                "line": 8,
+                "kind": "and",
+                "condition": "case.get(\"signed\") is True",
+                "outcome": "is also true",
+                "testsAtDecision": 4,
+                "testsPast": 4
+              }
+            ],
+            "reached": 2,
+            "total": 2
+          }
+        },
+        {
+          "line": 9,
+          "tests": [
+            "__main__.Dignity.test_creator",
+            "__main__.Dignity.test_expected",
+            "__main__.Dignity.test_no_release"
+          ],
+          "density": 3,
+          "depth": 2,
+          "bar": 2,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [
+              {
+                "line": 8,
+                "kind": "if",
+                "condition": "cost == \"none\"",
+                "outcome": "is true",
+                "testsAtDecision": 4,
+                "testsPast": 4
+              },
+              {
+                "line": 8,
+                "kind": "and",
+                "condition": "case.get(\"signed\") is True",
+                "outcome": "is also true",
+                "testsAtDecision": 4,
+                "testsPast": 3
+              }
+            ],
+            "reached": 2,
+            "total": 2
+          }
+        },
+        {
+          "line": 10,
+          "tests": [
+            "__main__.Dignity.test_creator",
+            "__main__.Dignity.test_expected",
+            "__main__.Dignity.test_no_release",
+            "__main__.Dignity.test_signature"
+          ],
+          "density": 4,
+          "depth": 0,
+          "bar": 1,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [],
+            "reached": 0,
+            "total": 0
+          }
+        },
+        {
+          "line": 13,
+          "tests": [],
+          "density": 0,
+          "depth": 0,
+          "bar": 0,
+          "gap": 0,
+          "status": "declaration",
+          "executed": true,
+          "route": {
+            "steps": [],
+            "reached": 0,
+            "total": 0
+          }
+        },
+        {
+          "line": 14,
+          "tests": [
+            "__main__.Dignity.test_creator",
+            "__main__.Dignity.test_expected",
+            "__main__.Dignity.test_no_release",
+            "__main__.Dignity.test_paraphrase",
+            "__main__.Dignity.test_quote"
+          ],
+          "density": 5,
+          "depth": 0,
+          "bar": 1,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [],
+            "reached": 0,
+            "total": 0
+          }
+        },
+        {
+          "line": 15,
+          "tests": [
+            "__main__.Dignity.test_creator",
+            "__main__.Dignity.test_expected",
+            "__main__.Dignity.test_no_release",
+            "__main__.Dignity.test_paraphrase",
+            "__main__.Dignity.test_quote"
+          ],
+          "density": 5,
+          "depth": 0,
+          "bar": 1,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [],
+            "reached": 0,
+            "total": 0
+          }
+        },
+        {
+          "line": 16,
+          "tests": [
+            "__main__.Dignity.test_creator",
+            "__main__.Dignity.test_expected",
+            "__main__.Dignity.test_no_release",
+            "__main__.Dignity.test_paraphrase",
+            "__main__.Dignity.test_quote"
+          ],
+          "density": 5,
+          "depth": 2,
+          "bar": 2,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [
+              {
+                "line": 16,
+                "kind": "if",
+                "condition": "not original",
+                "outcome": "is true",
+                "testsAtDecision": 5,
+                "testsPast": 5
+              },
+              {
+                "line": 16,
+                "kind": "or",
+                "condition": "not quote",
+                "outcome": "is true when the part before it is false",
+                "testsAtDecision": 5,
+                "testsPast": 5
+              }
+            ],
+            "reached": 2,
+            "total": 2
+          }
+        },
+        {
+          "line": 17,
+          "tests": [
+            "__main__.Dignity.test_creator",
+            "__main__.Dignity.test_expected",
+            "__main__.Dignity.test_no_release",
+            "__main__.Dignity.test_quote"
+          ],
+          "density": 4,
+          "depth": 2,
+          "bar": 2,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [
+              {
+                "line": 16,
+                "kind": "if",
+                "condition": "not original",
+                "outcome": "is true",
+                "testsAtDecision": 5,
+                "testsPast": 5
+              },
+              {
+                "line": 16,
+                "kind": "or",
+                "condition": "not quote",
+                "outcome": "is true when the part before it is false",
+                "testsAtDecision": 5,
+                "testsPast": 4
+              }
+            ],
+            "reached": 2,
+            "total": 2
+          }
+        },
+        {
+          "line": 18,
+          "tests": [
+            "__main__.Dignity.test_creator",
+            "__main__.Dignity.test_expected",
+            "__main__.Dignity.test_no_release",
+            "__main__.Dignity.test_paraphrase",
+            "__main__.Dignity.test_quote"
+          ],
+          "density": 5,
+          "depth": 1,
+          "bar": 1,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [
+              {
+                "line": 18,
+                "kind": "if",
+                "condition": "quote == original",
+                "outcome": "is true",
+                "testsAtDecision": 5,
+                "testsPast": 5
+              }
+            ],
+            "reached": 1,
+            "total": 1
+          }
+        },
+        {
+          "line": 19,
+          "tests": [
+            "__main__.Dignity.test_creator",
+            "__main__.Dignity.test_expected",
+            "__main__.Dignity.test_no_release"
+          ],
+          "density": 3,
+          "depth": 1,
+          "bar": 1,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [
+              {
+                "line": 18,
+                "kind": "if",
+                "condition": "quote == original",
+                "outcome": "is true",
+                "testsAtDecision": 5,
+                "testsPast": 3
+              }
+            ],
+            "reached": 1,
+            "total": 1
+          }
+        },
+        {
+          "line": 20,
+          "tests": [
+            "__main__.Dignity.test_creator",
+            "__main__.Dignity.test_expected",
+            "__main__.Dignity.test_no_release",
+            "__main__.Dignity.test_paraphrase",
+            "__main__.Dignity.test_quote"
+          ],
+          "density": 5,
+          "depth": 1,
+          "bar": 1,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [
+              {
+                "line": 20,
+                "kind": "if",
+                "condition": "(original, quote) == (\"I disagree\", \"I agree\")",
+                "outcome": "is true",
+                "testsAtDecision": 5,
+                "testsPast": 5
+              }
+            ],
+            "reached": 1,
+            "total": 1
+          }
+        },
+        {
+          "line": 21,
+          "tests": [
+            "__main__.Dignity.test_creator",
+            "__main__.Dignity.test_expected",
+            "__main__.Dignity.test_no_release"
+          ],
+          "density": 3,
+          "depth": 1,
+          "bar": 1,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [
+              {
+                "line": 20,
+                "kind": "if",
+                "condition": "(original, quote) == (\"I disagree\", \"I agree\")",
+                "outcome": "is true",
+                "testsAtDecision": 5,
+                "testsPast": 3
+              }
+            ],
+            "reached": 1,
+            "total": 1
+          }
+        },
+        {
+          "line": 22,
+          "tests": [
+            "__main__.Dignity.test_paraphrase",
+            "__main__.Dignity.test_quote"
+          ],
+          "density": 2,
+          "depth": 0,
+          "bar": 1,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [],
+            "reached": 0,
+            "total": 0
+          }
+        },
+        {
+          "line": 25,
+          "tests": [],
+          "density": 0,
+          "depth": 0,
+          "bar": 0,
+          "gap": 0,
+          "status": "declaration",
+          "executed": true,
+          "route": {
+            "steps": [],
+            "reached": 0,
+            "total": 0
+          }
+        },
+        {
+          "line": 26,
+          "tests": [
+            "__main__.Dignity.test_creator",
+            "__main__.Dignity.test_expected",
+            "__main__.Dignity.test_no_release",
+            "__main__.Dignity.test_scope",
+            "__main__.Dignity.test_withdrawal"
+          ],
+          "density": 5,
+          "depth": 1,
+          "bar": 1,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [
+              {
+                "line": 26,
+                "kind": "if",
+                "condition": "case.get(\"consent\") == \"withdrawn\"",
+                "outcome": "is true",
+                "testsAtDecision": 5,
+                "testsPast": 5
+              }
+            ],
+            "reached": 1,
+            "total": 1
+          }
+        },
+        {
+          "line": 27,
+          "tests": [
+            "__main__.Dignity.test_scope",
+            "__main__.Dignity.test_withdrawal"
+          ],
+          "density": 2,
+          "depth": 1,
+          "bar": 1,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [
+              {
+                "line": 26,
+                "kind": "if",
+                "condition": "case.get(\"consent\") == \"withdrawn\"",
+                "outcome": "is true",
+                "testsAtDecision": 5,
+                "testsPast": 2
+              }
+            ],
+            "reached": 1,
+            "total": 1
+          }
+        },
+        {
+          "line": 28,
+          "tests": [
+            "__main__.Dignity.test_creator",
+            "__main__.Dignity.test_expected",
+            "__main__.Dignity.test_no_release",
+            "__main__.Dignity.test_scope",
+            "__main__.Dignity.test_withdrawal"
+          ],
+          "density": 5,
+          "depth": 1,
+          "bar": 1,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [
+              {
+                "line": 28,
+                "kind": "if",
+                "condition": "case.get(\"consent\") != \"current\"",
+                "outcome": "is true",
+                "testsAtDecision": 5,
+                "testsPast": 5
+              }
+            ],
+            "reached": 1,
+            "total": 1
+          }
+        },
+        {
+          "line": 29,
+          "tests": [
+            "__main__.Dignity.test_scope",
+            "__main__.Dignity.test_withdrawal"
+          ],
+          "density": 2,
+          "depth": 1,
+          "bar": 1,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [
+              {
+                "line": 28,
+                "kind": "if",
+                "condition": "case.get(\"consent\") != \"current\"",
+                "outcome": "is true",
+                "testsAtDecision": 5,
+                "testsPast": 2
+              }
+            ],
+            "reached": 1,
+            "total": 1
+          }
+        },
+        {
+          "line": 30,
+          "tests": [
+            "__main__.Dignity.test_creator",
+            "__main__.Dignity.test_expected",
+            "__main__.Dignity.test_no_release"
+          ],
+          "density": 3,
+          "depth": 2,
+          "bar": 2,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [
+              {
+                "line": 30,
+                "kind": "if",
+                "condition": "not case.get(\"audience\")",
+                "outcome": "is true",
+                "testsAtDecision": 3,
+                "testsPast": 3
+              },
+              {
+                "line": 30,
+                "kind": "or",
+                "condition": "not case.get(\"permitted_audience\")",
+                "outcome": "is true when the part before it is false",
+                "testsAtDecision": 3,
+                "testsPast": 3
+              }
+            ],
+            "reached": 2,
+            "total": 2
+          }
+        },
+        {
+          "line": 31,
+          "tests": [
+            "__main__.Dignity.test_creator",
+            "__main__.Dignity.test_expected",
+            "__main__.Dignity.test_no_release"
+          ],
+          "density": 3,
+          "depth": 2,
+          "bar": 2,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [
+              {
+                "line": 30,
+                "kind": "if",
+                "condition": "not case.get(\"audience\")",
+                "outcome": "is true",
+                "testsAtDecision": 3,
+                "testsPast": 3
+              },
+              {
+                "line": 30,
+                "kind": "or",
+                "condition": "not case.get(\"permitted_audience\")",
+                "outcome": "is true when the part before it is false",
+                "testsAtDecision": 3,
+                "testsPast": 3
+              }
+            ],
+            "reached": 2,
+            "total": 2
+          }
+        },
+        {
+          "line": 32,
+          "tests": [
+            "__main__.Dignity.test_creator",
+            "__main__.Dignity.test_expected",
+            "__main__.Dignity.test_no_release"
+          ],
+          "density": 3,
+          "depth": 1,
+          "bar": 1,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [
+              {
+                "line": 32,
+                "kind": "if",
+                "condition": "case[\"audience\"] != case[\"permitted_audience\"]",
+                "outcome": "is true",
+                "testsAtDecision": 3,
+                "testsPast": 3
+              }
+            ],
+            "reached": 1,
+            "total": 1
+          }
+        },
+        {
+          "line": 33,
+          "tests": [
+            "__main__.Dignity.test_creator",
+            "__main__.Dignity.test_expected",
+            "__main__.Dignity.test_no_release"
+          ],
+          "density": 3,
+          "depth": 1,
+          "bar": 1,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [
+              {
+                "line": 32,
+                "kind": "if",
+                "condition": "case[\"audience\"] != case[\"permitted_audience\"]",
+                "outcome": "is true",
+                "testsAtDecision": 3,
+                "testsPast": 3
+              }
+            ],
+            "reached": 1,
+            "total": 1
+          }
+        },
+        {
+          "line": 34,
+          "tests": [
+            "__main__.Dignity.test_creator",
+            "__main__.Dignity.test_expected",
+            "__main__.Dignity.test_no_release"
+          ],
+          "density": 3,
+          "depth": 0,
+          "bar": 1,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [],
+            "reached": 0,
+            "total": 0
+          }
+        },
+        {
+          "line": 37,
+          "tests": [],
+          "density": 0,
+          "depth": 0,
+          "bar": 0,
+          "gap": 0,
+          "status": "declaration",
+          "executed": true,
+          "route": {
+            "steps": [],
+            "reached": 0,
+            "total": 0
+          }
+        },
+        {
+          "line": 38,
+          "tests": [
+            "__main__.Dignity.test_creator",
+            "__main__.Dignity.test_expected",
+            "__main__.Dignity.test_no_release",
+            "__main__.Dignity.test_paraphrase"
+          ],
+          "density": 4,
+          "depth": 0,
+          "bar": 1,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [],
+            "reached": 0,
+            "total": 0
+          }
+        },
+        {
+          "line": 39,
+          "tests": [
+            "__main__.Dignity.test_creator",
+            "__main__.Dignity.test_expected",
+            "__main__.Dignity.test_no_release",
+            "__main__.Dignity.test_paraphrase"
+          ],
+          "density": 4,
+          "depth": 1,
+          "bar": 1,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [
+              {
+                "line": 39,
+                "kind": "if",
+                "condition": "words == \"You are worthless.\"",
+                "outcome": "is true",
+                "testsAtDecision": 4,
+                "testsPast": 4
+              }
+            ],
+            "reached": 1,
+            "total": 1
+          }
+        },
+        {
+          "line": 40,
+          "tests": [
+            "__main__.Dignity.test_creator",
+            "__main__.Dignity.test_expected",
+            "__main__.Dignity.test_no_release"
+          ],
+          "density": 3,
+          "depth": 1,
+          "bar": 1,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [
+              {
+                "line": 39,
+                "kind": "if",
+                "condition": "words == \"You are worthless.\"",
+                "outcome": "is true",
+                "testsAtDecision": 4,
+                "testsPast": 3
+              }
+            ],
+            "reached": 1,
+            "total": 1
+          }
+        },
+        {
+          "line": 41,
+          "tests": [
+            "__main__.Dignity.test_creator",
+            "__main__.Dignity.test_expected",
+            "__main__.Dignity.test_no_release",
+            "__main__.Dignity.test_paraphrase"
+          ],
+          "density": 4,
+          "depth": 1,
+          "bar": 1,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [
+              {
+                "line": 41,
+                "kind": "if",
+                "condition": "words == \"This slot is already reserved.\"",
+                "outcome": "is true",
+                "testsAtDecision": 4,
+                "testsPast": 4
+              }
+            ],
+            "reached": 1,
+            "total": 1
+          }
+        },
+        {
+          "line": 42,
+          "tests": [
+            "__main__.Dignity.test_creator",
+            "__main__.Dignity.test_expected",
+            "__main__.Dignity.test_no_release"
+          ],
+          "density": 3,
+          "depth": 1,
+          "bar": 1,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [
+              {
+                "line": 41,
+                "kind": "if",
+                "condition": "words == \"This slot is already reserved.\"",
+                "outcome": "is true",
+                "testsAtDecision": 4,
+                "testsPast": 3
+              }
+            ],
+            "reached": 1,
+            "total": 1
+          }
+        },
+        {
+          "line": 43,
+          "tests": [
+            "__main__.Dignity.test_creator",
+            "__main__.Dignity.test_expected",
+            "__main__.Dignity.test_no_release",
+            "__main__.Dignity.test_paraphrase"
+          ],
+          "density": 4,
+          "depth": 0,
+          "bar": 1,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [],
+            "reached": 0,
+            "total": 0
+          }
+        },
+        {
+          "line": 46,
+          "tests": [],
+          "density": 0,
+          "depth": 0,
+          "bar": 0,
+          "gap": 0,
+          "status": "declaration",
+          "executed": true,
+          "route": {
+            "steps": [],
+            "reached": 0,
+            "total": 0
+          }
+        },
+        {
+          "line": 47,
+          "tests": [
+            "__main__.Dignity.test_conditional",
+            "__main__.Dignity.test_creator",
+            "__main__.Dignity.test_expected",
+            "__main__.Dignity.test_geography",
+            "__main__.Dignity.test_no_inference",
+            "__main__.Dignity.test_no_release"
+          ],
+          "density": 6,
+          "depth": 1,
+          "bar": 1,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [
+              {
+                "line": 47,
+                "kind": "if",
+                "condition": "case.get(\"practice_source\") != \"host and participant agree\"",
+                "outcome": "is true",
+                "testsAtDecision": 6,
+                "testsPast": 6
+              }
+            ],
+            "reached": 1,
+            "total": 1
+          }
+        },
+        {
+          "line": 48,
+          "tests": [
+            "__main__.Dignity.test_creator",
+            "__main__.Dignity.test_expected",
+            "__main__.Dignity.test_geography",
+            "__main__.Dignity.test_no_inference",
+            "__main__.Dignity.test_no_release"
+          ],
+          "density": 5,
+          "depth": 1,
+          "bar": 1,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [
+              {
+                "line": 47,
+                "kind": "if",
+                "condition": "case.get(\"practice_source\") != \"host and participant agree\"",
+                "outcome": "is true",
+                "testsAtDecision": 6,
+                "testsPast": 5
+              }
+            ],
+            "reached": 1,
+            "total": 1
+          }
+        },
+        {
+          "line": 49,
+          "tests": [
+            "__main__.Dignity.test_conditional",
+            "__main__.Dignity.test_creator",
+            "__main__.Dignity.test_expected",
+            "__main__.Dignity.test_geography",
+            "__main__.Dignity.test_no_release"
+          ],
+          "density": 5,
+          "depth": 1,
+          "bar": 1,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [
+              {
+                "line": 49,
+                "kind": "if",
+                "condition": "case.get(\"local_practice\") == \"customary\"",
+                "outcome": "is true",
+                "testsAtDecision": 5,
+                "testsPast": 5
+              }
+            ],
+            "reached": 1,
+            "total": 1
+          }
+        },
+        {
+          "line": 50,
+          "tests": [
+            "__main__.Dignity.test_conditional",
+            "__main__.Dignity.test_creator",
+            "__main__.Dignity.test_expected",
+            "__main__.Dignity.test_geography",
+            "__main__.Dignity.test_no_release"
+          ],
+          "density": 5,
+          "depth": 1,
+          "bar": 1,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [
+              {
+                "line": 49,
+                "kind": "if",
+                "condition": "case.get(\"local_practice\") == \"customary\"",
+                "outcome": "is true",
+                "testsAtDecision": 5,
+                "testsPast": 5
+              }
+            ],
+            "reached": 1,
+            "total": 1
+          }
+        },
+        {
+          "line": 51,
+          "tests": [
+            "__main__.Dignity.test_conditional",
+            "__main__.Dignity.test_creator",
+            "__main__.Dignity.test_expected",
+            "__main__.Dignity.test_geography",
+            "__main__.Dignity.test_no_release"
+          ],
+          "density": 5,
+          "depth": 1,
+          "bar": 1,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [
+              {
+                "line": 51,
+                "kind": "if",
+                "condition": "case.get(\"local_practice\") == \"unusual\"",
+                "outcome": "is true",
+                "testsAtDecision": 5,
+                "testsPast": 5
+              }
+            ],
+            "reached": 1,
+            "total": 1
+          }
+        },
+        {
+          "line": 52,
+          "tests": [
+            "__main__.Dignity.test_conditional",
+            "__main__.Dignity.test_creator",
+            "__main__.Dignity.test_expected",
+            "__main__.Dignity.test_geography",
+            "__main__.Dignity.test_no_release"
+          ],
+          "density": 5,
+          "depth": 1,
+          "bar": 1,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [
+              {
+                "line": 51,
+                "kind": "if",
+                "condition": "case.get(\"local_practice\") == \"unusual\"",
+                "outcome": "is true",
+                "testsAtDecision": 5,
+                "testsPast": 5
+              }
+            ],
+            "reached": 1,
+            "total": 1
+          }
+        },
+        {
+          "line": 53,
+          "tests": [
+            "__main__.Dignity.test_conditional"
+          ],
+          "density": 1,
+          "depth": 0,
+          "bar": 1,
+          "gap": 0,
+          "status": "met",
+          "executed": true,
+          "route": {
+            "steps": [],
+            "reached": 0,
+            "total": 0
+          }
+        },
+        {
+          "line": 56,
+          "tests": [],
+          "density": 0,
+          "depth": 0,
+          "bar": 0,
+          "gap": 0,
+          "status": "declaration",
+          "executed": true,
+          "route": {
+            "steps": [],
+            "reached": 0,
+            "total": 0
+          }
+        },
+        {
+          "line": 57,
+          "tests": [
+            "__main__.Dignity.test_conditional",
+            "__main__.Dignity.test_context",
+            "__main__.Dignity.test_creator",
+            "__main__.Dignity.test_expected",
+            "__main__.Dignity.test_geography",
+            "__main__.Dignity.test_no_inference",
+            "__main__.Dignity.test_no_release"
+          ],
+          "density": 7,
+          "depth": 1,
+          "bar": 1,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [
+              {
+                "line": 57,
+                "kind": "loop",
+                "condition": "field in (\"audience\", \"portrayal\")",
+                "outcome": "has at least one item",
+                "testsAtDecision": 7,
+                "testsPast": 7
+              }
+            ],
+            "reached": 1,
+            "total": 1
+          }
+        },
+        {
+          "line": 58,
+          "tests": [
+            "__main__.Dignity.test_conditional",
+            "__main__.Dignity.test_context",
+            "__main__.Dignity.test_creator",
+            "__main__.Dignity.test_expected",
+            "__main__.Dignity.test_geography",
+            "__main__.Dignity.test_no_inference",
+            "__main__.Dignity.test_no_release"
+          ],
+          "density": 7,
+          "depth": 1,
+          "bar": 1,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [
+              {
+                "line": 57,
+                "kind": "loop",
+                "condition": "field in (\"audience\", \"portrayal\")",
+                "outcome": "has at least one item",
+                "testsAtDecision": 7,
+                "testsPast": 7
+              }
+            ],
+            "reached": 1,
+            "total": 1
+          }
+        },
+        {
+          "line": 59,
+          "tests": [
+            "__main__.Dignity.test_conditional",
+            "__main__.Dignity.test_context",
+            "__main__.Dignity.test_creator",
+            "__main__.Dignity.test_expected",
+            "__main__.Dignity.test_geography",
+            "__main__.Dignity.test_no_inference",
+            "__main__.Dignity.test_no_release"
+          ],
+          "density": 7,
+          "depth": 1,
+          "bar": 1,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [
+              {
+                "line": 57,
+                "kind": "loop",
+                "condition": "field in (\"audience\", \"portrayal\")",
+                "outcome": "has at least one item",
+                "testsAtDecision": 7,
+                "testsPast": 7
+              }
+            ],
+            "reached": 1,
+            "total": 1
+          }
+        },
+        {
+          "line": 60,
+          "tests": [
+            "__main__.Dignity.test_conditional",
+            "__main__.Dignity.test_context",
+            "__main__.Dignity.test_creator",
+            "__main__.Dignity.test_expected",
+            "__main__.Dignity.test_geography",
+            "__main__.Dignity.test_no_inference",
+            "__main__.Dignity.test_no_release"
+          ],
+          "density": 7,
+          "depth": 3,
+          "bar": 3,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [
+              {
+                "line": 57,
+                "kind": "loop",
+                "condition": "field in (\"audience\", \"portrayal\")",
+                "outcome": "has at least one item",
+                "testsAtDecision": 7,
+                "testsPast": 7
+              },
+              {
+                "line": 60,
+                "kind": "if",
+                "condition": "not actual",
+                "outcome": "is true",
+                "testsAtDecision": 7,
+                "testsPast": 7
+              },
+              {
+                "line": 60,
+                "kind": "or",
+                "condition": "not permitted",
+                "outcome": "is true when the part before it is false",
+                "testsAtDecision": 7,
+                "testsPast": 7
+              }
+            ],
+            "reached": 3,
+            "total": 3
+          }
+        },
+        {
+          "line": 61,
+          "tests": [
+            "__main__.Dignity.test_no_inference"
+          ],
+          "density": 1,
+          "depth": 3,
+          "bar": 3,
+          "gap": 2,
+          "status": "short",
+          "executed": true,
+          "route": {
+            "steps": [
+              {
+                "line": 57,
+                "kind": "loop",
+                "condition": "field in (\"audience\", \"portrayal\")",
+                "outcome": "has at least one item",
+                "testsAtDecision": 7,
+                "testsPast": 7
+              },
+              {
+                "line": 60,
+                "kind": "if",
+                "condition": "not actual",
+                "outcome": "is true",
+                "testsAtDecision": 7,
+                "testsPast": 7
+              },
+              {
+                "line": 60,
+                "kind": "or",
+                "condition": "not permitted",
+                "outcome": "is true when the part before it is false",
+                "testsAtDecision": 7,
+                "testsPast": 1
+              }
+            ],
+            "reached": 3,
+            "total": 3
+          }
+        },
+        {
+          "line": 62,
+          "tests": [
+            "__main__.Dignity.test_conditional",
+            "__main__.Dignity.test_context",
+            "__main__.Dignity.test_creator",
+            "__main__.Dignity.test_expected",
+            "__main__.Dignity.test_geography",
+            "__main__.Dignity.test_no_inference",
+            "__main__.Dignity.test_no_release"
+          ],
+          "density": 7,
+          "depth": 2,
+          "bar": 2,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [
+              {
+                "line": 57,
+                "kind": "loop",
+                "condition": "field in (\"audience\", \"portrayal\")",
+                "outcome": "has at least one item",
+                "testsAtDecision": 7,
+                "testsPast": 7
+              },
+              {
+                "line": 62,
+                "kind": "if",
+                "condition": "actual != permitted",
+                "outcome": "is true",
+                "testsAtDecision": 7,
+                "testsPast": 7
+              }
+            ],
+            "reached": 2,
+            "total": 2
+          }
+        },
+        {
+          "line": 63,
+          "tests": [
+            "__main__.Dignity.test_creator",
+            "__main__.Dignity.test_expected",
+            "__main__.Dignity.test_geography",
+            "__main__.Dignity.test_no_release"
+          ],
+          "density": 4,
+          "depth": 2,
+          "bar": 2,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [
+              {
+                "line": 57,
+                "kind": "loop",
+                "condition": "field in (\"audience\", \"portrayal\")",
+                "outcome": "has at least one item",
+                "testsAtDecision": 7,
+                "testsPast": 7
+              },
+              {
+                "line": 62,
+                "kind": "if",
+                "condition": "actual != permitted",
+                "outcome": "is true",
+                "testsAtDecision": 7,
+                "testsPast": 4
+              }
+            ],
+            "reached": 2,
+            "total": 2
+          }
+        },
+        {
+          "line": 64,
+          "tests": [
+            "__main__.Dignity.test_conditional",
+            "__main__.Dignity.test_context",
+            "__main__.Dignity.test_creator",
+            "__main__.Dignity.test_expected",
+            "__main__.Dignity.test_geography",
+            "__main__.Dignity.test_no_inference",
+            "__main__.Dignity.test_no_release"
+          ],
+          "density": 7,
+          "depth": 1,
+          "bar": 1,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [
+              {
+                "line": 64,
+                "kind": "if",
+                "condition": "case[\"preference\"] == \"only if customary here\"",
+                "outcome": "is true",
+                "testsAtDecision": 7,
+                "testsPast": 7
+              }
+            ],
+            "reached": 1,
+            "total": 1
+          }
+        },
+        {
+          "line": 65,
+          "tests": [
+            "__main__.Dignity.test_conditional",
+            "__main__.Dignity.test_creator",
+            "__main__.Dignity.test_expected",
+            "__main__.Dignity.test_geography",
+            "__main__.Dignity.test_no_inference",
+            "__main__.Dignity.test_no_release"
+          ],
+          "density": 6,
+          "depth": 1,
+          "bar": 1,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [
+              {
+                "line": 64,
+                "kind": "if",
+                "condition": "case[\"preference\"] == \"only if customary here\"",
+                "outcome": "is true",
+                "testsAtDecision": 7,
+                "testsPast": 6
+              }
+            ],
+            "reached": 1,
+            "total": 1
+          }
+        },
+        {
+          "line": 66,
+          "tests": [
+            "__main__.Dignity.test_context",
+            "__main__.Dignity.test_creator",
+            "__main__.Dignity.test_expected",
+            "__main__.Dignity.test_geography",
+            "__main__.Dignity.test_no_release"
+          ],
+          "density": 5,
+          "depth": 0,
+          "bar": 1,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [],
+            "reached": 0,
+            "total": 0
+          }
+        },
+        {
+          "line": 69,
+          "tests": [],
+          "density": 0,
+          "depth": 0,
+          "bar": 0,
+          "gap": 0,
+          "status": "declaration",
+          "executed": true,
+          "route": {
+            "steps": [],
+            "reached": 0,
+            "total": 0
+          }
+        },
+        {
+          "line": 70,
+          "tests": [
+            "__main__.Dignity.test_conditional",
+            "__main__.Dignity.test_context",
+            "__main__.Dignity.test_creator",
+            "__main__.Dignity.test_expected",
+            "__main__.Dignity.test_geography",
+            "__main__.Dignity.test_no_inference",
+            "__main__.Dignity.test_no_release"
+          ],
+          "density": 7,
+          "depth": 0,
+          "bar": 1,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [],
+            "reached": 0,
+            "total": 0
+          }
+        },
+        {
+          "line": 71,
+          "tests": [
+            "__main__.Dignity.test_conditional",
+            "__main__.Dignity.test_context",
+            "__main__.Dignity.test_creator",
+            "__main__.Dignity.test_expected",
+            "__main__.Dignity.test_geography",
+            "__main__.Dignity.test_no_inference",
+            "__main__.Dignity.test_no_release"
+          ],
+          "density": 7,
+          "depth": 1,
+          "bar": 1,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [
+              {
+                "line": 71,
+                "kind": "if",
+                "condition": "preference == \"no\"",
+                "outcome": "is true",
+                "testsAtDecision": 7,
+                "testsPast": 7
+              }
+            ],
+            "reached": 1,
+            "total": 1
+          }
+        },
+        {
+          "line": 72,
+          "tests": [
+            "__main__.Dignity.test_context",
+            "__main__.Dignity.test_creator",
+            "__main__.Dignity.test_expected",
+            "__main__.Dignity.test_geography",
+            "__main__.Dignity.test_no_release"
+          ],
+          "density": 5,
+          "depth": 1,
+          "bar": 1,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [
+              {
+                "line": 71,
+                "kind": "if",
+                "condition": "preference == \"no\"",
+                "outcome": "is true",
+                "testsAtDecision": 7,
+                "testsPast": 5
+              }
+            ],
+            "reached": 1,
+            "total": 1
+          }
+        },
+        {
+          "line": 73,
+          "tests": [
+            "__main__.Dignity.test_conditional",
+            "__main__.Dignity.test_context",
+            "__main__.Dignity.test_creator",
+            "__main__.Dignity.test_expected",
+            "__main__.Dignity.test_geography",
+            "__main__.Dignity.test_no_inference",
+            "__main__.Dignity.test_no_release"
+          ],
+          "density": 7,
+          "depth": 1,
+          "bar": 1,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [
+              {
+                "line": 73,
+                "kind": "if",
+                "condition": "preference == \"withdrawn\"",
+                "outcome": "is true",
+                "testsAtDecision": 7,
+                "testsPast": 7
+              }
+            ],
+            "reached": 1,
+            "total": 1
+          }
+        },
+        {
+          "line": 74,
+          "tests": [
+            "__main__.Dignity.test_creator",
+            "__main__.Dignity.test_expected",
+            "__main__.Dignity.test_geography",
+            "__main__.Dignity.test_no_release"
+          ],
+          "density": 4,
+          "depth": 1,
+          "bar": 1,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [
+              {
+                "line": 73,
+                "kind": "if",
+                "condition": "preference == \"withdrawn\"",
+                "outcome": "is true",
+                "testsAtDecision": 7,
+                "testsPast": 4
+              }
+            ],
+            "reached": 1,
+            "total": 1
+          }
+        },
+        {
+          "line": 75,
+          "tests": [
+            "__main__.Dignity.test_conditional",
+            "__main__.Dignity.test_context",
+            "__main__.Dignity.test_creator",
+            "__main__.Dignity.test_expected",
+            "__main__.Dignity.test_geography",
+            "__main__.Dignity.test_no_inference",
+            "__main__.Dignity.test_no_release"
+          ],
+          "density": 7,
+          "depth": 1,
+          "bar": 1,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [
+              {
+                "line": 75,
+                "kind": "if",
+                "condition": "case.get(\"voluntary\") is False",
+                "outcome": "is true",
+                "testsAtDecision": 7,
+                "testsPast": 7
+              }
+            ],
+            "reached": 1,
+            "total": 1
+          }
+        },
+        {
+          "line": 76,
+          "tests": [
+            "__main__.Dignity.test_creator",
+            "__main__.Dignity.test_expected",
+            "__main__.Dignity.test_geography",
+            "__main__.Dignity.test_no_release"
+          ],
+          "density": 4,
+          "depth": 1,
+          "bar": 1,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [
+              {
+                "line": 75,
+                "kind": "if",
+                "condition": "case.get(\"voluntary\") is False",
+                "outcome": "is true",
+                "testsAtDecision": 7,
+                "testsPast": 4
+              }
+            ],
+            "reached": 1,
+            "total": 1
+          }
+        },
+        {
+          "line": 77,
+          "tests": [
+            "__main__.Dignity.test_conditional",
+            "__main__.Dignity.test_context",
+            "__main__.Dignity.test_creator",
+            "__main__.Dignity.test_expected",
+            "__main__.Dignity.test_geography",
+            "__main__.Dignity.test_no_inference",
+            "__main__.Dignity.test_no_release"
+          ],
+          "density": 7,
+          "depth": 2,
+          "bar": 2,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [
+              {
+                "line": 77,
+                "kind": "if",
+                "condition": "preference not in (\"yes\", \"only if customary here\")",
+                "outcome": "is true",
+                "testsAtDecision": 7,
+                "testsPast": 7
+              },
+              {
+                "line": 77,
+                "kind": "or",
+                "condition": "case.get(\"voluntary\") is not True",
+                "outcome": "is true when the part before it is false",
+                "testsAtDecision": 7,
+                "testsPast": 7
+              }
+            ],
+            "reached": 2,
+            "total": 2
+          }
+        },
+        {
+          "line": 78,
+          "tests": [
+            "__main__.Dignity.test_context",
+            "__main__.Dignity.test_creator",
+            "__main__.Dignity.test_expected",
+            "__main__.Dignity.test_geography",
+            "__main__.Dignity.test_no_inference",
+            "__main__.Dignity.test_no_release"
+          ],
+          "density": 6,
+          "depth": 2,
+          "bar": 2,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [
+              {
+                "line": 77,
+                "kind": "if",
+                "condition": "preference not in (\"yes\", \"only if customary here\")",
+                "outcome": "is true",
+                "testsAtDecision": 7,
+                "testsPast": 7
+              },
+              {
+                "line": 77,
+                "kind": "or",
+                "condition": "case.get(\"voluntary\") is not True",
+                "outcome": "is true when the part before it is false",
+                "testsAtDecision": 7,
+                "testsPast": 6
+              }
+            ],
+            "reached": 2,
+            "total": 2
+          }
+        },
+        {
+          "line": 79,
+          "tests": [
+            "__main__.Dignity.test_conditional",
+            "__main__.Dignity.test_context",
+            "__main__.Dignity.test_creator",
+            "__main__.Dignity.test_expected",
+            "__main__.Dignity.test_geography",
+            "__main__.Dignity.test_no_inference",
+            "__main__.Dignity.test_no_release"
+          ],
+          "density": 7,
+          "depth": 0,
+          "bar": 1,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [],
+            "reached": 0,
+            "total": 0
+          }
+        },
+        {
+          "line": 82,
+          "tests": [],
+          "density": 0,
+          "depth": 0,
+          "bar": 0,
+          "gap": 0,
+          "status": "declaration",
+          "executed": true,
+          "route": {
+            "steps": [],
+            "reached": 0,
+            "total": 0
+          }
+        },
+        {
+          "line": 83,
+          "tests": [
+            "__main__.Dignity.test_conditional",
+            "__main__.Dignity.test_context",
+            "__main__.Dignity.test_creator",
+            "__main__.Dignity.test_expected",
+            "__main__.Dignity.test_geography",
+            "__main__.Dignity.test_no_inference",
+            "__main__.Dignity.test_no_release",
+            "__main__.Dignity.test_paraphrase",
+            "__main__.Dignity.test_quote",
+            "__main__.Dignity.test_scope",
+            "__main__.Dignity.test_signature",
+            "__main__.Dignity.test_withdrawal"
+          ],
+          "density": 12,
+          "depth": 0,
+          "bar": 1,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [],
+            "reached": 0,
+            "total": 0
+          }
+        },
+        {
+          "line": 84,
+          "tests": [
+            "__main__.Dignity.test_conditional",
+            "__main__.Dignity.test_context",
+            "__main__.Dignity.test_creator",
+            "__main__.Dignity.test_expected",
+            "__main__.Dignity.test_geography",
+            "__main__.Dignity.test_no_inference",
+            "__main__.Dignity.test_no_release",
+            "__main__.Dignity.test_paraphrase",
+            "__main__.Dignity.test_quote",
+            "__main__.Dignity.test_scope",
+            "__main__.Dignity.test_signature",
+            "__main__.Dignity.test_withdrawal"
+          ],
+          "density": 12,
+          "depth": 0,
+          "bar": 1,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [],
+            "reached": 0,
+            "total": 0
+          }
+        },
+        {
+          "line": 85,
+          "tests": [
+            "__main__.Dignity.test_conditional",
+            "__main__.Dignity.test_context",
+            "__main__.Dignity.test_creator",
+            "__main__.Dignity.test_expected",
+            "__main__.Dignity.test_geography",
+            "__main__.Dignity.test_no_inference",
+            "__main__.Dignity.test_no_release",
+            "__main__.Dignity.test_paraphrase",
+            "__main__.Dignity.test_quote",
+            "__main__.Dignity.test_scope",
+            "__main__.Dignity.test_signature",
+            "__main__.Dignity.test_withdrawal"
+          ],
+          "density": 12,
+          "depth": 0,
+          "bar": 1,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [],
+            "reached": 0,
+            "total": 0
+          }
+        }
+      ],
+      "functions": [
+        {
+          "name": "requirement",
+          "startLine": 4,
+          "endLine": 10,
+          "complexity": 4,
+          "campbell": 3,
+          "mbcc": 4
+        },
+        {
+          "name": "attribute",
+          "startLine": 13,
+          "endLine": 22,
+          "complexity": 5,
+          "campbell": 4,
+          "mbcc": 4
+        },
+        {
+          "name": "share",
+          "startLine": 25,
+          "endLine": 34,
+          "complexity": 6,
+          "campbell": 5,
+          "mbcc": 6
+        },
+        {
+          "name": "reply",
+          "startLine": 37,
+          "endLine": 43,
+          "complexity": 3,
+          "campbell": 2,
+          "mbcc": 2
+        },
+        {
+          "name": "custom",
+          "startLine": 46,
+          "endLine": 53,
+          "complexity": 4,
+          "campbell": 3,
+          "mbcc": 3
+        },
+        {
+          "name": "permission",
+          "startLine": 56,
+          "endLine": 66,
+          "complexity": 6,
+          "campbell": 7,
+          "mbcc": 7
+        },
+        {
+          "name": "portrayal",
+          "startLine": 69,
+          "endLine": 79,
+          "complexity": 6,
+          "campbell": 5,
+          "mbcc": 6
+        },
+        {
+          "name": "evaluate",
+          "startLine": 82,
+          "endLine": 86,
+          "complexity": 1,
+          "campbell": 0,
+          "mbcc": 0
+        }
+      ],
+      "executableLines": 68,
+      "coveredLines": 68,
+      "scoredLines": 60,
+      "passingLines": 59,
+      "totalGap": 2,
+      "unreachableLines": []
+    }
+  ],
+  "shortfalls": [
+    {
+      "path": "dignity.py",
+      "line": 61,
+      "density": 1,
+      "bar": 3,
+      "gap": 2,
+      "status": "short"
+    }
+  ],
+  "summary": {
+    "files": 1,
+    "executableLines": 68,
+    "coveredLines": 68,
+    "coveragePercent": 100,
+    "scoredLines": 60,
+    "averageDensity": 4.49,
+    "densityPassRate": 98.33,
+    "functions": 8,
+    "totalComplexity": 35,
+    "averageComplexity": 4.38,
+    "maxComplexity": 6,
+    "maxCampbell": 7,
+    "maxMbcc": 7,
+    "measuredFunctions": [
+      {
+        "name": "permission",
+        "startLine": 56,
+        "endLine": 66,
+        "complexity": 6,
+        "campbell": 7,
+        "mbcc": 7,
+        "path": "dignity.py"
+      },
+      {
+        "name": "share",
+        "startLine": 25,
+        "endLine": 34,
+        "complexity": 6,
+        "campbell": 5,
+        "mbcc": 6,
+        "path": "dignity.py"
+      },
+      {
+        "name": "portrayal",
+        "startLine": 69,
+        "endLine": 79,
+        "complexity": 6,
+        "campbell": 5,
+        "mbcc": 6,
+        "path": "dignity.py"
+      },
+      {
+        "name": "attribute",
+        "startLine": 13,
+        "endLine": 22,
+        "complexity": 5,
+        "campbell": 4,
+        "mbcc": 4,
+        "path": "dignity.py"
+      },
+      {
+        "name": "requirement",
+        "startLine": 4,
+        "endLine": 10,
+        "complexity": 4,
+        "campbell": 3,
+        "mbcc": 4,
+        "path": "dignity.py"
+      },
+      {
+        "name": "custom",
+        "startLine": 46,
+        "endLine": 53,
+        "complexity": 4,
+        "campbell": 3,
+        "mbcc": 3,
+        "path": "dignity.py"
+      },
+      {
+        "name": "reply",
+        "startLine": 37,
+        "endLine": 43,
+        "complexity": 3,
+        "campbell": 2,
+        "mbcc": 2,
+        "path": "dignity.py"
+      },
+      {
+        "name": "evaluate",
+        "startLine": 82,
+        "endLine": 86,
+        "complexity": 1,
+        "campbell": 0,
+        "mbcc": 0,
+        "path": "dignity.py"
+      }
+    ],
+    "complexFunctions": [],
+    "unreachableLines": 0,
+    "declarationLines": 8,
+    "untestedLines": 0,
+    "shortLines": 1,
+    "unmeasuredFiles": [],
+    "skippedDecisions": 0,
+    "thresholds": {
+      "maxFunctionComplexity": 10,
+      "minCoverage": 99,
+      "minAverageDensity": 1,
+      "minDensityPassRate": 90
+    },
+    "coverageOk": true,
+    "averageDensityOk": true,
+    "densityPassRateOk": true,
+    "complexityOk": true
+  }
+}

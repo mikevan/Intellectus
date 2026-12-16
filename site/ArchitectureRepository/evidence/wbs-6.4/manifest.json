@@ -1,0 +1,28 @@
+{
+  "id": "6.4",
+  "version": "v1",
+  "files": {
+    "coverage.ini": "9f8087ff68519098901711d572d8574b34511916010bbaf6d368b8b1c164d186",
+    "decision.txt": "00049f0974c62b15645fb03b11238d7fa4c5f211f1e58dbb1c71e7a025b7c709",
+    "diagnostic.py": "efadbb524911f7062db9e9888b8cc4a2e05b561c7f0b7d098bd412b040ed1306",
+    "expected.json": "6c545e10ae9d18a92bfb3dfad00e3e1f9b852fba03a6cedcabdc809c0fed8316",
+    "forecasts.json": "5253f99c8558e69e21f743aef121bcff5f2d79c318fbe1ca01eeba4272e3dad1",
+    "inputs.py": "8843501cd4efedc1145b72a61a36ac3895216f759643ddef27b9000bba2211ef",
+    "measure.cjs": "46a65db27406c278c4324d49b948de5fabf0ca3168097d52fb60247936a4525c",
+    "observations.json": "86e73a8bec10874440172b7c21126f99282784cd39ff44b26be197faefb1b40f",
+    "plan.json": "51fb77f5fece06acc623b76fce4df2d51ceb6e1fd19f9302c5a6305e5de17ff4",
+    "protocol.txt": "3970932209355fc5c004856cedf740dd3e1959a92add8b1260b464ae6a66ed96",
+    "README.txt": "f0d1a38aad957953569e2002fd55bb5474d32d38943c0223dff30bafb99f892c",
+    "recorded/actual.json": "6c545e10ae9d18a92bfb3dfad00e3e1f9b852fba03a6cedcabdc809c0fed8316",
+    "recorded/coverage.json": "cb79b2be5539b1c86d8b2bd6d7b27e9cea9dc1e23bdcaea27730e9729622e010",
+    "recorded/density.json": "f43433726bb2cc0e5825616344f52442d67371040e12def665f21bbf0db68cc4",
+    "recorded/rows.json": "e6b559f930597977030e7ee6498f080f77cea00e4d90297618d681bd8f659156",
+    "recorded/tests.txt": "d9ba6dac8b25db4461ee4ba5454e81e219e223d4f9e282075d0388e09d58fcde",
+    "recorded/trace.json": "34b618195e1588590153c9059eab21ce80822648f0c506eb39d96e1bdf2a2925",
+    "reference.json": "12695bd47a4c2fe42896d85bedcbe77217180ee24f94f7c243bba5b4e6a9f493",
+    "replay.py": "3c30c74fffa6705f1e7b20ba2852ccdb71c59952637a51ba8e261f8981bea388",
+    "responses.json": "85746ad56c74111e087da71d16a6c7afa19ab9726af4cf74243dfda6bc7f7058",
+    "test_diagnostic.py": "1392f398434bec8ad1d92b0678155be82e4ebfe6d02acaeab8de1881f817b257",
+    "verify.py": "9bbcd580eef1d94f32f20e24aff18bd57f716a8964afd091cac4da2be3dea450"
+  }
+}

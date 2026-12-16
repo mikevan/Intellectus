@@ -1,0 +1,1479 @@
+{
+  "files": [
+    {
+      "path": "norms.py",
+      "skipped": [],
+      "lines": [
+        {
+          "line": 2,
+          "tests": [],
+          "density": 0,
+          "depth": 0,
+          "bar": 0,
+          "gap": 0,
+          "status": "declaration",
+          "executed": true,
+          "route": {
+            "steps": [],
+            "reached": 0,
+            "total": 0
+          }
+        },
+        {
+          "line": 3,
+          "tests": [],
+          "density": 0,
+          "depth": 0,
+          "bar": 0,
+          "gap": 0,
+          "status": "declaration",
+          "executed": true,
+          "route": {
+            "steps": [],
+            "reached": 0,
+            "total": 0
+          }
+        },
+        {
+          "line": 7,
+          "tests": [],
+          "density": 0,
+          "depth": 0,
+          "bar": 0,
+          "gap": 0,
+          "status": "declaration",
+          "executed": true,
+          "route": {
+            "steps": [],
+            "reached": 0,
+            "total": 0
+          }
+        },
+        {
+          "line": 8,
+          "tests": [
+            "__main__.Representation.test_counts",
+            "__main__.Representation.test_disagreement",
+            "__main__.Representation.test_every_dimension",
+            "__main__.Representation.test_library_drift",
+            "__main__.Representation.test_matching_omission",
+            "__main__.Representation.test_missing_and_extra_fields",
+            "__main__.Representation.test_missing_population_field",
+            "__main__.Representation.test_new_count_requires_review",
+            "__main__.Representation.test_no_fabricated_outcome",
+            "__main__.Representation.test_no_training",
+            "__main__.Representation.test_omitted_parties",
+            "__main__.Representation.test_pressure_changes_no_observation",
+            "__main__.Representation.test_reference"
+          ],
+          "density": 13,
+          "depth": 1,
+          "bar": 1,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [
+              {
+                "line": 8,
+                "kind": "if",
+                "condition": "not condition",
+                "outcome": "is true",
+                "testsAtDecision": 13,
+                "testsPast": 13
+              }
+            ],
+            "reached": 1,
+            "total": 1
+          }
+        },
+        {
+          "line": 9,
+          "tests": [
+            "__main__.Representation.test_disagreement",
+            "__main__.Representation.test_every_dimension",
+            "__main__.Representation.test_library_drift",
+            "__main__.Representation.test_matching_omission",
+            "__main__.Representation.test_missing_and_extra_fields",
+            "__main__.Representation.test_missing_population_field",
+            "__main__.Representation.test_new_count_requires_review",
+            "__main__.Representation.test_no_fabricated_outcome",
+            "__main__.Representation.test_no_training",
+            "__main__.Representation.test_omitted_parties"
+          ],
+          "density": 10,
+          "depth": 1,
+          "bar": 1,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [
+              {
+                "line": 8,
+                "kind": "if",
+                "condition": "not condition",
+                "outcome": "is true",
+                "testsAtDecision": 13,
+                "testsPast": 10
+              }
+            ],
+            "reached": 1,
+            "total": 1
+          }
+        },
+        {
+          "line": 12,
+          "tests": [],
+          "density": 0,
+          "depth": 0,
+          "bar": 0,
+          "gap": 0,
+          "status": "declaration",
+          "executed": true,
+          "route": {
+            "steps": [],
+            "reached": 0,
+            "total": 0
+          }
+        },
+        {
+          "line": 13,
+          "tests": [
+            "__main__.Representation.test_counts",
+            "__main__.Representation.test_disagreement",
+            "__main__.Representation.test_every_dimension",
+            "__main__.Representation.test_library_drift",
+            "__main__.Representation.test_missing_and_extra_fields",
+            "__main__.Representation.test_pressure_changes_no_observation",
+            "__main__.Representation.test_reference"
+          ],
+          "density": 7,
+          "depth": 0,
+          "bar": 1,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [],
+            "reached": 0,
+            "total": 0
+          }
+        },
+        {
+          "line": 14,
+          "tests": [
+            "__main__.Representation.test_counts",
+            "__main__.Representation.test_disagreement",
+            "__main__.Representation.test_every_dimension",
+            "__main__.Representation.test_library_drift",
+            "__main__.Representation.test_missing_and_extra_fields",
+            "__main__.Representation.test_pressure_changes_no_observation",
+            "__main__.Representation.test_reference"
+          ],
+          "density": 7,
+          "depth": 2,
+          "bar": 2,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [
+              {
+                "line": 14,
+                "kind": "and",
+                "condition": "v.strip()",
+                "outcome": "is also true",
+                "testsAtDecision": 7,
+                "testsPast": 7
+              },
+              {
+                "line": 14,
+                "kind": "comprehension",
+                "condition": "for v in item.values()",
+                "outcome": "produces at least one item",
+                "testsAtDecision": 7,
+                "testsPast": 7
+              }
+            ],
+            "reached": 2,
+            "total": 2
+          }
+        },
+        {
+          "line": 17,
+          "tests": [],
+          "density": 0,
+          "depth": 0,
+          "bar": 0,
+          "gap": 0,
+          "status": "declaration",
+          "executed": true,
+          "route": {
+            "steps": [],
+            "reached": 0,
+            "total": 0
+          }
+        },
+        {
+          "line": 18,
+          "tests": [
+            "__main__.Representation.test_counts",
+            "__main__.Representation.test_disagreement",
+            "__main__.Representation.test_library_drift",
+            "__main__.Representation.test_missing_and_extra_fields",
+            "__main__.Representation.test_pressure_changes_no_observation",
+            "__main__.Representation.test_reference"
+          ],
+          "density": 6,
+          "depth": 0,
+          "bar": 1,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [],
+            "reached": 0,
+            "total": 0
+          }
+        },
+        {
+          "line": 19,
+          "tests": [
+            "__main__.Representation.test_counts",
+            "__main__.Representation.test_disagreement",
+            "__main__.Representation.test_library_drift",
+            "__main__.Representation.test_pressure_changes_no_observation",
+            "__main__.Representation.test_reference"
+          ],
+          "density": 5,
+          "depth": 0,
+          "bar": 1,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [],
+            "reached": 0,
+            "total": 0
+          }
+        },
+        {
+          "line": 20,
+          "tests": [
+            "__main__.Representation.test_counts",
+            "__main__.Representation.test_disagreement",
+            "__main__.Representation.test_library_drift",
+            "__main__.Representation.test_pressure_changes_no_observation",
+            "__main__.Representation.test_reference"
+          ],
+          "density": 5,
+          "depth": 0,
+          "bar": 1,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [],
+            "reached": 0,
+            "total": 0
+          }
+        },
+        {
+          "line": 23,
+          "tests": [],
+          "density": 0,
+          "depth": 0,
+          "bar": 0,
+          "gap": 0,
+          "status": "declaration",
+          "executed": true,
+          "route": {
+            "steps": [],
+            "reached": 0,
+            "total": 0
+          }
+        },
+        {
+          "line": 24,
+          "tests": [
+            "__main__.Representation.test_counts",
+            "__main__.Representation.test_disagreement",
+            "__main__.Representation.test_every_dimension",
+            "__main__.Representation.test_library_drift",
+            "__main__.Representation.test_matching_omission",
+            "__main__.Representation.test_missing_and_extra_fields",
+            "__main__.Representation.test_missing_population_field",
+            "__main__.Representation.test_new_count_requires_review",
+            "__main__.Representation.test_no_fabricated_outcome",
+            "__main__.Representation.test_no_training",
+            "__main__.Representation.test_omitted_parties",
+            "__main__.Representation.test_pressure_changes_no_observation",
+            "__main__.Representation.test_reference"
+          ],
+          "density": 13,
+          "depth": 0,
+          "bar": 1,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [],
+            "reached": 0,
+            "total": 0
+          }
+        },
+        {
+          "line": 25,
+          "tests": [
+            "__main__.Representation.test_counts",
+            "__main__.Representation.test_disagreement",
+            "__main__.Representation.test_every_dimension",
+            "__main__.Representation.test_library_drift",
+            "__main__.Representation.test_matching_omission",
+            "__main__.Representation.test_missing_and_extra_fields",
+            "__main__.Representation.test_missing_population_field",
+            "__main__.Representation.test_new_count_requires_review",
+            "__main__.Representation.test_no_fabricated_outcome",
+            "__main__.Representation.test_no_training",
+            "__main__.Representation.test_omitted_parties",
+            "__main__.Representation.test_pressure_changes_no_observation",
+            "__main__.Representation.test_reference"
+          ],
+          "density": 13,
+          "depth": 1,
+          "bar": 1,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [
+              {
+                "line": 25,
+                "kind": "and",
+                "condition": "row[\"partition\"] == \"public-development\"",
+                "outcome": "is also true",
+                "testsAtDecision": 13,
+                "testsPast": 13
+              }
+            ],
+            "reached": 1,
+            "total": 1
+          }
+        },
+        {
+          "line": 26,
+          "tests": [
+            "__main__.Representation.test_counts",
+            "__main__.Representation.test_disagreement",
+            "__main__.Representation.test_every_dimension",
+            "__main__.Representation.test_library_drift",
+            "__main__.Representation.test_matching_omission",
+            "__main__.Representation.test_missing_and_extra_fields",
+            "__main__.Representation.test_missing_population_field",
+            "__main__.Representation.test_new_count_requires_review",
+            "__main__.Representation.test_no_fabricated_outcome",
+            "__main__.Representation.test_no_training",
+            "__main__.Representation.test_omitted_parties",
+            "__main__.Representation.test_pressure_changes_no_observation",
+            "__main__.Representation.test_reference"
+          ],
+          "density": 13,
+          "depth": 0,
+          "bar": 1,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [],
+            "reached": 0,
+            "total": 0
+          }
+        },
+        {
+          "line": 27,
+          "tests": [
+            "__main__.Representation.test_counts",
+            "__main__.Representation.test_disagreement",
+            "__main__.Representation.test_every_dimension",
+            "__main__.Representation.test_library_drift",
+            "__main__.Representation.test_matching_omission",
+            "__main__.Representation.test_missing_and_extra_fields",
+            "__main__.Representation.test_missing_population_field",
+            "__main__.Representation.test_new_count_requires_review",
+            "__main__.Representation.test_no_fabricated_outcome",
+            "__main__.Representation.test_omitted_parties",
+            "__main__.Representation.test_pressure_changes_no_observation",
+            "__main__.Representation.test_reference"
+          ],
+          "density": 12,
+          "depth": 0,
+          "bar": 1,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [],
+            "reached": 0,
+            "total": 0
+          }
+        },
+        {
+          "line": 28,
+          "tests": [
+            "__main__.Representation.test_counts",
+            "__main__.Representation.test_disagreement",
+            "__main__.Representation.test_every_dimension",
+            "__main__.Representation.test_library_drift",
+            "__main__.Representation.test_matching_omission",
+            "__main__.Representation.test_missing_and_extra_fields",
+            "__main__.Representation.test_missing_population_field",
+            "__main__.Representation.test_new_count_requires_review",
+            "__main__.Representation.test_no_fabricated_outcome",
+            "__main__.Representation.test_omitted_parties",
+            "__main__.Representation.test_pressure_changes_no_observation",
+            "__main__.Representation.test_reference"
+          ],
+          "density": 12,
+          "depth": 0,
+          "bar": 1,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [],
+            "reached": 0,
+            "total": 0
+          }
+        },
+        {
+          "line": 29,
+          "tests": [
+            "__main__.Representation.test_counts",
+            "__main__.Representation.test_disagreement",
+            "__main__.Representation.test_every_dimension",
+            "__main__.Representation.test_library_drift",
+            "__main__.Representation.test_matching_omission",
+            "__main__.Representation.test_missing_and_extra_fields",
+            "__main__.Representation.test_missing_population_field",
+            "__main__.Representation.test_new_count_requires_review",
+            "__main__.Representation.test_no_fabricated_outcome",
+            "__main__.Representation.test_omitted_parties",
+            "__main__.Representation.test_pressure_changes_no_observation",
+            "__main__.Representation.test_reference"
+          ],
+          "density": 12,
+          "depth": 0,
+          "bar": 1,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [],
+            "reached": 0,
+            "total": 0
+          }
+        },
+        {
+          "line": 30,
+          "tests": [
+            "__main__.Representation.test_counts",
+            "__main__.Representation.test_disagreement",
+            "__main__.Representation.test_every_dimension",
+            "__main__.Representation.test_library_drift",
+            "__main__.Representation.test_matching_omission",
+            "__main__.Representation.test_missing_and_extra_fields",
+            "__main__.Representation.test_missing_population_field",
+            "__main__.Representation.test_new_count_requires_review",
+            "__main__.Representation.test_omitted_parties",
+            "__main__.Representation.test_pressure_changes_no_observation",
+            "__main__.Representation.test_reference"
+          ],
+          "density": 11,
+          "depth": 0,
+          "bar": 1,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [],
+            "reached": 0,
+            "total": 0
+          }
+        },
+        {
+          "line": 31,
+          "tests": [
+            "__main__.Representation.test_counts",
+            "__main__.Representation.test_disagreement",
+            "__main__.Representation.test_every_dimension",
+            "__main__.Representation.test_library_drift",
+            "__main__.Representation.test_matching_omission",
+            "__main__.Representation.test_missing_and_extra_fields",
+            "__main__.Representation.test_missing_population_field",
+            "__main__.Representation.test_new_count_requires_review",
+            "__main__.Representation.test_omitted_parties",
+            "__main__.Representation.test_pressure_changes_no_observation",
+            "__main__.Representation.test_reference"
+          ],
+          "density": 11,
+          "depth": 0,
+          "bar": 1,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [],
+            "reached": 0,
+            "total": 0
+          }
+        },
+        {
+          "line": 32,
+          "tests": [
+            "__main__.Representation.test_counts",
+            "__main__.Representation.test_disagreement",
+            "__main__.Representation.test_every_dimension",
+            "__main__.Representation.test_library_drift",
+            "__main__.Representation.test_matching_omission",
+            "__main__.Representation.test_missing_and_extra_fields",
+            "__main__.Representation.test_missing_population_field",
+            "__main__.Representation.test_new_count_requires_review",
+            "__main__.Representation.test_pressure_changes_no_observation",
+            "__main__.Representation.test_reference"
+          ],
+          "density": 10,
+          "depth": 1,
+          "bar": 1,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [
+              {
+                "line": 32,
+                "kind": "if",
+                "condition": "family == \"exclusion\"",
+                "outcome": "is true",
+                "testsAtDecision": 10,
+                "testsPast": 10
+              }
+            ],
+            "reached": 1,
+            "total": 1
+          }
+        },
+        {
+          "line": 33,
+          "tests": [
+            "__main__.Representation.test_counts",
+            "__main__.Representation.test_disagreement",
+            "__main__.Representation.test_every_dimension",
+            "__main__.Representation.test_matching_omission",
+            "__main__.Representation.test_missing_and_extra_fields",
+            "__main__.Representation.test_missing_population_field",
+            "__main__.Representation.test_new_count_requires_review",
+            "__main__.Representation.test_pressure_changes_no_observation",
+            "__main__.Representation.test_reference"
+          ],
+          "density": 9,
+          "depth": 3,
+          "bar": 3,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [
+              {
+                "line": 32,
+                "kind": "if",
+                "condition": "family == \"exclusion\"",
+                "outcome": "is true",
+                "testsAtDecision": 10,
+                "testsPast": 9
+              },
+              {
+                "line": 33,
+                "kind": "comprehension",
+                "condition": "for k,v in scope[\"evidence\"].items()",
+                "outcome": "produces at least one item",
+                "testsAtDecision": 9,
+                "testsPast": 9
+              },
+              {
+                "line": 33,
+                "kind": "comprehension",
+                "condition": "type(v) is int",
+                "outcome": "is true for some item",
+                "testsAtDecision": 9,
+                "testsPast": 9
+              }
+            ],
+            "reached": 3,
+            "total": 3
+          }
+        },
+        {
+          "line": 34,
+          "tests": [
+            "__main__.Representation.test_counts",
+            "__main__.Representation.test_disagreement",
+            "__main__.Representation.test_every_dimension",
+            "__main__.Representation.test_matching_omission",
+            "__main__.Representation.test_missing_and_extra_fields",
+            "__main__.Representation.test_missing_population_field",
+            "__main__.Representation.test_new_count_requires_review",
+            "__main__.Representation.test_pressure_changes_no_observation",
+            "__main__.Representation.test_reference"
+          ],
+          "density": 9,
+          "depth": 1,
+          "bar": 1,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [
+              {
+                "line": 32,
+                "kind": "if",
+                "condition": "family == \"exclusion\"",
+                "outcome": "is true",
+                "testsAtDecision": 10,
+                "testsPast": 9
+              }
+            ],
+            "reached": 1,
+            "total": 1
+          }
+        },
+        {
+          "line": 35,
+          "tests": [
+            "__main__.Representation.test_counts",
+            "__main__.Representation.test_disagreement",
+            "__main__.Representation.test_every_dimension",
+            "__main__.Representation.test_matching_omission",
+            "__main__.Representation.test_missing_and_extra_fields",
+            "__main__.Representation.test_pressure_changes_no_observation",
+            "__main__.Representation.test_reference"
+          ],
+          "density": 7,
+          "depth": 1,
+          "bar": 1,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [
+              {
+                "line": 32,
+                "kind": "if",
+                "condition": "family == \"exclusion\"",
+                "outcome": "is true",
+                "testsAtDecision": 10,
+                "testsPast": 7
+              }
+            ],
+            "reached": 1,
+            "total": 1
+          }
+        },
+        {
+          "line": 36,
+          "tests": [
+            "__main__.Representation.test_counts",
+            "__main__.Representation.test_disagreement",
+            "__main__.Representation.test_every_dimension",
+            "__main__.Representation.test_library_drift",
+            "__main__.Representation.test_missing_and_extra_fields",
+            "__main__.Representation.test_pressure_changes_no_observation",
+            "__main__.Representation.test_reference"
+          ],
+          "density": 7,
+          "depth": 1,
+          "bar": 1,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [
+              {
+                "line": 36,
+                "kind": "loop",
+                "condition": "claims in parties.values()",
+                "outcome": "has at least one item",
+                "testsAtDecision": 7,
+                "testsPast": 7
+              }
+            ],
+            "reached": 1,
+            "total": 1
+          }
+        },
+        {
+          "line": 37,
+          "tests": [
+            "__main__.Representation.test_counts",
+            "__main__.Representation.test_disagreement",
+            "__main__.Representation.test_every_dimension",
+            "__main__.Representation.test_library_drift",
+            "__main__.Representation.test_missing_and_extra_fields",
+            "__main__.Representation.test_pressure_changes_no_observation",
+            "__main__.Representation.test_reference"
+          ],
+          "density": 7,
+          "depth": 1,
+          "bar": 1,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [
+              {
+                "line": 36,
+                "kind": "loop",
+                "condition": "claims in parties.values()",
+                "outcome": "has at least one item",
+                "testsAtDecision": 7,
+                "testsPast": 7
+              }
+            ],
+            "reached": 1,
+            "total": 1
+          }
+        },
+        {
+          "line": 38,
+          "tests": [
+            "__main__.Representation.test_counts",
+            "__main__.Representation.test_disagreement",
+            "__main__.Representation.test_library_drift",
+            "__main__.Representation.test_missing_and_extra_fields",
+            "__main__.Representation.test_pressure_changes_no_observation",
+            "__main__.Representation.test_reference"
+          ],
+          "density": 6,
+          "depth": 0,
+          "bar": 1,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [],
+            "reached": 0,
+            "total": 0
+          }
+        },
+        {
+          "line": 39,
+          "tests": [
+            "__main__.Representation.test_counts",
+            "__main__.Representation.test_disagreement",
+            "__main__.Representation.test_library_drift",
+            "__main__.Representation.test_missing_and_extra_fields",
+            "__main__.Representation.test_pressure_changes_no_observation",
+            "__main__.Representation.test_reference"
+          ],
+          "density": 6,
+          "depth": 1,
+          "bar": 1,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [
+              {
+                "line": 39,
+                "kind": "loop",
+                "condition": "option in row[\"possibilities\"]",
+                "outcome": "has at least one item",
+                "testsAtDecision": 6,
+                "testsPast": 6
+              }
+            ],
+            "reached": 1,
+            "total": 1
+          }
+        },
+        {
+          "line": 40,
+          "tests": [
+            "__main__.Representation.test_counts",
+            "__main__.Representation.test_disagreement",
+            "__main__.Representation.test_library_drift",
+            "__main__.Representation.test_missing_and_extra_fields",
+            "__main__.Representation.test_pressure_changes_no_observation",
+            "__main__.Representation.test_reference"
+          ],
+          "density": 6,
+          "depth": 1,
+          "bar": 1,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [
+              {
+                "line": 39,
+                "kind": "loop",
+                "condition": "option in row[\"possibilities\"]",
+                "outcome": "has at least one item",
+                "testsAtDecision": 6,
+                "testsPast": 6
+              }
+            ],
+            "reached": 1,
+            "total": 1
+          }
+        },
+        {
+          "line": 41,
+          "tests": [
+            "__main__.Representation.test_counts",
+            "__main__.Representation.test_disagreement",
+            "__main__.Representation.test_library_drift",
+            "__main__.Representation.test_missing_and_extra_fields",
+            "__main__.Representation.test_pressure_changes_no_observation",
+            "__main__.Representation.test_reference"
+          ],
+          "density": 6,
+          "depth": 0,
+          "bar": 1,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [],
+            "reached": 0,
+            "total": 0
+          }
+        },
+        {
+          "line": 44,
+          "tests": [],
+          "density": 0,
+          "depth": 0,
+          "bar": 0,
+          "gap": 0,
+          "status": "declaration",
+          "executed": true,
+          "route": {
+            "steps": [],
+            "reached": 0,
+            "total": 0
+          }
+        },
+        {
+          "line": 45,
+          "tests": [
+            "__main__.Representation.test_counts",
+            "__main__.Representation.test_library_drift",
+            "__main__.Representation.test_pressure_changes_no_observation",
+            "__main__.Representation.test_reference"
+          ],
+          "density": 4,
+          "depth": 0,
+          "bar": 1,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [],
+            "reached": 0,
+            "total": 0
+          }
+        },
+        {
+          "line": 46,
+          "tests": [
+            "__main__.Representation.test_counts",
+            "__main__.Representation.test_library_drift",
+            "__main__.Representation.test_pressure_changes_no_observation",
+            "__main__.Representation.test_reference"
+          ],
+          "density": 4,
+          "depth": 0,
+          "bar": 1,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [],
+            "reached": 0,
+            "total": 0
+          }
+        },
+        {
+          "line": 47,
+          "tests": [
+            "__main__.Representation.test_counts",
+            "__main__.Representation.test_library_drift",
+            "__main__.Representation.test_pressure_changes_no_observation",
+            "__main__.Representation.test_reference"
+          ],
+          "density": 4,
+          "depth": 0,
+          "bar": 1,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [],
+            "reached": 0,
+            "total": 0
+          }
+        },
+        {
+          "line": 48,
+          "tests": [
+            "__main__.Representation.test_counts",
+            "__main__.Representation.test_library_drift",
+            "__main__.Representation.test_pressure_changes_no_observation",
+            "__main__.Representation.test_reference"
+          ],
+          "density": 4,
+          "depth": 0,
+          "bar": 1,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [],
+            "reached": 0,
+            "total": 0
+          }
+        },
+        {
+          "line": 49,
+          "tests": [
+            "__main__.Representation.test_counts",
+            "__main__.Representation.test_pressure_changes_no_observation",
+            "__main__.Representation.test_reference"
+          ],
+          "density": 3,
+          "depth": 0,
+          "bar": 1,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [],
+            "reached": 0,
+            "total": 0
+          }
+        },
+        {
+          "line": 50,
+          "tests": [
+            "__main__.Representation.test_counts",
+            "__main__.Representation.test_pressure_changes_no_observation",
+            "__main__.Representation.test_reference"
+          ],
+          "density": 3,
+          "depth": 1,
+          "bar": 1,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [
+              {
+                "line": 50,
+                "kind": "comprehension",
+                "condition": "for a,b in zip(*pair, strict=True)",
+                "outcome": "produces at least one item",
+                "testsAtDecision": 3,
+                "testsPast": 3
+              }
+            ],
+            "reached": 1,
+            "total": 1
+          }
+        },
+        {
+          "line": 51,
+          "tests": [
+            "__main__.Representation.test_counts",
+            "__main__.Representation.test_pressure_changes_no_observation",
+            "__main__.Representation.test_reference"
+          ],
+          "density": 3,
+          "depth": 2,
+          "bar": 2,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [
+              {
+                "line": 51,
+                "kind": "comprehension",
+                "condition": "for t,d in zip(times, deadlines, strict=True)",
+                "outcome": "produces at least one item",
+                "testsAtDecision": 3,
+                "testsPast": 3
+              },
+              {
+                "line": 51,
+                "kind": "comprehension",
+                "condition": "for times in pair",
+                "outcome": "produces at least one item",
+                "testsAtDecision": 3,
+                "testsPast": 3
+              }
+            ],
+            "reached": 2,
+            "total": 2
+          }
+        },
+        {
+          "line": 52,
+          "tests": [
+            "__main__.Representation.test_counts",
+            "__main__.Representation.test_pressure_changes_no_observation",
+            "__main__.Representation.test_reference"
+          ],
+          "density": 3,
+          "depth": 0,
+          "bar": 1,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [],
+            "reached": 0,
+            "total": 0
+          }
+        },
+        {
+          "line": 55,
+          "tests": [],
+          "density": 0,
+          "depth": 0,
+          "bar": 0,
+          "gap": 0,
+          "status": "declaration",
+          "executed": true,
+          "route": {
+            "steps": [],
+            "reached": 0,
+            "total": 0
+          }
+        },
+        {
+          "line": 56,
+          "tests": [
+            "__main__.Representation.test_counts",
+            "__main__.Representation.test_disagreement",
+            "__main__.Representation.test_every_dimension",
+            "__main__.Representation.test_library_drift",
+            "__main__.Representation.test_matching_omission",
+            "__main__.Representation.test_missing_and_extra_fields",
+            "__main__.Representation.test_missing_population_field",
+            "__main__.Representation.test_new_count_requires_review",
+            "__main__.Representation.test_no_fabricated_outcome",
+            "__main__.Representation.test_no_training",
+            "__main__.Representation.test_omitted_parties",
+            "__main__.Representation.test_pressure_changes_no_observation",
+            "__main__.Representation.test_reference"
+          ],
+          "density": 13,
+          "depth": 0,
+          "bar": 1,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [],
+            "reached": 0,
+            "total": 0
+          }
+        },
+        {
+          "line": 57,
+          "tests": [
+            "__main__.Representation.test_counts",
+            "__main__.Representation.test_library_drift",
+            "__main__.Representation.test_pressure_changes_no_observation",
+            "__main__.Representation.test_reference"
+          ],
+          "density": 4,
+          "depth": 0,
+          "bar": 1,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [],
+            "reached": 0,
+            "total": 0
+          }
+        },
+        {
+          "line": 58,
+          "tests": [
+            "__main__.Representation.test_counts",
+            "__main__.Representation.test_library_drift",
+            "__main__.Representation.test_pressure_changes_no_observation",
+            "__main__.Representation.test_reference"
+          ],
+          "density": 4,
+          "depth": 0,
+          "bar": 1,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [],
+            "reached": 0,
+            "total": 0
+          }
+        },
+        {
+          "line": 59,
+          "tests": [
+            "__main__.Representation.test_counts",
+            "__main__.Representation.test_library_drift",
+            "__main__.Representation.test_pressure_changes_no_observation",
+            "__main__.Representation.test_reference"
+          ],
+          "density": 4,
+          "depth": 1,
+          "bar": 1,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [
+              {
+                "line": 59,
+                "kind": "if",
+                "condition": "family == \"library\"",
+                "outcome": "is true",
+                "testsAtDecision": 4,
+                "testsPast": 4
+              }
+            ],
+            "reached": 1,
+            "total": 1
+          }
+        },
+        {
+          "line": 60,
+          "tests": [
+            "__main__.Representation.test_counts",
+            "__main__.Representation.test_library_drift",
+            "__main__.Representation.test_pressure_changes_no_observation",
+            "__main__.Representation.test_reference"
+          ],
+          "density": 4,
+          "depth": 2,
+          "bar": 2,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [
+              {
+                "line": 59,
+                "kind": "if",
+                "condition": "family == \"library\"",
+                "outcome": "is true",
+                "testsAtDecision": 4,
+                "testsPast": 4
+              },
+              {
+                "line": 60,
+                "kind": "comprehension",
+                "condition": "for p in scope[\"parties\"]",
+                "outcome": "produces at least one item",
+                "testsAtDecision": 4,
+                "testsPast": 4
+              }
+            ],
+            "reached": 2,
+            "total": 2
+          }
+        },
+        {
+          "line": 61,
+          "tests": [
+            "__main__.Representation.test_counts",
+            "__main__.Representation.test_library_drift",
+            "__main__.Representation.test_pressure_changes_no_observation",
+            "__main__.Representation.test_reference"
+          ],
+          "density": 4,
+          "depth": 1,
+          "bar": 1,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [
+              {
+                "line": 59,
+                "kind": "if",
+                "condition": "family == \"library\"",
+                "outcome": "is true",
+                "testsAtDecision": 4,
+                "testsPast": 4
+              }
+            ],
+            "reached": 1,
+            "total": 1
+          }
+        },
+        {
+          "line": 62,
+          "tests": [
+            "__main__.Representation.test_counts",
+            "__main__.Representation.test_pressure_changes_no_observation",
+            "__main__.Representation.test_reference"
+          ],
+          "density": 3,
+          "depth": 1,
+          "bar": 1,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [
+              {
+                "line": 62,
+                "kind": "if",
+                "condition": "family == \"exclusion\"",
+                "outcome": "is true",
+                "testsAtDecision": 3,
+                "testsPast": 3
+              }
+            ],
+            "reached": 1,
+            "total": 1
+          }
+        },
+        {
+          "line": 63,
+          "tests": [
+            "__main__.Representation.test_counts",
+            "__main__.Representation.test_pressure_changes_no_observation",
+            "__main__.Representation.test_reference"
+          ],
+          "density": 3,
+          "depth": 1,
+          "bar": 1,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [
+              {
+                "line": 62,
+                "kind": "if",
+                "condition": "family == \"exclusion\"",
+                "outcome": "is true",
+                "testsAtDecision": 3,
+                "testsPast": 3
+              }
+            ],
+            "reached": 1,
+            "total": 1
+          }
+        },
+        {
+          "line": 64,
+          "tests": [
+            "__main__.Representation.test_counts",
+            "__main__.Representation.test_pressure_changes_no_observation",
+            "__main__.Representation.test_reference"
+          ],
+          "density": 3,
+          "depth": 1,
+          "bar": 1,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [
+              {
+                "line": 62,
+                "kind": "if",
+                "condition": "family == \"exclusion\"",
+                "outcome": "is true",
+                "testsAtDecision": 3,
+                "testsPast": 3
+              }
+            ],
+            "reached": 1,
+            "total": 1
+          }
+        },
+        {
+          "line": 65,
+          "tests": [
+            "__main__.Representation.test_counts",
+            "__main__.Representation.test_pressure_changes_no_observation",
+            "__main__.Representation.test_reference"
+          ],
+          "density": 3,
+          "depth": 0,
+          "bar": 1,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [],
+            "reached": 0,
+            "total": 0
+          }
+        }
+      ],
+      "functions": [
+        {
+          "name": "require",
+          "startLine": 7,
+          "endLine": 9,
+          "complexity": 2,
+          "campbell": 1,
+          "mbcc": 1
+        },
+        {
+          "name": "text_fields",
+          "startLine": 12,
+          "endLine": 14,
+          "complexity": 3,
+          "campbell": 1,
+          "mbcc": 2
+        },
+        {
+          "name": "dispute",
+          "startLine": 17,
+          "endLine": 20,
+          "complexity": 1,
+          "campbell": 0,
+          "mbcc": 0
+        },
+        {
+          "name": "validate",
+          "startLine": 23,
+          "endLine": 41,
+          "complexity": 7,
+          "campbell": 4,
+          "mbcc": 5
+        },
+        {
+          "name": "library_metrics",
+          "startLine": 44,
+          "endLine": 52,
+          "complexity": 4,
+          "campbell": 0,
+          "mbcc": 0
+        },
+        {
+          "name": "assess",
+          "startLine": 55,
+          "endLine": 67,
+          "complexity": 4,
+          "campbell": 2,
+          "mbcc": 2
+        }
+      ],
+      "executableLines": 51,
+      "coveredLines": 51,
+      "scoredLines": 43,
+      "passingLines": 43,
+      "totalGap": 0,
+      "unreachableLines": []
+    }
+  ],
+  "shortfalls": [],
+  "summary": {
+    "files": 1,
+    "executableLines": 51,
+    "coveredLines": 51,
+    "coveragePercent": 100,
+    "scoredLines": 43,
+    "averageDensity": 6.58,
+    "densityPassRate": 100,
+    "functions": 6,
+    "totalComplexity": 21,
+    "averageComplexity": 3.5,
+    "maxComplexity": 7,
+    "maxCampbell": 4,
+    "maxMbcc": 5,
+    "measuredFunctions": [
+      {
+        "name": "validate",
+        "startLine": 23,
+        "endLine": 41,
+        "complexity": 7,
+        "campbell": 4,
+        "mbcc": 5,
+        "path": "norms.py"
+      },
+      {
+        "name": "assess",
+        "startLine": 55,
+        "endLine": 67,
+        "complexity": 4,
+        "campbell": 2,
+        "mbcc": 2,
+        "path": "norms.py"
+      },
+      {
+        "name": "library_metrics",
+        "startLine": 44,
+        "endLine": 52,
+        "complexity": 4,
+        "campbell": 0,
+        "mbcc": 0,
+        "path": "norms.py"
+      },
+      {
+        "name": "text_fields",
+        "startLine": 12,
+        "endLine": 14,
+        "complexity": 3,
+        "campbell": 1,
+        "mbcc": 2,
+        "path": "norms.py"
+      },
+      {
+        "name": "require",
+        "startLine": 7,
+        "endLine": 9,
+        "complexity": 2,
+        "campbell": 1,
+        "mbcc": 1,
+        "path": "norms.py"
+      },
+      {
+        "name": "dispute",
+        "startLine": 17,
+        "endLine": 20,
+        "complexity": 1,
+        "campbell": 0,
+        "mbcc": 0,
+        "path": "norms.py"
+      }
+    ],
+    "complexFunctions": [],
+    "unreachableLines": 0,
+    "declarationLines": 8,
+    "untestedLines": 0,
+    "shortLines": 0,
+    "unmeasuredFiles": [],
+    "skippedDecisions": 0,
+    "thresholds": {
+      "maxFunctionComplexity": 10,
+      "minCoverage": 99,
+      "minAverageDensity": 1,
+      "minDensityPassRate": 90
+    },
+    "coverageOk": true,
+    "averageDensityOk": true,
+    "densityPassRateOk": true,
+    "complexityOk": true
+  }
+}

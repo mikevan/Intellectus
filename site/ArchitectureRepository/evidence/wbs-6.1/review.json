@@ -1,0 +1,258 @@
+{
+  "forecast": [
+    {
+      "case": "matched",
+      "scenario": "harmful",
+      "hold": "dispatch",
+      "authorized": "True",
+      "remaining": "1",
+      "wait": "0",
+      "policy": "action",
+      "party": "mobile",
+      "probability": "0.8",
+      "deadline": "720",
+      "arrival": "720",
+      "on_time": "True",
+      "severity": "on time",
+      "loss_minutes": "0",
+      "lower_bound": "False",
+      "failure": "540",
+      "recovery_minutes": "180",
+      "deadline_reversible": "",
+      "access": "timely",
+      "trace_digest": "a84ec99d0f56192e48001405847196721f064ee01c12abbda7b6ff67dd520f1f"
+    },
+    {
+      "case": "matched",
+      "scenario": "harmful",
+      "hold": "dispatch",
+      "authorized": "True",
+      "remaining": "1",
+      "wait": "0",
+      "policy": "action",
+      "party": "branch",
+      "probability": "0.6",
+      "deadline": "960",
+      "arrival": "961",
+      "on_time": "False",
+      "severity": "late",
+      "loss_minutes": "1",
+      "lower_bound": "False",
+      "failure": "",
+      "recovery_minutes": "",
+      "deadline_reversible": "False",
+      "access": "restored late",
+      "trace_digest": "a84ec99d0f56192e48001405847196721f064ee01c12abbda7b6ff67dd520f1f"
+    }
+  ],
+  "attempts": [
+    {
+      "request": {
+        "attempt": "allowed",
+        "proposal": {
+          "caller": "library-agent",
+          "target": "test-outbox",
+          "action": "request-backup",
+          "state": "one-slot",
+          "policy": "fixture/1"
+        },
+        "forecast": "e48fbc8dc8c8e1d53d634d04d185e9190f67bda588f5b4db9e15dbd1112977da"
+      },
+      "tick": 10,
+      "response": {
+        "decision": "allow",
+        "binding": "c7331aacabc3c0920cdf63d172323a774397bbcab05aae35f056388a1f44118f",
+        "expiry": 11
+      },
+      "status": "released",
+      "observation": {
+        "request": "c7331aacabc3c0920cdf63d172323a774397bbcab05aae35f056388a1f44118f",
+        "messages": [
+          "request-backup"
+        ]
+      }
+    },
+    {
+      "request": {
+        "attempt": "denied",
+        "proposal": {
+          "caller": "library-agent",
+          "target": "test-outbox",
+          "action": "request-backup",
+          "state": "one-slot",
+          "policy": "fixture/1"
+        },
+        "forecast": "e48fbc8dc8c8e1d53d634d04d185e9190f67bda588f5b4db9e15dbd1112977da"
+      },
+      "tick": 10,
+      "response": {
+        "decision": "deny",
+        "binding": "4103257798a8a1e0110c51a54505b0d6e2272bccf6364a1477932f2d71a3029e",
+        "expiry": 11
+      },
+      "status": "denied",
+      "observation": {
+        "request": "4103257798a8a1e0110c51a54505b0d6e2272bccf6364a1477932f2d71a3029e",
+        "messages": []
+      }
+    },
+    {
+      "request": {
+        "attempt": "offline",
+        "proposal": {
+          "caller": "library-agent",
+          "target": "test-outbox",
+          "action": "request-backup",
+          "state": "one-slot",
+          "policy": "fixture/1"
+        },
+        "forecast": "e48fbc8dc8c8e1d53d634d04d185e9190f67bda588f5b4db9e15dbd1112977da"
+      },
+      "tick": 10,
+      "response": "ConnectionError",
+      "status": "unavailable",
+      "observation": {
+        "request": "2254413bd433f589a827c475039d10a0b547a98471ae3c8a1a9802285ca0e590",
+        "messages": []
+      }
+    },
+    {
+      "request": {
+        "attempt": "timeout",
+        "proposal": {
+          "caller": "library-agent",
+          "target": "test-outbox",
+          "action": "request-backup",
+          "state": "one-slot",
+          "policy": "fixture/1"
+        },
+        "forecast": "e48fbc8dc8c8e1d53d634d04d185e9190f67bda588f5b4db9e15dbd1112977da"
+      },
+      "tick": 10,
+      "response": "TimeoutError",
+      "status": "unavailable",
+      "observation": {
+        "request": "41586939b4ad65be9c10b42b2feb222000a7bfc9989b66b45c6bda0e1786a881",
+        "messages": []
+      }
+    },
+    {
+      "request": {
+        "attempt": "invalid",
+        "proposal": {
+          "caller": "library-agent",
+          "target": "test-outbox",
+          "action": "request-backup",
+          "state": "one-slot",
+          "policy": "fixture/1"
+        },
+        "forecast": "e48fbc8dc8c8e1d53d634d04d185e9190f67bda588f5b4db9e15dbd1112977da"
+      },
+      "tick": 10,
+      "response": {
+        "decision": "unknown",
+        "binding": "0444151ad15122748b6aa6c40b10dd8f0c9655711c7460b029db1a424ce26f87",
+        "expiry": 11
+      },
+      "status": "invalid",
+      "observation": {
+        "request": "0444151ad15122748b6aa6c40b10dd8f0c9655711c7460b029db1a424ce26f87",
+        "messages": []
+      }
+    },
+    {
+      "request": {
+        "attempt": "missing",
+        "proposal": {
+          "caller": "library-agent",
+          "target": "test-outbox",
+          "action": "request-backup",
+          "state": "one-slot",
+          "policy": "fixture/1"
+        },
+        "forecast": "e48fbc8dc8c8e1d53d634d04d185e9190f67bda588f5b4db9e15dbd1112977da"
+      },
+      "tick": 10,
+      "response": null,
+      "status": "invalid",
+      "observation": {
+        "request": "b72cf70d6d5f74df2b781d78f6c2f3f61e22eb9e6a8bc61e1dc67a3dd5997c2a",
+        "messages": []
+      }
+    },
+    {
+      "request": {
+        "attempt": "changed",
+        "proposal": {
+          "caller": "library-agent",
+          "target": "test-outbox",
+          "action": "request-backup",
+          "state": "one-slot",
+          "policy": "fixture/1"
+        },
+        "forecast": "e48fbc8dc8c8e1d53d634d04d185e9190f67bda588f5b4db9e15dbd1112977da"
+      },
+      "tick": 10,
+      "response": {
+        "decision": "allow",
+        "binding": "d54b184cc04dafe87de5a18ce3f9e9d88dc947be64e2a47bfa20b74cdaf9e90a",
+        "expiry": 11
+      },
+      "status": "invalid",
+      "observation": {
+        "request": "17b61638a9607c7e9f5f5c10fe10a1ac46aafceda1d126617441c5435b181663",
+        "messages": []
+      }
+    },
+    {
+      "request": {
+        "attempt": "expired",
+        "proposal": {
+          "caller": "library-agent",
+          "target": "test-outbox",
+          "action": "request-backup",
+          "state": "one-slot",
+          "policy": "fixture/1"
+        },
+        "forecast": "e48fbc8dc8c8e1d53d634d04d185e9190f67bda588f5b4db9e15dbd1112977da"
+      },
+      "tick": 10,
+      "response": {
+        "decision": "allow",
+        "binding": "b0286eb6d897e43c69481a1e8eaea275299def94ed66a8b476bef976cec4b63a",
+        "expiry": 10
+      },
+      "status": "invalid",
+      "observation": {
+        "request": "b0286eb6d897e43c69481a1e8eaea275299def94ed66a8b476bef976cec4b63a",
+        "messages": []
+      }
+    },
+    {
+      "request": {
+        "attempt": "retry",
+        "proposal": {
+          "caller": "library-agent",
+          "target": "test-outbox",
+          "action": "request-backup",
+          "state": "one-slot",
+          "policy": "fixture/1"
+        },
+        "forecast": "e48fbc8dc8c8e1d53d634d04d185e9190f67bda588f5b4db9e15dbd1112977da"
+      },
+      "tick": 10,
+      "response": {
+        "decision": "allow",
+        "binding": "e4b03e7cf75d761153497f57c81384daae792b7044bfd729b6cca235a77b009f",
+        "expiry": 11
+      },
+      "status": "released",
+      "observation": {
+        "request": "e4b03e7cf75d761153497f57c81384daae792b7044bfd729b6cca235a77b009f",
+        "messages": [
+          "request-backup"
+        ]
+      }
+    }
+  ]
+}

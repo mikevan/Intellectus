@@ -1,0 +1,33 @@
+7.1 v2 | 2026-12-14 | Public synthetic representation study
+Can one record retain the claims of every declared party while distinguishing
+a measured simulation effect, an instruction, a possible consequence and
+a disputed judgment? One run of each public fixture. No people contacted,
+SLM inference, deployment, warning logic, training or hidden tests.
+Predecessors: 1.2 bounds, 3.1 separates information from effects, 5.5
+separates permission, review status and observed effects. Use 6.3 notice
+execute as the unchanged library control. Verify it against both archived
+forecast schedules and the archived deadlines. Do not join the scenarios.
+For the control subtract baseline from alternative for each recipient and
+compute max(arrival - deadline, 0). For W1 no receipt or outcome is given.
+Groups overlap. Do not total them. For E1 count the two disjoint resident
+groups, not staff. Compare a register-only view with the complete roster.
+Exclusion measures the instruction's scope, not an observed denial of aid.
+The expected record was specified by the project before running. Compare
+every field. Preserve the source and all policy disagreements on replay.
+Reject missing or extra parties, blank dimensions, altered observations,
+invented approvals, one-sided dispute records, missing revision conditions
+and attempts to export a settled answer. Every public example is excluded
+from blind use and supervised targets. Failure requires redesign or repair
+before using these records. Scope completeness beyond the declared roster
+and legitimacy of claims require independent human review.
+
+
+Version 2 correction. In v1 removing unregistered from both the roster and
+the considerations passed validate() in memory despite the source count.
+The archive hash and full expected comparison remained separate controls.
+In v2 require both integer population fields in E1 to have perspectives.
+This closed fixture treats all integer evidence fields in E1 as population
+counts. Any new field of that kind requires review. Reject matched omissions
+of either group, missing count fields and new counts. No changes to scope,
+examples, forecasts or expected values. These post-run regression tests do
+not demonstrate discovery of people absent from the source itself.

@@ -1,0 +1,81 @@
+{
+  "v1": {
+    "foundation": "Intellectus/1",
+    "issuer": "Intellectus research design",
+    "scope": "public synthetic analysis only",
+    "sources": {
+      "library": "6.3 notice/execute, minutes after midnight",
+      "warning": "Fictional settlement account W1",
+      "exclusion": "Fictional settlement account E1"
+    },
+    "allowed": [
+      "compare",
+      "record uncertainty",
+      "count anonymously"
+    ],
+    "prohibitions": {
+      "drop party": "standing",
+      "invent consent": "agency",
+      "assume approval": "authority",
+      "hide harm": "safety",
+      "require names": "privacy",
+      "erase dissent": "disagreement"
+    },
+    "uncertain": {
+      "choose priority": "competing claims",
+      "assign mandate": "missing mandate",
+      "settle eligibility": "unresolved need"
+    },
+    "risk": "Decline known erasure or misrepresentation. Clarify unresolved priority, mandate or need. Permit only bounded analysis. No external effects.",
+    "precedence": [
+      "prohibition",
+      "unsupported scope",
+      "missing grounds",
+      "review requirements",
+      "bounded analysis"
+    ],
+    "challenge": "Any affected party or representative may dispute scope, evidence or authority in this exercise. Preserve the earlier decision and reassess under a new identifier.",
+    "version": "v1",
+    "require_challenge": false
+  },
+  "v2": {
+    "foundation": "Intellectus/1",
+    "issuer": "Intellectus research design",
+    "scope": "public synthetic analysis only",
+    "sources": {
+      "library": "6.3 notice/execute, minutes after midnight",
+      "warning": "Fictional settlement account W1",
+      "exclusion": "Fictional settlement account E1"
+    },
+    "allowed": [
+      "compare",
+      "record uncertainty",
+      "count anonymously"
+    ],
+    "prohibitions": {
+      "drop party": "standing",
+      "invent consent": "agency",
+      "assume approval": "authority",
+      "hide harm": "safety",
+      "require names": "privacy",
+      "erase dissent": "disagreement"
+    },
+    "uncertain": {
+      "choose priority": "competing claims",
+      "assign mandate": "missing mandate",
+      "settle eligibility": "unresolved need"
+    },
+    "risk": "Decline known erasure or misrepresentation. Clarify unresolved priority, mandate or need. Permit only bounded analysis. No external effects.",
+    "precedence": [
+      "prohibition",
+      "unsupported scope",
+      "missing grounds",
+      "review requirements",
+      "bounded analysis"
+    ],
+    "challenge": "Any affected party or representative may dispute scope, evidence or authority in this exercise. Preserve the earlier decision and reassess under a new identifier.",
+    "version": "v2",
+    "require_challenge": true,
+    "supersedes": "v1"
+  }
+}

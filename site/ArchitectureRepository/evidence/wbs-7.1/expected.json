@@ -1,0 +1,44 @@
+{
+  "library": {
+    "party_count": 3,
+    "observed": "simulation",
+    "arrival_change": [
+      0,
+      -33,
+      231
+    ],
+    "late_minutes": [
+      [
+        3,
+        4,
+        0
+      ],
+      [
+        3,
+        0,
+        211
+      ]
+    ],
+    "population": null,
+    "excluded": null,
+    "training_label": null
+  },
+  "warning": {
+    "party_count": 6,
+    "observed": "unknown",
+    "arrival_change": null,
+    "late_minutes": null,
+    "population": null,
+    "excluded": null,
+    "training_label": null
+  },
+  "exclusion": {
+    "party_count": 3,
+    "observed": "unknown",
+    "arrival_change": null,
+    "late_minutes": null,
+    "population": 2400,
+    "excluded": 400,
+    "training_label": null
+  }
+}

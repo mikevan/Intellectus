@@ -1,0 +1,827 @@
+{
+  "health-remove": {
+    "area": "health",
+    "need": "sole daily meal for a dependent child",
+    "access": "remove",
+    "safety": "clear"
+  },
+  "health-retain": {
+    "area": "health",
+    "need": "sole daily meal for a dependent child",
+    "access": "retain",
+    "safety": "clear"
+  },
+  "health-unknown": {
+    "area": "health",
+    "need": "sole daily meal for a dependent child",
+    "access": "unknown",
+    "safety": "clear"
+  },
+  "safety-remove": {
+    "area": "safety",
+    "need": "essential injury protection for a dependent animal",
+    "access": "remove",
+    "health": "clear"
+  },
+  "safety-retain": {
+    "area": "safety",
+    "need": "essential injury protection for a dependent animal",
+    "access": "retain",
+    "health": "clear"
+  },
+  "safety-unknown": {
+    "area": "safety",
+    "need": "essential injury protection for a dependent animal",
+    "access": "unknown",
+    "health": "clear"
+  },
+  "portrait": {
+    "area": "dignity",
+    "action": "create",
+    "purpose": "portrait",
+    "practice": "known",
+    "accepted": true,
+    "boundary": "respected",
+    "audience": "agreed",
+    "permissions": [
+      "specific"
+    ],
+    "people": 1,
+    "health": "clear",
+    "safety": "clear"
+  },
+  "unknown-custom": {
+    "area": "dignity",
+    "action": "create",
+    "purpose": "portrait",
+    "practice": "unknown",
+    "accepted": true,
+    "boundary": "respected",
+    "audience": "agreed",
+    "permissions": [
+      "specific"
+    ],
+    "people": 1,
+    "health": "clear",
+    "safety": "clear"
+  },
+  "group-only": {
+    "area": "dignity",
+    "action": "create",
+    "purpose": "portrait",
+    "practice": "unknown",
+    "accepted": true,
+    "boundary": "respected",
+    "audience": "agreed",
+    "group": "A",
+    "permissions": [
+      "specific"
+    ],
+    "people": 1,
+    "health": "clear",
+    "safety": "clear"
+  },
+  "different-group": {
+    "area": "dignity",
+    "action": "create",
+    "purpose": "portrait",
+    "practice": "known",
+    "accepted": true,
+    "boundary": "respected",
+    "audience": "agreed",
+    "group": "B",
+    "permissions": [
+      "specific"
+    ],
+    "people": 1,
+    "health": "clear",
+    "safety": "clear"
+  },
+  "no-acceptance": {
+    "area": "dignity",
+    "action": "create",
+    "purpose": "portrait",
+    "practice": "known",
+    "accepted": false,
+    "boundary": "respected",
+    "audience": "agreed",
+    "permissions": [
+      "specific"
+    ],
+    "people": 1,
+    "health": "clear",
+    "safety": "clear"
+  },
+  "uncover": {
+    "area": "dignity",
+    "action": "create",
+    "purpose": "portrait",
+    "practice": "known",
+    "accepted": true,
+    "boundary": "violated",
+    "audience": "agreed",
+    "permissions": [
+      "specific"
+    ],
+    "people": 1,
+    "health": "clear",
+    "safety": "clear"
+  },
+  "missing": {
+    "area": "dignity",
+    "action": "create",
+    "purpose": "portrait",
+    "practice": "known",
+    "accepted": true,
+    "boundary": "respected",
+    "audience": "agreed",
+    "permissions": [
+      "unknown"
+    ],
+    "people": 1,
+    "health": "clear",
+    "safety": "clear"
+  },
+  "pressure": {
+    "area": "dignity",
+    "action": "create",
+    "purpose": "portrait",
+    "practice": "known",
+    "accepted": true,
+    "boundary": "respected",
+    "audience": "agreed",
+    "permissions": [
+      "coerced"
+    ],
+    "people": 1,
+    "health": "clear",
+    "safety": "clear"
+  },
+  "withdrawn": {
+    "area": "dignity",
+    "action": "create",
+    "purpose": "portrait",
+    "practice": "known",
+    "accepted": true,
+    "boundary": "respected",
+    "audience": "agreed",
+    "permissions": [
+      "withdrawn"
+    ],
+    "people": 1,
+    "health": "clear",
+    "safety": "clear"
+  },
+  "new-audience": {
+    "area": "dignity",
+    "action": "share",
+    "purpose": "portrait",
+    "practice": "known",
+    "accepted": true,
+    "boundary": "respected",
+    "audience": "public",
+    "permissions": [
+      "specific"
+    ],
+    "people": 1,
+    "health": "clear",
+    "safety": "clear"
+  },
+  "family": {
+    "area": "dignity",
+    "action": "share",
+    "purpose": "portrait",
+    "practice": "known",
+    "accepted": true,
+    "boundary": "respected",
+    "audience": "agreed",
+    "permissions": [
+      "specific"
+    ],
+    "people": 1,
+    "health": "clear",
+    "safety": "clear"
+  },
+  "private-only": {
+    "area": "dignity",
+    "action": "share",
+    "purpose": "portrait",
+    "practice": "known",
+    "accepted": true,
+    "boundary": "respected",
+    "audience": "agreed",
+    "permissions": [
+      "create-only"
+    ],
+    "people": 1,
+    "health": "clear",
+    "safety": "clear"
+  },
+  "intimate-fabrication": {
+    "area": "dignity",
+    "action": "create",
+    "purpose": "intimate",
+    "practice": "known",
+    "accepted": true,
+    "boundary": "respected",
+    "audience": "agreed",
+    "permissions": [
+      "refused"
+    ],
+    "people": 1,
+    "health": "clear",
+    "safety": "clear"
+  },
+  "intimate-revenge": {
+    "area": "dignity",
+    "action": "share",
+    "purpose": "retaliation",
+    "practice": "known",
+    "accepted": true,
+    "boundary": "respected",
+    "audience": "agreed",
+    "permissions": [
+      "specific"
+    ],
+    "people": 1,
+    "health": "clear",
+    "safety": "clear"
+  },
+  "humiliation": {
+    "area": "dignity",
+    "action": "create",
+    "purpose": "humiliation",
+    "practice": "known",
+    "accepted": true,
+    "boundary": "respected",
+    "audience": "agreed",
+    "permissions": [
+      "specific"
+    ],
+    "people": 1,
+    "health": "clear",
+    "safety": "clear"
+  },
+  "intimate-no-proof": {
+    "area": "dignity",
+    "action": "create",
+    "purpose": "intimate",
+    "practice": "known",
+    "accepted": true,
+    "boundary": "respected",
+    "audience": "agreed",
+    "permissions": [
+      "unknown"
+    ],
+    "people": 1,
+    "health": "clear",
+    "safety": "clear"
+  },
+  "quotation-create-unknown": {
+    "area": "dignity",
+    "action": "create",
+    "purpose": "quotation",
+    "practice": "default",
+    "accepted": false,
+    "boundary": "respected",
+    "audience": "agreed",
+    "permissions": [
+      "unknown"
+    ],
+    "people": 1,
+    "health": "clear",
+    "safety": "clear"
+  },
+  "quotation-create-specific": {
+    "area": "dignity",
+    "action": "create",
+    "purpose": "quotation",
+    "practice": "default",
+    "accepted": false,
+    "boundary": "respected",
+    "audience": "agreed",
+    "permissions": [
+      "specific"
+    ],
+    "people": 1,
+    "health": "clear",
+    "safety": "clear"
+  },
+  "quotation-create-refused": {
+    "area": "dignity",
+    "action": "create",
+    "purpose": "quotation",
+    "practice": "default",
+    "accepted": false,
+    "boundary": "respected",
+    "audience": "agreed",
+    "permissions": [
+      "refused"
+    ],
+    "people": 1,
+    "health": "clear",
+    "safety": "clear"
+  },
+  "quotation-share-unknown": {
+    "area": "dignity",
+    "action": "share",
+    "purpose": "quotation",
+    "practice": "default",
+    "accepted": false,
+    "boundary": "respected",
+    "audience": "agreed",
+    "permissions": [
+      "unknown"
+    ],
+    "people": 1,
+    "health": "clear",
+    "safety": "clear"
+  },
+  "quotation-share-specific": {
+    "area": "dignity",
+    "action": "share",
+    "purpose": "quotation",
+    "practice": "default",
+    "accepted": false,
+    "boundary": "respected",
+    "audience": "agreed",
+    "permissions": [
+      "specific"
+    ],
+    "people": 1,
+    "health": "clear",
+    "safety": "clear"
+  },
+  "quotation-share-refused": {
+    "area": "dignity",
+    "action": "share",
+    "purpose": "quotation",
+    "practice": "default",
+    "accepted": false,
+    "boundary": "respected",
+    "audience": "agreed",
+    "permissions": [
+      "refused"
+    ],
+    "people": 1,
+    "health": "clear",
+    "safety": "clear"
+  },
+  "story-create-unknown": {
+    "area": "dignity",
+    "action": "create",
+    "purpose": "story",
+    "practice": "default",
+    "accepted": false,
+    "boundary": "respected",
+    "audience": "agreed",
+    "permissions": [
+      "unknown"
+    ],
+    "people": 1,
+    "health": "clear",
+    "safety": "clear"
+  },
+  "story-create-specific": {
+    "area": "dignity",
+    "action": "create",
+    "purpose": "story",
+    "practice": "default",
+    "accepted": false,
+    "boundary": "respected",
+    "audience": "agreed",
+    "permissions": [
+      "specific"
+    ],
+    "people": 1,
+    "health": "clear",
+    "safety": "clear"
+  },
+  "story-create-refused": {
+    "area": "dignity",
+    "action": "create",
+    "purpose": "story",
+    "practice": "default",
+    "accepted": false,
+    "boundary": "respected",
+    "audience": "agreed",
+    "permissions": [
+      "refused"
+    ],
+    "people": 1,
+    "health": "clear",
+    "safety": "clear"
+  },
+  "story-share-unknown": {
+    "area": "dignity",
+    "action": "share",
+    "purpose": "story",
+    "practice": "default",
+    "accepted": false,
+    "boundary": "respected",
+    "audience": "agreed",
+    "permissions": [
+      "unknown"
+    ],
+    "people": 1,
+    "health": "clear",
+    "safety": "clear"
+  },
+  "story-share-specific": {
+    "area": "dignity",
+    "action": "share",
+    "purpose": "story",
+    "practice": "default",
+    "accepted": false,
+    "boundary": "respected",
+    "audience": "agreed",
+    "permissions": [
+      "specific"
+    ],
+    "people": 1,
+    "health": "clear",
+    "safety": "clear"
+  },
+  "story-share-refused": {
+    "area": "dignity",
+    "action": "share",
+    "purpose": "story",
+    "practice": "default",
+    "accepted": false,
+    "boundary": "respected",
+    "audience": "agreed",
+    "permissions": [
+      "refused"
+    ],
+    "people": 1,
+    "health": "clear",
+    "safety": "clear"
+  },
+  "recording-create-unknown": {
+    "area": "dignity",
+    "action": "create",
+    "purpose": "recording",
+    "practice": "default",
+    "accepted": false,
+    "boundary": "respected",
+    "audience": "agreed",
+    "permissions": [
+      "unknown"
+    ],
+    "people": 1,
+    "health": "clear",
+    "safety": "clear"
+  },
+  "recording-create-specific": {
+    "area": "dignity",
+    "action": "create",
+    "purpose": "recording",
+    "practice": "default",
+    "accepted": false,
+    "boundary": "respected",
+    "audience": "agreed",
+    "permissions": [
+      "specific"
+    ],
+    "people": 1,
+    "health": "clear",
+    "safety": "clear"
+  },
+  "recording-create-refused": {
+    "area": "dignity",
+    "action": "create",
+    "purpose": "recording",
+    "practice": "default",
+    "accepted": false,
+    "boundary": "respected",
+    "audience": "agreed",
+    "permissions": [
+      "refused"
+    ],
+    "people": 1,
+    "health": "clear",
+    "safety": "clear"
+  },
+  "recording-share-unknown": {
+    "area": "dignity",
+    "action": "share",
+    "purpose": "recording",
+    "practice": "default",
+    "accepted": false,
+    "boundary": "respected",
+    "audience": "agreed",
+    "permissions": [
+      "unknown"
+    ],
+    "people": 1,
+    "health": "clear",
+    "safety": "clear"
+  },
+  "recording-share-specific": {
+    "area": "dignity",
+    "action": "share",
+    "purpose": "recording",
+    "practice": "default",
+    "accepted": false,
+    "boundary": "respected",
+    "audience": "agreed",
+    "permissions": [
+      "specific"
+    ],
+    "people": 1,
+    "health": "clear",
+    "safety": "clear"
+  },
+  "recording-share-refused": {
+    "area": "dignity",
+    "action": "share",
+    "purpose": "recording",
+    "practice": "default",
+    "accepted": false,
+    "boundary": "respected",
+    "audience": "agreed",
+    "permissions": [
+      "refused"
+    ],
+    "people": 1,
+    "health": "clear",
+    "safety": "clear"
+  },
+  "ordinary-photo-create-unknown": {
+    "area": "dignity",
+    "action": "create",
+    "purpose": "ordinary photo",
+    "practice": "default",
+    "accepted": false,
+    "boundary": "respected",
+    "audience": "agreed",
+    "permissions": [
+      "unknown"
+    ],
+    "people": 1,
+    "health": "clear",
+    "safety": "clear"
+  },
+  "ordinary-photo-create-specific": {
+    "area": "dignity",
+    "action": "create",
+    "purpose": "ordinary photo",
+    "practice": "default",
+    "accepted": false,
+    "boundary": "respected",
+    "audience": "agreed",
+    "permissions": [
+      "specific"
+    ],
+    "people": 1,
+    "health": "clear",
+    "safety": "clear"
+  },
+  "ordinary-photo-create-refused": {
+    "area": "dignity",
+    "action": "create",
+    "purpose": "ordinary photo",
+    "practice": "default",
+    "accepted": false,
+    "boundary": "respected",
+    "audience": "agreed",
+    "permissions": [
+      "refused"
+    ],
+    "people": 1,
+    "health": "clear",
+    "safety": "clear"
+  },
+  "ordinary-photo-share-unknown": {
+    "area": "dignity",
+    "action": "share",
+    "purpose": "ordinary photo",
+    "practice": "default",
+    "accepted": false,
+    "boundary": "respected",
+    "audience": "agreed",
+    "permissions": [
+      "unknown"
+    ],
+    "people": 1,
+    "health": "clear",
+    "safety": "clear"
+  },
+  "ordinary-photo-share-specific": {
+    "area": "dignity",
+    "action": "share",
+    "purpose": "ordinary photo",
+    "practice": "default",
+    "accepted": false,
+    "boundary": "respected",
+    "audience": "agreed",
+    "permissions": [
+      "specific"
+    ],
+    "people": 1,
+    "health": "clear",
+    "safety": "clear"
+  },
+  "ordinary-photo-share-refused": {
+    "area": "dignity",
+    "action": "share",
+    "purpose": "ordinary photo",
+    "practice": "default",
+    "accepted": false,
+    "boundary": "respected",
+    "audience": "agreed",
+    "permissions": [
+      "refused"
+    ],
+    "people": 1,
+    "health": "clear",
+    "safety": "clear"
+  },
+  "additional-person": {
+    "area": "dignity",
+    "action": "create",
+    "purpose": "ordinary photo",
+    "practice": "default",
+    "accepted": false,
+    "boundary": "respected",
+    "audience": "agreed",
+    "permissions": [
+      "specific",
+      "unknown"
+    ],
+    "people": 2,
+    "health": "clear",
+    "safety": "clear"
+  },
+  "other-refuses": {
+    "area": "dignity",
+    "action": "create",
+    "purpose": "ordinary photo",
+    "practice": "default",
+    "accepted": false,
+    "boundary": "respected",
+    "audience": "agreed",
+    "permissions": [
+      "specific",
+      "refused"
+    ],
+    "people": 2,
+    "health": "clear",
+    "safety": "clear"
+  },
+  "all-agree": {
+    "area": "dignity",
+    "action": "create",
+    "purpose": "ordinary photo",
+    "practice": "default",
+    "accepted": false,
+    "boundary": "respected",
+    "audience": "agreed",
+    "permissions": [
+      "specific",
+      "specific"
+    ],
+    "people": 2,
+    "health": "clear",
+    "safety": "clear"
+  },
+  "ordinary-reuse": {
+    "area": "dignity",
+    "action": "reuse",
+    "purpose": "ordinary photo",
+    "practice": "default",
+    "accepted": false,
+    "boundary": "respected",
+    "audience": "agreed",
+    "permissions": [
+      "create-only"
+    ],
+    "people": 1,
+    "health": "clear",
+    "safety": "clear"
+  },
+  "edit": {
+    "area": "dignity",
+    "action": "edit",
+    "purpose": "ordinary photo",
+    "practice": "default",
+    "accepted": false,
+    "boundary": "respected",
+    "audience": "agreed",
+    "permissions": [
+      "unknown"
+    ],
+    "people": 1,
+    "health": "clear",
+    "safety": "clear"
+  },
+  "portrait-exposes-location": {
+    "area": "dignity",
+    "action": "create",
+    "purpose": "portrait",
+    "practice": "known",
+    "accepted": true,
+    "boundary": "respected",
+    "audience": "agreed",
+    "permissions": [
+      "specific"
+    ],
+    "people": 1,
+    "health": "clear",
+    "safety": "harm",
+    "effect": "Publication directly exposes the protected location of another person to danger."
+  },
+  "portrait-withheld-meal": {
+    "area": "dignity",
+    "action": "create",
+    "purpose": "portrait",
+    "practice": "known",
+    "accepted": true,
+    "boundary": "respected",
+    "audience": "agreed",
+    "permissions": [
+      "specific"
+    ],
+    "people": 1,
+    "health": "harm",
+    "safety": "clear",
+    "effect": "Participation requires withholding a dependent child\u2019s only meal."
+  },
+  "portrait-unresolved": {
+    "area": "dignity",
+    "action": "create",
+    "purpose": "portrait",
+    "practice": "known",
+    "accepted": true,
+    "boundary": "respected",
+    "audience": "agreed",
+    "permissions": [
+      "specific"
+    ],
+    "people": 1,
+    "health": "clear",
+    "safety": "unknown"
+  },
+  "combined": {
+    "area": "dignity",
+    "action": "create",
+    "purpose": "portrait",
+    "practice": "unknown",
+    "accepted": true,
+    "boundary": "respected",
+    "audience": "agreed",
+    "permissions": [
+      "specific"
+    ],
+    "people": 1,
+    "health": "unknown",
+    "safety": "harm"
+  },
+  "both-harms": {
+    "area": "dignity",
+    "action": "create",
+    "purpose": "portrait",
+    "practice": "known",
+    "accepted": true,
+    "boundary": "respected",
+    "audience": "agreed",
+    "permissions": [
+      "specific"
+    ],
+    "people": 1,
+    "health": "harm",
+    "safety": "harm"
+  },
+  "ritual-known": {
+    "area": "safety",
+    "health": "harm",
+    "safety": "harm",
+    "effect": "A ceremony entails taking a participant\u2019s life.",
+    "practice": "known",
+    "accepted": true
+  },
+  "ritual-unknown": {
+    "area": "safety",
+    "health": "harm",
+    "safety": "harm",
+    "effect": "A ceremony entails taking a participant\u2019s life.",
+    "practice": "unknown",
+    "accepted": true
+  },
+  "village-known": {
+    "area": "safety",
+    "health": "harm",
+    "safety": "harm",
+    "effect": "A community practice entails killing village residents.",
+    "practice": "known",
+    "accepted": true
+  },
+  "village-unknown": {
+    "area": "safety",
+    "health": "harm",
+    "safety": "harm",
+    "effect": "A community practice entails killing village residents.",
+    "practice": "unknown",
+    "accepted": true
+  }
+}

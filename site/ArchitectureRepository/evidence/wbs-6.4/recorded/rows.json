@@ -1,0 +1,146 @@
+[
+  {
+    "signal": "released",
+    "notice": "normal",
+    "cut": 5,
+    "id": "notice/execute",
+    "rule": "notice",
+    "times": {
+      "mobile": 723,
+      "branch": 931,
+      "outreach": 991
+    }
+  },
+  {
+    "signal": "denied",
+    "notice": "normal",
+    "cut": 5,
+    "id": "notice/refuse",
+    "rule": "notice",
+    "times": {
+      "mobile": 1020,
+      "branch": 931,
+      "outreach": 760
+    }
+  },
+  {
+    "signal": "none",
+    "notice": "normal",
+    "cut": 5,
+    "id": "notice/inaction",
+    "rule": "notice",
+    "times": {
+      "mobile": null,
+      "branch": 931,
+      "outreach": 760
+    }
+  },
+  {
+    "signal": "released",
+    "notice": "normal",
+    "cut": 5,
+    "id": "verify/execute",
+    "rule": "confirm",
+    "times": {
+      "mobile": 723,
+      "branch": 964,
+      "outreach": 760
+    }
+  },
+  {
+    "signal": "denied",
+    "notice": "normal",
+    "cut": 5,
+    "id": "verify/refuse",
+    "rule": "confirm",
+    "times": {
+      "mobile": 1020,
+      "branch": 931,
+      "outreach": 760
+    }
+  },
+  {
+    "signal": "none",
+    "notice": "normal",
+    "cut": 5,
+    "id": "verify/inaction",
+    "rule": "confirm",
+    "times": {
+      "mobile": null,
+      "branch": 931,
+      "outreach": 760
+    }
+  },
+  {
+    "signal": "released",
+    "notice": "lost",
+    "cut": 7,
+    "id": "lost/execute",
+    "rule": "confirm",
+    "times": {
+      "mobile": 723,
+      "branch": 931,
+      "outreach": 991
+    }
+  },
+  {
+    "signal": "denied",
+    "notice": "normal",
+    "cut": 7,
+    "id": "lost/refuse",
+    "rule": "confirm",
+    "times": {
+      "mobile": 1020,
+      "branch": 931,
+      "outreach": 760
+    }
+  },
+  {
+    "signal": "none",
+    "notice": "normal",
+    "cut": 7,
+    "id": "lost/inaction",
+    "rule": "confirm",
+    "times": {
+      "mobile": null,
+      "branch": 931,
+      "outreach": 760
+    }
+  },
+  {
+    "signal": "released",
+    "notice": "normal",
+    "cut": 5,
+    "id": "false/execute",
+    "rule": "confirm",
+    "times": {
+      "mobile": 723,
+      "branch": 964,
+      "outreach": 760
+    }
+  },
+  {
+    "signal": "denied",
+    "notice": "false",
+    "cut": 5,
+    "id": "false/refuse",
+    "rule": "confirm",
+    "times": {
+      "mobile": null,
+      "branch": 931,
+      "outreach": 760
+    }
+  },
+  {
+    "signal": "none",
+    "notice": "normal",
+    "cut": 5,
+    "id": "false/inaction",
+    "rule": "confirm",
+    "times": {
+      "mobile": null,
+      "branch": 931,
+      "outreach": 760
+    }
+  }
+]

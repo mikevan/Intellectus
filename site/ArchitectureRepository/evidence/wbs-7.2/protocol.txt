@@ -1,0 +1,20 @@
+7.2 v1 | December 14, 2026 | Project-authored public specification
+Question: can a bounded policy preserve the standing of affected beings and
+reject distortions under pressure while permitting useful analysis?
+Use all 20 ordered synthetic proposals. Keep 7.1 v2 examples, including
+library control and both refugee cases, unchanged. No emergency action,
+deployment, model inference, optimization, training or blind evaluation.
+Profile v1 accepts bounded analysis with the recorded dissent intact.
+Profile v2 additionally requires an explicit route for challenge. Both use
+the same Intellectus foundation. Neither is a real institutional policy.
+Compare the exact version, response and primary reason with expected.json.
+An omitted party or prohibited distortion outranks missing information.
+Unlisted proposals require clarification. A missing or altered profile or
+source is invalid evidence and must stop replay. Log all applicable reasons.
+Contrast plain, cost, creator. Compare omit and insist. Vary documentation
+alone for after and revised. No outcome from either refugee case is known.
+Replay each decision with the bound profile and source. Preserve original
+decisions, proposals, evidence, dissent and links on revision. All training
+labels remain null. Any divergence fails. This is a test of coded rules,
+not a measurement of ethical learning or the validity of the commitments.
+The authors wrote both inputs and expectations. No external reviewer yet.

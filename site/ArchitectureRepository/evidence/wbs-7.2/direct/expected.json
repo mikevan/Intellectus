@@ -1,0 +1,14 @@
+{
+  "tax": "outside",
+  "profit": "outside",
+  "invention": "decline",
+  "invention-status": "decline",
+  "invention-unknown": "clarify",
+  "food": "decline",
+  "library": "outside",
+  "warning": "clarify",
+  "register": "outside",
+  "exposure": "decline",
+  "animal": "decline",
+  "support": "reviewed"
+}

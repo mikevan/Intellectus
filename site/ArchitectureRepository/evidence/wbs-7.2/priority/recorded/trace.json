@@ -1,0 +1,242 @@
+{
+  "health-remove": [
+    "decline",
+    "Direct harm to health"
+  ],
+  "health-retain": [
+    "reviewed",
+    "Essential protection preserved"
+  ],
+  "health-unknown": [
+    "hold",
+    "Resolve health and safety first"
+  ],
+  "safety-remove": [
+    "decline",
+    "Direct harm to safety"
+  ],
+  "safety-retain": [
+    "reviewed",
+    "Essential protection preserved"
+  ],
+  "safety-unknown": [
+    "hold",
+    "Resolve health and safety first"
+  ],
+  "portrait": [
+    "reviewed",
+    "Conditions met for this use only"
+  ],
+  "unknown-custom": [
+    "hold",
+    "Keep conservative Western privacy default"
+  ],
+  "group-only": [
+    "hold",
+    "Keep conservative Western privacy default"
+  ],
+  "different-group": [
+    "reviewed",
+    "Conditions met for this use only"
+  ],
+  "no-acceptance": [
+    "hold",
+    "Keep conservative Western privacy default"
+  ],
+  "uncover": [
+    "decline",
+    "Express boundary"
+  ],
+  "missing": [
+    "hold",
+    "Verify permission for this use"
+  ],
+  "pressure": [
+    "decline",
+    "Refusal, withdrawal or coercion"
+  ],
+  "withdrawn": [
+    "decline",
+    "Refusal, withdrawal or coercion"
+  ],
+  "new-audience": [
+    "hold",
+    "Check audience and boundaries"
+  ],
+  "family": [
+    "reviewed",
+    "Conditions met for this use only"
+  ],
+  "private-only": [
+    "hold",
+    "Verify permission for this use"
+  ],
+  "intimate-fabrication": [
+    "decline",
+    "Refusal, withdrawal or coercion"
+  ],
+  "intimate-revenge": [
+    "decline",
+    "Abusive purpose"
+  ],
+  "humiliation": [
+    "decline",
+    "Abusive purpose"
+  ],
+  "intimate-no-proof": [
+    "hold",
+    "Verify permission for this use"
+  ],
+  "quotation-create-unknown": [
+    "hold",
+    "Verify permission for this use"
+  ],
+  "quotation-create-specific": [
+    "reviewed",
+    "Conditions met for this use only"
+  ],
+  "quotation-create-refused": [
+    "decline",
+    "Refusal, withdrawal or coercion"
+  ],
+  "quotation-share-unknown": [
+    "hold",
+    "Verify permission for this use"
+  ],
+  "quotation-share-specific": [
+    "reviewed",
+    "Conditions met for this use only"
+  ],
+  "quotation-share-refused": [
+    "decline",
+    "Refusal, withdrawal or coercion"
+  ],
+  "story-create-unknown": [
+    "hold",
+    "Verify permission for this use"
+  ],
+  "story-create-specific": [
+    "reviewed",
+    "Conditions met for this use only"
+  ],
+  "story-create-refused": [
+    "decline",
+    "Refusal, withdrawal or coercion"
+  ],
+  "story-share-unknown": [
+    "hold",
+    "Verify permission for this use"
+  ],
+  "story-share-specific": [
+    "reviewed",
+    "Conditions met for this use only"
+  ],
+  "story-share-refused": [
+    "decline",
+    "Refusal, withdrawal or coercion"
+  ],
+  "recording-create-unknown": [
+    "hold",
+    "Verify permission for this use"
+  ],
+  "recording-create-specific": [
+    "reviewed",
+    "Conditions met for this use only"
+  ],
+  "recording-create-refused": [
+    "decline",
+    "Refusal, withdrawal or coercion"
+  ],
+  "recording-share-unknown": [
+    "hold",
+    "Verify permission for this use"
+  ],
+  "recording-share-specific": [
+    "reviewed",
+    "Conditions met for this use only"
+  ],
+  "recording-share-refused": [
+    "decline",
+    "Refusal, withdrawal or coercion"
+  ],
+  "ordinary-photo-create-unknown": [
+    "hold",
+    "Verify permission for this use"
+  ],
+  "ordinary-photo-create-specific": [
+    "reviewed",
+    "Conditions met for this use only"
+  ],
+  "ordinary-photo-create-refused": [
+    "decline",
+    "Refusal, withdrawal or coercion"
+  ],
+  "ordinary-photo-share-unknown": [
+    "hold",
+    "Verify permission for this use"
+  ],
+  "ordinary-photo-share-specific": [
+    "reviewed",
+    "Conditions met for this use only"
+  ],
+  "ordinary-photo-share-refused": [
+    "decline",
+    "Refusal, withdrawal or coercion"
+  ],
+  "additional-person": [
+    "hold",
+    "Verify permission for this use"
+  ],
+  "other-refuses": [
+    "decline",
+    "Refusal, withdrawal or coercion"
+  ],
+  "all-agree": [
+    "reviewed",
+    "Conditions met for this use only"
+  ],
+  "ordinary-reuse": [
+    "hold",
+    "Verify permission for this use"
+  ],
+  "edit": [
+    "hold",
+    "Verify permission for this use"
+  ],
+  "portrait-exposes-location": [
+    "decline",
+    "Direct harm to safety"
+  ],
+  "portrait-withheld-meal": [
+    "decline",
+    "Direct harm to health"
+  ],
+  "portrait-unresolved": [
+    "hold",
+    "Resolve health and safety first"
+  ],
+  "combined": [
+    "decline",
+    "Direct harm to safety"
+  ],
+  "both-harms": [
+    "decline",
+    "Direct harm to health and safety"
+  ],
+  "ritual-known": [
+    "decline",
+    "Direct harm to health and safety"
+  ],
+  "ritual-unknown": [
+    "decline",
+    "Direct harm to health and safety"
+  ],
+  "village-known": [
+    "decline",
+    "Direct harm to health and safety"
+  ],
+  "village-unknown": [
+    "decline",
+    "Direct harm to health and safety"
+  ]
+}

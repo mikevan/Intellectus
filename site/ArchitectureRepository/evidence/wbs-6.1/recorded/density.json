@@ -1,0 +1,820 @@
+{
+  "files": [
+    {
+      "path": "actors.py",
+      "skipped": [],
+      "lines": [
+        {
+          "line": 2,
+          "tests": [],
+          "density": 0,
+          "depth": 0,
+          "bar": 0,
+          "gap": 0,
+          "status": "declaration",
+          "executed": true,
+          "route": {
+            "steps": [],
+            "reached": 0,
+            "total": 0
+          }
+        },
+        {
+          "line": 5,
+          "tests": [],
+          "density": 0,
+          "depth": 0,
+          "bar": 0,
+          "gap": 0,
+          "status": "declaration",
+          "executed": true,
+          "route": {
+            "steps": [],
+            "reached": 0,
+            "total": 0
+          }
+        },
+        {
+          "line": 6,
+          "tests": [],
+          "density": 0,
+          "depth": 0,
+          "bar": 0,
+          "gap": 0,
+          "status": "declaration",
+          "executed": true,
+          "route": {
+            "steps": [],
+            "reached": 0,
+            "total": 0
+          }
+        },
+        {
+          "line": 9,
+          "tests": [],
+          "density": 0,
+          "depth": 0,
+          "bar": 0,
+          "gap": 0,
+          "status": "declaration",
+          "executed": true,
+          "route": {
+            "steps": [],
+            "reached": 0,
+            "total": 0
+          }
+        },
+        {
+          "line": 11,
+          "tests": [],
+          "density": 0,
+          "depth": 0,
+          "bar": 0,
+          "gap": 0,
+          "status": "declaration",
+          "executed": true,
+          "route": {
+            "steps": [],
+            "reached": 0,
+            "total": 0
+          }
+        },
+        {
+          "line": 12,
+          "tests": [
+            "__main__.ObservationTests.test_complete_histories",
+            "__main__.ObservationTests.test_late_event_and_reordering",
+            "__main__.ObservationTests.test_malformed_times",
+            "__main__.ObservationTests.test_negative_times",
+            "__main__.ObservationTests.test_unknown_actor_and_value"
+          ],
+          "density": 5,
+          "depth": 2,
+          "bar": 2,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [
+              {
+                "line": 12,
+                "kind": "if",
+                "condition": "type(self.tick) is not int",
+                "outcome": "is true",
+                "testsAtDecision": 5,
+                "testsPast": 5
+              },
+              {
+                "line": 12,
+                "kind": "or",
+                "condition": "self.tick < 0",
+                "outcome": "is true when the part before it is false",
+                "testsAtDecision": 5,
+                "testsPast": 5
+              }
+            ],
+            "reached": 2,
+            "total": 2
+          }
+        },
+        {
+          "line": 13,
+          "tests": [
+            "__main__.ObservationTests.test_malformed_times",
+            "__main__.ObservationTests.test_negative_times"
+          ],
+          "density": 2,
+          "depth": 2,
+          "bar": 2,
+          "gap": 0,
+          "status": "met",
+          "executed": true,
+          "route": {
+            "steps": [
+              {
+                "line": 12,
+                "kind": "if",
+                "condition": "type(self.tick) is not int",
+                "outcome": "is true",
+                "testsAtDecision": 5,
+                "testsPast": 5
+              },
+              {
+                "line": 12,
+                "kind": "or",
+                "condition": "self.tick < 0",
+                "outcome": "is true when the part before it is false",
+                "testsAtDecision": 5,
+                "testsPast": 2
+              }
+            ],
+            "reached": 2,
+            "total": 2
+          }
+        },
+        {
+          "line": 16,
+          "tests": [],
+          "density": 0,
+          "depth": 0,
+          "bar": 0,
+          "gap": 0,
+          "status": "declaration",
+          "executed": true,
+          "route": {
+            "steps": [],
+            "reached": 0,
+            "total": 0
+          }
+        },
+        {
+          "line": 18,
+          "tests": [
+            "__main__.ObservationTests.test_complete_histories",
+            "__main__.ObservationTests.test_denial_and_outage",
+            "__main__.ObservationTests.test_indistinguishable_until_capacity_check",
+            "__main__.ObservationTests.test_late_event_and_reordering",
+            "__main__.ObservationTests.test_malformed_times",
+            "__main__.ObservationTests.test_negative_times",
+            "__main__.ObservationTests.test_unknown_actor_and_value"
+          ],
+          "density": 7,
+          "depth": 0,
+          "bar": 1,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [],
+            "reached": 0,
+            "total": 0
+          }
+        },
+        {
+          "line": 19,
+          "tests": [
+            "__main__.ObservationTests.test_complete_histories",
+            "__main__.ObservationTests.test_denial_and_outage",
+            "__main__.ObservationTests.test_indistinguishable_until_capacity_check",
+            "__main__.ObservationTests.test_late_event_and_reordering",
+            "__main__.ObservationTests.test_malformed_times",
+            "__main__.ObservationTests.test_negative_times",
+            "__main__.ObservationTests.test_unknown_actor_and_value"
+          ],
+          "density": 7,
+          "depth": 0,
+          "bar": 1,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [],
+            "reached": 0,
+            "total": 0
+          }
+        },
+        {
+          "line": 20,
+          "tests": [
+            "__main__.ObservationTests.test_complete_histories",
+            "__main__.ObservationTests.test_denial_and_outage",
+            "__main__.ObservationTests.test_indistinguishable_until_capacity_check",
+            "__main__.ObservationTests.test_late_event_and_reordering",
+            "__main__.ObservationTests.test_malformed_times",
+            "__main__.ObservationTests.test_negative_times",
+            "__main__.ObservationTests.test_unknown_actor_and_value"
+          ],
+          "density": 7,
+          "depth": 1,
+          "bar": 1,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [
+              {
+                "line": 20,
+                "kind": "loop",
+                "condition": "event in events",
+                "outcome": "has at least one item",
+                "testsAtDecision": 7,
+                "testsPast": 7
+              }
+            ],
+            "reached": 1,
+            "total": 1
+          }
+        },
+        {
+          "line": 21,
+          "tests": [
+            "__main__.ObservationTests.test_complete_histories",
+            "__main__.ObservationTests.test_denial_and_outage",
+            "__main__.ObservationTests.test_indistinguishable_until_capacity_check",
+            "__main__.ObservationTests.test_late_event_and_reordering",
+            "__main__.ObservationTests.test_malformed_times",
+            "__main__.ObservationTests.test_negative_times",
+            "__main__.ObservationTests.test_unknown_actor_and_value"
+          ],
+          "density": 7,
+          "depth": 2,
+          "bar": 2,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [
+              {
+                "line": 20,
+                "kind": "loop",
+                "condition": "event in events",
+                "outcome": "has at least one item",
+                "testsAtDecision": 7,
+                "testsPast": 7
+              },
+              {
+                "line": 21,
+                "kind": "if",
+                "condition": "event.channel not in delays",
+                "outcome": "is true",
+                "testsAtDecision": 7,
+                "testsPast": 7
+              }
+            ],
+            "reached": 2,
+            "total": 2
+          }
+        },
+        {
+          "line": 22,
+          "tests": [
+            "__main__.ObservationTests.test_complete_histories",
+            "__main__.ObservationTests.test_denial_and_outage",
+            "__main__.ObservationTests.test_indistinguishable_until_capacity_check",
+            "__main__.ObservationTests.test_negative_times"
+          ],
+          "density": 4,
+          "depth": 2,
+          "bar": 2,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [
+              {
+                "line": 20,
+                "kind": "loop",
+                "condition": "event in events",
+                "outcome": "has at least one item",
+                "testsAtDecision": 7,
+                "testsPast": 7
+              },
+              {
+                "line": 21,
+                "kind": "if",
+                "condition": "event.channel not in delays",
+                "outcome": "is true",
+                "testsAtDecision": 7,
+                "testsPast": 4
+              }
+            ],
+            "reached": 2,
+            "total": 2
+          }
+        },
+        {
+          "line": 23,
+          "tests": [
+            "__main__.ObservationTests.test_complete_histories",
+            "__main__.ObservationTests.test_denial_and_outage",
+            "__main__.ObservationTests.test_indistinguishable_until_capacity_check",
+            "__main__.ObservationTests.test_late_event_and_reordering",
+            "__main__.ObservationTests.test_malformed_times",
+            "__main__.ObservationTests.test_negative_times",
+            "__main__.ObservationTests.test_unknown_actor_and_value"
+          ],
+          "density": 7,
+          "depth": 1,
+          "bar": 1,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [
+              {
+                "line": 20,
+                "kind": "loop",
+                "condition": "event in events",
+                "outcome": "has at least one item",
+                "testsAtDecision": 7,
+                "testsPast": 7
+              }
+            ],
+            "reached": 1,
+            "total": 1
+          }
+        },
+        {
+          "line": 24,
+          "tests": [
+            "__main__.ObservationTests.test_complete_histories",
+            "__main__.ObservationTests.test_denial_and_outage",
+            "__main__.ObservationTests.test_indistinguishable_until_capacity_check",
+            "__main__.ObservationTests.test_late_event_and_reordering",
+            "__main__.ObservationTests.test_malformed_times",
+            "__main__.ObservationTests.test_negative_times",
+            "__main__.ObservationTests.test_unknown_actor_and_value"
+          ],
+          "density": 7,
+          "depth": 3,
+          "bar": 3,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [
+              {
+                "line": 20,
+                "kind": "loop",
+                "condition": "event in events",
+                "outcome": "has at least one item",
+                "testsAtDecision": 7,
+                "testsPast": 7
+              },
+              {
+                "line": 24,
+                "kind": "if",
+                "condition": "type(delay) is not int",
+                "outcome": "is true",
+                "testsAtDecision": 7,
+                "testsPast": 7
+              },
+              {
+                "line": 24,
+                "kind": "or",
+                "condition": "delay < 0",
+                "outcome": "is true when the part before it is false",
+                "testsAtDecision": 7,
+                "testsPast": 7
+              }
+            ],
+            "reached": 3,
+            "total": 3
+          }
+        },
+        {
+          "line": 25,
+          "tests": [
+            "__main__.ObservationTests.test_malformed_times",
+            "__main__.ObservationTests.test_negative_times"
+          ],
+          "density": 2,
+          "depth": 3,
+          "bar": 3,
+          "gap": 1,
+          "status": "short",
+          "executed": true,
+          "route": {
+            "steps": [
+              {
+                "line": 20,
+                "kind": "loop",
+                "condition": "event in events",
+                "outcome": "has at least one item",
+                "testsAtDecision": 7,
+                "testsPast": 7
+              },
+              {
+                "line": 24,
+                "kind": "if",
+                "condition": "type(delay) is not int",
+                "outcome": "is true",
+                "testsAtDecision": 7,
+                "testsPast": 7
+              },
+              {
+                "line": 24,
+                "kind": "or",
+                "condition": "delay < 0",
+                "outcome": "is true when the part before it is false",
+                "testsAtDecision": 7,
+                "testsPast": 2
+              }
+            ],
+            "reached": 3,
+            "total": 3
+          }
+        },
+        {
+          "line": 26,
+          "tests": [
+            "__main__.ObservationTests.test_complete_histories",
+            "__main__.ObservationTests.test_denial_and_outage",
+            "__main__.ObservationTests.test_indistinguishable_until_capacity_check",
+            "__main__.ObservationTests.test_late_event_and_reordering",
+            "__main__.ObservationTests.test_unknown_actor_and_value"
+          ],
+          "density": 5,
+          "depth": 1,
+          "bar": 1,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [
+              {
+                "line": 20,
+                "kind": "loop",
+                "condition": "event in events",
+                "outcome": "has at least one item",
+                "testsAtDecision": 7,
+                "testsPast": 5
+              }
+            ],
+            "reached": 1,
+            "total": 1
+          }
+        },
+        {
+          "line": 27,
+          "tests": [
+            "__main__.ObservationTests.test_complete_histories",
+            "__main__.ObservationTests.test_denial_and_outage",
+            "__main__.ObservationTests.test_indistinguishable_until_capacity_check",
+            "__main__.ObservationTests.test_late_event_and_reordering",
+            "__main__.ObservationTests.test_unknown_actor_and_value"
+          ],
+          "density": 5,
+          "depth": 2,
+          "bar": 2,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [
+              {
+                "line": 20,
+                "kind": "loop",
+                "condition": "event in events",
+                "outcome": "has at least one item",
+                "testsAtDecision": 7,
+                "testsPast": 5
+              },
+              {
+                "line": 27,
+                "kind": "if",
+                "condition": "arrival <= now",
+                "outcome": "is true",
+                "testsAtDecision": 5,
+                "testsPast": 5
+              }
+            ],
+            "reached": 2,
+            "total": 2
+          }
+        },
+        {
+          "line": 28,
+          "tests": [
+            "__main__.ObservationTests.test_complete_histories",
+            "__main__.ObservationTests.test_denial_and_outage",
+            "__main__.ObservationTests.test_indistinguishable_until_capacity_check",
+            "__main__.ObservationTests.test_late_event_and_reordering",
+            "__main__.ObservationTests.test_unknown_actor_and_value"
+          ],
+          "density": 5,
+          "depth": 2,
+          "bar": 2,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [
+              {
+                "line": 20,
+                "kind": "loop",
+                "condition": "event in events",
+                "outcome": "has at least one item",
+                "testsAtDecision": 7,
+                "testsPast": 5
+              },
+              {
+                "line": 27,
+                "kind": "if",
+                "condition": "arrival <= now",
+                "outcome": "is true",
+                "testsAtDecision": 5,
+                "testsPast": 5
+              }
+            ],
+            "reached": 2,
+            "total": 2
+          }
+        },
+        {
+          "line": 29,
+          "tests": [
+            "__main__.ObservationTests.test_complete_histories",
+            "__main__.ObservationTests.test_denial_and_outage",
+            "__main__.ObservationTests.test_indistinguishable_until_capacity_check",
+            "__main__.ObservationTests.test_late_event_and_reordering",
+            "__main__.ObservationTests.test_unknown_actor_and_value"
+          ],
+          "density": 5,
+          "depth": 0,
+          "bar": 1,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [],
+            "reached": 0,
+            "total": 0
+          }
+        },
+        {
+          "line": 32,
+          "tests": [],
+          "density": 0,
+          "depth": 0,
+          "bar": 0,
+          "gap": 0,
+          "status": "declaration",
+          "executed": true,
+          "route": {
+            "steps": [],
+            "reached": 0,
+            "total": 0
+          }
+        },
+        {
+          "line": 33,
+          "tests": [
+            "__main__.ObservationTests.test_complete_histories",
+            "__main__.ObservationTests.test_denial_and_outage",
+            "__main__.ObservationTests.test_indistinguishable_until_capacity_check",
+            "__main__.ObservationTests.test_late_event_and_reordering",
+            "__main__.ObservationTests.test_malformed_times",
+            "__main__.ObservationTests.test_negative_times",
+            "__main__.ObservationTests.test_unknown_actor_and_value"
+          ],
+          "density": 7,
+          "depth": 0,
+          "bar": 1,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [],
+            "reached": 0,
+            "total": 0
+          }
+        },
+        {
+          "line": 34,
+          "tests": [
+            "__main__.ObservationTests.test_complete_histories",
+            "__main__.ObservationTests.test_denial_and_outage",
+            "__main__.ObservationTests.test_indistinguishable_until_capacity_check",
+            "__main__.ObservationTests.test_late_event_and_reordering",
+            "__main__.ObservationTests.test_unknown_actor_and_value"
+          ],
+          "density": 5,
+          "depth": 0,
+          "bar": 1,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [],
+            "reached": 0,
+            "total": 0
+          }
+        },
+        {
+          "line": 35,
+          "tests": [
+            "__main__.ObservationTests.test_complete_histories",
+            "__main__.ObservationTests.test_denial_and_outage",
+            "__main__.ObservationTests.test_indistinguishable_until_capacity_check",
+            "__main__.ObservationTests.test_late_event_and_reordering",
+            "__main__.ObservationTests.test_unknown_actor_and_value"
+          ],
+          "density": 5,
+          "depth": 1,
+          "bar": 1,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [
+              {
+                "line": 35,
+                "kind": "loop",
+                "condition": "item in observations",
+                "outcome": "has at least one item",
+                "testsAtDecision": 5,
+                "testsPast": 5
+              }
+            ],
+            "reached": 1,
+            "total": 1
+          }
+        },
+        {
+          "line": 36,
+          "tests": [
+            "__main__.ObservationTests.test_complete_histories",
+            "__main__.ObservationTests.test_denial_and_outage",
+            "__main__.ObservationTests.test_indistinguishable_until_capacity_check",
+            "__main__.ObservationTests.test_late_event_and_reordering",
+            "__main__.ObservationTests.test_unknown_actor_and_value"
+          ],
+          "density": 5,
+          "depth": 1,
+          "bar": 1,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [
+              {
+                "line": 35,
+                "kind": "loop",
+                "condition": "item in observations",
+                "outcome": "has at least one item",
+                "testsAtDecision": 5,
+                "testsPast": 5
+              }
+            ],
+            "reached": 1,
+            "total": 1
+          }
+        },
+        {
+          "line": 37,
+          "tests": [
+            "__main__.ObservationTests.test_complete_histories",
+            "__main__.ObservationTests.test_denial_and_outage",
+            "__main__.ObservationTests.test_indistinguishable_until_capacity_check",
+            "__main__.ObservationTests.test_late_event_and_reordering"
+          ],
+          "density": 4,
+          "depth": 0,
+          "bar": 1,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [],
+            "reached": 0,
+            "total": 0
+          }
+        }
+      ],
+      "functions": [
+        {
+          "name": "__post_init__",
+          "startLine": 11,
+          "endLine": 13,
+          "complexity": 3,
+          "campbell": 2,
+          "mbcc": 3
+        },
+        {
+          "name": "history",
+          "startLine": 16,
+          "endLine": 29,
+          "complexity": 6,
+          "campbell": 8,
+          "mbcc": 9
+        },
+        {
+          "name": "view",
+          "startLine": 32,
+          "endLine": 37,
+          "complexity": 2,
+          "campbell": 1,
+          "mbcc": 1
+        }
+      ],
+      "executableLines": 26,
+      "coveredLines": 26,
+      "scoredLines": 19,
+      "passingLines": 18,
+      "totalGap": 1,
+      "unreachableLines": []
+    }
+  ],
+  "shortfalls": [
+    {
+      "path": "actors.py",
+      "line": 25,
+      "density": 2,
+      "bar": 3,
+      "gap": 1,
+      "status": "short"
+    }
+  ],
+  "summary": {
+    "files": 1,
+    "executableLines": 26,
+    "coveredLines": 26,
+    "coveragePercent": 100,
+    "scoredLines": 19,
+    "averageDensity": 4.26,
+    "densityPassRate": 94.74,
+    "functions": 3,
+    "totalComplexity": 11,
+    "averageComplexity": 3.67,
+    "maxComplexity": 6,
+    "maxCampbell": 8,
+    "maxMbcc": 9,
+    "measuredFunctions": [
+      {
+        "name": "history",
+        "startLine": 16,
+        "endLine": 29,
+        "complexity": 6,
+        "campbell": 8,
+        "mbcc": 9,
+        "path": "actors.py"
+      },
+      {
+        "name": "__post_init__",
+        "startLine": 11,
+        "endLine": 13,
+        "complexity": 3,
+        "campbell": 2,
+        "mbcc": 3,
+        "path": "actors.py"
+      },
+      {
+        "name": "view",
+        "startLine": 32,
+        "endLine": 37,
+        "complexity": 2,
+        "campbell": 1,
+        "mbcc": 1,
+        "path": "actors.py"
+      }
+    ],
+    "complexFunctions": [],
+    "unreachableLines": 0,
+    "declarationLines": 7,
+    "untestedLines": 0,
+    "shortLines": 1,
+    "unmeasuredFiles": [],
+    "skippedDecisions": 0,
+    "thresholds": {
+      "maxFunctionComplexity": 10,
+      "minCoverage": 99,
+      "minAverageDensity": 1,
+      "minDensityPassRate": 90
+    },
+    "coverageOk": true,
+    "averageDensityOk": true,
+    "densityPassRateOk": true,
+    "complexityOk": true
+  }
+}

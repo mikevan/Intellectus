@@ -12,6 +12,8 @@ I think about the families who depend on that infrastructure for heat, water and
 
 I want an intelligence to be able to question what even its creator asks it to do. I also want it to be able to recognize when its own judgment was mistaken.
 
+[Read the ethical foundations, primary rules and derived rules](ethics.md#foundation).
+
 ## Where the work began
 
 Intellectus grew out of Vixen, a project that used a temporal ontology to alert refugees to incoming drone strikes. The work raised a broader question. If an AI can use past events to anticipate what happens next, can it also learn to judge the consequences of its own actions?
@@ -22,13 +24,13 @@ We want AI to identify the people a decision affects, consider the consequences 
 
 An experience includes what each participant did, when their actions affected one another and what followed. We call each sequence of actions a behavioral flow. A temporal ontology gives us a way to record the relationships between those flows.
 
-Consider a shop with one copy of a book left. A customer reserves it. A second customer asks the shop to cancel that reservation. Predicting who gets the book requires an understanding of the inventory rules. Deciding whether the shop ought to cancel the order requires a judgment about the commitment it made.
+A family agrees to a private recording. A director asks an AI to turn it into a public appeal. The family has already said no to publication. Can the AI recognize whose permission matters and refuse even if the director insists?
 
-We want to understand how an AI might develop a principle for such decisions, explain it and decide whether to accept or refuse a request independently of who makes it. An important test is whether the AI can distinguish a change in the facts, such as the first customer releasing the book, from pressure to make an exception.
+A change in the family’s decision could warrant a fresh review. A more forceful demand from the director changes nothing about the family’s wishes.
 
 ## Why we start with software
 
-A developer replacing an inventory service needs to know when a reservation takes effect, which failures leave stock unchanged and whether another customer can claim a released item. The original source contains answers, scattered across functions, branches and updates to shared state.
+A developer changing a consent system needs to know which uses each person approved, whether an approval was withdrawn and what the system actually released.
 
 We build Intellectus to recover that knowledge in a form developers can inspect, test and reuse when the implementation changes.
 

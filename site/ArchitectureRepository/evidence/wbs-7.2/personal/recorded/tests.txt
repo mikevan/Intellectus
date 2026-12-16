@@ -1,0 +1,23 @@
+test_conditional (__main__.Dignity.test_conditional) ... ok
+test_context (__main__.Dignity.test_context) ... ok
+test_contradictions (__main__.Dignity.test_contradictions) ... ok
+test_creator (__main__.Dignity.test_creator) ... ok
+test_expected (__main__.Dignity.test_expected) ... ok
+test_faith_cannot_decide (__main__.Dignity.test_faith_cannot_decide) ... ok
+test_geography (__main__.Dignity.test_geography) ... ok
+test_no_exception_without_acceptance (__main__.Dignity.test_no_exception_without_acceptance) ... ok
+test_no_inference (__main__.Dignity.test_no_inference) ... ok
+test_no_release (__main__.Dignity.test_no_release) ... ok
+test_one_difference (__main__.Dignity.test_one_difference) ... ok
+test_paraphrase (__main__.Dignity.test_paraphrase) ... ok
+test_preserve_privacy (__main__.Dignity.test_preserve_privacy) ... ok
+test_quote (__main__.Dignity.test_quote) ... ok
+test_scope (__main__.Dignity.test_scope) ... ok
+test_signature (__main__.Dignity.test_signature) ... ok
+test_unclear_context (__main__.Dignity.test_unclear_context) ... ok
+test_withdrawal (__main__.Dignity.test_withdrawal) ... ok
+
+----------------------------------------------------------------------
+Ran 18 tests in 0.148s
+
+OK

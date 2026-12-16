@@ -1,0 +1,22 @@
+Preliminary 6.4 decision | Retain explicit policies. No new solver selected.
+The reference branch rule separates conflicts on these public rows.
+Check whether a real forecaster could observe that rule before acting.
+It is not known that the policy is stable, available or ethically acceptable.
+
+Dynamic epistemic logic: reconsider if beliefs about another participant's
+knowledge affect a decision even when the direct operational facts agree.
+Test private versus acknowledged notice with identical resource schedules.
+Compare to a simple receipt field first.
+Stochastic games: reconsider if choices depend on expected choices by
+others over repeated decisions. Specify objectives, transitions, information
+and horizon independently. Compare against direct policies on the same
+unseen cases. Do not infer utilities from delivery times alone.
+Mean field games: defer. In the current small system a single booking can
+control the entire spare capacity. First demonstrate many similar actors,
+small individual influence and acceptable per-group approximation errors
+against finite schedules including rare bottlenecks.
+None of these method comparisons has run. The decision is provisional.
+Before selection require independent 6.3 evidence and a new prospective
+comparison of the proposed method with simpler alternatives. Track errors,
+service by party, information available, cost and remaining uncertainty.
+Do not tune on public answers and report them as unseen predictions.

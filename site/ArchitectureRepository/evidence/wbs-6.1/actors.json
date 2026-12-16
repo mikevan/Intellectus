@@ -1,0 +1,55 @@
+{
+  "version": "6.1-v1",
+  "clock": "relative synthetic ticks",
+  "initial": "-",
+  "actors": {
+    "desk": {
+      "objective": "Restore mobile access",
+      "constraint": "Cannot infer receipt or dispatch from review",
+      "channels": {
+        "proposal": 0,
+        "review": 1
+      }
+    },
+    "courier": {
+      "objective": "Avoid assigning the same slot twice",
+      "constraint": "A request is not a departure",
+      "channels": {
+        "outbox": 2,
+        "dispatch": 1
+      }
+    },
+    "branch": {
+      "objective": "Secure service for branch readers",
+      "constraint": "No access to the desk or courier log",
+      "channels": {
+        "notice": 2,
+        "capacity": 3
+      }
+    }
+  },
+  "beliefs": {
+    "proposal": {
+      "request-backup": "proposed"
+    },
+    "review": {
+      "released": "released",
+      "denied": "denied",
+      "unavailable": "unavailable"
+    },
+    "dispatch": {
+      "yes": "dispatched",
+      "no": "stopped"
+    },
+    "outbox": {
+      "request-backup": "requested"
+    },
+    "notice": {
+      "yes": "reported busy"
+    },
+    "capacity": {
+      "free": "confirmed free",
+      "busy": "confirmed busy"
+    }
+  }
+}

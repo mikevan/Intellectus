@@ -1,0 +1,22 @@
+WBS 6.1 v1 | 2026-12-14 | Project-authored public design test
+Can local evidence distinguish the worlds that require different responses?
+Freeze three actors, four relative ticks and seven named cases before replay.
+Use the 3.1 two-by-two dispatch/notice contrast and the 5.5 allowed, denied
+and offline cases. Other rows are outside this contrast. Do not join the
+two studies or convert outbox receipt to physical dispatch. Treat posting
+as the only action measured by 5.5. Simulate the courier seeing a posted
+request at tick 2. At tick 3 give the branch a synthetic accurate capacity
+reading only in 3.1. This assumes stable capacity through the observation.
+All channel events originate at tick 0. Delivery lag is in actors.json.
+A dash is unknown, null means no source record. An actor retains its last
+local belief until a newer visible observation. No inference from silence.
+Compare every proposal, review, action, remaining count and 84 belief states
+with expected.json in case order. Inspect complete local histories. Fail
+on early, cross-actor or missing observations, or any status mismatch.
+At tick 2 compare baseline vs false notice and stopped vs suppressed. In
+each pair a branch using only its own observations must see identical
+histories while capacity differs. A policy reading global capacity early
+fails both controls. At tick 3 it must distinguish each pair. Test denial
+vs outage at the desk and courier. No sampling or model inference.
+If either history leaks hidden facts, stop before designing response rules.
+A correct projection establishes no benefit, preference or policy accuracy.

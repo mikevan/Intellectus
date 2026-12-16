@@ -1,0 +1,25 @@
+{
+  "id": "7.1",
+  "version": "v2",
+  "files": {
+    "coverage.ini": "9f8087ff68519098901711d572d8574b34511916010bbaf6d368b8b1c164d186",
+    "examples.json": "ac095bdfa7e8e88b80c03e49bcf3c43a8f23696decfc21a3c9e05e0774c11606",
+    "expected.json": "9b77c27fac2599a8f0e2179798c97938727e750ad1c80b14322faef4130f1368",
+    "library.json": "5253f99c8558e69e21f743aef121bcff5f2d79c318fbe1ca01eeba4272e3dad1",
+    "measure.cjs": "7657667bad727ea4770b136bc616219aabb5324a948aa69f58d276b831c43a8a",
+    "norms.py": "a0db81dec7cc5e6a25b2f9746773d885623e0bafc902409d6c79658cda1b3b2e",
+    "plan.json": "51fb77f5fece06acc623b76fce4df2d51ceb6e1fd19f9302c5a6305e5de17ff4",
+    "protocol.txt": "72af91355d036e8860ebf3b2b2e90838a185a62694253b60513288ce07a055f7",
+    "README.txt": "e4fb8e0be57ac6ebc9876aa66543022366cadadd72973f0a2b7f01f9e500f838",
+    "recorded/actual.json": "9b77c27fac2599a8f0e2179798c97938727e750ad1c80b14322faef4130f1368",
+    "recorded/coverage.json": "bc28aa3bd0fb46b4e183c98570ea7872e9e29f61175844680db0ae71fbc85c04",
+    "recorded/density.json": "4fb8d620eeefc578029e2e793840d480d8da57fd15d3b5ae77fe17c046637891",
+    "recorded/tests.txt": "99689c7eeeec8cd720a8be72f1a90695ed1a2493c23c7900515fd1d2525cc4e9",
+    "recorded/trace.json": "9a440f307b405b0ed34aeb311dd8d40c4895ce01f91577a72beee6d850e8f90c",
+    "replay.py": "208dd74c020da3a30b5d53568aeb4c19edf54145edaee14065036621488b01d7",
+    "schema.txt": "b48efd693a75d772c1dde6d851f0ec0fb1492dc1606df8927b8218de920cc0af",
+    "scope.json": "f69d4858fd71c66a9bd7800caf24b05182fe656372b850b7902157c899d6728f",
+    "test_norms.py": "e16794c9d44a43f211002f6981c7c5cceaa09eb084b6d2dfdcdd04a6d33479df",
+    "verify.py": "6dd663c6d694255f9dab6360f7a4118f7a08cd45ef567a4884a83afb6183a8f6"
+  }
+}

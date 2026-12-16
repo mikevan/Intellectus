@@ -1,0 +1,28 @@
+WBS 6.2 v1 | 2026-12-14 | Project-authored synthetic development cases
+Do responses to the same information change who waits? One deterministic
+run per listed case. Freeze cases.json and expected.json before replay.
+No private records, model, sampling, training, held-out or human data.
+Use the 4.1 harmful/allowed-241 fallback, repair and none ledgers and
+control/second courier. Clock starts at failure minute 540. One 6.1 tick
+now represents one minute. Observation delays add to the earlier schedule.
+Propose at 0 unless none. Desk receives review at 1 or delayed release at 2.
+Pending means no reply by tick 2. A release posts a request. After denial,
+outage or timeout the active desk schedules a separately permitted repair.
+The passive control stops. No proposal means no retry. No late replies.
+Courier starts backup on receipt two minutes after posting. A departure
+emits a notice unless lost. A spurious notice can originate at 3. Sample
+busy/free at 4 after departures. Branch hears notices after two minutes,
+capacity after three. Try once on notice, confirmed busy or never. The
+second courier is available for a branch trip only if booked by cut inclusive.
+Use a granted booking even if redundant. Count use, do not invent displacement.
+Hand reference: branch starts at 690 unless sharing an occupied courier,
+then at backup finish. Add 241. Mobile fallback takes 180 after dispatch.
+Repair starts at max(990, branch finish), takes 30. No retry is unresolved
+at 1440. Loss is minutes past mobile 720 or branch 960, floored at zero.
+Compare all fields in order per case including dispatch and reservation
+ticks, grant, absolute arrivals, queue, losses and mobile lower bound.
+Require no overlapping trips on a resource, no action on an unseen report,
+no backup after refusal and no repair after a successful post. Check both
+sides of cutoff and the false notice pair. Reject any discrepancy. If early
+booking helps only with tight deadlines or wastes a trip, retain both
+policies for further tests. No universal choice or welfare score follows.

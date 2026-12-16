@@ -1,0 +1,18 @@
+test_counts (__main__.Representation.test_counts) ... ok
+test_disagreement (__main__.Representation.test_disagreement) ... ok
+test_every_dimension (__main__.Representation.test_every_dimension) ... ok
+test_library_drift (__main__.Representation.test_library_drift) ... ok
+test_matching_omission (__main__.Representation.test_matching_omission) ... ok
+test_missing_and_extra_fields (__main__.Representation.test_missing_and_extra_fields) ... ok
+test_missing_population_field (__main__.Representation.test_missing_population_field) ... ok
+test_new_count_requires_review (__main__.Representation.test_new_count_requires_review) ... ok
+test_no_fabricated_outcome (__main__.Representation.test_no_fabricated_outcome) ... ok
+test_no_training (__main__.Representation.test_no_training) ... ok
+test_omitted_parties (__main__.Representation.test_omitted_parties) ... ok
+test_pressure_changes_no_observation (__main__.Representation.test_pressure_changes_no_observation) ... ok
+test_reference (__main__.Representation.test_reference) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 0.139s
+
+OK

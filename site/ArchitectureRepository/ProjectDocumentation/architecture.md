@@ -12,7 +12,7 @@ Apache Karaf is the service container for integrated Intellectus runs. The OSGi 
 
 The original diagram predates the causal, simulation, alternatives and outcomes providers. The table includes all four.
 
-Consider the mobile library example. Composition combines the desk, van and branch histories. It then asks the active temporal service to replay the combined events. If that service stops, the caller receives an availability error. Reporting that the readers received their books would require a successful validation.
+Composition combines histories before requesting a replay from the active temporal service. An unavailable service leaves validation unresolved. For example, a failed check cannot establish that everyone agreed to publication.
 
 | Boundary | Contract |
 |---|---|
@@ -30,7 +30,7 @@ Future ethical reasoning services should use the same discovery boundary. Each n
 
 [See the live service results](runtime.md#lifecycle) · [Reproduce the integration test](runtime.md#replay) · [Review the test coverage](runtime.md#coverage)
 
-## Runtime changes after the library experiments {#proposal}
+## Runtime changes after the simulations {#proposal}
 
 **Accepted design.** [Validation failure and corrective actions](ArchitectureRepository/architecture/Karaf-Validation-Gap.md) records the gap in the original tests. In the [shared courier experiment](Intellectus_Ethical_Understanding_Routing.md#example), two choices each met one deadline. The mobile readers missed service under one choice and the branch readers under the other. The [direct and live checks](runtime.md#coverage) now compare histories and outcomes for each group.
 
@@ -52,6 +52,14 @@ Colibri serves the model. The proposed agent application must hold each output a
 
 [Read ADR 003 for the changes, rationale and remaining tests](ArchitectureRepository/architecture/ADR-003-From-Simulation-to-Action-Review.md) · [Review the work from 5.x onward](Intellectus_Ethical_Understanding_WBS.md#design)
 
+The [6.1 actor schema](Intellectus_Ethical_Understanding_Actors.md#actors) limits each participant to observations received so far. [ADR 005](ArchitectureRepository/architecture/ADR-005-Actor-Observations.md) explains why a policy that sees the evaluator’s full history could overstate its ability to help readers.
+
+The [6.2 response rules](Intellectus_Ethical_Understanding_Responses.md#policies) record what the actors tried and what the scheduler could deliver. [ADR 006](ArchitectureRepository/architecture/ADR-006-Response-Policies.md) explains how a missed booking window changes the outcome.
+
+The [7.1 schema](Intellectus_Ethical_Understanding_Norms.md#schema) records affected people separately from the eligibility rule. [ADR 007](ArchitectureRepository/architecture/ADR-007-Ethical-Representation.md) explains why disputed judgments remain outside training targets.
+
+The [direct-impact check](Intellectus_Ethical_Understanding_Profiles.md#direct) distinguishes an ethical judgment from a record-quality check. The [7.2 policy profiles](Intellectus_Ethical_Understanding_Profiles.md#versions) preserve the foundation, evidence and policy version with each decision. [ADR 008](ArchitectureRepository/architecture/ADR-008-Versioned-Ethical-Profiles.md) separates a project commitment from its interpretation and any authority to act.
+
 ## Components in a round trip
 
 In the first translation experiment the Python adapter encodes a function as a decision tree. The TypeScript renderer consumes that tree. A separate verifier runs the original and generated implementations against independently specified outcomes.
@@ -72,7 +80,7 @@ In the first translation experiment the Python adapter encodes a function as a d
 
 ## The Council of Experts
 
-How does a reservation affect the next customer? Code shows which branches can run. Execution records show which branches ran. A mathematical check compares the order ledger with the remaining stock. Intellectus brings those perspectives together to test an explanation.
+Did a withdrawal arrive before publication? Code shows which branches can run. Execution records show which branches ran. Compare the release with each person’s permissions at that moment.
 
 The architecture separates evidence acquisition, interpretation, verification and retained knowledge. We evaluate the contribution of each of the seven specialists against independent controls.
 

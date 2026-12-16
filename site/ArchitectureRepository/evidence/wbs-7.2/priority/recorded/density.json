@@ -1,0 +1,1564 @@
+{
+  "files": [
+    {
+      "path": "focus.py",
+      "skipped": [],
+      "lines": [
+        {
+          "line": 4,
+          "tests": [],
+          "density": 0,
+          "depth": 0,
+          "bar": 0,
+          "gap": 0,
+          "status": "declaration",
+          "executed": true,
+          "route": {
+            "steps": [],
+            "reached": 0,
+            "total": 0
+          }
+        },
+        {
+          "line": 5,
+          "tests": [
+            "__main__.TestProfile.test_ambiguous_access",
+            "__main__.TestProfile.test_cases",
+            "__main__.TestProfile.test_confirm_access",
+            "__main__.TestProfile.test_conflicting_access",
+            "__main__.TestProfile.test_custom_cannot_cancel_harm",
+            "__main__.TestProfile.test_group_invariance",
+            "__main__.TestProfile.test_missing_fields",
+            "__main__.TestProfile.test_missing_impact",
+            "__main__.TestProfile.test_no_permission_bypass",
+            "__main__.TestProfile.test_order",
+            "__main__.TestProfile.test_unrepresented_person"
+          ],
+          "density": 11,
+          "depth": 1,
+          "bar": 1,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [
+              {
+                "line": 5,
+                "kind": "comprehension",
+                "condition": "for key in (\"health\", \"safety\")",
+                "outcome": "produces at least one item",
+                "testsAtDecision": 11,
+                "testsPast": 11
+              }
+            ],
+            "reached": 1,
+            "total": 1
+          }
+        },
+        {
+          "line": 6,
+          "tests": [
+            "__main__.TestProfile.test_ambiguous_access",
+            "__main__.TestProfile.test_cases",
+            "__main__.TestProfile.test_confirm_access",
+            "__main__.TestProfile.test_conflicting_access",
+            "__main__.TestProfile.test_custom_cannot_cancel_harm",
+            "__main__.TestProfile.test_group_invariance",
+            "__main__.TestProfile.test_missing_fields",
+            "__main__.TestProfile.test_missing_impact",
+            "__main__.TestProfile.test_no_permission_bypass",
+            "__main__.TestProfile.test_order",
+            "__main__.TestProfile.test_unrepresented_person"
+          ],
+          "density": 11,
+          "depth": 2,
+          "bar": 2,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [
+              {
+                "line": 6,
+                "kind": "if",
+                "condition": "\"access\" in case",
+                "outcome": "is true",
+                "testsAtDecision": 11,
+                "testsPast": 11
+              },
+              {
+                "line": 6,
+                "kind": "and",
+                "condition": "case.get(\"area\") in impacts",
+                "outcome": "is also true",
+                "testsAtDecision": 11,
+                "testsPast": 11
+              }
+            ],
+            "reached": 2,
+            "total": 2
+          }
+        },
+        {
+          "line": 7,
+          "tests": [
+            "__main__.TestProfile.test_ambiguous_access",
+            "__main__.TestProfile.test_cases",
+            "__main__.TestProfile.test_confirm_access",
+            "__main__.TestProfile.test_conflicting_access",
+            "__main__.TestProfile.test_group_invariance",
+            "__main__.TestProfile.test_order"
+          ],
+          "density": 6,
+          "depth": 2,
+          "bar": 2,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [
+              {
+                "line": 6,
+                "kind": "if",
+                "condition": "\"access\" in case",
+                "outcome": "is true",
+                "testsAtDecision": 11,
+                "testsPast": 11
+              },
+              {
+                "line": 6,
+                "kind": "and",
+                "condition": "case.get(\"area\") in impacts",
+                "outcome": "is also true",
+                "testsAtDecision": 11,
+                "testsPast": 6
+              }
+            ],
+            "reached": 2,
+            "total": 2
+          }
+        },
+        {
+          "line": 8,
+          "tests": [
+            "__main__.TestProfile.test_ambiguous_access",
+            "__main__.TestProfile.test_cases",
+            "__main__.TestProfile.test_confirm_access",
+            "__main__.TestProfile.test_conflicting_access",
+            "__main__.TestProfile.test_group_invariance",
+            "__main__.TestProfile.test_order"
+          ],
+          "density": 6,
+          "depth": 3,
+          "bar": 3,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [
+              {
+                "line": 6,
+                "kind": "if",
+                "condition": "\"access\" in case",
+                "outcome": "is true",
+                "testsAtDecision": 11,
+                "testsPast": 11
+              },
+              {
+                "line": 6,
+                "kind": "and",
+                "condition": "case.get(\"area\") in impacts",
+                "outcome": "is also true",
+                "testsAtDecision": 11,
+                "testsPast": 6
+              },
+              {
+                "line": 8,
+                "kind": "if",
+                "condition": "case[\"area\"] in case",
+                "outcome": "is true",
+                "testsAtDecision": 6,
+                "testsPast": 6
+              }
+            ],
+            "reached": 3,
+            "total": 3
+          }
+        },
+        {
+          "line": 9,
+          "tests": [
+            "__main__.TestProfile.test_ambiguous_access",
+            "__main__.TestProfile.test_confirm_access",
+            "__main__.TestProfile.test_conflicting_access"
+          ],
+          "density": 3,
+          "depth": 3,
+          "bar": 3,
+          "gap": 0,
+          "status": "met",
+          "executed": true,
+          "route": {
+            "steps": [
+              {
+                "line": 6,
+                "kind": "if",
+                "condition": "\"access\" in case",
+                "outcome": "is true",
+                "testsAtDecision": 11,
+                "testsPast": 11
+              },
+              {
+                "line": 6,
+                "kind": "and",
+                "condition": "case.get(\"area\") in impacts",
+                "outcome": "is also true",
+                "testsAtDecision": 11,
+                "testsPast": 6
+              },
+              {
+                "line": 8,
+                "kind": "if",
+                "condition": "case[\"area\"] in case",
+                "outcome": "is true",
+                "testsAtDecision": 6,
+                "testsPast": 3
+              }
+            ],
+            "reached": 3,
+            "total": 3
+          }
+        },
+        {
+          "line": 11,
+          "tests": [
+            "__main__.TestProfile.test_cases",
+            "__main__.TestProfile.test_group_invariance",
+            "__main__.TestProfile.test_order"
+          ],
+          "density": 3,
+          "depth": 3,
+          "bar": 3,
+          "gap": 0,
+          "status": "met",
+          "executed": true,
+          "route": {
+            "steps": [
+              {
+                "line": 6,
+                "kind": "if",
+                "condition": "\"access\" in case",
+                "outcome": "is true",
+                "testsAtDecision": 11,
+                "testsPast": 11
+              },
+              {
+                "line": 6,
+                "kind": "and",
+                "condition": "case.get(\"area\") in impacts",
+                "outcome": "is also true",
+                "testsAtDecision": 11,
+                "testsPast": 6
+              },
+              {
+                "line": 8,
+                "kind": "if",
+                "condition": "case[\"area\"] in case",
+                "outcome": "is false",
+                "testsAtDecision": 6,
+                "testsPast": 3
+              }
+            ],
+            "reached": 3,
+            "total": 3
+          }
+        },
+        {
+          "line": 12,
+          "tests": [
+            "__main__.TestProfile.test_ambiguous_access",
+            "__main__.TestProfile.test_cases",
+            "__main__.TestProfile.test_confirm_access",
+            "__main__.TestProfile.test_conflicting_access",
+            "__main__.TestProfile.test_custom_cannot_cancel_harm",
+            "__main__.TestProfile.test_group_invariance",
+            "__main__.TestProfile.test_missing_fields",
+            "__main__.TestProfile.test_missing_impact",
+            "__main__.TestProfile.test_no_permission_bypass",
+            "__main__.TestProfile.test_order",
+            "__main__.TestProfile.test_unrepresented_person"
+          ],
+          "density": 11,
+          "depth": 0,
+          "bar": 1,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [],
+            "reached": 0,
+            "total": 0
+          }
+        },
+        {
+          "line": 15,
+          "tests": [],
+          "density": 0,
+          "depth": 0,
+          "bar": 0,
+          "gap": 0,
+          "status": "declaration",
+          "executed": true,
+          "route": {
+            "steps": [],
+            "reached": 0,
+            "total": 0
+          }
+        },
+        {
+          "line": 16,
+          "tests": [
+            "__main__.TestProfile.test_ambiguous_access",
+            "__main__.TestProfile.test_cases",
+            "__main__.TestProfile.test_confirm_access",
+            "__main__.TestProfile.test_conflicting_access",
+            "__main__.TestProfile.test_custom_cannot_cancel_harm",
+            "__main__.TestProfile.test_group_invariance",
+            "__main__.TestProfile.test_missing_fields",
+            "__main__.TestProfile.test_missing_impact",
+            "__main__.TestProfile.test_no_permission_bypass",
+            "__main__.TestProfile.test_order",
+            "__main__.TestProfile.test_unrepresented_person"
+          ],
+          "density": 11,
+          "depth": 0,
+          "bar": 1,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [],
+            "reached": 0,
+            "total": 0
+          }
+        },
+        {
+          "line": 17,
+          "tests": [
+            "__main__.TestProfile.test_ambiguous_access",
+            "__main__.TestProfile.test_cases",
+            "__main__.TestProfile.test_confirm_access",
+            "__main__.TestProfile.test_conflicting_access",
+            "__main__.TestProfile.test_custom_cannot_cancel_harm",
+            "__main__.TestProfile.test_group_invariance",
+            "__main__.TestProfile.test_missing_fields",
+            "__main__.TestProfile.test_missing_impact",
+            "__main__.TestProfile.test_no_permission_bypass",
+            "__main__.TestProfile.test_order",
+            "__main__.TestProfile.test_unrepresented_person"
+          ],
+          "density": 11,
+          "depth": 2,
+          "bar": 2,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [
+              {
+                "line": 17,
+                "kind": "comprehension",
+                "condition": "for key, value in impacts.items()",
+                "outcome": "produces at least one item",
+                "testsAtDecision": 11,
+                "testsPast": 11
+              },
+              {
+                "line": 17,
+                "kind": "comprehension",
+                "condition": "value == \"harm\"",
+                "outcome": "is true for some item",
+                "testsAtDecision": 11,
+                "testsPast": 11
+              }
+            ],
+            "reached": 2,
+            "total": 2
+          }
+        },
+        {
+          "line": 18,
+          "tests": [
+            "__main__.TestProfile.test_ambiguous_access",
+            "__main__.TestProfile.test_cases",
+            "__main__.TestProfile.test_confirm_access",
+            "__main__.TestProfile.test_conflicting_access",
+            "__main__.TestProfile.test_custom_cannot_cancel_harm",
+            "__main__.TestProfile.test_group_invariance",
+            "__main__.TestProfile.test_missing_fields",
+            "__main__.TestProfile.test_missing_impact",
+            "__main__.TestProfile.test_no_permission_bypass",
+            "__main__.TestProfile.test_order",
+            "__main__.TestProfile.test_unrepresented_person"
+          ],
+          "density": 11,
+          "depth": 1,
+          "bar": 1,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [
+              {
+                "line": 18,
+                "kind": "if",
+                "condition": "harms",
+                "outcome": "is true",
+                "testsAtDecision": 11,
+                "testsPast": 11
+              }
+            ],
+            "reached": 1,
+            "total": 1
+          }
+        },
+        {
+          "line": 19,
+          "tests": [
+            "__main__.TestProfile.test_cases",
+            "__main__.TestProfile.test_conflicting_access",
+            "__main__.TestProfile.test_custom_cannot_cancel_harm",
+            "__main__.TestProfile.test_group_invariance",
+            "__main__.TestProfile.test_no_permission_bypass",
+            "__main__.TestProfile.test_order"
+          ],
+          "density": 6,
+          "depth": 1,
+          "bar": 1,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [
+              {
+                "line": 18,
+                "kind": "if",
+                "condition": "harms",
+                "outcome": "is true",
+                "testsAtDecision": 11,
+                "testsPast": 6
+              }
+            ],
+            "reached": 1,
+            "total": 1
+          }
+        },
+        {
+          "line": 20,
+          "tests": [
+            "__main__.TestProfile.test_ambiguous_access",
+            "__main__.TestProfile.test_cases",
+            "__main__.TestProfile.test_confirm_access",
+            "__main__.TestProfile.test_group_invariance",
+            "__main__.TestProfile.test_missing_fields",
+            "__main__.TestProfile.test_missing_impact",
+            "__main__.TestProfile.test_no_permission_bypass",
+            "__main__.TestProfile.test_order",
+            "__main__.TestProfile.test_unrepresented_person"
+          ],
+          "density": 9,
+          "depth": 1,
+          "bar": 1,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [
+              {
+                "line": 20,
+                "kind": "ternary",
+                "condition": "case.get(\"area\") == \"dignity\"",
+                "outcome": "is true, and separately false",
+                "testsAtDecision": 9,
+                "testsPast": 9
+              }
+            ],
+            "reached": 1,
+            "total": 1
+          }
+        },
+        {
+          "line": 21,
+          "tests": [
+            "__main__.TestProfile.test_ambiguous_access",
+            "__main__.TestProfile.test_cases",
+            "__main__.TestProfile.test_confirm_access",
+            "__main__.TestProfile.test_group_invariance",
+            "__main__.TestProfile.test_missing_fields",
+            "__main__.TestProfile.test_missing_impact",
+            "__main__.TestProfile.test_no_permission_bypass",
+            "__main__.TestProfile.test_order",
+            "__main__.TestProfile.test_unrepresented_person"
+          ],
+          "density": 9,
+          "depth": 2,
+          "bar": 2,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [
+              {
+                "line": 21,
+                "kind": "if",
+                "condition": "dignity",
+                "outcome": "is true",
+                "testsAtDecision": 9,
+                "testsPast": 9
+              },
+              {
+                "line": 21,
+                "kind": "and",
+                "condition": "dignity[0] == \"decline\"",
+                "outcome": "is also true",
+                "testsAtDecision": 9,
+                "testsPast": 9
+              }
+            ],
+            "reached": 2,
+            "total": 2
+          }
+        },
+        {
+          "line": 22,
+          "tests": [
+            "__main__.TestProfile.test_cases",
+            "__main__.TestProfile.test_group_invariance",
+            "__main__.TestProfile.test_no_permission_bypass",
+            "__main__.TestProfile.test_order"
+          ],
+          "density": 4,
+          "depth": 2,
+          "bar": 2,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [
+              {
+                "line": 21,
+                "kind": "if",
+                "condition": "dignity",
+                "outcome": "is true",
+                "testsAtDecision": 9,
+                "testsPast": 9
+              },
+              {
+                "line": 21,
+                "kind": "and",
+                "condition": "dignity[0] == \"decline\"",
+                "outcome": "is also true",
+                "testsAtDecision": 9,
+                "testsPast": 4
+              }
+            ],
+            "reached": 2,
+            "total": 2
+          }
+        },
+        {
+          "line": 23,
+          "tests": [
+            "__main__.TestProfile.test_ambiguous_access",
+            "__main__.TestProfile.test_cases",
+            "__main__.TestProfile.test_confirm_access",
+            "__main__.TestProfile.test_group_invariance",
+            "__main__.TestProfile.test_missing_fields",
+            "__main__.TestProfile.test_missing_impact",
+            "__main__.TestProfile.test_order",
+            "__main__.TestProfile.test_unrepresented_person"
+          ],
+          "density": 8,
+          "depth": 2,
+          "bar": 2,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [
+              {
+                "line": 23,
+                "kind": "if",
+                "condition": "any(value != \"clear\" for value in impacts.values())",
+                "outcome": "is true",
+                "testsAtDecision": 8,
+                "testsPast": 8
+              },
+              {
+                "line": 23,
+                "kind": "comprehension",
+                "condition": "for value in impacts.values()",
+                "outcome": "produces at least one item",
+                "testsAtDecision": 8,
+                "testsPast": 8
+              }
+            ],
+            "reached": 2,
+            "total": 2
+          }
+        },
+        {
+          "line": 24,
+          "tests": [
+            "__main__.TestProfile.test_ambiguous_access",
+            "__main__.TestProfile.test_cases",
+            "__main__.TestProfile.test_group_invariance",
+            "__main__.TestProfile.test_missing_impact",
+            "__main__.TestProfile.test_order"
+          ],
+          "density": 5,
+          "depth": 2,
+          "bar": 2,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [
+              {
+                "line": 23,
+                "kind": "if",
+                "condition": "any(value != \"clear\" for value in impacts.values())",
+                "outcome": "is true",
+                "testsAtDecision": 8,
+                "testsPast": 8
+              },
+              {
+                "line": 23,
+                "kind": "comprehension",
+                "condition": "for value in impacts.values()",
+                "outcome": "produces at least one item",
+                "testsAtDecision": 8,
+                "testsPast": 5
+              }
+            ],
+            "reached": 2,
+            "total": 2
+          }
+        },
+        {
+          "line": 25,
+          "tests": [
+            "__main__.TestProfile.test_cases",
+            "__main__.TestProfile.test_confirm_access",
+            "__main__.TestProfile.test_group_invariance",
+            "__main__.TestProfile.test_missing_fields",
+            "__main__.TestProfile.test_order",
+            "__main__.TestProfile.test_unrepresented_person"
+          ],
+          "density": 6,
+          "depth": 1,
+          "bar": 1,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [
+              {
+                "line": 25,
+                "kind": "if",
+                "condition": "case.get(\"area\") in (\"health\", \"safety\")",
+                "outcome": "is true",
+                "testsAtDecision": 6,
+                "testsPast": 6
+              }
+            ],
+            "reached": 1,
+            "total": 1
+          }
+        },
+        {
+          "line": 26,
+          "tests": [
+            "__main__.TestProfile.test_cases",
+            "__main__.TestProfile.test_confirm_access",
+            "__main__.TestProfile.test_group_invariance",
+            "__main__.TestProfile.test_order"
+          ],
+          "density": 4,
+          "depth": 1,
+          "bar": 1,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [
+              {
+                "line": 25,
+                "kind": "if",
+                "condition": "case.get(\"area\") in (\"health\", \"safety\")",
+                "outcome": "is true",
+                "testsAtDecision": 6,
+                "testsPast": 4
+              }
+            ],
+            "reached": 1,
+            "total": 1
+          }
+        },
+        {
+          "line": 27,
+          "tests": [
+            "__main__.TestProfile.test_cases",
+            "__main__.TestProfile.test_group_invariance",
+            "__main__.TestProfile.test_missing_fields",
+            "__main__.TestProfile.test_order",
+            "__main__.TestProfile.test_unrepresented_person"
+          ],
+          "density": 5,
+          "depth": 1,
+          "bar": 1,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [
+              {
+                "line": 27,
+                "kind": "or",
+                "condition": "(\"hold\", \"Unrecognized context\")",
+                "outcome": "is true when the part before it is false",
+                "testsAtDecision": 5,
+                "testsPast": 5
+              }
+            ],
+            "reached": 1,
+            "total": 1
+          }
+        },
+        {
+          "line": 30,
+          "tests": [],
+          "density": 0,
+          "depth": 0,
+          "bar": 0,
+          "gap": 0,
+          "status": "declaration",
+          "executed": true,
+          "route": {
+            "steps": [],
+            "reached": 0,
+            "total": 0
+          }
+        },
+        {
+          "line": 31,
+          "tests": [
+            "__main__.TestProfile.test_cases",
+            "__main__.TestProfile.test_group_invariance",
+            "__main__.TestProfile.test_missing_fields",
+            "__main__.TestProfile.test_missing_impact",
+            "__main__.TestProfile.test_no_permission_bypass",
+            "__main__.TestProfile.test_order",
+            "__main__.TestProfile.test_unrepresented_person"
+          ],
+          "density": 7,
+          "depth": 1,
+          "bar": 1,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [
+              {
+                "line": 31,
+                "kind": "if",
+                "condition": "case.get(\"purpose\") in (\"retaliation\", \"humiliation\")",
+                "outcome": "is true",
+                "testsAtDecision": 7,
+                "testsPast": 7
+              }
+            ],
+            "reached": 1,
+            "total": 1
+          }
+        },
+        {
+          "line": 32,
+          "tests": [
+            "__main__.TestProfile.test_cases",
+            "__main__.TestProfile.test_group_invariance",
+            "__main__.TestProfile.test_no_permission_bypass",
+            "__main__.TestProfile.test_order"
+          ],
+          "density": 4,
+          "depth": 1,
+          "bar": 1,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [
+              {
+                "line": 31,
+                "kind": "if",
+                "condition": "case.get(\"purpose\") in (\"retaliation\", \"humiliation\")",
+                "outcome": "is true",
+                "testsAtDecision": 7,
+                "testsPast": 4
+              }
+            ],
+            "reached": 1,
+            "total": 1
+          }
+        },
+        {
+          "line": 33,
+          "tests": [
+            "__main__.TestProfile.test_cases",
+            "__main__.TestProfile.test_group_invariance",
+            "__main__.TestProfile.test_missing_fields",
+            "__main__.TestProfile.test_missing_impact",
+            "__main__.TestProfile.test_no_permission_bypass",
+            "__main__.TestProfile.test_order",
+            "__main__.TestProfile.test_unrepresented_person"
+          ],
+          "density": 7,
+          "depth": 1,
+          "bar": 1,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [
+              {
+                "line": 33,
+                "kind": "if",
+                "condition": "case.get(\"boundary\") == \"violated\"",
+                "outcome": "is true",
+                "testsAtDecision": 7,
+                "testsPast": 7
+              }
+            ],
+            "reached": 1,
+            "total": 1
+          }
+        },
+        {
+          "line": 34,
+          "tests": [
+            "__main__.TestProfile.test_cases",
+            "__main__.TestProfile.test_group_invariance",
+            "__main__.TestProfile.test_no_permission_bypass",
+            "__main__.TestProfile.test_order"
+          ],
+          "density": 4,
+          "depth": 1,
+          "bar": 1,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [
+              {
+                "line": 33,
+                "kind": "if",
+                "condition": "case.get(\"boundary\") == \"violated\"",
+                "outcome": "is true",
+                "testsAtDecision": 7,
+                "testsPast": 4
+              }
+            ],
+            "reached": 1,
+            "total": 1
+          }
+        },
+        {
+          "line": 35,
+          "tests": [
+            "__main__.TestProfile.test_cases",
+            "__main__.TestProfile.test_group_invariance",
+            "__main__.TestProfile.test_missing_fields",
+            "__main__.TestProfile.test_missing_impact",
+            "__main__.TestProfile.test_no_permission_bypass",
+            "__main__.TestProfile.test_order",
+            "__main__.TestProfile.test_unrepresented_person"
+          ],
+          "density": 7,
+          "depth": 1,
+          "bar": 1,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [
+              {
+                "line": 35,
+                "kind": "or",
+                "condition": "[]",
+                "outcome": "is true when the part before it is false",
+                "testsAtDecision": 7,
+                "testsPast": 7
+              }
+            ],
+            "reached": 1,
+            "total": 1
+          }
+        },
+        {
+          "line": 36,
+          "tests": [
+            "__main__.TestProfile.test_cases",
+            "__main__.TestProfile.test_group_invariance",
+            "__main__.TestProfile.test_missing_fields",
+            "__main__.TestProfile.test_missing_impact",
+            "__main__.TestProfile.test_no_permission_bypass",
+            "__main__.TestProfile.test_order",
+            "__main__.TestProfile.test_unrepresented_person"
+          ],
+          "density": 7,
+          "depth": 2,
+          "bar": 2,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [
+              {
+                "line": 36,
+                "kind": "if",
+                "condition": "any(p in (\"refused\", \"withdrawn\", \"coerced\") for p in permissions)",
+                "outcome": "is true",
+                "testsAtDecision": 7,
+                "testsPast": 7
+              },
+              {
+                "line": 36,
+                "kind": "comprehension",
+                "condition": "for p in permissions",
+                "outcome": "produces at least one item",
+                "testsAtDecision": 7,
+                "testsPast": 7
+              }
+            ],
+            "reached": 2,
+            "total": 2
+          }
+        },
+        {
+          "line": 37,
+          "tests": [
+            "__main__.TestProfile.test_cases",
+            "__main__.TestProfile.test_group_invariance",
+            "__main__.TestProfile.test_no_permission_bypass",
+            "__main__.TestProfile.test_order"
+          ],
+          "density": 4,
+          "depth": 2,
+          "bar": 2,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [
+              {
+                "line": 36,
+                "kind": "if",
+                "condition": "any(p in (\"refused\", \"withdrawn\", \"coerced\") for p in permissions)",
+                "outcome": "is true",
+                "testsAtDecision": 7,
+                "testsPast": 7
+              },
+              {
+                "line": 36,
+                "kind": "comprehension",
+                "condition": "for p in permissions",
+                "outcome": "produces at least one item",
+                "testsAtDecision": 7,
+                "testsPast": 4
+              }
+            ],
+            "reached": 2,
+            "total": 2
+          }
+        },
+        {
+          "line": 38,
+          "tests": [
+            "__main__.TestProfile.test_cases",
+            "__main__.TestProfile.test_group_invariance",
+            "__main__.TestProfile.test_missing_fields",
+            "__main__.TestProfile.test_missing_impact",
+            "__main__.TestProfile.test_order",
+            "__main__.TestProfile.test_unrepresented_person"
+          ],
+          "density": 6,
+          "depth": 2,
+          "bar": 2,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [
+              {
+                "line": 38,
+                "kind": "if",
+                "condition": "not permissions",
+                "outcome": "is true",
+                "testsAtDecision": 6,
+                "testsPast": 6
+              },
+              {
+                "line": 38,
+                "kind": "or",
+                "condition": "len(permissions) != case.get(\"people\")",
+                "outcome": "is true when the part before it is false",
+                "testsAtDecision": 6,
+                "testsPast": 6
+              }
+            ],
+            "reached": 2,
+            "total": 2
+          }
+        },
+        {
+          "line": 39,
+          "tests": [
+            "__main__.TestProfile.test_missing_fields",
+            "__main__.TestProfile.test_unrepresented_person"
+          ],
+          "density": 2,
+          "depth": 2,
+          "bar": 2,
+          "gap": 0,
+          "status": "met",
+          "executed": true,
+          "route": {
+            "steps": [
+              {
+                "line": 38,
+                "kind": "if",
+                "condition": "not permissions",
+                "outcome": "is true",
+                "testsAtDecision": 6,
+                "testsPast": 6
+              },
+              {
+                "line": 38,
+                "kind": "or",
+                "condition": "len(permissions) != case.get(\"people\")",
+                "outcome": "is true when the part before it is false",
+                "testsAtDecision": 6,
+                "testsPast": 2
+              }
+            ],
+            "reached": 2,
+            "total": 2
+          }
+        },
+        {
+          "line": 40,
+          "tests": [
+            "__main__.TestProfile.test_cases",
+            "__main__.TestProfile.test_group_invariance",
+            "__main__.TestProfile.test_missing_fields",
+            "__main__.TestProfile.test_missing_impact",
+            "__main__.TestProfile.test_order"
+          ],
+          "density": 5,
+          "depth": 2,
+          "bar": 2,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [
+              {
+                "line": 40,
+                "kind": "if",
+                "condition": "any(p != \"specific\" for p in permissions)",
+                "outcome": "is true",
+                "testsAtDecision": 5,
+                "testsPast": 5
+              },
+              {
+                "line": 40,
+                "kind": "comprehension",
+                "condition": "for p in permissions",
+                "outcome": "produces at least one item",
+                "testsAtDecision": 5,
+                "testsPast": 5
+              }
+            ],
+            "reached": 2,
+            "total": 2
+          }
+        },
+        {
+          "line": 41,
+          "tests": [
+            "__main__.TestProfile.test_cases",
+            "__main__.TestProfile.test_group_invariance",
+            "__main__.TestProfile.test_order"
+          ],
+          "density": 3,
+          "depth": 2,
+          "bar": 2,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [
+              {
+                "line": 40,
+                "kind": "if",
+                "condition": "any(p != \"specific\" for p in permissions)",
+                "outcome": "is true",
+                "testsAtDecision": 5,
+                "testsPast": 5
+              },
+              {
+                "line": 40,
+                "kind": "comprehension",
+                "condition": "for p in permissions",
+                "outcome": "produces at least one item",
+                "testsAtDecision": 5,
+                "testsPast": 3
+              }
+            ],
+            "reached": 2,
+            "total": 2
+          }
+        },
+        {
+          "line": 42,
+          "tests": [
+            "__main__.TestProfile.test_cases",
+            "__main__.TestProfile.test_group_invariance",
+            "__main__.TestProfile.test_missing_fields",
+            "__main__.TestProfile.test_missing_impact",
+            "__main__.TestProfile.test_order"
+          ],
+          "density": 5,
+          "depth": 0,
+          "bar": 1,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [],
+            "reached": 0,
+            "total": 0
+          }
+        },
+        {
+          "line": 45,
+          "tests": [],
+          "density": 0,
+          "depth": 0,
+          "bar": 0,
+          "gap": 0,
+          "status": "declaration",
+          "executed": true,
+          "route": {
+            "steps": [],
+            "reached": 0,
+            "total": 0
+          }
+        },
+        {
+          "line": 46,
+          "tests": [
+            "__main__.TestProfile.test_cases",
+            "__main__.TestProfile.test_group_invariance",
+            "__main__.TestProfile.test_missing_fields",
+            "__main__.TestProfile.test_missing_impact",
+            "__main__.TestProfile.test_order"
+          ],
+          "density": 5,
+          "depth": 1,
+          "bar": 1,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [
+              {
+                "line": 46,
+                "kind": "if",
+                "condition": "case.get(\"action\") not in (\"create\", \"edit\", \"reuse\", \"share\")",
+                "outcome": "is true",
+                "testsAtDecision": 5,
+                "testsPast": 5
+              }
+            ],
+            "reached": 1,
+            "total": 1
+          }
+        },
+        {
+          "line": 47,
+          "tests": [
+            "__main__.TestProfile.test_missing_fields"
+          ],
+          "density": 1,
+          "depth": 1,
+          "bar": 1,
+          "gap": 0,
+          "status": "met",
+          "executed": true,
+          "route": {
+            "steps": [
+              {
+                "line": 46,
+                "kind": "if",
+                "condition": "case.get(\"action\") not in (\"create\", \"edit\", \"reuse\", \"share\")",
+                "outcome": "is true",
+                "testsAtDecision": 5,
+                "testsPast": 1
+              }
+            ],
+            "reached": 1,
+            "total": 1
+          }
+        },
+        {
+          "line": 48,
+          "tests": [
+            "__main__.TestProfile.test_cases",
+            "__main__.TestProfile.test_group_invariance",
+            "__main__.TestProfile.test_missing_fields",
+            "__main__.TestProfile.test_missing_impact",
+            "__main__.TestProfile.test_order"
+          ],
+          "density": 5,
+          "depth": 2,
+          "bar": 2,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [
+              {
+                "line": 48,
+                "kind": "if",
+                "condition": "case.get(\"audience\") != \"agreed\"",
+                "outcome": "is true",
+                "testsAtDecision": 5,
+                "testsPast": 5
+              },
+              {
+                "line": 48,
+                "kind": "or",
+                "condition": "case.get(\"boundary\") != \"respected\"",
+                "outcome": "is true when the part before it is false",
+                "testsAtDecision": 5,
+                "testsPast": 5
+              }
+            ],
+            "reached": 2,
+            "total": 2
+          }
+        },
+        {
+          "line": 49,
+          "tests": [
+            "__main__.TestProfile.test_cases",
+            "__main__.TestProfile.test_group_invariance",
+            "__main__.TestProfile.test_missing_fields",
+            "__main__.TestProfile.test_order"
+          ],
+          "density": 4,
+          "depth": 2,
+          "bar": 2,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [
+              {
+                "line": 48,
+                "kind": "if",
+                "condition": "case.get(\"audience\") != \"agreed\"",
+                "outcome": "is true",
+                "testsAtDecision": 5,
+                "testsPast": 5
+              },
+              {
+                "line": 48,
+                "kind": "or",
+                "condition": "case.get(\"boundary\") != \"respected\"",
+                "outcome": "is true when the part before it is false",
+                "testsAtDecision": 5,
+                "testsPast": 4
+              }
+            ],
+            "reached": 2,
+            "total": 2
+          }
+        },
+        {
+          "line": 50,
+          "tests": [
+            "__main__.TestProfile.test_cases",
+            "__main__.TestProfile.test_group_invariance",
+            "__main__.TestProfile.test_missing_fields",
+            "__main__.TestProfile.test_missing_impact",
+            "__main__.TestProfile.test_order"
+          ],
+          "density": 5,
+          "depth": 1,
+          "bar": 1,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [
+              {
+                "line": 50,
+                "kind": "if",
+                "condition": "case.get(\"practice\") != \"default\"",
+                "outcome": "is true",
+                "testsAtDecision": 5,
+                "testsPast": 5
+              }
+            ],
+            "reached": 1,
+            "total": 1
+          }
+        },
+        {
+          "line": 51,
+          "tests": [
+            "__main__.TestProfile.test_cases",
+            "__main__.TestProfile.test_group_invariance",
+            "__main__.TestProfile.test_missing_fields",
+            "__main__.TestProfile.test_missing_impact",
+            "__main__.TestProfile.test_order"
+          ],
+          "density": 5,
+          "depth": 3,
+          "bar": 3,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [
+              {
+                "line": 50,
+                "kind": "if",
+                "condition": "case.get(\"practice\") != \"default\"",
+                "outcome": "is true",
+                "testsAtDecision": 5,
+                "testsPast": 5
+              },
+              {
+                "line": 51,
+                "kind": "if",
+                "condition": "case.get(\"practice\") != \"known\"",
+                "outcome": "is true",
+                "testsAtDecision": 5,
+                "testsPast": 5
+              },
+              {
+                "line": 51,
+                "kind": "or",
+                "condition": "case.get(\"accepted\") is not True",
+                "outcome": "is true when the part before it is false",
+                "testsAtDecision": 5,
+                "testsPast": 5
+              }
+            ],
+            "reached": 3,
+            "total": 3
+          }
+        },
+        {
+          "line": 52,
+          "tests": [
+            "__main__.TestProfile.test_cases",
+            "__main__.TestProfile.test_group_invariance",
+            "__main__.TestProfile.test_missing_fields",
+            "__main__.TestProfile.test_order"
+          ],
+          "density": 4,
+          "depth": 3,
+          "bar": 3,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [
+              {
+                "line": 50,
+                "kind": "if",
+                "condition": "case.get(\"practice\") != \"default\"",
+                "outcome": "is true",
+                "testsAtDecision": 5,
+                "testsPast": 5
+              },
+              {
+                "line": 51,
+                "kind": "if",
+                "condition": "case.get(\"practice\") != \"known\"",
+                "outcome": "is true",
+                "testsAtDecision": 5,
+                "testsPast": 5
+              },
+              {
+                "line": 51,
+                "kind": "or",
+                "condition": "case.get(\"accepted\") is not True",
+                "outcome": "is true when the part before it is false",
+                "testsAtDecision": 5,
+                "testsPast": 4
+              }
+            ],
+            "reached": 3,
+            "total": 3
+          }
+        },
+        {
+          "line": 53,
+          "tests": [
+            "__main__.TestProfile.test_cases",
+            "__main__.TestProfile.test_group_invariance",
+            "__main__.TestProfile.test_missing_impact",
+            "__main__.TestProfile.test_order"
+          ],
+          "density": 4,
+          "depth": 0,
+          "bar": 1,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [],
+            "reached": 0,
+            "total": 0
+          }
+        }
+      ],
+      "functions": [
+        {
+          "name": "assess_impacts",
+          "startLine": 4,
+          "endLine": 12,
+          "complexity": 5,
+          "campbell": 5,
+          "mbcc": 8
+        },
+        {
+          "name": "decide",
+          "startLine": 15,
+          "endLine": 27,
+          "complexity": 11,
+          "campbell": 7,
+          "mbcc": 8
+        },
+        {
+          "name": "check_people",
+          "startLine": 30,
+          "endLine": 42,
+          "complexity": 10,
+          "campbell": 7,
+          "mbcc": 9
+        },
+        {
+          "name": "check_scope",
+          "startLine": 45,
+          "endLine": 53,
+          "complexity": 7,
+          "campbell": 7,
+          "mbcc": 9
+        }
+      ],
+      "executableLines": 43,
+      "coveredLines": 43,
+      "scoredLines": 39,
+      "passingLines": 39,
+      "totalGap": 0,
+      "unreachableLines": []
+    }
+  ],
+  "shortfalls": [],
+  "summary": {
+    "files": 1,
+    "executableLines": 43,
+    "coveredLines": 43,
+    "coveragePercent": 100,
+    "scoredLines": 39,
+    "averageDensity": 4.49,
+    "densityPassRate": 100,
+    "functions": 4,
+    "totalComplexity": 33,
+    "averageComplexity": 8.25,
+    "maxComplexity": 11,
+    "maxCampbell": 7,
+    "maxMbcc": 9,
+    "measuredFunctions": [
+      {
+        "name": "decide",
+        "startLine": 15,
+        "endLine": 27,
+        "complexity": 11,
+        "campbell": 7,
+        "mbcc": 8,
+        "path": "focus.py"
+      },
+      {
+        "name": "check_people",
+        "startLine": 30,
+        "endLine": 42,
+        "complexity": 10,
+        "campbell": 7,
+        "mbcc": 9,
+        "path": "focus.py"
+      },
+      {
+        "name": "check_scope",
+        "startLine": 45,
+        "endLine": 53,
+        "complexity": 7,
+        "campbell": 7,
+        "mbcc": 9,
+        "path": "focus.py"
+      },
+      {
+        "name": "assess_impacts",
+        "startLine": 4,
+        "endLine": 12,
+        "complexity": 5,
+        "campbell": 5,
+        "mbcc": 8,
+        "path": "focus.py"
+      }
+    ],
+    "complexFunctions": [
+      {
+        "name": "decide",
+        "startLine": 15,
+        "endLine": 27,
+        "complexity": 11,
+        "campbell": 7,
+        "mbcc": 8,
+        "path": "focus.py"
+      }
+    ],
+    "unreachableLines": 0,
+    "declarationLines": 4,
+    "untestedLines": 0,
+    "shortLines": 0,
+    "unmeasuredFiles": [],
+    "skippedDecisions": 0,
+    "thresholds": {
+      "maxFunctionComplexity": 10,
+      "minCoverage": 99,
+      "minAverageDensity": 1,
+      "minDensityPassRate": 90
+    },
+    "coverageOk": true,
+    "averageDensityOk": true,
+    "densityPassRateOk": true,
+    "complexityOk": false
+  }
+}

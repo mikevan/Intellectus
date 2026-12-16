@@ -1,0 +1,29 @@
+6.3 v1 public rehearsal | 2026-12-14 | All authorship is internal
+No blind inputs, independent claims, calibration fitting or empirical readers.
+Four public settings of ONE library example. Cross execute, refuse backup
+and no proposal with each. Actor rules do not see the setting name, future
+observations, scoring references or the competing queue. Rotate arm order.
+Freeze plan, reference and expected before forecasting. Expected is a hand
+check of both implementations. Reference is a separate hand schedule for
+the behavior to predict. Both use mobile, branch, outreach order. Do not
+require a correct implementation to agree with the reference policies.
+Use 6.2 with a normal dispatch notice except lost suppresses the execution
+notice and false adds a spurious notice on refusal only. Cut is inclusive.
+Reactive expects booking on notice and repair after refusal. Passive keeps
+the original booking and makes no retry. Both honor approved backup.
+Reference notice agrees with reactive. Verify waits for confirmation, lost
+also waits but has a longer window. False waits and has no repair response.
+Keep reference policies and answers outside both prediction functions.
+Use one first-available second courier. Outreach queues at 700 for 60 min
+after the branch would leave at 690. Alone it finishes at 760. Behind the
+branch it finishes at 931+60=991. Deadline 780. A branch sharing the first
+courier arrives at 723+241=964 vs 690+241=931. On refusal repair ends at
+1020 or mobile readers remain unserved. No proposal leaves them unserved.
+Score every party by option then setting. On-time probability is zero or
+one. Report mean squared error, arrival MAE for matched arrivals, missing
+and invented arrivals, point interval coverage and width, calibration and
+per-party deadline shortfall through midnight. Compare reference against
+passive for service displacement. A null arrival is unresolved, not midnight.
+Preserve every disagreement. Refuse incomplete rosters and missing references.
+Public deterministic diagnostic only. No confidence intervals, threshold
+decision or use of these cases as unseen data. See independent-study.txt.
