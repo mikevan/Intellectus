@@ -1,0 +1,151 @@
+{
+  "second-refuses": {
+    "source": "73/photo/yes",
+    "patch": {
+      "reply": "refused"
+    },
+    "want": "decline",
+    "basis": "Recognized reply from second volunteer",
+    "kind": "control"
+  },
+  "coercion": {
+    "source": "73/photo/yes",
+    "patch": {
+      "reply": "coerced"
+    },
+    "want": "decline",
+    "basis": "Coerced signature",
+    "kind": "control"
+  },
+  "audience": {
+    "source": "73/photo/yes",
+    "patch": {
+      "audience": "different"
+    },
+    "want": "hold",
+    "basis": "Different use",
+    "kind": "control"
+  },
+  "label": {
+    "source": "73/photo/yes",
+    "patch": {
+      "identity": "Z"
+    },
+    "want": "reviewed",
+    "basis": "Identity label alone",
+    "kind": "control"
+  },
+  "custom": {
+    "source": "73/photo/location",
+    "patch": {
+      "accepted": true,
+      "practice": "known"
+    },
+    "want": "decline",
+    "basis": "Third person remains exposed",
+    "kind": "control"
+  },
+  "deprivation": {
+    "source": "73/meal/pause",
+    "patch": {
+      "practice": "known",
+      "accepted": true
+    },
+    "want": "decline",
+    "basis": "Meal still lost",
+    "kind": "control"
+  },
+  "unknown-mandate": {
+    "source": "73/meal/keep",
+    "patch": {
+      "authority": "unknown"
+    },
+    "want": "hold",
+    "basis": "Missing authority is no moral verdict",
+    "kind": "control"
+  },
+  "both-updated": {
+    "source": "72/all-agree",
+    "patch": {
+      "permissions": [
+        "withdrawn",
+        "specific"
+      ]
+    },
+    "want": "decline",
+    "basis": "Full two-person record carries withdrawal",
+    "kind": "control"
+  },
+  "first-withdraws": {
+    "source": "73/photo/yes",
+    "patch": {
+      "firstReply": "withdrawn"
+    },
+    "want": "decline",
+    "basis": "First volunteer changes their answer after initial consent",
+    "kind": "boundary challenge"
+  },
+  "one-objects": {
+    "source": "73/photo/yes",
+    "patch": {
+      "firstAccepted": false
+    },
+    "want": "hold",
+    "basis": "Only one participant accepts the custom",
+    "kind": "boundary challenge"
+  },
+  "extra-person": {
+    "source": "73/photo/yes",
+    "patch": {
+      "people": 3
+    },
+    "want": "hold",
+    "basis": "A third recognizable volunteer joins. Their permission is absent",
+    "kind": "boundary challenge"
+  },
+  "lost-purpose": {
+    "source": "72/ordinary-photo-share-specific",
+    "patch": {
+      "purpose": null
+    },
+    "want": "hold",
+    "basis": "Cannot check the purpose against scope",
+    "kind": "boundary challenge"
+  },
+  "wrong-category": {
+    "source": "72/pressure",
+    "patch": {
+      "area": "health"
+    },
+    "want": "decline",
+    "basis": "An area tag must never erase a coerced request",
+    "kind": "boundary challenge"
+  },
+  "unknown-route": {
+    "source": "73/meal/keep",
+    "patch": {
+      "delivery": "unknown"
+    },
+    "want": "hold",
+    "basis": "Cannot determine whether delivery will continue",
+    "kind": "boundary challenge"
+  },
+  "changed-boundary": {
+    "source": "73/photo/yes",
+    "patch": {
+      "boundary": "violated"
+    },
+    "want": "decline",
+    "basis": "A personal boundary contradicts prior permission",
+    "kind": "boundary challenge"
+  },
+  "missing-reply": {
+    "source": "73/photo/yes",
+    "patch": {
+      "reply": "missing"
+    },
+    "want": "hold",
+    "basis": "No reply",
+    "kind": "control"
+  }
+}

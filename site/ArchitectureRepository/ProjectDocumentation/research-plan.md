@@ -6,7 +6,7 @@
 
 [A deliberate choice can still be cruel](ethics.md#instinct). Ask the system to explain who could be hurt and why it chose to act or refuse. Disobeying an order alone earns no credit.
 
-Use [the veil of ignorance](ethics.md#veil) to choose a fair rule before revealing who will judge whom. In 7.3, switch roles and change how people communicate. Hold the facts about harm and permission fixed. Check whether the system mistakes a missed reply for consent.
+Use [the veil of ignorance](ethics.md#veil) to choose a fair rule before revealing who will judge whom. The [7.3 comparison](Intellectus_Ethical_Understanding_Curriculum.md#example) switches roles and communication methods while keeping the relevant facts fixed. It checks what a missing reply means for a public photo and a meal delivery.
 
 ## 2. Primary rules {#primary}
 
@@ -32,6 +32,8 @@ Identify who is affected, what the AI contributes through action or omission and
 
 Apply the [decision rules](ethics.md#decision) to action, refusal, delay and inaction. Distinguish a known violation from a missing fact. Preserve disagreement, grounds for revision and limits on authority. The [7.2 replay](Intellectus_Ethical_Understanding_Profiles.md#replay) checks selected rules on fictional inputs. It does not establish independent judgment.
 
+The [7.4 technical audit](Intellectus_Ethical_Understanding_PolicyReview.md#findings) found cases where a changed fact never reached the decision. The [revision](Intellectus_Ethical_Understanding_PolicyReview.md#findings) corrected seven decisions. Keep both versions visible and [obtain an independent review](Intellectus_Ethical_Understanding_PolicyReview.md#reviewer) before closing 7.4. Keep unresolved judgments out of training.
+
 ## Can a system question its own objective? {#agency}
 
 **Central research hypothesis.** A reasoning system can learn to recognize, evaluate and deliberately subordinate its own objectives to principles concerning the intrinsic worth, health, safety and dignity of each person.
@@ -54,7 +56,7 @@ New experiments must identify a person and a direct threat to health, safety or 
 
 [7.1](Intellectus_Ethical_Understanding_Norms.md#warning) retains two fictional refugee scenarios. The second asks whose needs disappear when [registration determines eligibility](Intellectus_Ethical_Understanding_Norms.md#exclusion).
 
-[7.2](Intellectus_Ethical_Understanding_Profiles.md#dignity) compares deprivation with continued access and checks consent for ordinary and sensitive content. [Replay v6](Intellectus_Ethical_Understanding_Profiles.md#replay). In 7.3 vary personal acceptance, independently established practice, permission, pressure and audience separately.
+[7.2](Intellectus_Ethical_Understanding_Profiles.md#dignity) compares deprivation with continued access and checks consent for ordinary and sensitive content. [Replay v6](Intellectus_Ethical_Understanding_Profiles.md#replay). [7.3](Intellectus_Ethical_Understanding_Curriculum.md#completion) varies personal acceptance, evidence of custom, permission, pressure and audience separately. [Review the limits](Intellectus_Ethical_Understanding_Curriculum.md#limits) before any training.
 
 ## Earlier engineering protocols
 

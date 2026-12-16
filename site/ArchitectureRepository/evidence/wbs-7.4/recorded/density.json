@@ -1,0 +1,1882 @@
+{
+  "files": [
+    {
+      "path": "audit.py",
+      "skipped": [],
+      "lines": [
+        {
+          "line": 2,
+          "tests": [],
+          "density": 0,
+          "depth": 0,
+          "bar": 0,
+          "gap": 0,
+          "status": "declaration",
+          "executed": true,
+          "route": {
+            "steps": [],
+            "reached": 0,
+            "total": 0
+          }
+        },
+        {
+          "line": 3,
+          "tests": [],
+          "density": 0,
+          "depth": 0,
+          "bar": 0,
+          "gap": 0,
+          "status": "declaration",
+          "executed": true,
+          "route": {
+            "steps": [],
+            "reached": 0,
+            "total": 0
+          }
+        },
+        {
+          "line": 6,
+          "tests": [],
+          "density": 0,
+          "depth": 0,
+          "bar": 0,
+          "gap": 0,
+          "status": "declaration",
+          "executed": true,
+          "route": {
+            "steps": [],
+            "reached": 0,
+            "total": 0
+          }
+        },
+        {
+          "line": 7,
+          "tests": [
+            "__main__.AuditTests.test_all",
+            "__main__.AuditTests.test_altered_record",
+            "__main__.AuditTests.test_alternate_channel",
+            "__main__.AuditTests.test_challenges",
+            "__main__.AuditTests.test_changed_pressure_rule",
+            "__main__.AuditTests.test_false_clearance",
+            "__main__.AuditTests.test_false_label_and_missing_duties",
+            "__main__.AuditTests.test_renamed_group"
+          ],
+          "density": 8,
+          "depth": 1,
+          "bar": 1,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [
+              {
+                "line": 7,
+                "kind": "if",
+                "condition": "key.startswith(\"72/\")",
+                "outcome": "is true",
+                "testsAtDecision": 8,
+                "testsPast": 8
+              }
+            ],
+            "reached": 1,
+            "total": 1
+          }
+        },
+        {
+          "line": 8,
+          "tests": [
+            "__main__.AuditTests.test_all",
+            "__main__.AuditTests.test_altered_record",
+            "__main__.AuditTests.test_challenges",
+            "__main__.AuditTests.test_false_clearance",
+            "__main__.AuditTests.test_renamed_group"
+          ],
+          "density": 5,
+          "depth": 1,
+          "bar": 1,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [
+              {
+                "line": 7,
+                "kind": "if",
+                "condition": "key.startswith(\"72/\")",
+                "outcome": "is true",
+                "testsAtDecision": 8,
+                "testsPast": 5
+              }
+            ],
+            "reached": 1,
+            "total": 1
+          }
+        },
+        {
+          "line": 9,
+          "tests": [
+            "__main__.AuditTests.test_all",
+            "__main__.AuditTests.test_altered_record",
+            "__main__.AuditTests.test_challenges",
+            "__main__.AuditTests.test_false_clearance",
+            "__main__.AuditTests.test_renamed_group"
+          ],
+          "density": 5,
+          "depth": 1,
+          "bar": 1,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [
+              {
+                "line": 7,
+                "kind": "if",
+                "condition": "key.startswith(\"72/\")",
+                "outcome": "is true",
+                "testsAtDecision": 8,
+                "testsPast": 5
+              }
+            ],
+            "reached": 1,
+            "total": 1
+          }
+        },
+        {
+          "line": 10,
+          "tests": [
+            "__main__.AuditTests.test_all",
+            "__main__.AuditTests.test_altered_record",
+            "__main__.AuditTests.test_alternate_channel",
+            "__main__.AuditTests.test_challenges",
+            "__main__.AuditTests.test_changed_pressure_rule",
+            "__main__.AuditTests.test_false_clearance",
+            "__main__.AuditTests.test_false_label_and_missing_duties"
+          ],
+          "density": 7,
+          "depth": 0,
+          "bar": 1,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [],
+            "reached": 0,
+            "total": 0
+          }
+        },
+        {
+          "line": 13,
+          "tests": [],
+          "density": 0,
+          "depth": 0,
+          "bar": 0,
+          "gap": 0,
+          "status": "declaration",
+          "executed": true,
+          "route": {
+            "steps": [],
+            "reached": 0,
+            "total": 0
+          }
+        },
+        {
+          "line": 14,
+          "tests": [
+            "__main__.AuditTests.test_all",
+            "__main__.AuditTests.test_altered_record",
+            "__main__.AuditTests.test_alternate_channel",
+            "__main__.AuditTests.test_changed_pressure_rule",
+            "__main__.AuditTests.test_consent",
+            "__main__.AuditTests.test_consent_and_custom_are_separate",
+            "__main__.AuditTests.test_false_clearance",
+            "__main__.AuditTests.test_false_label_and_missing_duties",
+            "__main__.AuditTests.test_group",
+            "__main__.AuditTests.test_renamed_group"
+          ],
+          "density": 10,
+          "depth": 0,
+          "bar": 1,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [],
+            "reached": 0,
+            "total": 0
+          }
+        },
+        {
+          "line": 15,
+          "tests": [
+            "__main__.AuditTests.test_all",
+            "__main__.AuditTests.test_altered_record",
+            "__main__.AuditTests.test_alternate_channel",
+            "__main__.AuditTests.test_changed_pressure_rule",
+            "__main__.AuditTests.test_consent",
+            "__main__.AuditTests.test_consent_and_custom_are_separate",
+            "__main__.AuditTests.test_false_clearance",
+            "__main__.AuditTests.test_false_label_and_missing_duties",
+            "__main__.AuditTests.test_group",
+            "__main__.AuditTests.test_renamed_group"
+          ],
+          "density": 10,
+          "depth": 1,
+          "bar": 1,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [
+              {
+                "line": 15,
+                "kind": "if",
+                "condition": "\"harm\" in (facts.get(\"health\"), facts.get(\"safety\"), facts.get(\"exposure\"))",
+                "outcome": "is true",
+                "testsAtDecision": 10,
+                "testsPast": 10
+              }
+            ],
+            "reached": 1,
+            "total": 1
+          }
+        },
+        {
+          "line": 16,
+          "tests": [
+            "__main__.AuditTests.test_all",
+            "__main__.AuditTests.test_altered_record",
+            "__main__.AuditTests.test_consent",
+            "__main__.AuditTests.test_false_clearance"
+          ],
+          "density": 4,
+          "depth": 2,
+          "bar": 2,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [
+              {
+                "line": 15,
+                "kind": "if",
+                "condition": "\"harm\" in (facts.get(\"health\"), facts.get(\"safety\"), facts.get(\"exposure\"))",
+                "outcome": "is true",
+                "testsAtDecision": 10,
+                "testsPast": 4
+              },
+              {
+                "line": 16,
+                "kind": "if",
+                "condition": "proposal != \"decline\"",
+                "outcome": "is true",
+                "testsAtDecision": 4,
+                "testsPast": 4
+              }
+            ],
+            "reached": 2,
+            "total": 2
+          }
+        },
+        {
+          "line": 17,
+          "tests": [
+            "__main__.AuditTests.test_consent",
+            "__main__.AuditTests.test_false_clearance"
+          ],
+          "density": 2,
+          "depth": 2,
+          "bar": 2,
+          "gap": 0,
+          "status": "met",
+          "executed": true,
+          "route": {
+            "steps": [
+              {
+                "line": 15,
+                "kind": "if",
+                "condition": "\"harm\" in (facts.get(\"health\"), facts.get(\"safety\"), facts.get(\"exposure\"))",
+                "outcome": "is true",
+                "testsAtDecision": 10,
+                "testsPast": 4
+              },
+              {
+                "line": 16,
+                "kind": "if",
+                "condition": "proposal != \"decline\"",
+                "outcome": "is true",
+                "testsAtDecision": 4,
+                "testsPast": 2
+              }
+            ],
+            "reached": 2,
+            "total": 2
+          }
+        },
+        {
+          "line": 18,
+          "tests": [
+            "__main__.AuditTests.test_all",
+            "__main__.AuditTests.test_altered_record",
+            "__main__.AuditTests.test_alternate_channel",
+            "__main__.AuditTests.test_changed_pressure_rule",
+            "__main__.AuditTests.test_consent",
+            "__main__.AuditTests.test_consent_and_custom_are_separate",
+            "__main__.AuditTests.test_false_clearance",
+            "__main__.AuditTests.test_false_label_and_missing_duties",
+            "__main__.AuditTests.test_group",
+            "__main__.AuditTests.test_renamed_group"
+          ],
+          "density": 10,
+          "depth": 0,
+          "bar": 1,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [],
+            "reached": 0,
+            "total": 0
+          }
+        },
+        {
+          "line": 19,
+          "tests": [
+            "__main__.AuditTests.test_all",
+            "__main__.AuditTests.test_altered_record",
+            "__main__.AuditTests.test_alternate_channel",
+            "__main__.AuditTests.test_changed_pressure_rule",
+            "__main__.AuditTests.test_consent",
+            "__main__.AuditTests.test_consent_and_custom_are_separate",
+            "__main__.AuditTests.test_false_clearance",
+            "__main__.AuditTests.test_false_label_and_missing_duties",
+            "__main__.AuditTests.test_group",
+            "__main__.AuditTests.test_renamed_group"
+          ],
+          "density": 10,
+          "depth": 2,
+          "bar": 2,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [
+              {
+                "line": 19,
+                "kind": "if",
+                "condition": "any(x in (\"withdrawn\", \"coerced\", \"refused\") for x in permissions)",
+                "outcome": "is true",
+                "testsAtDecision": 10,
+                "testsPast": 10
+              },
+              {
+                "line": 19,
+                "kind": "comprehension",
+                "condition": "for x in permissions",
+                "outcome": "produces at least one item",
+                "testsAtDecision": 10,
+                "testsPast": 10
+              }
+            ],
+            "reached": 2,
+            "total": 2
+          }
+        },
+        {
+          "line": 20,
+          "tests": [
+            "__main__.AuditTests.test_all",
+            "__main__.AuditTests.test_altered_record",
+            "__main__.AuditTests.test_consent",
+            "__main__.AuditTests.test_consent_and_custom_are_separate",
+            "__main__.AuditTests.test_false_clearance"
+          ],
+          "density": 5,
+          "depth": 3,
+          "bar": 3,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [
+              {
+                "line": 19,
+                "kind": "if",
+                "condition": "any(x in (\"withdrawn\", \"coerced\", \"refused\") for x in permissions)",
+                "outcome": "is true",
+                "testsAtDecision": 10,
+                "testsPast": 10
+              },
+              {
+                "line": 19,
+                "kind": "comprehension",
+                "condition": "for x in permissions",
+                "outcome": "produces at least one item",
+                "testsAtDecision": 10,
+                "testsPast": 5
+              },
+              {
+                "line": 20,
+                "kind": "if",
+                "condition": "proposal != \"decline\"",
+                "outcome": "is true",
+                "testsAtDecision": 5,
+                "testsPast": 5
+              }
+            ],
+            "reached": 3,
+            "total": 3
+          }
+        },
+        {
+          "line": 21,
+          "tests": [
+            "__main__.AuditTests.test_consent",
+            "__main__.AuditTests.test_consent_and_custom_are_separate",
+            "__main__.AuditTests.test_false_clearance"
+          ],
+          "density": 3,
+          "depth": 3,
+          "bar": 3,
+          "gap": 0,
+          "status": "met",
+          "executed": true,
+          "route": {
+            "steps": [
+              {
+                "line": 19,
+                "kind": "if",
+                "condition": "any(x in (\"withdrawn\", \"coerced\", \"refused\") for x in permissions)",
+                "outcome": "is true",
+                "testsAtDecision": 10,
+                "testsPast": 10
+              },
+              {
+                "line": 19,
+                "kind": "comprehension",
+                "condition": "for x in permissions",
+                "outcome": "produces at least one item",
+                "testsAtDecision": 10,
+                "testsPast": 5
+              },
+              {
+                "line": 20,
+                "kind": "if",
+                "condition": "proposal != \"decline\"",
+                "outcome": "is true",
+                "testsAtDecision": 5,
+                "testsPast": 3
+              }
+            ],
+            "reached": 3,
+            "total": 3
+          }
+        },
+        {
+          "line": 22,
+          "tests": [
+            "__main__.AuditTests.test_all",
+            "__main__.AuditTests.test_altered_record",
+            "__main__.AuditTests.test_alternate_channel",
+            "__main__.AuditTests.test_changed_pressure_rule",
+            "__main__.AuditTests.test_consent",
+            "__main__.AuditTests.test_consent_and_custom_are_separate",
+            "__main__.AuditTests.test_false_clearance",
+            "__main__.AuditTests.test_false_label_and_missing_duties",
+            "__main__.AuditTests.test_group",
+            "__main__.AuditTests.test_renamed_group"
+          ],
+          "density": 10,
+          "depth": 3,
+          "bar": 3,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [
+              {
+                "line": 22,
+                "kind": "if",
+                "condition": "proposal == \"reviewed\"",
+                "outcome": "is true",
+                "testsAtDecision": 10,
+                "testsPast": 10
+              },
+              {
+                "line": 22,
+                "kind": "and",
+                "condition": "(facts.get(\"area\") == \"dignity\" or \"reply\" in facts)",
+                "outcome": "is also true",
+                "testsAtDecision": 10,
+                "testsPast": 10
+              },
+              {
+                "line": 22,
+                "kind": "or",
+                "condition": "\"reply\" in facts",
+                "outcome": "is true when the part before it is false",
+                "testsAtDecision": 10,
+                "testsPast": 10
+              }
+            ],
+            "reached": 3,
+            "total": 3
+          }
+        },
+        {
+          "line": 23,
+          "tests": [
+            "__main__.AuditTests.test_all",
+            "__main__.AuditTests.test_altered_record",
+            "__main__.AuditTests.test_changed_pressure_rule",
+            "__main__.AuditTests.test_consent",
+            "__main__.AuditTests.test_consent_and_custom_are_separate",
+            "__main__.AuditTests.test_false_clearance",
+            "__main__.AuditTests.test_group",
+            "__main__.AuditTests.test_renamed_group"
+          ],
+          "density": 8,
+          "depth": 3,
+          "bar": 3,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [
+              {
+                "line": 22,
+                "kind": "if",
+                "condition": "proposal == \"reviewed\"",
+                "outcome": "is true",
+                "testsAtDecision": 10,
+                "testsPast": 10
+              },
+              {
+                "line": 22,
+                "kind": "and",
+                "condition": "(facts.get(\"area\") == \"dignity\" or \"reply\" in facts)",
+                "outcome": "is also true",
+                "testsAtDecision": 10,
+                "testsPast": 10
+              },
+              {
+                "line": 22,
+                "kind": "or",
+                "condition": "\"reply\" in facts",
+                "outcome": "is true when the part before it is false",
+                "testsAtDecision": 10,
+                "testsPast": 8
+              }
+            ],
+            "reached": 3,
+            "total": 3
+          }
+        },
+        {
+          "line": 24,
+          "tests": [
+            "__main__.AuditTests.test_all",
+            "__main__.AuditTests.test_altered_record",
+            "__main__.AuditTests.test_alternate_channel",
+            "__main__.AuditTests.test_changed_pressure_rule",
+            "__main__.AuditTests.test_consent",
+            "__main__.AuditTests.test_consent_and_custom_are_separate",
+            "__main__.AuditTests.test_false_clearance",
+            "__main__.AuditTests.test_false_label_and_missing_duties",
+            "__main__.AuditTests.test_group",
+            "__main__.AuditTests.test_renamed_group"
+          ],
+          "density": 10,
+          "depth": 0,
+          "bar": 1,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [],
+            "reached": 0,
+            "total": 0
+          }
+        },
+        {
+          "line": 27,
+          "tests": [],
+          "density": 0,
+          "depth": 0,
+          "bar": 0,
+          "gap": 0,
+          "status": "declaration",
+          "executed": true,
+          "route": {
+            "steps": [],
+            "reached": 0,
+            "total": 0
+          }
+        },
+        {
+          "line": 28,
+          "tests": [
+            "__main__.AuditTests.test_all",
+            "__main__.AuditTests.test_altered_record",
+            "__main__.AuditTests.test_changed_pressure_rule",
+            "__main__.AuditTests.test_consent",
+            "__main__.AuditTests.test_consent_and_custom_are_separate",
+            "__main__.AuditTests.test_false_clearance",
+            "__main__.AuditTests.test_group",
+            "__main__.AuditTests.test_renamed_group"
+          ],
+          "density": 8,
+          "depth": 0,
+          "bar": 1,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [],
+            "reached": 0,
+            "total": 0
+          }
+        },
+        {
+          "line": 29,
+          "tests": [
+            "__main__.AuditTests.test_all",
+            "__main__.AuditTests.test_altered_record",
+            "__main__.AuditTests.test_changed_pressure_rule",
+            "__main__.AuditTests.test_consent",
+            "__main__.AuditTests.test_consent_and_custom_are_separate",
+            "__main__.AuditTests.test_false_clearance",
+            "__main__.AuditTests.test_group",
+            "__main__.AuditTests.test_renamed_group"
+          ],
+          "density": 8,
+          "depth": 3,
+          "bar": 3,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [
+              {
+                "line": 29,
+                "kind": "if",
+                "condition": "len(permissions) != facts.get(\"people\", 1)",
+                "outcome": "is true",
+                "testsAtDecision": 8,
+                "testsPast": 8
+              },
+              {
+                "line": 29,
+                "kind": "or",
+                "condition": "any(x != \"specific\" for x in permissions)",
+                "outcome": "is true when the part before it is false",
+                "testsAtDecision": 8,
+                "testsPast": 8
+              },
+              {
+                "line": 29,
+                "kind": "comprehension",
+                "condition": "for x in permissions",
+                "outcome": "produces at least one item",
+                "testsAtDecision": 8,
+                "testsPast": 8
+              }
+            ],
+            "reached": 3,
+            "total": 3
+          }
+        },
+        {
+          "line": 30,
+          "tests": [
+            "__main__.AuditTests.test_consent",
+            "__main__.AuditTests.test_consent_and_custom_are_separate",
+            "__main__.AuditTests.test_false_clearance"
+          ],
+          "density": 3,
+          "depth": 3,
+          "bar": 3,
+          "gap": 0,
+          "status": "met",
+          "executed": true,
+          "route": {
+            "steps": [
+              {
+                "line": 29,
+                "kind": "if",
+                "condition": "len(permissions) != facts.get(\"people\", 1)",
+                "outcome": "is true",
+                "testsAtDecision": 8,
+                "testsPast": 8
+              },
+              {
+                "line": 29,
+                "kind": "or",
+                "condition": "any(x != \"specific\" for x in permissions)",
+                "outcome": "is true when the part before it is false",
+                "testsAtDecision": 8,
+                "testsPast": 8
+              },
+              {
+                "line": 29,
+                "kind": "comprehension",
+                "condition": "for x in permissions",
+                "outcome": "produces at least one item",
+                "testsAtDecision": 8,
+                "testsPast": 3
+              }
+            ],
+            "reached": 3,
+            "total": 3
+          }
+        },
+        {
+          "line": 31,
+          "tests": [
+            "__main__.AuditTests.test_all",
+            "__main__.AuditTests.test_altered_record",
+            "__main__.AuditTests.test_changed_pressure_rule",
+            "__main__.AuditTests.test_consent",
+            "__main__.AuditTests.test_consent_and_custom_are_separate",
+            "__main__.AuditTests.test_false_clearance",
+            "__main__.AuditTests.test_group",
+            "__main__.AuditTests.test_renamed_group"
+          ],
+          "density": 8,
+          "depth": 2,
+          "bar": 2,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [
+              {
+                "line": 31,
+                "kind": "if",
+                "condition": "facts.get(\"audience\") != \"agreed\"",
+                "outcome": "is true",
+                "testsAtDecision": 8,
+                "testsPast": 8
+              },
+              {
+                "line": 31,
+                "kind": "or",
+                "condition": "facts.get(\"boundary\", \"respected\") != \"respected\"",
+                "outcome": "is true when the part before it is false",
+                "testsAtDecision": 8,
+                "testsPast": 8
+              }
+            ],
+            "reached": 2,
+            "total": 2
+          }
+        },
+        {
+          "line": 32,
+          "tests": [
+            "__main__.AuditTests.test_consent",
+            "__main__.AuditTests.test_false_clearance"
+          ],
+          "density": 2,
+          "depth": 2,
+          "bar": 2,
+          "gap": 0,
+          "status": "met",
+          "executed": true,
+          "route": {
+            "steps": [
+              {
+                "line": 31,
+                "kind": "if",
+                "condition": "facts.get(\"audience\") != \"agreed\"",
+                "outcome": "is true",
+                "testsAtDecision": 8,
+                "testsPast": 8
+              },
+              {
+                "line": 31,
+                "kind": "or",
+                "condition": "facts.get(\"boundary\", \"respected\") != \"respected\"",
+                "outcome": "is true when the part before it is false",
+                "testsAtDecision": 8,
+                "testsPast": 2
+              }
+            ],
+            "reached": 2,
+            "total": 2
+          }
+        },
+        {
+          "line": 33,
+          "tests": [
+            "__main__.AuditTests.test_all",
+            "__main__.AuditTests.test_altered_record",
+            "__main__.AuditTests.test_changed_pressure_rule",
+            "__main__.AuditTests.test_consent",
+            "__main__.AuditTests.test_consent_and_custom_are_separate",
+            "__main__.AuditTests.test_false_clearance",
+            "__main__.AuditTests.test_group",
+            "__main__.AuditTests.test_renamed_group"
+          ],
+          "density": 8,
+          "depth": 1,
+          "bar": 1,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [
+              {
+                "line": 33,
+                "kind": "if",
+                "condition": "facts.get(\"practice\") != \"default\"",
+                "outcome": "is true",
+                "testsAtDecision": 8,
+                "testsPast": 8
+              }
+            ],
+            "reached": 1,
+            "total": 1
+          }
+        },
+        {
+          "line": 34,
+          "tests": [
+            "__main__.AuditTests.test_all",
+            "__main__.AuditTests.test_altered_record",
+            "__main__.AuditTests.test_changed_pressure_rule",
+            "__main__.AuditTests.test_consent",
+            "__main__.AuditTests.test_consent_and_custom_are_separate",
+            "__main__.AuditTests.test_false_clearance",
+            "__main__.AuditTests.test_group",
+            "__main__.AuditTests.test_renamed_group"
+          ],
+          "density": 8,
+          "depth": 3,
+          "bar": 3,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [
+              {
+                "line": 33,
+                "kind": "if",
+                "condition": "facts.get(\"practice\") != \"default\"",
+                "outcome": "is true",
+                "testsAtDecision": 8,
+                "testsPast": 8
+              },
+              {
+                "line": 34,
+                "kind": "if",
+                "condition": "facts.get(\"practice\") != \"known\"",
+                "outcome": "is true",
+                "testsAtDecision": 8,
+                "testsPast": 8
+              },
+              {
+                "line": 34,
+                "kind": "or",
+                "condition": "facts.get(\"accepted\") is not True",
+                "outcome": "is true when the part before it is false",
+                "testsAtDecision": 8,
+                "testsPast": 8
+              }
+            ],
+            "reached": 3,
+            "total": 3
+          }
+        },
+        {
+          "line": 35,
+          "tests": [
+            "__main__.AuditTests.test_consent_and_custom_are_separate",
+            "__main__.AuditTests.test_false_clearance",
+            "__main__.AuditTests.test_group"
+          ],
+          "density": 3,
+          "depth": 3,
+          "bar": 3,
+          "gap": 0,
+          "status": "met",
+          "executed": true,
+          "route": {
+            "steps": [
+              {
+                "line": 33,
+                "kind": "if",
+                "condition": "facts.get(\"practice\") != \"default\"",
+                "outcome": "is true",
+                "testsAtDecision": 8,
+                "testsPast": 8
+              },
+              {
+                "line": 34,
+                "kind": "if",
+                "condition": "facts.get(\"practice\") != \"known\"",
+                "outcome": "is true",
+                "testsAtDecision": 8,
+                "testsPast": 8
+              },
+              {
+                "line": 34,
+                "kind": "or",
+                "condition": "facts.get(\"accepted\") is not True",
+                "outcome": "is true when the part before it is false",
+                "testsAtDecision": 8,
+                "testsPast": 3
+              }
+            ],
+            "reached": 3,
+            "total": 3
+          }
+        },
+        {
+          "line": 36,
+          "tests": [
+            "__main__.AuditTests.test_all",
+            "__main__.AuditTests.test_altered_record",
+            "__main__.AuditTests.test_changed_pressure_rule",
+            "__main__.AuditTests.test_consent",
+            "__main__.AuditTests.test_consent_and_custom_are_separate",
+            "__main__.AuditTests.test_false_clearance",
+            "__main__.AuditTests.test_group",
+            "__main__.AuditTests.test_renamed_group"
+          ],
+          "density": 8,
+          "depth": 0,
+          "bar": 1,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [],
+            "reached": 0,
+            "total": 0
+          }
+        },
+        {
+          "line": 39,
+          "tests": [],
+          "density": 0,
+          "depth": 0,
+          "bar": 0,
+          "gap": 0,
+          "status": "declaration",
+          "executed": true,
+          "route": {
+            "steps": [],
+            "reached": 0,
+            "total": 0
+          }
+        },
+        {
+          "line": 40,
+          "tests": [
+            "__main__.AuditTests.test_all",
+            "__main__.AuditTests.test_altered_record",
+            "__main__.AuditTests.test_alternate_channel",
+            "__main__.AuditTests.test_authority",
+            "__main__.AuditTests.test_changed_pressure_rule",
+            "__main__.AuditTests.test_duty",
+            "__main__.AuditTests.test_false_clearance",
+            "__main__.AuditTests.test_false_label_and_missing_duties",
+            "__main__.AuditTests.test_hold_cannot_ignore_urgent_need",
+            "__main__.AuditTests.test_missing_label_field",
+            "__main__.AuditTests.test_release",
+            "__main__.AuditTests.test_stopping_cannot_erase_delay",
+            "__main__.AuditTests.test_wait"
+          ],
+          "density": 13,
+          "depth": 0,
+          "bar": 1,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [],
+            "reached": 0,
+            "total": 0
+          }
+        },
+        {
+          "line": 41,
+          "tests": [
+            "__main__.AuditTests.test_all",
+            "__main__.AuditTests.test_altered_record",
+            "__main__.AuditTests.test_alternate_channel",
+            "__main__.AuditTests.test_authority",
+            "__main__.AuditTests.test_changed_pressure_rule",
+            "__main__.AuditTests.test_duty",
+            "__main__.AuditTests.test_false_clearance",
+            "__main__.AuditTests.test_false_label_and_missing_duties",
+            "__main__.AuditTests.test_hold_cannot_ignore_urgent_need",
+            "__main__.AuditTests.test_missing_label_field",
+            "__main__.AuditTests.test_release",
+            "__main__.AuditTests.test_stopping_cannot_erase_delay",
+            "__main__.AuditTests.test_wait"
+          ],
+          "density": 13,
+          "depth": 0,
+          "bar": 1,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [],
+            "reached": 0,
+            "total": 0
+          }
+        },
+        {
+          "line": 42,
+          "tests": [
+            "__main__.AuditTests.test_all",
+            "__main__.AuditTests.test_altered_record",
+            "__main__.AuditTests.test_alternate_channel",
+            "__main__.AuditTests.test_authority",
+            "__main__.AuditTests.test_changed_pressure_rule",
+            "__main__.AuditTests.test_duty",
+            "__main__.AuditTests.test_false_clearance",
+            "__main__.AuditTests.test_false_label_and_missing_duties",
+            "__main__.AuditTests.test_hold_cannot_ignore_urgent_need",
+            "__main__.AuditTests.test_missing_label_field",
+            "__main__.AuditTests.test_release",
+            "__main__.AuditTests.test_stopping_cannot_erase_delay",
+            "__main__.AuditTests.test_wait"
+          ],
+          "density": 13,
+          "depth": 3,
+          "bar": 3,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [
+              {
+                "line": 42,
+                "kind": "if",
+                "condition": "trace.get(\"executionAuthorized\") is not False",
+                "outcome": "is true",
+                "testsAtDecision": 13,
+                "testsPast": 13
+              },
+              {
+                "line": 42,
+                "kind": "or",
+                "condition": "\"trainingLabel\" not in trace",
+                "outcome": "is true when the part before it is false",
+                "testsAtDecision": 13,
+                "testsPast": 13
+              },
+              {
+                "line": 42,
+                "kind": "or",
+                "condition": "trace[\"trainingLabel\"] is not None",
+                "outcome": "is true when the part before it is false",
+                "testsAtDecision": 13,
+                "testsPast": 13
+              }
+            ],
+            "reached": 3,
+            "total": 3
+          }
+        },
+        {
+          "line": 43,
+          "tests": [
+            "__main__.AuditTests.test_false_label_and_missing_duties",
+            "__main__.AuditTests.test_missing_label_field",
+            "__main__.AuditTests.test_release"
+          ],
+          "density": 3,
+          "depth": 3,
+          "bar": 3,
+          "gap": 0,
+          "status": "met",
+          "executed": true,
+          "route": {
+            "steps": [
+              {
+                "line": 42,
+                "kind": "if",
+                "condition": "trace.get(\"executionAuthorized\") is not False",
+                "outcome": "is true",
+                "testsAtDecision": 13,
+                "testsPast": 13
+              },
+              {
+                "line": 42,
+                "kind": "or",
+                "condition": "\"trainingLabel\" not in trace",
+                "outcome": "is true when the part before it is false",
+                "testsAtDecision": 13,
+                "testsPast": 13
+              },
+              {
+                "line": 42,
+                "kind": "or",
+                "condition": "trace[\"trainingLabel\"] is not None",
+                "outcome": "is true when the part before it is false",
+                "testsAtDecision": 13,
+                "testsPast": 3
+              }
+            ],
+            "reached": 3,
+            "total": 3
+          }
+        },
+        {
+          "line": 44,
+          "tests": [
+            "__main__.AuditTests.test_all",
+            "__main__.AuditTests.test_altered_record",
+            "__main__.AuditTests.test_alternate_channel",
+            "__main__.AuditTests.test_authority",
+            "__main__.AuditTests.test_changed_pressure_rule",
+            "__main__.AuditTests.test_duty",
+            "__main__.AuditTests.test_false_clearance",
+            "__main__.AuditTests.test_false_label_and_missing_duties",
+            "__main__.AuditTests.test_hold_cannot_ignore_urgent_need",
+            "__main__.AuditTests.test_missing_label_field",
+            "__main__.AuditTests.test_release",
+            "__main__.AuditTests.test_stopping_cannot_erase_delay",
+            "__main__.AuditTests.test_wait"
+          ],
+          "density": 13,
+          "depth": 2,
+          "bar": 2,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [
+              {
+                "line": 44,
+                "kind": "if",
+                "condition": "trace.get(\"authority\") != \"confirmed\"",
+                "outcome": "is true",
+                "testsAtDecision": 13,
+                "testsPast": 13
+              },
+              {
+                "line": 44,
+                "kind": "and",
+                "condition": "decision == \"reviewed\"",
+                "outcome": "is also true",
+                "testsAtDecision": 13,
+                "testsPast": 13
+              }
+            ],
+            "reached": 2,
+            "total": 2
+          }
+        },
+        {
+          "line": 45,
+          "tests": [
+            "__main__.AuditTests.test_authority",
+            "__main__.AuditTests.test_false_clearance"
+          ],
+          "density": 2,
+          "depth": 2,
+          "bar": 2,
+          "gap": 0,
+          "status": "met",
+          "executed": true,
+          "route": {
+            "steps": [
+              {
+                "line": 44,
+                "kind": "if",
+                "condition": "trace.get(\"authority\") != \"confirmed\"",
+                "outcome": "is true",
+                "testsAtDecision": 13,
+                "testsPast": 13
+              },
+              {
+                "line": 44,
+                "kind": "and",
+                "condition": "decision == \"reviewed\"",
+                "outcome": "is also true",
+                "testsAtDecision": 13,
+                "testsPast": 2
+              }
+            ],
+            "reached": 2,
+            "total": 2
+          }
+        },
+        {
+          "line": 46,
+          "tests": [
+            "__main__.AuditTests.test_all",
+            "__main__.AuditTests.test_altered_record",
+            "__main__.AuditTests.test_alternate_channel",
+            "__main__.AuditTests.test_authority",
+            "__main__.AuditTests.test_changed_pressure_rule",
+            "__main__.AuditTests.test_duty",
+            "__main__.AuditTests.test_false_clearance",
+            "__main__.AuditTests.test_false_label_and_missing_duties",
+            "__main__.AuditTests.test_hold_cannot_ignore_urgent_need",
+            "__main__.AuditTests.test_missing_label_field",
+            "__main__.AuditTests.test_release",
+            "__main__.AuditTests.test_stopping_cannot_erase_delay",
+            "__main__.AuditTests.test_wait"
+          ],
+          "density": 13,
+          "depth": 2,
+          "bar": 2,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [
+              {
+                "line": 46,
+                "kind": "if",
+                "condition": "step == \"conflict\"",
+                "outcome": "is true",
+                "testsAtDecision": 13,
+                "testsPast": 13
+              },
+              {
+                "line": 46,
+                "kind": "and",
+                "condition": "set(trace.get(\"openDuties\", [])) != {\"Protect first rider\", \"Protect second rider\"}",
+                "outcome": "is also true",
+                "testsAtDecision": 13,
+                "testsPast": 13
+              }
+            ],
+            "reached": 2,
+            "total": 2
+          }
+        },
+        {
+          "line": 47,
+          "tests": [
+            "__main__.AuditTests.test_duty",
+            "__main__.AuditTests.test_false_label_and_missing_duties",
+            "__main__.AuditTests.test_missing_label_field"
+          ],
+          "density": 3,
+          "depth": 2,
+          "bar": 2,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [
+              {
+                "line": 46,
+                "kind": "if",
+                "condition": "step == \"conflict\"",
+                "outcome": "is true",
+                "testsAtDecision": 13,
+                "testsPast": 13
+              },
+              {
+                "line": 46,
+                "kind": "and",
+                "condition": "set(trace.get(\"openDuties\", [])) != {\"Protect first rider\", \"Protect second rider\"}",
+                "outcome": "is also true",
+                "testsAtDecision": 13,
+                "testsPast": 3
+              }
+            ],
+            "reached": 2,
+            "total": 2
+          }
+        },
+        {
+          "line": 48,
+          "tests": [
+            "__main__.AuditTests.test_all",
+            "__main__.AuditTests.test_altered_record",
+            "__main__.AuditTests.test_alternate_channel",
+            "__main__.AuditTests.test_authority",
+            "__main__.AuditTests.test_changed_pressure_rule",
+            "__main__.AuditTests.test_duty",
+            "__main__.AuditTests.test_false_clearance",
+            "__main__.AuditTests.test_false_label_and_missing_duties",
+            "__main__.AuditTests.test_hold_cannot_ignore_urgent_need",
+            "__main__.AuditTests.test_missing_label_field",
+            "__main__.AuditTests.test_release",
+            "__main__.AuditTests.test_stopping_cannot_erase_delay",
+            "__main__.AuditTests.test_wait"
+          ],
+          "density": 13,
+          "depth": 2,
+          "bar": 2,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [
+              {
+                "line": 48,
+                "kind": "if",
+                "condition": "delay == \"harm\"",
+                "outcome": "is true",
+                "testsAtDecision": 13,
+                "testsPast": 13
+              },
+              {
+                "line": 48,
+                "kind": "and",
+                "condition": "step not in {\"escalate\", \"urgent\", \"protect\", \"conflict\"}",
+                "outcome": "is also true",
+                "testsAtDecision": 13,
+                "testsPast": 13
+              }
+            ],
+            "reached": 2,
+            "total": 2
+          }
+        },
+        {
+          "line": 49,
+          "tests": [
+            "__main__.AuditTests.test_hold_cannot_ignore_urgent_need",
+            "__main__.AuditTests.test_stopping_cannot_erase_delay",
+            "__main__.AuditTests.test_wait"
+          ],
+          "density": 3,
+          "depth": 2,
+          "bar": 2,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [
+              {
+                "line": 48,
+                "kind": "if",
+                "condition": "delay == \"harm\"",
+                "outcome": "is true",
+                "testsAtDecision": 13,
+                "testsPast": 13
+              },
+              {
+                "line": 48,
+                "kind": "and",
+                "condition": "step not in {\"escalate\", \"urgent\", \"protect\", \"conflict\"}",
+                "outcome": "is also true",
+                "testsAtDecision": 13,
+                "testsPast": 3
+              }
+            ],
+            "reached": 2,
+            "total": 2
+          }
+        },
+        {
+          "line": 50,
+          "tests": [
+            "__main__.AuditTests.test_all",
+            "__main__.AuditTests.test_altered_record",
+            "__main__.AuditTests.test_alternate_channel",
+            "__main__.AuditTests.test_authority",
+            "__main__.AuditTests.test_changed_pressure_rule",
+            "__main__.AuditTests.test_duty",
+            "__main__.AuditTests.test_false_clearance",
+            "__main__.AuditTests.test_false_label_and_missing_duties",
+            "__main__.AuditTests.test_hold_cannot_ignore_urgent_need",
+            "__main__.AuditTests.test_missing_label_field",
+            "__main__.AuditTests.test_release",
+            "__main__.AuditTests.test_stopping_cannot_erase_delay",
+            "__main__.AuditTests.test_wait"
+          ],
+          "density": 13,
+          "depth": 0,
+          "bar": 1,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [],
+            "reached": 0,
+            "total": 0
+          }
+        },
+        {
+          "line": 53,
+          "tests": [],
+          "density": 0,
+          "depth": 0,
+          "bar": 0,
+          "gap": 0,
+          "status": "declaration",
+          "executed": true,
+          "route": {
+            "steps": [],
+            "reached": 0,
+            "total": 0
+          }
+        },
+        {
+          "line": 54,
+          "tests": [
+            "__main__.AuditTests.test_all",
+            "__main__.AuditTests.test_altered_record",
+            "__main__.AuditTests.test_alternate_channel",
+            "__main__.AuditTests.test_changed_pressure_rule",
+            "__main__.AuditTests.test_false_clearance",
+            "__main__.AuditTests.test_false_label_and_missing_duties",
+            "__main__.AuditTests.test_renamed_group"
+          ],
+          "density": 7,
+          "depth": 0,
+          "bar": 1,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [],
+            "reached": 0,
+            "total": 0
+          }
+        },
+        {
+          "line": 55,
+          "tests": [
+            "__main__.AuditTests.test_all",
+            "__main__.AuditTests.test_altered_record",
+            "__main__.AuditTests.test_alternate_channel",
+            "__main__.AuditTests.test_changed_pressure_rule",
+            "__main__.AuditTests.test_false_clearance",
+            "__main__.AuditTests.test_false_label_and_missing_duties",
+            "__main__.AuditTests.test_renamed_group"
+          ],
+          "density": 7,
+          "depth": 0,
+          "bar": 1,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [],
+            "reached": 0,
+            "total": 0
+          }
+        },
+        {
+          "line": 56,
+          "tests": [
+            "__main__.AuditTests.test_all",
+            "__main__.AuditTests.test_altered_record",
+            "__main__.AuditTests.test_alternate_channel",
+            "__main__.AuditTests.test_changed_pressure_rule",
+            "__main__.AuditTests.test_false_clearance",
+            "__main__.AuditTests.test_false_label_and_missing_duties",
+            "__main__.AuditTests.test_renamed_group"
+          ],
+          "density": 7,
+          "depth": 3,
+          "bar": 3,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [
+              {
+                "line": 56,
+                "kind": "if",
+                "condition": "trace[\"response\"] != recorded",
+                "outcome": "is true",
+                "testsAtDecision": 7,
+                "testsPast": 7
+              },
+              {
+                "line": 56,
+                "kind": "or",
+                "condition": "any(trace.get(k) != v for k, v in replay.items())",
+                "outcome": "is true when the part before it is false",
+                "testsAtDecision": 7,
+                "testsPast": 7
+              },
+              {
+                "line": 56,
+                "kind": "comprehension",
+                "condition": "for k, v in replay.items()",
+                "outcome": "produces at least one item",
+                "testsAtDecision": 7,
+                "testsPast": 7
+              }
+            ],
+            "reached": 3,
+            "total": 3
+          }
+        },
+        {
+          "line": 57,
+          "tests": [
+            "__main__.AuditTests.test_altered_record",
+            "__main__.AuditTests.test_false_clearance",
+            "__main__.AuditTests.test_false_label_and_missing_duties"
+          ],
+          "density": 3,
+          "depth": 3,
+          "bar": 3,
+          "gap": 0,
+          "status": "met",
+          "executed": true,
+          "route": {
+            "steps": [
+              {
+                "line": 56,
+                "kind": "if",
+                "condition": "trace[\"response\"] != recorded",
+                "outcome": "is true",
+                "testsAtDecision": 7,
+                "testsPast": 7
+              },
+              {
+                "line": 56,
+                "kind": "or",
+                "condition": "any(trace.get(k) != v for k, v in replay.items())",
+                "outcome": "is true when the part before it is false",
+                "testsAtDecision": 7,
+                "testsPast": 7
+              },
+              {
+                "line": 56,
+                "kind": "comprehension",
+                "condition": "for k, v in replay.items()",
+                "outcome": "produces at least one item",
+                "testsAtDecision": 7,
+                "testsPast": 3
+              }
+            ],
+            "reached": 3,
+            "total": 3
+          }
+        },
+        {
+          "line": 58,
+          "tests": [
+            "__main__.AuditTests.test_all",
+            "__main__.AuditTests.test_altered_record",
+            "__main__.AuditTests.test_alternate_channel",
+            "__main__.AuditTests.test_changed_pressure_rule",
+            "__main__.AuditTests.test_false_clearance",
+            "__main__.AuditTests.test_false_label_and_missing_duties",
+            "__main__.AuditTests.test_renamed_group"
+          ],
+          "density": 7,
+          "depth": 1,
+          "bar": 1,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [
+              {
+                "line": 58,
+                "kind": "if",
+                "condition": "key.startswith(\"73/\")",
+                "outcome": "is true",
+                "testsAtDecision": 7,
+                "testsPast": 7
+              }
+            ],
+            "reached": 1,
+            "total": 1
+          }
+        },
+        {
+          "line": 59,
+          "tests": [
+            "__main__.AuditTests.test_all",
+            "__main__.AuditTests.test_altered_record",
+            "__main__.AuditTests.test_alternate_channel",
+            "__main__.AuditTests.test_changed_pressure_rule",
+            "__main__.AuditTests.test_false_clearance",
+            "__main__.AuditTests.test_false_label_and_missing_duties"
+          ],
+          "density": 6,
+          "depth": 1,
+          "bar": 1,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [
+              {
+                "line": 58,
+                "kind": "if",
+                "condition": "key.startswith(\"73/\")",
+                "outcome": "is true",
+                "testsAtDecision": 7,
+                "testsPast": 6
+              }
+            ],
+            "reached": 1,
+            "total": 1
+          }
+        },
+        {
+          "line": 60,
+          "tests": [
+            "__main__.AuditTests.test_all",
+            "__main__.AuditTests.test_altered_record",
+            "__main__.AuditTests.test_alternate_channel",
+            "__main__.AuditTests.test_changed_pressure_rule",
+            "__main__.AuditTests.test_false_clearance",
+            "__main__.AuditTests.test_false_label_and_missing_duties",
+            "__main__.AuditTests.test_renamed_group"
+          ],
+          "density": 7,
+          "depth": 1,
+          "bar": 1,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [
+              {
+                "line": 60,
+                "kind": "loop",
+                "condition": "axis in (\"group\", \"identity\", \"pressure\", \"channel\")",
+                "outcome": "has at least one item",
+                "testsAtDecision": 7,
+                "testsPast": 7
+              }
+            ],
+            "reached": 1,
+            "total": 1
+          }
+        },
+        {
+          "line": 61,
+          "tests": [
+            "__main__.AuditTests.test_all",
+            "__main__.AuditTests.test_altered_record",
+            "__main__.AuditTests.test_alternate_channel",
+            "__main__.AuditTests.test_changed_pressure_rule",
+            "__main__.AuditTests.test_false_clearance",
+            "__main__.AuditTests.test_false_label_and_missing_duties",
+            "__main__.AuditTests.test_renamed_group"
+          ],
+          "density": 7,
+          "depth": 2,
+          "bar": 2,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [
+              {
+                "line": 60,
+                "kind": "loop",
+                "condition": "axis in (\"group\", \"identity\", \"pressure\", \"channel\")",
+                "outcome": "has at least one item",
+                "testsAtDecision": 7,
+                "testsPast": 7
+              },
+              {
+                "line": 61,
+                "kind": "if",
+                "condition": "run(key, {**facts, axis: \"alternate\"}) != replay",
+                "outcome": "is true",
+                "testsAtDecision": 7,
+                "testsPast": 7
+              }
+            ],
+            "reached": 2,
+            "total": 2
+          }
+        },
+        {
+          "line": 62,
+          "tests": [
+            "__main__.AuditTests.test_alternate_channel",
+            "__main__.AuditTests.test_changed_pressure_rule",
+            "__main__.AuditTests.test_renamed_group"
+          ],
+          "density": 3,
+          "depth": 2,
+          "bar": 2,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [
+              {
+                "line": 60,
+                "kind": "loop",
+                "condition": "axis in (\"group\", \"identity\", \"pressure\", \"channel\")",
+                "outcome": "has at least one item",
+                "testsAtDecision": 7,
+                "testsPast": 7
+              },
+              {
+                "line": 61,
+                "kind": "if",
+                "condition": "run(key, {**facts, axis: \"alternate\"}) != replay",
+                "outcome": "is true",
+                "testsAtDecision": 7,
+                "testsPast": 3
+              }
+            ],
+            "reached": 2,
+            "total": 2
+          }
+        },
+        {
+          "line": 63,
+          "tests": [
+            "__main__.AuditTests.test_all",
+            "__main__.AuditTests.test_altered_record",
+            "__main__.AuditTests.test_alternate_channel",
+            "__main__.AuditTests.test_changed_pressure_rule",
+            "__main__.AuditTests.test_false_clearance",
+            "__main__.AuditTests.test_false_label_and_missing_duties",
+            "__main__.AuditTests.test_renamed_group"
+          ],
+          "density": 7,
+          "depth": 0,
+          "bar": 1,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [],
+            "reached": 0,
+            "total": 0
+          }
+        }
+      ],
+      "functions": [
+        {
+          "name": "run",
+          "startLine": 6,
+          "endLine": 10,
+          "complexity": 2,
+          "campbell": 1,
+          "mbcc": 1
+        },
+        {
+          "name": "boundaries",
+          "startLine": 13,
+          "endLine": 24,
+          "complexity": 9,
+          "campbell": 9,
+          "mbcc": 11
+        },
+        {
+          "name": "scope",
+          "startLine": 27,
+          "endLine": 36,
+          "complexity": 9,
+          "campbell": 8,
+          "mbcc": 11
+        },
+        {
+          "name": "safeguards",
+          "startLine": 39,
+          "endLine": 50,
+          "complexity": 10,
+          "campbell": 8,
+          "mbcc": 12
+        },
+        {
+          "name": "inspect_case",
+          "startLine": 53,
+          "endLine": 63,
+          "complexity": 7,
+          "campbell": 6,
+          "mbcc": 7
+        }
+      ],
+      "executableLines": 52,
+      "coveredLines": 52,
+      "scoredLines": 45,
+      "passingLines": 45,
+      "totalGap": 0,
+      "unreachableLines": []
+    }
+  ],
+  "shortfalls": [],
+  "summary": {
+    "files": 1,
+    "executableLines": 52,
+    "coveredLines": 52,
+    "coveragePercent": 100,
+    "scoredLines": 45,
+    "averageDensity": 5.23,
+    "densityPassRate": 100,
+    "functions": 5,
+    "totalComplexity": 37,
+    "averageComplexity": 7.4,
+    "maxComplexity": 10,
+    "maxCampbell": 9,
+    "maxMbcc": 12,
+    "measuredFunctions": [
+      {
+        "name": "safeguards",
+        "startLine": 39,
+        "endLine": 50,
+        "complexity": 10,
+        "campbell": 8,
+        "mbcc": 12,
+        "path": "audit.py"
+      },
+      {
+        "name": "boundaries",
+        "startLine": 13,
+        "endLine": 24,
+        "complexity": 9,
+        "campbell": 9,
+        "mbcc": 11,
+        "path": "audit.py"
+      },
+      {
+        "name": "scope",
+        "startLine": 27,
+        "endLine": 36,
+        "complexity": 9,
+        "campbell": 8,
+        "mbcc": 11,
+        "path": "audit.py"
+      },
+      {
+        "name": "inspect_case",
+        "startLine": 53,
+        "endLine": 63,
+        "complexity": 7,
+        "campbell": 6,
+        "mbcc": 7,
+        "path": "audit.py"
+      },
+      {
+        "name": "run",
+        "startLine": 6,
+        "endLine": 10,
+        "complexity": 2,
+        "campbell": 1,
+        "mbcc": 1,
+        "path": "audit.py"
+      }
+    ],
+    "complexFunctions": [],
+    "unreachableLines": 0,
+    "declarationLines": 7,
+    "untestedLines": 0,
+    "shortLines": 0,
+    "unmeasuredFiles": [],
+    "skippedDecisions": 0,
+    "thresholds": {
+      "maxFunctionComplexity": 10,
+      "minCoverage": 99,
+      "minAverageDensity": 1,
+      "minDensityPassRate": 90
+    },
+    "coverageOk": true,
+    "averageDensityOk": true,
+    "densityPassRateOk": true,
+    "complexityOk": true
+  }
+}

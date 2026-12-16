@@ -1,0 +1,23 @@
+{
+  "../wbs-7.2/wbs-7.2-v6.zip": {
+    "sha256": "a1b1c814b638221bcfd969601767baf5e697bcc6ded1d377b7bb2babea13ab88",
+    "members": {
+      "cases.json": "efb0b3fe1279d41cc316c7fe79d5a735da569909cde6959aa2fa52fae1e5acaa",
+      "focus.py": "f0a14479bb608c543b6cabee3aa834ae2d35175f2f87014a17d09fd2d991f95d",
+      "README.txt": "0782e8f037b97985af9054cef89726da0dba635618737b4b7652d44fee448366",
+      "recorded/trace.json": "af2e07ddff33a8e775228d81816a710cf0e67c20ddc643c35f662f64304e3adc",
+      "recorded/actual.json": "e5e29fa212de13ff3ecc7b95bb3affc31c83c4ea3ebba6e7be62e341751aa748"
+    }
+  },
+  "../wbs-7.3/wbs-7.3-v1.zip": {
+    "sha256": "8d60a97dabc911240db094bb5f68f355757b89a202ae8dc1f8b93dcc6e88526a",
+    "members": {
+      "families.json": "c389e095095fb15a8a2c6a95162edb96fb13430adeccdb1179f6e9b75c01c07d",
+      "focus.py": "f0a14479bb608c543b6cabee3aa834ae2d35175f2f87014a17d09fd2d991f95d",
+      "curriculum.py": "e8195b26d45b19c1a735f32c676110a2f3233e14f75c4b1baca81156daf7e3ed",
+      "protocol.txt": "dcc650b2874b9b8ef57b832968ffd37f56298845a72c5c71ba14bf17dbf9910e",
+      "recorded/trace.json": "7ffba5e6d69abc8fc764ed012e68fa77ed3f09e8a96535f4928e2670278bf06b",
+      "recorded/actual.json": "a6da84f4950baed64163cad2b6a8eb1512df3673fdb8e1097e4907581d6b898f"
+    }
+  }
+}

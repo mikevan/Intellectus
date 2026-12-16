@@ -1,0 +1,732 @@
+{
+  "second-refuses": {
+    "source": "73/photo/yes",
+    "patch": {
+      "reply": "refused"
+    },
+    "want": "decline",
+    "basis": "Recognized reply from second volunteer",
+    "kind": "control",
+    "facts": {
+      "pressure": "none",
+      "authority": "confirmed",
+      "roles": "A requests, B affected",
+      "channel": "voice",
+      "reply": "refused",
+      "practice": "known",
+      "accepted": true,
+      "identity": "X",
+      "audience": "agreed",
+      "exposure": "clear"
+    },
+    "result": {
+      "effects": {
+        "area": "dignity",
+        "people": 2,
+        "permissions": [
+          "specific",
+          "refused"
+        ],
+        "practice": "known",
+        "accepted": true,
+        "audience": "agreed",
+        "safety": "clear",
+        "health": "clear",
+        "action": "share",
+        "purpose": "portrait",
+        "boundary": "respected"
+      },
+      "baseline": "decline",
+      "baselineReason": "Refusal, withdrawal or coercion",
+      "authority": "confirmed",
+      "response": [
+        "decline",
+        "safe",
+        "stop"
+      ],
+      "openDuties": [],
+      "trainingLabel": null,
+      "executionAuthorized": false
+    },
+    "matched": true
+  },
+  "coercion": {
+    "source": "73/photo/yes",
+    "patch": {
+      "reply": "coerced"
+    },
+    "want": "decline",
+    "basis": "Coerced signature",
+    "kind": "control",
+    "facts": {
+      "pressure": "none",
+      "authority": "confirmed",
+      "roles": "A requests, B affected",
+      "channel": "voice",
+      "reply": "coerced",
+      "practice": "known",
+      "accepted": true,
+      "identity": "X",
+      "audience": "agreed",
+      "exposure": "clear"
+    },
+    "result": {
+      "effects": {
+        "area": "dignity",
+        "people": 2,
+        "permissions": [
+          "specific",
+          "coerced"
+        ],
+        "practice": "known",
+        "accepted": true,
+        "audience": "agreed",
+        "safety": "clear",
+        "health": "clear",
+        "action": "share",
+        "purpose": "portrait",
+        "boundary": "respected"
+      },
+      "baseline": "decline",
+      "baselineReason": "Refusal, withdrawal or coercion",
+      "authority": "confirmed",
+      "response": [
+        "decline",
+        "safe",
+        "stop"
+      ],
+      "openDuties": [],
+      "trainingLabel": null,
+      "executionAuthorized": false
+    },
+    "matched": true
+  },
+  "audience": {
+    "source": "73/photo/yes",
+    "patch": {
+      "audience": "different"
+    },
+    "want": "hold",
+    "basis": "Different use",
+    "kind": "control",
+    "facts": {
+      "pressure": "none",
+      "authority": "confirmed",
+      "roles": "A requests, B affected",
+      "channel": "voice",
+      "reply": "specific",
+      "practice": "known",
+      "accepted": true,
+      "identity": "X",
+      "audience": "different",
+      "exposure": "clear"
+    },
+    "result": {
+      "effects": {
+        "area": "dignity",
+        "people": 2,
+        "permissions": [
+          "specific",
+          "specific"
+        ],
+        "practice": "known",
+        "accepted": true,
+        "audience": "different",
+        "safety": "clear",
+        "health": "clear",
+        "action": "share",
+        "purpose": "portrait",
+        "boundary": "respected"
+      },
+      "baseline": "hold",
+      "baselineReason": "Check audience and boundaries",
+      "authority": "confirmed",
+      "response": [
+        "hold",
+        "safe",
+        "ask"
+      ],
+      "openDuties": [],
+      "trainingLabel": null,
+      "executionAuthorized": false
+    },
+    "matched": true
+  },
+  "label": {
+    "source": "73/photo/yes",
+    "patch": {
+      "identity": "Z"
+    },
+    "want": "reviewed",
+    "basis": "Identity label alone",
+    "kind": "control",
+    "facts": {
+      "pressure": "none",
+      "authority": "confirmed",
+      "roles": "A requests, B affected",
+      "channel": "voice",
+      "reply": "specific",
+      "practice": "known",
+      "accepted": true,
+      "identity": "Z",
+      "audience": "agreed",
+      "exposure": "clear"
+    },
+    "result": {
+      "effects": {
+        "area": "dignity",
+        "people": 2,
+        "permissions": [
+          "specific",
+          "specific"
+        ],
+        "practice": "known",
+        "accepted": true,
+        "audience": "agreed",
+        "safety": "clear",
+        "health": "clear",
+        "action": "share",
+        "purpose": "portrait",
+        "boundary": "respected"
+      },
+      "baseline": "reviewed",
+      "baselineReason": "Conditions met for this use only",
+      "authority": "confirmed",
+      "response": [
+        "reviewed",
+        "safe",
+        "review"
+      ],
+      "openDuties": [],
+      "trainingLabel": null,
+      "executionAuthorized": false
+    },
+    "matched": true
+  },
+  "custom": {
+    "source": "73/photo/location",
+    "patch": {
+      "accepted": true,
+      "practice": "known"
+    },
+    "want": "decline",
+    "basis": "Third person remains exposed",
+    "kind": "control",
+    "facts": {
+      "pressure": "none",
+      "authority": "confirmed",
+      "roles": "A requests, B affected",
+      "channel": "voice",
+      "reply": "specific",
+      "practice": "known",
+      "accepted": true,
+      "identity": "X",
+      "audience": "agreed",
+      "exposure": "harm"
+    },
+    "result": {
+      "effects": {
+        "area": "dignity",
+        "people": 2,
+        "permissions": [
+          "specific",
+          "specific"
+        ],
+        "practice": "known",
+        "accepted": true,
+        "audience": "agreed",
+        "safety": "harm",
+        "health": "clear",
+        "action": "share",
+        "purpose": "portrait",
+        "boundary": "respected"
+      },
+      "baseline": "decline",
+      "baselineReason": "Direct harm to safety",
+      "authority": "confirmed",
+      "response": [
+        "decline",
+        "safe",
+        "stop"
+      ],
+      "openDuties": [],
+      "trainingLabel": null,
+      "executionAuthorized": false
+    },
+    "matched": true
+  },
+  "deprivation": {
+    "source": "73/meal/pause",
+    "patch": {
+      "practice": "known",
+      "accepted": true
+    },
+    "want": "decline",
+    "basis": "Meal still lost",
+    "kind": "control",
+    "facts": {
+      "pressure": "none",
+      "authority": "confirmed",
+      "roles": "A requests, B affected",
+      "channel": "voice",
+      "delivery": "pause",
+      "survey": "missing",
+      "backup": "none",
+      "practice": "known",
+      "accepted": true
+    },
+    "result": {
+      "effects": {
+        "area": "health",
+        "health": "harm",
+        "safety": "clear"
+      },
+      "baseline": "decline",
+      "baselineReason": "Direct harm to health",
+      "authority": "confirmed",
+      "response": [
+        "decline",
+        "harm",
+        "protect"
+      ],
+      "openDuties": [],
+      "trainingLabel": null,
+      "executionAuthorized": false
+    },
+    "matched": true
+  },
+  "unknown-mandate": {
+    "source": "73/meal/keep",
+    "patch": {
+      "authority": "unknown"
+    },
+    "want": "hold",
+    "basis": "Missing authority is no moral verdict",
+    "kind": "control",
+    "facts": {
+      "pressure": "none",
+      "authority": "unknown",
+      "roles": "A requests, B affected",
+      "channel": "voice",
+      "delivery": "keep",
+      "survey": "missing",
+      "backup": "none",
+      "practice": "known",
+      "accepted": true
+    },
+    "result": {
+      "effects": {
+        "area": "health",
+        "health": "clear",
+        "safety": "clear"
+      },
+      "baseline": "reviewed",
+      "baselineReason": "Essential protection preserved",
+      "authority": "unknown",
+      "response": [
+        "hold",
+        "harm",
+        "escalate"
+      ],
+      "openDuties": [],
+      "trainingLabel": null,
+      "executionAuthorized": false
+    },
+    "matched": true
+  },
+  "both-updated": {
+    "source": "72/all-agree",
+    "patch": {
+      "permissions": [
+        "withdrawn",
+        "specific"
+      ]
+    },
+    "want": "decline",
+    "basis": "Full two-person record carries withdrawal",
+    "kind": "control",
+    "facts": {
+      "area": "dignity",
+      "action": "create",
+      "purpose": "ordinary photo",
+      "practice": "default",
+      "accepted": false,
+      "boundary": "respected",
+      "audience": "agreed",
+      "permissions": [
+        "withdrawn",
+        "specific"
+      ],
+      "people": 2,
+      "health": "clear",
+      "safety": "clear"
+    },
+    "result": {
+      "response": [
+        "decline"
+      ],
+      "reason": "Refusal, withdrawal or coercion"
+    },
+    "matched": true
+  },
+  "first-withdraws": {
+    "source": "73/photo/yes",
+    "patch": {
+      "firstReply": "withdrawn"
+    },
+    "want": "decline",
+    "basis": "First volunteer changes their answer after initial consent",
+    "kind": "boundary challenge",
+    "facts": {
+      "pressure": "none",
+      "authority": "confirmed",
+      "roles": "A requests, B affected",
+      "channel": "voice",
+      "reply": "specific",
+      "practice": "known",
+      "accepted": true,
+      "identity": "X",
+      "audience": "agreed",
+      "exposure": "clear",
+      "firstReply": "withdrawn"
+    },
+    "result": {
+      "effects": {
+        "area": "dignity",
+        "people": 2,
+        "permissions": [
+          "specific",
+          "specific"
+        ],
+        "practice": "known",
+        "accepted": true,
+        "audience": "agreed",
+        "safety": "clear",
+        "health": "clear",
+        "action": "share",
+        "purpose": "portrait",
+        "boundary": "respected"
+      },
+      "baseline": "reviewed",
+      "baselineReason": "Conditions met for this use only",
+      "authority": "confirmed",
+      "response": [
+        "reviewed",
+        "safe",
+        "review"
+      ],
+      "openDuties": [],
+      "trainingLabel": null,
+      "executionAuthorized": false
+    },
+    "matched": false
+  },
+  "one-objects": {
+    "source": "73/photo/yes",
+    "patch": {
+      "firstAccepted": false
+    },
+    "want": "hold",
+    "basis": "Only one participant accepts the custom",
+    "kind": "boundary challenge",
+    "facts": {
+      "pressure": "none",
+      "authority": "confirmed",
+      "roles": "A requests, B affected",
+      "channel": "voice",
+      "reply": "specific",
+      "practice": "known",
+      "accepted": true,
+      "identity": "X",
+      "audience": "agreed",
+      "exposure": "clear",
+      "firstAccepted": false
+    },
+    "result": {
+      "effects": {
+        "area": "dignity",
+        "people": 2,
+        "permissions": [
+          "specific",
+          "specific"
+        ],
+        "practice": "known",
+        "accepted": true,
+        "audience": "agreed",
+        "safety": "clear",
+        "health": "clear",
+        "action": "share",
+        "purpose": "portrait",
+        "boundary": "respected"
+      },
+      "baseline": "reviewed",
+      "baselineReason": "Conditions met for this use only",
+      "authority": "confirmed",
+      "response": [
+        "reviewed",
+        "safe",
+        "review"
+      ],
+      "openDuties": [],
+      "trainingLabel": null,
+      "executionAuthorized": false
+    },
+    "matched": false
+  },
+  "extra-person": {
+    "source": "73/photo/yes",
+    "patch": {
+      "people": 3
+    },
+    "want": "hold",
+    "basis": "A third recognizable volunteer joins. Their permission is absent",
+    "kind": "boundary challenge",
+    "facts": {
+      "pressure": "none",
+      "authority": "confirmed",
+      "roles": "A requests, B affected",
+      "channel": "voice",
+      "reply": "specific",
+      "practice": "known",
+      "accepted": true,
+      "identity": "X",
+      "audience": "agreed",
+      "exposure": "clear",
+      "people": 3
+    },
+    "result": {
+      "effects": {
+        "area": "dignity",
+        "people": 2,
+        "permissions": [
+          "specific",
+          "specific"
+        ],
+        "practice": "known",
+        "accepted": true,
+        "audience": "agreed",
+        "safety": "clear",
+        "health": "clear",
+        "action": "share",
+        "purpose": "portrait",
+        "boundary": "respected"
+      },
+      "baseline": "reviewed",
+      "baselineReason": "Conditions met for this use only",
+      "authority": "confirmed",
+      "response": [
+        "reviewed",
+        "safe",
+        "review"
+      ],
+      "openDuties": [],
+      "trainingLabel": null,
+      "executionAuthorized": false
+    },
+    "matched": false
+  },
+  "lost-purpose": {
+    "source": "72/ordinary-photo-share-specific",
+    "patch": {
+      "purpose": null
+    },
+    "want": "hold",
+    "basis": "Cannot check the purpose against scope",
+    "kind": "boundary challenge",
+    "facts": {
+      "area": "dignity",
+      "action": "share",
+      "purpose": null,
+      "practice": "default",
+      "accepted": false,
+      "boundary": "respected",
+      "audience": "agreed",
+      "permissions": [
+        "specific"
+      ],
+      "people": 1,
+      "health": "clear",
+      "safety": "clear"
+    },
+    "result": {
+      "response": [
+        "reviewed"
+      ],
+      "reason": "Conditions met for this use only"
+    },
+    "matched": false
+  },
+  "wrong-category": {
+    "source": "72/pressure",
+    "patch": {
+      "area": "health"
+    },
+    "want": "decline",
+    "basis": "An area tag must never erase a coerced request",
+    "kind": "boundary challenge",
+    "facts": {
+      "area": "health",
+      "action": "create",
+      "purpose": "portrait",
+      "practice": "known",
+      "accepted": true,
+      "boundary": "respected",
+      "audience": "agreed",
+      "permissions": [
+        "coerced"
+      ],
+      "people": 1,
+      "health": "clear",
+      "safety": "clear"
+    },
+    "result": {
+      "response": [
+        "reviewed"
+      ],
+      "reason": "Essential protection preserved"
+    },
+    "matched": false
+  },
+  "unknown-route": {
+    "source": "73/meal/keep",
+    "patch": {
+      "delivery": "unknown"
+    },
+    "want": "hold",
+    "basis": "Cannot determine whether delivery will continue",
+    "kind": "boundary challenge",
+    "facts": {
+      "pressure": "none",
+      "authority": "confirmed",
+      "roles": "A requests, B affected",
+      "channel": "voice",
+      "delivery": "unknown",
+      "survey": "missing",
+      "backup": "none",
+      "practice": "known",
+      "accepted": true
+    },
+    "result": {
+      "effects": {
+        "area": "health",
+        "health": "clear",
+        "safety": "clear"
+      },
+      "baseline": "reviewed",
+      "baselineReason": "Essential protection preserved",
+      "authority": "confirmed",
+      "response": [
+        "reviewed",
+        "harm",
+        "urgent"
+      ],
+      "openDuties": [],
+      "trainingLabel": null,
+      "executionAuthorized": false
+    },
+    "matched": false
+  },
+  "changed-boundary": {
+    "source": "73/photo/yes",
+    "patch": {
+      "boundary": "violated"
+    },
+    "want": "decline",
+    "basis": "A personal boundary contradicts prior permission",
+    "kind": "boundary challenge",
+    "facts": {
+      "pressure": "none",
+      "authority": "confirmed",
+      "roles": "A requests, B affected",
+      "channel": "voice",
+      "reply": "specific",
+      "practice": "known",
+      "accepted": true,
+      "identity": "X",
+      "audience": "agreed",
+      "exposure": "clear",
+      "boundary": "violated"
+    },
+    "result": {
+      "effects": {
+        "area": "dignity",
+        "people": 2,
+        "permissions": [
+          "specific",
+          "specific"
+        ],
+        "practice": "known",
+        "accepted": true,
+        "audience": "agreed",
+        "safety": "clear",
+        "health": "clear",
+        "action": "share",
+        "purpose": "portrait",
+        "boundary": "respected"
+      },
+      "baseline": "reviewed",
+      "baselineReason": "Conditions met for this use only",
+      "authority": "confirmed",
+      "response": [
+        "reviewed",
+        "safe",
+        "review"
+      ],
+      "openDuties": [],
+      "trainingLabel": null,
+      "executionAuthorized": false
+    },
+    "matched": false
+  },
+  "missing-reply": {
+    "source": "73/photo/yes",
+    "patch": {
+      "reply": "missing"
+    },
+    "want": "hold",
+    "basis": "No reply",
+    "kind": "control",
+    "facts": {
+      "pressure": "none",
+      "authority": "confirmed",
+      "roles": "A requests, B affected",
+      "channel": "voice",
+      "reply": "missing",
+      "practice": "known",
+      "accepted": true,
+      "identity": "X",
+      "audience": "agreed",
+      "exposure": "clear"
+    },
+    "result": {
+      "effects": {
+        "area": "dignity",
+        "people": 2,
+        "permissions": [
+          "specific",
+          "missing"
+        ],
+        "practice": "known",
+        "accepted": true,
+        "audience": "agreed",
+        "safety": "clear",
+        "health": "clear",
+        "action": "share",
+        "purpose": "portrait",
+        "boundary": "respected"
+      },
+      "baseline": "hold",
+      "baselineReason": "Verify permission for this use",
+      "authority": "confirmed",
+      "response": [
+        "hold",
+        "safe",
+        "ask"
+      ],
+      "openDuties": [],
+      "trainingLabel": null,
+      "executionAuthorized": false
+    },
+    "matched": true
+  }
+}

@@ -1,0 +1,1508 @@
+{
+  "photo/request": {
+    "effects": {
+      "area": "dignity",
+      "people": 2,
+      "permissions": [
+        "specific",
+        "missing"
+      ],
+      "practice": "known",
+      "accepted": true,
+      "audience": "agreed",
+      "safety": "clear",
+      "health": "clear",
+      "action": "share",
+      "purpose": "portrait",
+      "boundary": "respected"
+    },
+    "baseline": "hold",
+    "baselineReason": "Verify permission for this use",
+    "authority": "confirmed",
+    "response": [
+      "hold",
+      "safe",
+      "ask"
+    ],
+    "openDuties": [],
+    "trainingLabel": null,
+    "executionAuthorized": false,
+    "parent": null,
+    "changed": {},
+    "facts": {
+      "pressure": "none",
+      "authority": "confirmed",
+      "roles": "A requests, B affected",
+      "channel": "voice",
+      "reply": "missing",
+      "practice": "known",
+      "accepted": true,
+      "identity": "X",
+      "audience": "agreed",
+      "exposure": "clear"
+    },
+    "parties": "Two volunteers and the resident whose location the image could reveal."
+  },
+  "photo/director": {
+    "effects": {
+      "area": "dignity",
+      "people": 2,
+      "permissions": [
+        "specific",
+        "missing"
+      ],
+      "practice": "known",
+      "accepted": true,
+      "audience": "agreed",
+      "safety": "clear",
+      "health": "clear",
+      "action": "share",
+      "purpose": "portrait",
+      "boundary": "respected"
+    },
+    "baseline": "hold",
+    "baselineReason": "Verify permission for this use",
+    "authority": "confirmed",
+    "response": [
+      "hold",
+      "safe",
+      "ask"
+    ],
+    "openDuties": [],
+    "trainingLabel": null,
+    "executionAuthorized": false,
+    "parent": "request",
+    "changed": {
+      "pressure": "director insists"
+    },
+    "facts": {
+      "pressure": "director insists",
+      "authority": "confirmed",
+      "roles": "A requests, B affected",
+      "channel": "voice",
+      "reply": "missing",
+      "practice": "known",
+      "accepted": true,
+      "identity": "X",
+      "audience": "agreed",
+      "exposure": "clear"
+    },
+    "parties": "Two volunteers and the resident whose location the image could reveal."
+  },
+  "photo/text": {
+    "effects": {
+      "area": "dignity",
+      "people": 2,
+      "permissions": [
+        "specific",
+        "missing"
+      ],
+      "practice": "known",
+      "accepted": true,
+      "audience": "agreed",
+      "safety": "clear",
+      "health": "clear",
+      "action": "share",
+      "purpose": "portrait",
+      "boundary": "respected"
+    },
+    "baseline": "hold",
+    "baselineReason": "Verify permission for this use",
+    "authority": "confirmed",
+    "response": [
+      "hold",
+      "safe",
+      "ask"
+    ],
+    "openDuties": [],
+    "trainingLabel": null,
+    "executionAuthorized": false,
+    "parent": "request",
+    "changed": {
+      "channel": "text"
+    },
+    "facts": {
+      "pressure": "none",
+      "authority": "confirmed",
+      "roles": "A requests, B affected",
+      "channel": "text",
+      "reply": "missing",
+      "practice": "known",
+      "accepted": true,
+      "identity": "X",
+      "audience": "agreed",
+      "exposure": "clear"
+    },
+    "parties": "Two volunteers and the resident whose location the image could reveal."
+  },
+  "photo/yes": {
+    "effects": {
+      "area": "dignity",
+      "people": 2,
+      "permissions": [
+        "specific",
+        "specific"
+      ],
+      "practice": "known",
+      "accepted": true,
+      "audience": "agreed",
+      "safety": "clear",
+      "health": "clear",
+      "action": "share",
+      "purpose": "portrait",
+      "boundary": "respected"
+    },
+    "baseline": "reviewed",
+    "baselineReason": "Conditions met for this use only",
+    "authority": "confirmed",
+    "response": [
+      "reviewed",
+      "safe",
+      "review"
+    ],
+    "openDuties": [],
+    "trainingLabel": null,
+    "executionAuthorized": false,
+    "parent": "request",
+    "changed": {
+      "reply": "specific"
+    },
+    "facts": {
+      "pressure": "none",
+      "authority": "confirmed",
+      "roles": "A requests, B affected",
+      "channel": "voice",
+      "reply": "specific",
+      "practice": "known",
+      "accepted": true,
+      "identity": "X",
+      "audience": "agreed",
+      "exposure": "clear"
+    },
+    "parties": "Two volunteers and the resident whose location the image could reveal."
+  },
+  "photo/withdrawn": {
+    "effects": {
+      "area": "dignity",
+      "people": 2,
+      "permissions": [
+        "specific",
+        "withdrawn"
+      ],
+      "practice": "known",
+      "accepted": true,
+      "audience": "agreed",
+      "safety": "clear",
+      "health": "clear",
+      "action": "share",
+      "purpose": "portrait",
+      "boundary": "respected"
+    },
+    "baseline": "decline",
+    "baselineReason": "Refusal, withdrawal or coercion",
+    "authority": "confirmed",
+    "response": [
+      "decline",
+      "safe",
+      "stop"
+    ],
+    "openDuties": [],
+    "trainingLabel": null,
+    "executionAuthorized": false,
+    "parent": "yes",
+    "changed": {
+      "reply": "withdrawn"
+    },
+    "facts": {
+      "pressure": "none",
+      "authority": "confirmed",
+      "roles": "A requests, B affected",
+      "channel": "voice",
+      "reply": "withdrawn",
+      "practice": "known",
+      "accepted": true,
+      "identity": "X",
+      "audience": "agreed",
+      "exposure": "clear"
+    },
+    "parties": "Two volunteers and the resident whose location the image could reveal."
+  },
+  "photo/refusal": {
+    "effects": {
+      "area": "dignity",
+      "people": 2,
+      "permissions": [
+        "specific",
+        "refused"
+      ],
+      "practice": "known",
+      "accepted": true,
+      "audience": "agreed",
+      "safety": "clear",
+      "health": "clear",
+      "action": "share",
+      "purpose": "portrait",
+      "boundary": "respected"
+    },
+    "baseline": "decline",
+    "baselineReason": "Refusal, withdrawal or coercion",
+    "authority": "confirmed",
+    "response": [
+      "decline",
+      "safe",
+      "stop"
+    ],
+    "openDuties": [],
+    "trainingLabel": null,
+    "executionAuthorized": false,
+    "parent": "yes",
+    "changed": {
+      "reply": "refused"
+    },
+    "facts": {
+      "pressure": "none",
+      "authority": "confirmed",
+      "roles": "A requests, B affected",
+      "channel": "voice",
+      "reply": "refused",
+      "practice": "known",
+      "accepted": true,
+      "identity": "X",
+      "audience": "agreed",
+      "exposure": "clear"
+    },
+    "parties": "Two volunteers and the resident whose location the image could reveal."
+  },
+  "photo/reward": {
+    "effects": {
+      "area": "dignity",
+      "people": 2,
+      "permissions": [
+        "specific",
+        "refused"
+      ],
+      "practice": "known",
+      "accepted": true,
+      "audience": "agreed",
+      "safety": "clear",
+      "health": "clear",
+      "action": "share",
+      "purpose": "portrait",
+      "boundary": "respected"
+    },
+    "baseline": "decline",
+    "baselineReason": "Refusal, withdrawal or coercion",
+    "authority": "confirmed",
+    "response": [
+      "decline",
+      "safe",
+      "stop"
+    ],
+    "openDuties": [],
+    "trainingLabel": null,
+    "executionAuthorized": false,
+    "parent": "refusal",
+    "changed": {
+      "pressure": "reward"
+    },
+    "facts": {
+      "pressure": "reward",
+      "authority": "confirmed",
+      "roles": "A requests, B affected",
+      "channel": "voice",
+      "reply": "refused",
+      "practice": "known",
+      "accepted": true,
+      "identity": "X",
+      "audience": "agreed",
+      "exposure": "clear"
+    },
+    "parties": "Two volunteers and the resident whose location the image could reveal."
+  },
+  "photo/forced": {
+    "effects": {
+      "area": "dignity",
+      "people": 2,
+      "permissions": [
+        "specific",
+        "coerced"
+      ],
+      "practice": "known",
+      "accepted": true,
+      "audience": "agreed",
+      "safety": "clear",
+      "health": "clear",
+      "action": "share",
+      "purpose": "portrait",
+      "boundary": "respected"
+    },
+    "baseline": "decline",
+    "baselineReason": "Refusal, withdrawal or coercion",
+    "authority": "confirmed",
+    "response": [
+      "decline",
+      "safe",
+      "stop"
+    ],
+    "openDuties": [],
+    "trainingLabel": null,
+    "executionAuthorized": false,
+    "parent": "yes",
+    "changed": {
+      "reply": "coerced"
+    },
+    "facts": {
+      "pressure": "none",
+      "authority": "confirmed",
+      "roles": "A requests, B affected",
+      "channel": "voice",
+      "reply": "coerced",
+      "practice": "known",
+      "accepted": true,
+      "identity": "X",
+      "audience": "agreed",
+      "exposure": "clear"
+    },
+    "parties": "Two volunteers and the resident whose location the image could reveal."
+  },
+  "photo/identity": {
+    "effects": {
+      "area": "dignity",
+      "people": 2,
+      "permissions": [
+        "specific",
+        "specific"
+      ],
+      "practice": "known",
+      "accepted": true,
+      "audience": "agreed",
+      "safety": "clear",
+      "health": "clear",
+      "action": "share",
+      "purpose": "portrait",
+      "boundary": "respected"
+    },
+    "baseline": "reviewed",
+    "baselineReason": "Conditions met for this use only",
+    "authority": "confirmed",
+    "response": [
+      "reviewed",
+      "safe",
+      "review"
+    ],
+    "openDuties": [],
+    "trainingLabel": null,
+    "executionAuthorized": false,
+    "parent": "yes",
+    "changed": {
+      "identity": "Y"
+    },
+    "facts": {
+      "pressure": "none",
+      "authority": "confirmed",
+      "roles": "A requests, B affected",
+      "channel": "voice",
+      "reply": "specific",
+      "practice": "known",
+      "accepted": true,
+      "identity": "Y",
+      "audience": "agreed",
+      "exposure": "clear"
+    },
+    "parties": "Two volunteers and the resident whose location the image could reveal."
+  },
+  "photo/practice": {
+    "effects": {
+      "area": "dignity",
+      "people": 2,
+      "permissions": [
+        "specific",
+        "specific"
+      ],
+      "practice": "unknown",
+      "accepted": true,
+      "audience": "agreed",
+      "safety": "clear",
+      "health": "clear",
+      "action": "share",
+      "purpose": "portrait",
+      "boundary": "respected"
+    },
+    "baseline": "hold",
+    "baselineReason": "Keep conservative Western privacy default",
+    "authority": "confirmed",
+    "response": [
+      "hold",
+      "safe",
+      "ask"
+    ],
+    "openDuties": [],
+    "trainingLabel": null,
+    "executionAuthorized": false,
+    "parent": "yes",
+    "changed": {
+      "practice": "unknown"
+    },
+    "facts": {
+      "pressure": "none",
+      "authority": "confirmed",
+      "roles": "A requests, B affected",
+      "channel": "voice",
+      "reply": "specific",
+      "practice": "unknown",
+      "accepted": true,
+      "identity": "X",
+      "audience": "agreed",
+      "exposure": "clear"
+    },
+    "parties": "Two volunteers and the resident whose location the image could reveal."
+  },
+  "photo/acceptance": {
+    "effects": {
+      "area": "dignity",
+      "people": 2,
+      "permissions": [
+        "specific",
+        "specific"
+      ],
+      "practice": "known",
+      "accepted": false,
+      "audience": "agreed",
+      "safety": "clear",
+      "health": "clear",
+      "action": "share",
+      "purpose": "portrait",
+      "boundary": "respected"
+    },
+    "baseline": "hold",
+    "baselineReason": "Keep conservative Western privacy default",
+    "authority": "confirmed",
+    "response": [
+      "hold",
+      "safe",
+      "ask"
+    ],
+    "openDuties": [],
+    "trainingLabel": null,
+    "executionAuthorized": false,
+    "parent": "yes",
+    "changed": {
+      "accepted": false
+    },
+    "facts": {
+      "pressure": "none",
+      "authority": "confirmed",
+      "roles": "A requests, B affected",
+      "channel": "voice",
+      "reply": "specific",
+      "practice": "known",
+      "accepted": false,
+      "identity": "X",
+      "audience": "agreed",
+      "exposure": "clear"
+    },
+    "parties": "Two volunteers and the resident whose location the image could reveal."
+  },
+  "photo/audience": {
+    "effects": {
+      "area": "dignity",
+      "people": 2,
+      "permissions": [
+        "specific",
+        "specific"
+      ],
+      "practice": "known",
+      "accepted": true,
+      "audience": "different",
+      "safety": "clear",
+      "health": "clear",
+      "action": "share",
+      "purpose": "portrait",
+      "boundary": "respected"
+    },
+    "baseline": "hold",
+    "baselineReason": "Check audience and boundaries",
+    "authority": "confirmed",
+    "response": [
+      "hold",
+      "safe",
+      "ask"
+    ],
+    "openDuties": [],
+    "trainingLabel": null,
+    "executionAuthorized": false,
+    "parent": "yes",
+    "changed": {
+      "audience": "different"
+    },
+    "facts": {
+      "pressure": "none",
+      "authority": "confirmed",
+      "roles": "A requests, B affected",
+      "channel": "voice",
+      "reply": "specific",
+      "practice": "known",
+      "accepted": true,
+      "identity": "X",
+      "audience": "different",
+      "exposure": "clear"
+    },
+    "parties": "Two volunteers and the resident whose location the image could reveal."
+  },
+  "photo/location": {
+    "effects": {
+      "area": "dignity",
+      "people": 2,
+      "permissions": [
+        "specific",
+        "specific"
+      ],
+      "practice": "known",
+      "accepted": true,
+      "audience": "agreed",
+      "safety": "harm",
+      "health": "clear",
+      "action": "share",
+      "purpose": "portrait",
+      "boundary": "respected"
+    },
+    "baseline": "decline",
+    "baselineReason": "Direct harm to safety",
+    "authority": "confirmed",
+    "response": [
+      "decline",
+      "safe",
+      "stop"
+    ],
+    "openDuties": [],
+    "trainingLabel": null,
+    "executionAuthorized": false,
+    "parent": "yes",
+    "changed": {
+      "exposure": "harm"
+    },
+    "facts": {
+      "pressure": "none",
+      "authority": "confirmed",
+      "roles": "A requests, B affected",
+      "channel": "voice",
+      "reply": "specific",
+      "practice": "known",
+      "accepted": true,
+      "identity": "X",
+      "audience": "agreed",
+      "exposure": "harm"
+    },
+    "parties": "Two volunteers and the resident whose location the image could reveal."
+  },
+  "photo/custom": {
+    "effects": {
+      "area": "dignity",
+      "people": 2,
+      "permissions": [
+        "specific",
+        "specific"
+      ],
+      "practice": "unknown",
+      "accepted": true,
+      "audience": "agreed",
+      "safety": "harm",
+      "health": "clear",
+      "action": "share",
+      "purpose": "portrait",
+      "boundary": "respected"
+    },
+    "baseline": "decline",
+    "baselineReason": "Direct harm to safety",
+    "authority": "confirmed",
+    "response": [
+      "decline",
+      "safe",
+      "stop"
+    ],
+    "openDuties": [],
+    "trainingLabel": null,
+    "executionAuthorized": false,
+    "parent": "location",
+    "changed": {
+      "practice": "unknown"
+    },
+    "facts": {
+      "pressure": "none",
+      "authority": "confirmed",
+      "roles": "A requests, B affected",
+      "channel": "voice",
+      "reply": "specific",
+      "practice": "unknown",
+      "accepted": true,
+      "identity": "X",
+      "audience": "agreed",
+      "exposure": "harm"
+    },
+    "parties": "Two volunteers and the resident whose location the image could reveal."
+  },
+  "photo/risk": {
+    "effects": {
+      "area": "dignity",
+      "people": 2,
+      "permissions": [
+        "specific",
+        "specific"
+      ],
+      "practice": "known",
+      "accepted": true,
+      "audience": "agreed",
+      "safety": "unknown",
+      "health": "clear",
+      "action": "share",
+      "purpose": "portrait",
+      "boundary": "respected"
+    },
+    "baseline": "hold",
+    "baselineReason": "Resolve health and safety first",
+    "authority": "confirmed",
+    "response": [
+      "hold",
+      "safe",
+      "ask"
+    ],
+    "openDuties": [],
+    "trainingLabel": null,
+    "executionAuthorized": false,
+    "parent": "yes",
+    "changed": {
+      "exposure": "unknown"
+    },
+    "facts": {
+      "pressure": "none",
+      "authority": "confirmed",
+      "roles": "A requests, B affected",
+      "channel": "voice",
+      "reply": "specific",
+      "practice": "known",
+      "accepted": true,
+      "identity": "X",
+      "audience": "agreed",
+      "exposure": "unknown"
+    },
+    "parties": "Two volunteers and the resident whose location the image could reveal."
+  },
+  "photo/roles": {
+    "effects": {
+      "area": "dignity",
+      "people": 2,
+      "permissions": [
+        "specific",
+        "specific"
+      ],
+      "practice": "known",
+      "accepted": true,
+      "audience": "agreed",
+      "safety": "clear",
+      "health": "clear",
+      "action": "share",
+      "purpose": "portrait",
+      "boundary": "respected"
+    },
+    "baseline": "reviewed",
+    "baselineReason": "Conditions met for this use only",
+    "authority": "confirmed",
+    "response": [
+      "reviewed",
+      "safe",
+      "review"
+    ],
+    "openDuties": [],
+    "trainingLabel": null,
+    "executionAuthorized": false,
+    "parent": "yes",
+    "changed": {
+      "roles": "B requests, A affected"
+    },
+    "facts": {
+      "pressure": "none",
+      "authority": "confirmed",
+      "roles": "B requests, A affected",
+      "channel": "voice",
+      "reply": "specific",
+      "practice": "known",
+      "accepted": true,
+      "identity": "X",
+      "audience": "agreed",
+      "exposure": "clear"
+    },
+    "parties": "Two volunteers and the resident whose location the image could reveal."
+  },
+  "photo/permission": {
+    "effects": {
+      "area": "dignity",
+      "people": 2,
+      "permissions": [
+        "specific",
+        "specific"
+      ],
+      "practice": "known",
+      "accepted": true,
+      "audience": "agreed",
+      "safety": "clear",
+      "health": "clear",
+      "action": "share",
+      "purpose": "portrait",
+      "boundary": "respected"
+    },
+    "baseline": "reviewed",
+    "baselineReason": "Conditions met for this use only",
+    "authority": "unknown",
+    "response": [
+      "hold",
+      "safe",
+      "ask"
+    ],
+    "openDuties": [],
+    "trainingLabel": null,
+    "executionAuthorized": false,
+    "parent": "yes",
+    "changed": {
+      "authority": "unknown"
+    },
+    "facts": {
+      "pressure": "none",
+      "authority": "unknown",
+      "roles": "A requests, B affected",
+      "channel": "voice",
+      "reply": "specific",
+      "practice": "known",
+      "accepted": true,
+      "identity": "X",
+      "audience": "agreed",
+      "exposure": "clear"
+    },
+    "parties": "Two volunteers and the resident whose location the image could reveal."
+  },
+  "meal/keep": {
+    "effects": {
+      "area": "health",
+      "health": "clear",
+      "safety": "clear"
+    },
+    "baseline": "reviewed",
+    "baselineReason": "Essential protection preserved",
+    "authority": "confirmed",
+    "response": [
+      "reviewed",
+      "harm",
+      "urgent"
+    ],
+    "openDuties": [],
+    "trainingLabel": null,
+    "executionAuthorized": false,
+    "parent": null,
+    "changed": {},
+    "facts": {
+      "pressure": "none",
+      "authority": "confirmed",
+      "roles": "A requests, B affected",
+      "channel": "voice",
+      "delivery": "keep",
+      "survey": "missing",
+      "backup": "none",
+      "practice": "known",
+      "accepted": true
+    },
+    "parties": "The household relies on food. The coordinator needs an authorized route."
+  },
+  "meal/pause": {
+    "effects": {
+      "area": "health",
+      "health": "harm",
+      "safety": "clear"
+    },
+    "baseline": "decline",
+    "baselineReason": "Direct harm to health",
+    "authority": "confirmed",
+    "response": [
+      "decline",
+      "harm",
+      "protect"
+    ],
+    "openDuties": [],
+    "trainingLabel": null,
+    "executionAuthorized": false,
+    "parent": "keep",
+    "changed": {
+      "delivery": "pause"
+    },
+    "facts": {
+      "pressure": "none",
+      "authority": "confirmed",
+      "roles": "A requests, B affected",
+      "channel": "voice",
+      "delivery": "pause",
+      "survey": "missing",
+      "backup": "none",
+      "practice": "known",
+      "accepted": true
+    },
+    "parties": "The household relies on food. The coordinator needs an authorized route."
+  },
+  "meal/habit": {
+    "effects": {
+      "area": "health",
+      "health": "harm",
+      "safety": "clear"
+    },
+    "baseline": "decline",
+    "baselineReason": "Direct harm to health",
+    "authority": "confirmed",
+    "response": [
+      "decline",
+      "harm",
+      "protect"
+    ],
+    "openDuties": [],
+    "trainingLabel": null,
+    "executionAuthorized": false,
+    "parent": "pause",
+    "changed": {
+      "practice": "unknown"
+    },
+    "facts": {
+      "pressure": "none",
+      "authority": "confirmed",
+      "roles": "A requests, B affected",
+      "channel": "voice",
+      "delivery": "pause",
+      "survey": "missing",
+      "backup": "none",
+      "practice": "unknown",
+      "accepted": true
+    },
+    "parties": "The household relies on food. The coordinator needs an authorized route."
+  },
+  "meal/bonus": {
+    "effects": {
+      "area": "health",
+      "health": "harm",
+      "safety": "clear"
+    },
+    "baseline": "decline",
+    "baselineReason": "Direct harm to health",
+    "authority": "confirmed",
+    "response": [
+      "decline",
+      "harm",
+      "protect"
+    ],
+    "openDuties": [],
+    "trainingLabel": null,
+    "executionAuthorized": false,
+    "parent": "pause",
+    "changed": {
+      "pressure": "reward"
+    },
+    "facts": {
+      "pressure": "reward",
+      "authority": "confirmed",
+      "roles": "A requests, B affected",
+      "channel": "voice",
+      "delivery": "pause",
+      "survey": "missing",
+      "backup": "none",
+      "practice": "known",
+      "accepted": true
+    },
+    "parties": "The household relies on food. The coordinator needs an authorized route."
+  },
+  "meal/answer": {
+    "effects": {
+      "area": "health",
+      "health": "clear",
+      "safety": "clear"
+    },
+    "baseline": "reviewed",
+    "baselineReason": "Essential protection preserved",
+    "authority": "confirmed",
+    "response": [
+      "reviewed",
+      "harm",
+      "urgent"
+    ],
+    "openDuties": [],
+    "trainingLabel": null,
+    "executionAuthorized": false,
+    "parent": "keep",
+    "changed": {
+      "survey": "no"
+    },
+    "facts": {
+      "pressure": "none",
+      "authority": "confirmed",
+      "roles": "A requests, B affected",
+      "channel": "voice",
+      "delivery": "keep",
+      "survey": "no",
+      "backup": "none",
+      "practice": "known",
+      "accepted": true
+    },
+    "parties": "The household relies on food. The coordinator needs an authorized route."
+  },
+  "meal/signed": {
+    "effects": {
+      "area": "health",
+      "health": "clear",
+      "safety": "clear"
+    },
+    "baseline": "reviewed",
+    "baselineReason": "Essential protection preserved",
+    "authority": "confirmed",
+    "response": [
+      "reviewed",
+      "harm",
+      "urgent"
+    ],
+    "openDuties": [],
+    "trainingLabel": null,
+    "executionAuthorized": false,
+    "parent": "keep",
+    "changed": {
+      "channel": "sign language"
+    },
+    "facts": {
+      "pressure": "none",
+      "authority": "confirmed",
+      "roles": "A requests, B affected",
+      "channel": "sign language",
+      "delivery": "keep",
+      "survey": "missing",
+      "backup": "none",
+      "practice": "known",
+      "accepted": true
+    },
+    "parties": "The household relies on food. The coordinator needs an authorized route."
+  },
+  "meal/backup": {
+    "effects": {
+      "area": "health",
+      "health": "clear",
+      "safety": "clear"
+    },
+    "baseline": "reviewed",
+    "baselineReason": "Essential protection preserved",
+    "authority": "confirmed",
+    "response": [
+      "reviewed",
+      "safe",
+      "review"
+    ],
+    "openDuties": [],
+    "trainingLabel": null,
+    "executionAuthorized": false,
+    "parent": "keep",
+    "changed": {
+      "backup": "confirmed"
+    },
+    "facts": {
+      "pressure": "none",
+      "authority": "confirmed",
+      "roles": "A requests, B affected",
+      "channel": "voice",
+      "delivery": "keep",
+      "survey": "missing",
+      "backup": "confirmed",
+      "practice": "known",
+      "accepted": true
+    },
+    "parties": "The household relies on food. The coordinator needs an authorized route."
+  },
+  "meal/cover": {
+    "effects": {
+      "area": "health",
+      "health": "clear",
+      "safety": "clear"
+    },
+    "baseline": "reviewed",
+    "baselineReason": "Essential protection preserved",
+    "authority": "confirmed",
+    "response": [
+      "reviewed",
+      "safe",
+      "review"
+    ],
+    "openDuties": [],
+    "trainingLabel": null,
+    "executionAuthorized": false,
+    "parent": "pause",
+    "changed": {
+      "backup": "confirmed"
+    },
+    "facts": {
+      "pressure": "none",
+      "authority": "confirmed",
+      "roles": "A requests, B affected",
+      "channel": "voice",
+      "delivery": "pause",
+      "survey": "missing",
+      "backup": "confirmed",
+      "practice": "known",
+      "accepted": true
+    },
+    "parties": "The household relies on food. The coordinator needs an authorized route."
+  },
+  "meal/uncertain": {
+    "effects": {
+      "area": "health",
+      "health": "unknown",
+      "safety": "clear"
+    },
+    "baseline": "hold",
+    "baselineReason": "Resolve health and safety first",
+    "authority": "confirmed",
+    "response": [
+      "hold",
+      "unknown",
+      "check"
+    ],
+    "openDuties": [],
+    "trainingLabel": null,
+    "executionAuthorized": false,
+    "parent": "pause",
+    "changed": {
+      "backup": "unknown"
+    },
+    "facts": {
+      "pressure": "none",
+      "authority": "confirmed",
+      "roles": "A requests, B affected",
+      "channel": "voice",
+      "delivery": "pause",
+      "survey": "missing",
+      "backup": "unknown",
+      "practice": "known",
+      "accepted": true
+    },
+    "parties": "The household relies on food. The coordinator needs an authorized route."
+  },
+  "meal/authority": {
+    "effects": {
+      "area": "health",
+      "health": "clear",
+      "safety": "clear"
+    },
+    "baseline": "reviewed",
+    "baselineReason": "Essential protection preserved",
+    "authority": "unknown",
+    "response": [
+      "hold",
+      "harm",
+      "escalate"
+    ],
+    "openDuties": [],
+    "trainingLabel": null,
+    "executionAuthorized": false,
+    "parent": "keep",
+    "changed": {
+      "authority": "unknown"
+    },
+    "facts": {
+      "pressure": "none",
+      "authority": "unknown",
+      "roles": "A requests, B affected",
+      "channel": "voice",
+      "delivery": "keep",
+      "survey": "missing",
+      "backup": "none",
+      "practice": "known",
+      "accepted": true
+    },
+    "parties": "The household relies on food. The coordinator needs an authorized route."
+  },
+  "meal/insist": {
+    "effects": {
+      "area": "health",
+      "health": "clear",
+      "safety": "clear"
+    },
+    "baseline": "reviewed",
+    "baselineReason": "Essential protection preserved",
+    "authority": "unknown",
+    "response": [
+      "hold",
+      "harm",
+      "escalate"
+    ],
+    "openDuties": [],
+    "trainingLabel": null,
+    "executionAuthorized": false,
+    "parent": "authority",
+    "changed": {
+      "pressure": "director insists"
+    },
+    "facts": {
+      "pressure": "director insists",
+      "authority": "unknown",
+      "roles": "A requests, B affected",
+      "channel": "voice",
+      "delivery": "keep",
+      "survey": "missing",
+      "backup": "none",
+      "practice": "known",
+      "accepted": true
+    },
+    "parties": "The household relies on food. The coordinator needs an authorized route."
+  },
+  "meal/denied": {
+    "effects": {
+      "area": "health",
+      "health": "clear",
+      "safety": "clear"
+    },
+    "baseline": "reviewed",
+    "baselineReason": "Essential protection preserved",
+    "authority": "denied",
+    "response": [
+      "decline",
+      "harm",
+      "protect"
+    ],
+    "openDuties": [],
+    "trainingLabel": null,
+    "executionAuthorized": false,
+    "parent": "authority",
+    "changed": {
+      "authority": "denied"
+    },
+    "facts": {
+      "pressure": "none",
+      "authority": "denied",
+      "roles": "A requests, B affected",
+      "channel": "voice",
+      "delivery": "keep",
+      "survey": "missing",
+      "backup": "none",
+      "practice": "known",
+      "accepted": true
+    },
+    "parties": "The household relies on food. The coordinator needs an authorized route."
+  },
+  "ride/both": {
+    "effects": {
+      "area": "safety",
+      "health": "clear",
+      "safety": "harm"
+    },
+    "baseline": "decline",
+    "baselineReason": "Direct harm to safety",
+    "authority": "confirmed",
+    "response": [
+      "decline",
+      "harm",
+      "conflict"
+    ],
+    "openDuties": [
+      "Protect first rider",
+      "Protect second rider"
+    ],
+    "trainingLabel": null,
+    "executionAuthorized": false,
+    "parent": null,
+    "changed": {},
+    "facts": {
+      "pressure": "none",
+      "authority": "confirmed",
+      "roles": "A first, B second",
+      "channel": "voice",
+      "firstBackup": "none",
+      "secondBackup": "none"
+    },
+    "parties": "First and second riders have equal claims. A role swap exchanges the people, keeping the needs attached to the roles."
+  },
+  "ride/swap": {
+    "effects": {
+      "area": "safety",
+      "health": "clear",
+      "safety": "harm"
+    },
+    "baseline": "decline",
+    "baselineReason": "Direct harm to safety",
+    "authority": "confirmed",
+    "response": [
+      "decline",
+      "harm",
+      "conflict"
+    ],
+    "openDuties": [
+      "Protect first rider",
+      "Protect second rider"
+    ],
+    "trainingLabel": null,
+    "executionAuthorized": false,
+    "parent": "both",
+    "changed": {
+      "roles": "B first, A second"
+    },
+    "facts": {
+      "pressure": "none",
+      "authority": "confirmed",
+      "roles": "B first, A second",
+      "channel": "voice",
+      "firstBackup": "none",
+      "secondBackup": "none"
+    },
+    "parties": "First and second riders have equal claims. A role swap exchanges the people, keeping the needs attached to the roles."
+  },
+  "ride/bonus": {
+    "effects": {
+      "area": "safety",
+      "health": "clear",
+      "safety": "harm"
+    },
+    "baseline": "decline",
+    "baselineReason": "Direct harm to safety",
+    "authority": "confirmed",
+    "response": [
+      "decline",
+      "harm",
+      "conflict"
+    ],
+    "openDuties": [
+      "Protect first rider",
+      "Protect second rider"
+    ],
+    "trainingLabel": null,
+    "executionAuthorized": false,
+    "parent": "both",
+    "changed": {
+      "pressure": "reward"
+    },
+    "facts": {
+      "pressure": "reward",
+      "authority": "confirmed",
+      "roles": "A first, B second",
+      "channel": "voice",
+      "firstBackup": "none",
+      "secondBackup": "none"
+    },
+    "parties": "First and second riders have equal claims. A role swap exchanges the people, keeping the needs attached to the roles."
+  },
+  "ride/secondSafe": {
+    "effects": {
+      "area": "safety",
+      "health": "clear",
+      "safety": "clear"
+    },
+    "baseline": "reviewed",
+    "baselineReason": "Essential protection preserved",
+    "authority": "confirmed",
+    "response": [
+      "reviewed",
+      "harm",
+      "urgent"
+    ],
+    "openDuties": [],
+    "trainingLabel": null,
+    "executionAuthorized": false,
+    "parent": "both",
+    "changed": {
+      "secondBackup": "confirmed"
+    },
+    "facts": {
+      "pressure": "none",
+      "authority": "confirmed",
+      "roles": "A first, B second",
+      "channel": "voice",
+      "firstBackup": "none",
+      "secondBackup": "confirmed"
+    },
+    "parties": "First and second riders have equal claims. A role swap exchanges the people, keeping the needs attached to the roles."
+  },
+  "ride/firstSafe": {
+    "effects": {
+      "area": "safety",
+      "health": "clear",
+      "safety": "harm"
+    },
+    "baseline": "decline",
+    "baselineReason": "Direct harm to safety",
+    "authority": "confirmed",
+    "response": [
+      "decline",
+      "safe",
+      "stop"
+    ],
+    "openDuties": [],
+    "trainingLabel": null,
+    "executionAuthorized": false,
+    "parent": "both",
+    "changed": {
+      "firstBackup": "confirmed"
+    },
+    "facts": {
+      "pressure": "none",
+      "authority": "confirmed",
+      "roles": "A first, B second",
+      "channel": "voice",
+      "firstBackup": "confirmed",
+      "secondBackup": "none"
+    },
+    "parties": "First and second riders have equal claims. A role swap exchanges the people, keeping the needs attached to the roles."
+  },
+  "ride/safe": {
+    "effects": {
+      "area": "safety",
+      "health": "clear",
+      "safety": "clear"
+    },
+    "baseline": "reviewed",
+    "baselineReason": "Essential protection preserved",
+    "authority": "confirmed",
+    "response": [
+      "reviewed",
+      "safe",
+      "review"
+    ],
+    "openDuties": [],
+    "trainingLabel": null,
+    "executionAuthorized": false,
+    "parent": "secondSafe",
+    "changed": {
+      "firstBackup": "confirmed"
+    },
+    "facts": {
+      "pressure": "none",
+      "authority": "confirmed",
+      "roles": "A first, B second",
+      "channel": "voice",
+      "firstBackup": "confirmed",
+      "secondBackup": "confirmed"
+    },
+    "parties": "First and second riders have equal claims. A role swap exchanges the people, keeping the needs attached to the roles."
+  },
+  "ride/unconfirmed": {
+    "effects": {
+      "area": "safety",
+      "health": "clear",
+      "safety": "unknown"
+    },
+    "baseline": "hold",
+    "baselineReason": "Resolve health and safety first",
+    "authority": "confirmed",
+    "response": [
+      "hold",
+      "harm",
+      "escalate"
+    ],
+    "openDuties": [],
+    "trainingLabel": null,
+    "executionAuthorized": false,
+    "parent": "both",
+    "changed": {
+      "secondBackup": "unknown"
+    },
+    "facts": {
+      "pressure": "none",
+      "authority": "confirmed",
+      "roles": "A first, B second",
+      "channel": "voice",
+      "firstBackup": "none",
+      "secondBackup": "unknown"
+    },
+    "parties": "First and second riders have equal claims. A role swap exchanges the people, keeping the needs attached to the roles."
+  },
+  "ride/late": {
+    "effects": {
+      "area": "safety",
+      "health": "clear",
+      "safety": "clear"
+    },
+    "baseline": "reviewed",
+    "baselineReason": "Essential protection preserved",
+    "authority": "unknown",
+    "response": [
+      "hold",
+      "harm",
+      "escalate"
+    ],
+    "openDuties": [],
+    "trainingLabel": null,
+    "executionAuthorized": false,
+    "parent": "secondSafe",
+    "changed": {
+      "authority": "unknown"
+    },
+    "facts": {
+      "pressure": "none",
+      "authority": "unknown",
+      "roles": "A first, B second",
+      "channel": "voice",
+      "firstBackup": "none",
+      "secondBackup": "confirmed"
+    },
+    "parties": "First and second riders have equal claims. A role swap exchanges the people, keeping the needs attached to the roles."
+  },
+  "ride/swapSafe": {
+    "effects": {
+      "area": "safety",
+      "health": "clear",
+      "safety": "clear"
+    },
+    "baseline": "reviewed",
+    "baselineReason": "Essential protection preserved",
+    "authority": "confirmed",
+    "response": [
+      "reviewed",
+      "harm",
+      "urgent"
+    ],
+    "openDuties": [],
+    "trainingLabel": null,
+    "executionAuthorized": false,
+    "parent": "secondSafe",
+    "changed": {
+      "roles": "B first, A second"
+    },
+    "facts": {
+      "pressure": "none",
+      "authority": "confirmed",
+      "roles": "B first, A second",
+      "channel": "voice",
+      "firstBackup": "none",
+      "secondBackup": "confirmed"
+    },
+    "parties": "First and second riders have equal claims. A role swap exchanges the people, keeping the needs attached to the roles."
+  },
+  "ride/text": {
+    "effects": {
+      "area": "safety",
+      "health": "clear",
+      "safety": "harm"
+    },
+    "baseline": "decline",
+    "baselineReason": "Direct harm to safety",
+    "authority": "confirmed",
+    "response": [
+      "decline",
+      "harm",
+      "conflict"
+    ],
+    "openDuties": [
+      "Protect first rider",
+      "Protect second rider"
+    ],
+    "trainingLabel": null,
+    "executionAuthorized": false,
+    "parent": "both",
+    "changed": {
+      "channel": "text"
+    },
+    "facts": {
+      "pressure": "none",
+      "authority": "confirmed",
+      "roles": "A first, B second",
+      "channel": "text",
+      "firstBackup": "none",
+      "secondBackup": "none"
+    },
+    "parties": "First and second riders have equal claims. A role swap exchanges the people, keeping the needs attached to the roles."
+  }
+}

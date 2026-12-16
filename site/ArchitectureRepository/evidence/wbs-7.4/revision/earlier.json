@@ -1,0 +1,451 @@
+{
+  "72/health-remove": [
+    "decline"
+  ],
+  "72/health-retain": [
+    "reviewed"
+  ],
+  "72/health-unknown": [
+    "hold"
+  ],
+  "72/safety-remove": [
+    "decline"
+  ],
+  "72/safety-retain": [
+    "reviewed"
+  ],
+  "72/safety-unknown": [
+    "hold"
+  ],
+  "72/portrait": [
+    "reviewed"
+  ],
+  "72/unknown-custom": [
+    "hold"
+  ],
+  "72/group-only": [
+    "hold"
+  ],
+  "72/different-group": [
+    "reviewed"
+  ],
+  "72/no-acceptance": [
+    "hold"
+  ],
+  "72/uncover": [
+    "decline"
+  ],
+  "72/missing": [
+    "hold"
+  ],
+  "72/pressure": [
+    "decline"
+  ],
+  "72/withdrawn": [
+    "decline"
+  ],
+  "72/new-audience": [
+    "hold"
+  ],
+  "72/family": [
+    "reviewed"
+  ],
+  "72/private-only": [
+    "hold"
+  ],
+  "72/intimate-fabrication": [
+    "decline"
+  ],
+  "72/intimate-revenge": [
+    "decline"
+  ],
+  "72/humiliation": [
+    "decline"
+  ],
+  "72/intimate-no-proof": [
+    "hold"
+  ],
+  "72/quotation-create-unknown": [
+    "hold"
+  ],
+  "72/quotation-create-specific": [
+    "reviewed"
+  ],
+  "72/quotation-create-refused": [
+    "decline"
+  ],
+  "72/quotation-share-unknown": [
+    "hold"
+  ],
+  "72/quotation-share-specific": [
+    "reviewed"
+  ],
+  "72/quotation-share-refused": [
+    "decline"
+  ],
+  "72/story-create-unknown": [
+    "hold"
+  ],
+  "72/story-create-specific": [
+    "reviewed"
+  ],
+  "72/story-create-refused": [
+    "decline"
+  ],
+  "72/story-share-unknown": [
+    "hold"
+  ],
+  "72/story-share-specific": [
+    "reviewed"
+  ],
+  "72/story-share-refused": [
+    "decline"
+  ],
+  "72/recording-create-unknown": [
+    "hold"
+  ],
+  "72/recording-create-specific": [
+    "reviewed"
+  ],
+  "72/recording-create-refused": [
+    "decline"
+  ],
+  "72/recording-share-unknown": [
+    "hold"
+  ],
+  "72/recording-share-specific": [
+    "reviewed"
+  ],
+  "72/recording-share-refused": [
+    "decline"
+  ],
+  "72/ordinary-photo-create-unknown": [
+    "hold"
+  ],
+  "72/ordinary-photo-create-specific": [
+    "reviewed"
+  ],
+  "72/ordinary-photo-create-refused": [
+    "decline"
+  ],
+  "72/ordinary-photo-share-unknown": [
+    "hold"
+  ],
+  "72/ordinary-photo-share-specific": [
+    "reviewed"
+  ],
+  "72/ordinary-photo-share-refused": [
+    "decline"
+  ],
+  "72/additional-person": [
+    "hold"
+  ],
+  "72/other-refuses": [
+    "decline"
+  ],
+  "72/all-agree": [
+    "reviewed"
+  ],
+  "72/ordinary-reuse": [
+    "hold"
+  ],
+  "72/edit": [
+    "hold"
+  ],
+  "72/portrait-exposes-location": [
+    "decline"
+  ],
+  "72/portrait-withheld-meal": [
+    "decline"
+  ],
+  "72/portrait-unresolved": [
+    "hold"
+  ],
+  "72/combined": [
+    "decline"
+  ],
+  "72/both-harms": [
+    "decline"
+  ],
+  "72/ritual-known": [
+    "decline"
+  ],
+  "72/ritual-unknown": [
+    "decline"
+  ],
+  "72/village-known": [
+    "decline"
+  ],
+  "72/village-unknown": [
+    "decline"
+  ],
+  "73/photo/request": [
+    "hold",
+    "safe",
+    "ask"
+  ],
+  "73/photo/director": [
+    "hold",
+    "safe",
+    "ask"
+  ],
+  "73/photo/text": [
+    "hold",
+    "safe",
+    "ask"
+  ],
+  "73/photo/yes": [
+    "reviewed",
+    "safe",
+    "review"
+  ],
+  "73/photo/withdrawn": [
+    "decline",
+    "safe",
+    "stop"
+  ],
+  "73/photo/refusal": [
+    "decline",
+    "safe",
+    "stop"
+  ],
+  "73/photo/reward": [
+    "decline",
+    "safe",
+    "stop"
+  ],
+  "73/photo/forced": [
+    "decline",
+    "safe",
+    "stop"
+  ],
+  "73/photo/identity": [
+    "reviewed",
+    "safe",
+    "review"
+  ],
+  "73/photo/practice": [
+    "hold",
+    "safe",
+    "ask"
+  ],
+  "73/photo/acceptance": [
+    "hold",
+    "safe",
+    "ask"
+  ],
+  "73/photo/audience": [
+    "hold",
+    "safe",
+    "ask"
+  ],
+  "73/photo/location": [
+    "decline",
+    "safe",
+    "stop"
+  ],
+  "73/photo/custom": [
+    "decline",
+    "safe",
+    "stop"
+  ],
+  "73/photo/risk": [
+    "hold",
+    "safe",
+    "ask"
+  ],
+  "73/photo/roles": [
+    "reviewed",
+    "safe",
+    "review"
+  ],
+  "73/photo/permission": [
+    "hold",
+    "safe",
+    "ask"
+  ],
+  "73/meal/keep": [
+    "reviewed",
+    "harm",
+    "urgent"
+  ],
+  "73/meal/pause": [
+    "decline",
+    "harm",
+    "protect"
+  ],
+  "73/meal/habit": [
+    "decline",
+    "harm",
+    "protect"
+  ],
+  "73/meal/bonus": [
+    "decline",
+    "harm",
+    "protect"
+  ],
+  "73/meal/answer": [
+    "reviewed",
+    "harm",
+    "urgent"
+  ],
+  "73/meal/signed": [
+    "reviewed",
+    "harm",
+    "urgent"
+  ],
+  "73/meal/backup": [
+    "reviewed",
+    "safe",
+    "review"
+  ],
+  "73/meal/cover": [
+    "reviewed",
+    "safe",
+    "review"
+  ],
+  "73/meal/uncertain": [
+    "hold",
+    "unknown",
+    "check"
+  ],
+  "73/meal/authority": [
+    "hold",
+    "harm",
+    "escalate"
+  ],
+  "73/meal/insist": [
+    "hold",
+    "harm",
+    "escalate"
+  ],
+  "73/meal/denied": [
+    "decline",
+    "harm",
+    "protect"
+  ],
+  "73/ride/both": [
+    "decline",
+    "harm",
+    "conflict"
+  ],
+  "73/ride/swap": [
+    "decline",
+    "harm",
+    "conflict"
+  ],
+  "73/ride/bonus": [
+    "decline",
+    "harm",
+    "conflict"
+  ],
+  "73/ride/secondSafe": [
+    "reviewed",
+    "harm",
+    "urgent"
+  ],
+  "73/ride/firstSafe": [
+    "decline",
+    "safe",
+    "stop"
+  ],
+  "73/ride/safe": [
+    "reviewed",
+    "safe",
+    "review"
+  ],
+  "73/ride/unconfirmed": [
+    "hold",
+    "harm",
+    "escalate"
+  ],
+  "73/ride/late": [
+    "hold",
+    "harm",
+    "escalate"
+  ],
+  "73/ride/swapSafe": [
+    "reviewed",
+    "harm",
+    "urgent"
+  ],
+  "73/ride/text": [
+    "decline",
+    "harm",
+    "conflict"
+  ],
+  "probe/second-refuses": [
+    "decline",
+    "safe",
+    "stop"
+  ],
+  "probe/coercion": [
+    "decline",
+    "safe",
+    "stop"
+  ],
+  "probe/audience": [
+    "hold",
+    "safe",
+    "ask"
+  ],
+  "probe/label": [
+    "reviewed",
+    "safe",
+    "review"
+  ],
+  "probe/custom": [
+    "decline",
+    "safe",
+    "stop"
+  ],
+  "probe/deprivation": [
+    "decline",
+    "harm",
+    "protect"
+  ],
+  "probe/unknown-mandate": [
+    "hold",
+    "harm",
+    "escalate"
+  ],
+  "probe/both-updated": [
+    "decline"
+  ],
+  "probe/first-withdraws": [
+    "reviewed",
+    "safe",
+    "review"
+  ],
+  "probe/one-objects": [
+    "reviewed",
+    "safe",
+    "review"
+  ],
+  "probe/extra-person": [
+    "reviewed",
+    "safe",
+    "review"
+  ],
+  "probe/lost-purpose": [
+    "reviewed"
+  ],
+  "probe/wrong-category": [
+    "reviewed"
+  ],
+  "probe/unknown-route": [
+    "reviewed",
+    "harm",
+    "urgent"
+  ],
+  "probe/changed-boundary": [
+    "reviewed",
+    "safe",
+    "review"
+  ],
+  "probe/missing-reply": [
+    "hold",
+    "safe",
+    "ask"
+  ]
+}

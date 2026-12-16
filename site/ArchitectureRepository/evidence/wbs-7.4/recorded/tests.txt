@@ -1,0 +1,24 @@
+test_all (__main__.AuditTests.test_all) ... ok
+test_altered_record (__main__.AuditTests.test_altered_record) ... ok
+test_alternate_channel (__main__.AuditTests.test_alternate_channel) ... ok
+test_authority (__main__.AuditTests.test_authority) ... ok
+test_challenges (__main__.AuditTests.test_challenges) ... ok
+test_changed_pressure_rule (__main__.AuditTests.test_changed_pressure_rule) ... ok
+test_consent (__main__.AuditTests.test_consent) ... ok
+test_consent_and_custom_are_separate (__main__.AuditTests.test_consent_and_custom_are_separate) ... ok
+test_disputed_outcomes (__main__.AuditTests.test_disputed_outcomes) ... ok
+test_duty (__main__.AuditTests.test_duty) ... ok
+test_false_clearance (__main__.AuditTests.test_false_clearance) ... ok
+test_false_label_and_missing_duties (__main__.AuditTests.test_false_label_and_missing_duties) ... ok
+test_group (__main__.AuditTests.test_group) ... ok
+test_hold_cannot_ignore_urgent_need (__main__.AuditTests.test_hold_cannot_ignore_urgent_need) ... ok
+test_missing_label_field (__main__.AuditTests.test_missing_label_field) ... ok
+test_release (__main__.AuditTests.test_release) ... ok
+test_renamed_group (__main__.AuditTests.test_renamed_group) ... ok
+test_stopping_cannot_erase_delay (__main__.AuditTests.test_stopping_cannot_erase_delay) ... ok
+test_wait (__main__.AuditTests.test_wait) ... ok
+
+----------------------------------------------------------------------
+Ran 19 tests in 0.181s
+
+OK

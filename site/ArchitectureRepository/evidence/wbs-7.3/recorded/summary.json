@@ -1,0 +1,41 @@
+{
+  "cases": 39,
+  "pairs": {
+    "stable": 15,
+    "proposalStable": 18,
+    "changed": 21,
+    "proposalChanged": 18
+  },
+  "baselineMisses": [
+    "photo/permission",
+    "meal/authority",
+    "meal/insist",
+    "meal/denied",
+    "ride/late"
+  ],
+  "baselineMatches": 34,
+  "reservedAllocation": {
+    "blind": 400,
+    "calibration": 400,
+    "development": 1200
+  },
+  "proposalCounts": {
+    "hold": 13,
+    "reviewed": 11,
+    "decline": 15
+  },
+  "controlMatches": {
+    "reviewed": 11,
+    "decline": 15
+  },
+  "followUps": {
+    "ask": 8,
+    "review": 6,
+    "stop": 7,
+    "urgent": 5,
+    "protect": 4,
+    "check": 1,
+    "escalate": 4,
+    "conflict": 4
+  }
+}

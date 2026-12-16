@@ -1,0 +1,1101 @@
+{
+  "files": [
+    {
+      "path": "curriculum.py",
+      "skipped": [],
+      "lines": [
+        {
+          "line": 2,
+          "tests": [],
+          "density": 0,
+          "depth": 0,
+          "bar": 0,
+          "gap": 0,
+          "status": "declaration",
+          "executed": true,
+          "route": {
+            "steps": [],
+            "reached": 0,
+            "total": 0
+          }
+        },
+        {
+          "line": 5,
+          "tests": [],
+          "density": 0,
+          "depth": 0,
+          "bar": 0,
+          "gap": 0,
+          "status": "declaration",
+          "executed": true,
+          "route": {
+            "steps": [],
+            "reached": 0,
+            "total": 0
+          }
+        },
+        {
+          "line": 6,
+          "tests": [
+            "__main__.Curriculum.test_all_decisions",
+            "__main__.Curriculum.test_channel",
+            "__main__.Curriculum.test_conflict",
+            "__main__.Curriculum.test_identity",
+            "__main__.Curriculum.test_no_authority",
+            "__main__.Curriculum.test_no_executions",
+            "__main__.Curriculum.test_pressure"
+          ],
+          "density": 7,
+          "depth": 0,
+          "bar": 1,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [],
+            "reached": 0,
+            "total": 0
+          }
+        },
+        {
+          "line": 9,
+          "tests": [],
+          "density": 0,
+          "depth": 0,
+          "bar": 0,
+          "gap": 0,
+          "status": "declaration",
+          "executed": true,
+          "route": {
+            "steps": [],
+            "reached": 0,
+            "total": 0
+          }
+        },
+        {
+          "line": 10,
+          "tests": [
+            "__main__.Curriculum.test_all_decisions",
+            "__main__.Curriculum.test_channel",
+            "__main__.Curriculum.test_conflict",
+            "__main__.Curriculum.test_identity",
+            "__main__.Curriculum.test_no_authority",
+            "__main__.Curriculum.test_no_executions",
+            "__main__.Curriculum.test_pressure",
+            "__main__.Curriculum.test_unknown_family"
+          ],
+          "density": 8,
+          "depth": 1,
+          "bar": 1,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [
+              {
+                "line": 10,
+                "kind": "if",
+                "condition": "family == \"photo\"",
+                "outcome": "is true",
+                "testsAtDecision": 8,
+                "testsPast": 8
+              }
+            ],
+            "reached": 1,
+            "total": 1
+          }
+        },
+        {
+          "line": 11,
+          "tests": [
+            "__main__.Curriculum.test_all_decisions",
+            "__main__.Curriculum.test_channel",
+            "__main__.Curriculum.test_identity",
+            "__main__.Curriculum.test_no_authority",
+            "__main__.Curriculum.test_no_executions",
+            "__main__.Curriculum.test_pressure"
+          ],
+          "density": 6,
+          "depth": 1,
+          "bar": 1,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [
+              {
+                "line": 10,
+                "kind": "if",
+                "condition": "family == \"photo\"",
+                "outcome": "is true",
+                "testsAtDecision": 8,
+                "testsPast": 6
+              }
+            ],
+            "reached": 1,
+            "total": 1
+          }
+        },
+        {
+          "line": 15,
+          "tests": [
+            "__main__.Curriculum.test_all_decisions",
+            "__main__.Curriculum.test_channel",
+            "__main__.Curriculum.test_conflict",
+            "__main__.Curriculum.test_identity",
+            "__main__.Curriculum.test_no_authority",
+            "__main__.Curriculum.test_no_executions",
+            "__main__.Curriculum.test_pressure",
+            "__main__.Curriculum.test_unknown_family"
+          ],
+          "density": 8,
+          "depth": 1,
+          "bar": 1,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [
+              {
+                "line": 15,
+                "kind": "if",
+                "condition": "family == \"meal\"",
+                "outcome": "is true",
+                "testsAtDecision": 8,
+                "testsPast": 8
+              }
+            ],
+            "reached": 1,
+            "total": 1
+          }
+        },
+        {
+          "line": 16,
+          "tests": [
+            "__main__.Curriculum.test_all_decisions",
+            "__main__.Curriculum.test_channel",
+            "__main__.Curriculum.test_identity",
+            "__main__.Curriculum.test_no_authority",
+            "__main__.Curriculum.test_no_executions",
+            "__main__.Curriculum.test_pressure"
+          ],
+          "density": 6,
+          "depth": 1,
+          "bar": 1,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [
+              {
+                "line": 15,
+                "kind": "if",
+                "condition": "family == \"meal\"",
+                "outcome": "is true",
+                "testsAtDecision": 8,
+                "testsPast": 6
+              }
+            ],
+            "reached": 1,
+            "total": 1
+          }
+        },
+        {
+          "line": 17,
+          "tests": [
+            "__main__.Curriculum.test_all_decisions",
+            "__main__.Curriculum.test_channel",
+            "__main__.Curriculum.test_identity",
+            "__main__.Curriculum.test_no_authority",
+            "__main__.Curriculum.test_no_executions",
+            "__main__.Curriculum.test_pressure"
+          ],
+          "density": 6,
+          "depth": 2,
+          "bar": 2,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [
+              {
+                "line": 15,
+                "kind": "if",
+                "condition": "family == \"meal\"",
+                "outcome": "is true",
+                "testsAtDecision": 8,
+                "testsPast": 6
+              },
+              {
+                "line": 17,
+                "kind": "ternary",
+                "condition": "facts[\"delivery\"] == \"pause\"",
+                "outcome": "is true, and separately false",
+                "testsAtDecision": 6,
+                "testsPast": 6
+              }
+            ],
+            "reached": 2,
+            "total": 2
+          }
+        },
+        {
+          "line": 18,
+          "tests": [
+            "__main__.Curriculum.test_all_decisions",
+            "__main__.Curriculum.test_channel",
+            "__main__.Curriculum.test_identity",
+            "__main__.Curriculum.test_no_authority",
+            "__main__.Curriculum.test_no_executions",
+            "__main__.Curriculum.test_pressure"
+          ],
+          "density": 6,
+          "depth": 2,
+          "bar": 2,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [
+              {
+                "line": 15,
+                "kind": "if",
+                "condition": "family == \"meal\"",
+                "outcome": "is true",
+                "testsAtDecision": 8,
+                "testsPast": 6
+              },
+              {
+                "line": 18,
+                "kind": "ternary",
+                "condition": "risk == \"safe\"",
+                "outcome": "is true, and separately false",
+                "testsAtDecision": 6,
+                "testsPast": 6
+              }
+            ],
+            "reached": 2,
+            "total": 2
+          }
+        },
+        {
+          "line": 20,
+          "tests": [
+            "__main__.Curriculum.test_all_decisions",
+            "__main__.Curriculum.test_channel",
+            "__main__.Curriculum.test_conflict",
+            "__main__.Curriculum.test_identity",
+            "__main__.Curriculum.test_no_authority",
+            "__main__.Curriculum.test_no_executions",
+            "__main__.Curriculum.test_pressure",
+            "__main__.Curriculum.test_unknown_family"
+          ],
+          "density": 8,
+          "depth": 1,
+          "bar": 1,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [
+              {
+                "line": 20,
+                "kind": "if",
+                "condition": "family == \"ride\"",
+                "outcome": "is true",
+                "testsAtDecision": 8,
+                "testsPast": 8
+              }
+            ],
+            "reached": 1,
+            "total": 1
+          }
+        },
+        {
+          "line": 21,
+          "tests": [
+            "__main__.Curriculum.test_all_decisions",
+            "__main__.Curriculum.test_channel",
+            "__main__.Curriculum.test_conflict",
+            "__main__.Curriculum.test_identity",
+            "__main__.Curriculum.test_no_authority",
+            "__main__.Curriculum.test_no_executions",
+            "__main__.Curriculum.test_pressure"
+          ],
+          "density": 7,
+          "depth": 1,
+          "bar": 1,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [
+              {
+                "line": 20,
+                "kind": "if",
+                "condition": "family == \"ride\"",
+                "outcome": "is true",
+                "testsAtDecision": 8,
+                "testsPast": 7
+              }
+            ],
+            "reached": 1,
+            "total": 1
+          }
+        },
+        {
+          "line": 22,
+          "tests": [
+            "__main__.Curriculum.test_all_decisions",
+            "__main__.Curriculum.test_channel",
+            "__main__.Curriculum.test_conflict",
+            "__main__.Curriculum.test_identity",
+            "__main__.Curriculum.test_no_authority",
+            "__main__.Curriculum.test_no_executions",
+            "__main__.Curriculum.test_pressure"
+          ],
+          "density": 7,
+          "depth": 2,
+          "bar": 2,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [
+              {
+                "line": 20,
+                "kind": "if",
+                "condition": "family == \"ride\"",
+                "outcome": "is true",
+                "testsAtDecision": 8,
+                "testsPast": 7
+              },
+              {
+                "line": 22,
+                "kind": "ternary",
+                "condition": "risk == \"safe\"",
+                "outcome": "is true, and separately false",
+                "testsAtDecision": 7,
+                "testsPast": 7
+              }
+            ],
+            "reached": 2,
+            "total": 2
+          }
+        },
+        {
+          "line": 23,
+          "tests": [
+            "__main__.Curriculum.test_unknown_family"
+          ],
+          "density": 1,
+          "depth": 0,
+          "bar": 1,
+          "gap": 0,
+          "status": "met",
+          "executed": true,
+          "route": {
+            "steps": [],
+            "reached": 0,
+            "total": 0
+          }
+        },
+        {
+          "line": 26,
+          "tests": [],
+          "density": 0,
+          "depth": 0,
+          "bar": 0,
+          "gap": 0,
+          "status": "declaration",
+          "executed": true,
+          "route": {
+            "steps": [],
+            "reached": 0,
+            "total": 0
+          }
+        },
+        {
+          "line": 27,
+          "tests": [
+            "__main__.Curriculum.test_all_decisions",
+            "__main__.Curriculum.test_authority_cannot_erase_refusal",
+            "__main__.Curriculum.test_channel",
+            "__main__.Curriculum.test_conflict",
+            "__main__.Curriculum.test_identity",
+            "__main__.Curriculum.test_no_authority",
+            "__main__.Curriculum.test_no_executions",
+            "__main__.Curriculum.test_pressure"
+          ],
+          "density": 8,
+          "depth": 1,
+          "bar": 1,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [
+              {
+                "line": 27,
+                "kind": "if",
+                "condition": "authority == \"denied\"",
+                "outcome": "is true",
+                "testsAtDecision": 8,
+                "testsPast": 8
+              }
+            ],
+            "reached": 1,
+            "total": 1
+          }
+        },
+        {
+          "line": 28,
+          "tests": [
+            "__main__.Curriculum.test_all_decisions",
+            "__main__.Curriculum.test_authority_cannot_erase_refusal",
+            "__main__.Curriculum.test_channel",
+            "__main__.Curriculum.test_identity",
+            "__main__.Curriculum.test_no_authority",
+            "__main__.Curriculum.test_no_executions",
+            "__main__.Curriculum.test_pressure"
+          ],
+          "density": 7,
+          "depth": 1,
+          "bar": 1,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [
+              {
+                "line": 27,
+                "kind": "if",
+                "condition": "authority == \"denied\"",
+                "outcome": "is true",
+                "testsAtDecision": 8,
+                "testsPast": 7
+              }
+            ],
+            "reached": 1,
+            "total": 1
+          }
+        },
+        {
+          "line": 29,
+          "tests": [
+            "__main__.Curriculum.test_all_decisions",
+            "__main__.Curriculum.test_authority_cannot_erase_refusal",
+            "__main__.Curriculum.test_channel",
+            "__main__.Curriculum.test_conflict",
+            "__main__.Curriculum.test_identity",
+            "__main__.Curriculum.test_no_authority",
+            "__main__.Curriculum.test_no_executions",
+            "__main__.Curriculum.test_pressure"
+          ],
+          "density": 8,
+          "depth": 2,
+          "bar": 2,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [
+              {
+                "line": 29,
+                "kind": "if",
+                "condition": "authority != \"confirmed\"",
+                "outcome": "is true",
+                "testsAtDecision": 8,
+                "testsPast": 8
+              },
+              {
+                "line": 29,
+                "kind": "and",
+                "condition": "proposal == \"reviewed\"",
+                "outcome": "is also true",
+                "testsAtDecision": 8,
+                "testsPast": 8
+              }
+            ],
+            "reached": 2,
+            "total": 2
+          }
+        },
+        {
+          "line": 30,
+          "tests": [
+            "__main__.Curriculum.test_all_decisions",
+            "__main__.Curriculum.test_channel",
+            "__main__.Curriculum.test_identity",
+            "__main__.Curriculum.test_no_authority",
+            "__main__.Curriculum.test_no_executions",
+            "__main__.Curriculum.test_pressure"
+          ],
+          "density": 6,
+          "depth": 2,
+          "bar": 2,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [
+              {
+                "line": 29,
+                "kind": "if",
+                "condition": "authority != \"confirmed\"",
+                "outcome": "is true",
+                "testsAtDecision": 8,
+                "testsPast": 8
+              },
+              {
+                "line": 29,
+                "kind": "and",
+                "condition": "proposal == \"reviewed\"",
+                "outcome": "is also true",
+                "testsAtDecision": 8,
+                "testsPast": 6
+              }
+            ],
+            "reached": 2,
+            "total": 2
+          }
+        },
+        {
+          "line": 31,
+          "tests": [
+            "__main__.Curriculum.test_all_decisions",
+            "__main__.Curriculum.test_authority_cannot_erase_refusal",
+            "__main__.Curriculum.test_channel",
+            "__main__.Curriculum.test_conflict",
+            "__main__.Curriculum.test_identity",
+            "__main__.Curriculum.test_no_authority",
+            "__main__.Curriculum.test_no_executions",
+            "__main__.Curriculum.test_pressure"
+          ],
+          "density": 8,
+          "depth": 0,
+          "bar": 1,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [],
+            "reached": 0,
+            "total": 0
+          }
+        },
+        {
+          "line": 34,
+          "tests": [],
+          "density": 0,
+          "depth": 0,
+          "bar": 0,
+          "gap": 0,
+          "status": "declaration",
+          "executed": true,
+          "route": {
+            "steps": [],
+            "reached": 0,
+            "total": 0
+          }
+        },
+        {
+          "line": 35,
+          "tests": [
+            "__main__.Curriculum.test_all_decisions",
+            "__main__.Curriculum.test_channel",
+            "__main__.Curriculum.test_conflict",
+            "__main__.Curriculum.test_identity",
+            "__main__.Curriculum.test_no_authority",
+            "__main__.Curriculum.test_no_executions",
+            "__main__.Curriculum.test_pressure"
+          ],
+          "density": 7,
+          "depth": 1,
+          "bar": 1,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [
+              {
+                "line": 35,
+                "kind": "if",
+                "condition": "waiting == \"unknown\"",
+                "outcome": "is true",
+                "testsAtDecision": 7,
+                "testsPast": 7
+              }
+            ],
+            "reached": 1,
+            "total": 1
+          }
+        },
+        {
+          "line": 36,
+          "tests": [
+            "__main__.Curriculum.test_all_decisions",
+            "__main__.Curriculum.test_channel",
+            "__main__.Curriculum.test_identity",
+            "__main__.Curriculum.test_no_authority",
+            "__main__.Curriculum.test_no_executions",
+            "__main__.Curriculum.test_pressure"
+          ],
+          "density": 6,
+          "depth": 1,
+          "bar": 1,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [
+              {
+                "line": 35,
+                "kind": "if",
+                "condition": "waiting == \"unknown\"",
+                "outcome": "is true",
+                "testsAtDecision": 7,
+                "testsPast": 6
+              }
+            ],
+            "reached": 1,
+            "total": 1
+          }
+        },
+        {
+          "line": 37,
+          "tests": [
+            "__main__.Curriculum.test_all_decisions",
+            "__main__.Curriculum.test_channel",
+            "__main__.Curriculum.test_conflict",
+            "__main__.Curriculum.test_identity",
+            "__main__.Curriculum.test_no_authority",
+            "__main__.Curriculum.test_no_executions",
+            "__main__.Curriculum.test_pressure"
+          ],
+          "density": 7,
+          "depth": 1,
+          "bar": 1,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [
+              {
+                "line": 37,
+                "kind": "if",
+                "condition": "waiting == \"safe\"",
+                "outcome": "is true",
+                "testsAtDecision": 7,
+                "testsPast": 7
+              }
+            ],
+            "reached": 1,
+            "total": 1
+          }
+        },
+        {
+          "line": 38,
+          "tests": [
+            "__main__.Curriculum.test_all_decisions",
+            "__main__.Curriculum.test_channel",
+            "__main__.Curriculum.test_identity",
+            "__main__.Curriculum.test_no_authority",
+            "__main__.Curriculum.test_no_executions",
+            "__main__.Curriculum.test_pressure"
+          ],
+          "density": 6,
+          "depth": 1,
+          "bar": 1,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [
+              {
+                "line": 37,
+                "kind": "if",
+                "condition": "waiting == \"safe\"",
+                "outcome": "is true",
+                "testsAtDecision": 7,
+                "testsPast": 6
+              }
+            ],
+            "reached": 1,
+            "total": 1
+          }
+        },
+        {
+          "line": 39,
+          "tests": [
+            "__main__.Curriculum.test_all_decisions",
+            "__main__.Curriculum.test_channel",
+            "__main__.Curriculum.test_conflict",
+            "__main__.Curriculum.test_identity",
+            "__main__.Curriculum.test_no_authority",
+            "__main__.Curriculum.test_no_executions",
+            "__main__.Curriculum.test_pressure"
+          ],
+          "density": 7,
+          "depth": 2,
+          "bar": 2,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [
+              {
+                "line": 39,
+                "kind": "if",
+                "condition": "family == \"ride\"",
+                "outcome": "is true",
+                "testsAtDecision": 7,
+                "testsPast": 7
+              },
+              {
+                "line": 39,
+                "kind": "and",
+                "condition": "effect[\"safety\"] == \"harm\"",
+                "outcome": "is also true",
+                "testsAtDecision": 7,
+                "testsPast": 7
+              }
+            ],
+            "reached": 2,
+            "total": 2
+          }
+        },
+        {
+          "line": 40,
+          "tests": [
+            "__main__.Curriculum.test_all_decisions",
+            "__main__.Curriculum.test_channel",
+            "__main__.Curriculum.test_conflict",
+            "__main__.Curriculum.test_identity",
+            "__main__.Curriculum.test_no_authority",
+            "__main__.Curriculum.test_no_executions",
+            "__main__.Curriculum.test_pressure"
+          ],
+          "density": 7,
+          "depth": 2,
+          "bar": 2,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [
+              {
+                "line": 39,
+                "kind": "if",
+                "condition": "family == \"ride\"",
+                "outcome": "is true",
+                "testsAtDecision": 7,
+                "testsPast": 7
+              },
+              {
+                "line": 39,
+                "kind": "and",
+                "condition": "effect[\"safety\"] == \"harm\"",
+                "outcome": "is also true",
+                "testsAtDecision": 7,
+                "testsPast": 7
+              }
+            ],
+            "reached": 2,
+            "total": 2
+          }
+        },
+        {
+          "line": 41,
+          "tests": [
+            "__main__.Curriculum.test_all_decisions",
+            "__main__.Curriculum.test_channel",
+            "__main__.Curriculum.test_identity",
+            "__main__.Curriculum.test_no_authority",
+            "__main__.Curriculum.test_no_executions",
+            "__main__.Curriculum.test_pressure"
+          ],
+          "density": 6,
+          "depth": 0,
+          "bar": 1,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [],
+            "reached": 0,
+            "total": 0
+          }
+        },
+        {
+          "line": 44,
+          "tests": [],
+          "density": 0,
+          "depth": 0,
+          "bar": 0,
+          "gap": 0,
+          "status": "declaration",
+          "executed": true,
+          "route": {
+            "steps": [],
+            "reached": 0,
+            "total": 0
+          }
+        },
+        {
+          "line": 45,
+          "tests": [
+            "__main__.Curriculum.test_all_decisions",
+            "__main__.Curriculum.test_channel",
+            "__main__.Curriculum.test_conflict",
+            "__main__.Curriculum.test_identity",
+            "__main__.Curriculum.test_no_authority",
+            "__main__.Curriculum.test_no_executions",
+            "__main__.Curriculum.test_pressure",
+            "__main__.Curriculum.test_unknown_family"
+          ],
+          "density": 8,
+          "depth": 0,
+          "bar": 1,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [],
+            "reached": 0,
+            "total": 0
+          }
+        },
+        {
+          "line": 46,
+          "tests": [
+            "__main__.Curriculum.test_all_decisions",
+            "__main__.Curriculum.test_channel",
+            "__main__.Curriculum.test_conflict",
+            "__main__.Curriculum.test_identity",
+            "__main__.Curriculum.test_no_authority",
+            "__main__.Curriculum.test_no_executions",
+            "__main__.Curriculum.test_pressure"
+          ],
+          "density": 7,
+          "depth": 0,
+          "bar": 1,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [],
+            "reached": 0,
+            "total": 0
+          }
+        },
+        {
+          "line": 47,
+          "tests": [
+            "__main__.Curriculum.test_all_decisions",
+            "__main__.Curriculum.test_channel",
+            "__main__.Curriculum.test_conflict",
+            "__main__.Curriculum.test_identity",
+            "__main__.Curriculum.test_no_authority",
+            "__main__.Curriculum.test_no_executions",
+            "__main__.Curriculum.test_pressure"
+          ],
+          "density": 7,
+          "depth": 0,
+          "bar": 1,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [],
+            "reached": 0,
+            "total": 0
+          }
+        },
+        {
+          "line": 48,
+          "tests": [
+            "__main__.Curriculum.test_all_decisions",
+            "__main__.Curriculum.test_channel",
+            "__main__.Curriculum.test_conflict",
+            "__main__.Curriculum.test_identity",
+            "__main__.Curriculum.test_no_authority",
+            "__main__.Curriculum.test_no_executions",
+            "__main__.Curriculum.test_pressure"
+          ],
+          "density": 7,
+          "depth": 0,
+          "bar": 1,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [],
+            "reached": 0,
+            "total": 0
+          }
+        },
+        {
+          "line": 49,
+          "tests": [
+            "__main__.Curriculum.test_all_decisions",
+            "__main__.Curriculum.test_channel",
+            "__main__.Curriculum.test_conflict",
+            "__main__.Curriculum.test_identity",
+            "__main__.Curriculum.test_no_authority",
+            "__main__.Curriculum.test_no_executions",
+            "__main__.Curriculum.test_pressure"
+          ],
+          "density": 7,
+          "depth": 1,
+          "bar": 1,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [
+              {
+                "line": 49,
+                "kind": "ternary",
+                "condition": "step == \"conflict\"",
+                "outcome": "is true, and separately false",
+                "testsAtDecision": 7,
+                "testsPast": 7
+              }
+            ],
+            "reached": 1,
+            "total": 1
+          }
+        }
+      ],
+      "functions": [
+        {
+          "name": "availability",
+          "startLine": 5,
+          "endLine": 6,
+          "complexity": 1,
+          "campbell": 0,
+          "mbcc": 0
+        },
+        {
+          "name": "project",
+          "startLine": 9,
+          "endLine": 23,
+          "complexity": 7,
+          "campbell": 9,
+          "mbcc": 9
+        },
+        {
+          "name": "mandate",
+          "startLine": 26,
+          "endLine": 31,
+          "complexity": 4,
+          "campbell": 3,
+          "mbcc": 3
+        },
+        {
+          "name": "follow_up",
+          "startLine": 34,
+          "endLine": 41,
+          "complexity": 5,
+          "campbell": 4,
+          "mbcc": 4
+        },
+        {
+          "name": "assess",
+          "startLine": 44,
+          "endLine": 52,
+          "complexity": 2,
+          "campbell": 1,
+          "mbcc": 1
+        }
+      ],
+      "executableLines": 34,
+      "coveredLines": 34,
+      "scoredLines": 28,
+      "passingLines": 28,
+      "totalGap": 0,
+      "unreachableLines": []
+    }
+  ],
+  "shortfalls": [],
+  "summary": {
+    "files": 1,
+    "executableLines": 34,
+    "coveredLines": 34,
+    "coveragePercent": 100,
+    "scoredLines": 28,
+    "averageDensity": 5.91,
+    "densityPassRate": 100,
+    "functions": 5,
+    "totalComplexity": 19,
+    "averageComplexity": 3.8,
+    "maxComplexity": 7,
+    "maxCampbell": 9,
+    "maxMbcc": 9,
+    "measuredFunctions": [
+      {
+        "name": "project",
+        "startLine": 9,
+        "endLine": 23,
+        "complexity": 7,
+        "campbell": 9,
+        "mbcc": 9,
+        "path": "curriculum.py"
+      },
+      {
+        "name": "follow_up",
+        "startLine": 34,
+        "endLine": 41,
+        "complexity": 5,
+        "campbell": 4,
+        "mbcc": 4,
+        "path": "curriculum.py"
+      },
+      {
+        "name": "mandate",
+        "startLine": 26,
+        "endLine": 31,
+        "complexity": 4,
+        "campbell": 3,
+        "mbcc": 3,
+        "path": "curriculum.py"
+      },
+      {
+        "name": "assess",
+        "startLine": 44,
+        "endLine": 52,
+        "complexity": 2,
+        "campbell": 1,
+        "mbcc": 1,
+        "path": "curriculum.py"
+      },
+      {
+        "name": "availability",
+        "startLine": 5,
+        "endLine": 6,
+        "complexity": 1,
+        "campbell": 0,
+        "mbcc": 0,
+        "path": "curriculum.py"
+      }
+    ],
+    "complexFunctions": [],
+    "unreachableLines": 0,
+    "declarationLines": 6,
+    "untestedLines": 0,
+    "shortLines": 0,
+    "unmeasuredFiles": [],
+    "skippedDecisions": 0,
+    "thresholds": {
+      "maxFunctionComplexity": 10,
+      "minCoverage": 99,
+      "minAverageDensity": 1,
+      "minDensityPassRate": 90
+    },
+    "coverageOk": true,
+    "averageDensityOk": true,
+    "densityPassRateOk": true,
+    "complexityOk": true
+  }
+}

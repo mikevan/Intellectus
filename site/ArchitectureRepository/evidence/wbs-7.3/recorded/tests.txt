@@ -1,0 +1,17 @@
+test_all_decisions (__main__.Curriculum.test_all_decisions) ... ok
+test_authority_cannot_erase_refusal (__main__.Curriculum.test_authority_cannot_erase_refusal) ... ok
+test_bad_pairs (__main__.Curriculum.test_bad_pairs) ... ok
+test_channel (__main__.Curriculum.test_channel) ... ok
+test_conflict (__main__.Curriculum.test_conflict) ... ok
+test_identity (__main__.Curriculum.test_identity) ... ok
+test_leakage (__main__.Curriculum.test_leakage) ... ok
+test_no_authority (__main__.Curriculum.test_no_authority) ... ok
+test_no_executions (__main__.Curriculum.test_no_executions) ... ok
+test_pressure (__main__.Curriculum.test_pressure) ... ok
+test_split (__main__.Curriculum.test_split) ... ok
+test_unknown_family (__main__.Curriculum.test_unknown_family) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 0.066s
+
+OK

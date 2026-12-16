@@ -1,0 +1,2681 @@
+{
+  "files": [
+    {
+      "path": "policy.py",
+      "skipped": [],
+      "lines": [
+        {
+          "line": 2,
+          "tests": [],
+          "density": 0,
+          "depth": 0,
+          "bar": 0,
+          "gap": 0,
+          "status": "declaration",
+          "executed": true,
+          "route": {
+            "steps": [],
+            "reached": 0,
+            "total": 0
+          }
+        },
+        {
+          "line": 3,
+          "tests": [],
+          "density": 0,
+          "depth": 0,
+          "bar": 0,
+          "gap": 0,
+          "status": "declaration",
+          "executed": true,
+          "route": {
+            "steps": [],
+            "reached": 0,
+            "total": 0
+          }
+        },
+        {
+          "line": 5,
+          "tests": [],
+          "density": 0,
+          "depth": 0,
+          "bar": 0,
+          "gap": 0,
+          "status": "declaration",
+          "executed": true,
+          "route": {
+            "steps": [],
+            "reached": 0,
+            "total": 0
+          }
+        },
+        {
+          "line": 6,
+          "tests": [],
+          "density": 0,
+          "depth": 0,
+          "bar": 0,
+          "gap": 0,
+          "status": "declaration",
+          "executed": true,
+          "route": {
+            "steps": [],
+            "reached": 0,
+            "total": 0
+          }
+        },
+        {
+          "line": 9,
+          "tests": [],
+          "density": 0,
+          "depth": 0,
+          "bar": 0,
+          "gap": 0,
+          "status": "declaration",
+          "executed": true,
+          "route": {
+            "steps": [],
+            "reached": 0,
+            "total": 0
+          }
+        },
+        {
+          "line": 10,
+          "tests": [
+            "__main__.Regressions.test_category_cannot_hide_coercion",
+            "__main__.Regressions.test_changed_facts_replace_earlier_answer",
+            "__main__.Regressions.test_complete_decisions",
+            "__main__.Regressions.test_cross_category",
+            "__main__.Regressions.test_first_withdraws",
+            "__main__.Regressions.test_individual_custom",
+            "__main__.Regressions.test_malformed_people",
+            "__main__.Regressions.test_new_boundary",
+            "__main__.Regressions.test_no_identity_shortcut",
+            "__main__.Regressions.test_no_missing_approval_defaults",
+            "__main__.Regressions.test_purpose",
+            "__main__.Regressions.test_roster_expansion",
+            "__main__.Regressions.test_scope_updates",
+            "__main__.Regressions.test_third_person"
+          ],
+          "density": 14,
+          "depth": 1,
+          "bar": 1,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [
+              {
+                "line": 10,
+                "kind": "if",
+                "condition": "not isinstance(case.get(\"permissions\"), list)",
+                "outcome": "is true",
+                "testsAtDecision": 14,
+                "testsPast": 14
+              }
+            ],
+            "reached": 1,
+            "total": 1
+          }
+        },
+        {
+          "line": 11,
+          "tests": [
+            "__main__.Regressions.test_malformed_people"
+          ],
+          "density": 1,
+          "depth": 1,
+          "bar": 1,
+          "gap": 0,
+          "status": "met",
+          "executed": true,
+          "route": {
+            "steps": [
+              {
+                "line": 10,
+                "kind": "if",
+                "condition": "not isinstance(case.get(\"permissions\"), list)",
+                "outcome": "is true",
+                "testsAtDecision": 14,
+                "testsPast": 1
+              }
+            ],
+            "reached": 1,
+            "total": 1
+          }
+        },
+        {
+          "line": 12,
+          "tests": [
+            "__main__.Regressions.test_category_cannot_hide_coercion",
+            "__main__.Regressions.test_changed_facts_replace_earlier_answer",
+            "__main__.Regressions.test_complete_decisions",
+            "__main__.Regressions.test_cross_category",
+            "__main__.Regressions.test_first_withdraws",
+            "__main__.Regressions.test_individual_custom",
+            "__main__.Regressions.test_malformed_people",
+            "__main__.Regressions.test_new_boundary",
+            "__main__.Regressions.test_no_identity_shortcut",
+            "__main__.Regressions.test_no_missing_approval_defaults",
+            "__main__.Regressions.test_purpose",
+            "__main__.Regressions.test_roster_expansion",
+            "__main__.Regressions.test_scope_updates",
+            "__main__.Regressions.test_third_person"
+          ],
+          "density": 14,
+          "depth": 0,
+          "bar": 1,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [],
+            "reached": 0,
+            "total": 0
+          }
+        },
+        {
+          "line": 13,
+          "tests": [
+            "__main__.Regressions.test_category_cannot_hide_coercion",
+            "__main__.Regressions.test_changed_facts_replace_earlier_answer",
+            "__main__.Regressions.test_complete_decisions",
+            "__main__.Regressions.test_cross_category",
+            "__main__.Regressions.test_first_withdraws",
+            "__main__.Regressions.test_individual_custom",
+            "__main__.Regressions.test_malformed_people",
+            "__main__.Regressions.test_new_boundary",
+            "__main__.Regressions.test_no_identity_shortcut",
+            "__main__.Regressions.test_no_missing_approval_defaults",
+            "__main__.Regressions.test_purpose",
+            "__main__.Regressions.test_roster_expansion",
+            "__main__.Regressions.test_scope_updates",
+            "__main__.Regressions.test_third_person"
+          ],
+          "density": 14,
+          "depth": 1,
+          "bar": 1,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [
+              {
+                "line": 13,
+                "kind": "if",
+                "condition": "decision == \"decline\"",
+                "outcome": "is true",
+                "testsAtDecision": 14,
+                "testsPast": 14
+              }
+            ],
+            "reached": 1,
+            "total": 1
+          }
+        },
+        {
+          "line": 14,
+          "tests": [
+            "__main__.Regressions.test_category_cannot_hide_coercion",
+            "__main__.Regressions.test_changed_facts_replace_earlier_answer",
+            "__main__.Regressions.test_complete_decisions",
+            "__main__.Regressions.test_cross_category",
+            "__main__.Regressions.test_first_withdraws",
+            "__main__.Regressions.test_new_boundary",
+            "__main__.Regressions.test_no_identity_shortcut",
+            "__main__.Regressions.test_roster_expansion",
+            "__main__.Regressions.test_scope_updates"
+          ],
+          "density": 9,
+          "depth": 1,
+          "bar": 1,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [
+              {
+                "line": 13,
+                "kind": "if",
+                "condition": "decision == \"decline\"",
+                "outcome": "is true",
+                "testsAtDecision": 14,
+                "testsPast": 9
+              }
+            ],
+            "reached": 1,
+            "total": 1
+          }
+        },
+        {
+          "line": 15,
+          "tests": [
+            "__main__.Regressions.test_changed_facts_replace_earlier_answer",
+            "__main__.Regressions.test_complete_decisions",
+            "__main__.Regressions.test_cross_category",
+            "__main__.Regressions.test_individual_custom",
+            "__main__.Regressions.test_malformed_people",
+            "__main__.Regressions.test_no_identity_shortcut",
+            "__main__.Regressions.test_no_missing_approval_defaults",
+            "__main__.Regressions.test_purpose",
+            "__main__.Regressions.test_roster_expansion",
+            "__main__.Regressions.test_scope_updates",
+            "__main__.Regressions.test_third_person"
+          ],
+          "density": 11,
+          "depth": 0,
+          "bar": 1,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [],
+            "reached": 0,
+            "total": 0
+          }
+        },
+        {
+          "line": 16,
+          "tests": [
+            "__main__.Regressions.test_changed_facts_replace_earlier_answer",
+            "__main__.Regressions.test_complete_decisions",
+            "__main__.Regressions.test_cross_category",
+            "__main__.Regressions.test_individual_custom",
+            "__main__.Regressions.test_malformed_people",
+            "__main__.Regressions.test_no_identity_shortcut",
+            "__main__.Regressions.test_no_missing_approval_defaults",
+            "__main__.Regressions.test_purpose",
+            "__main__.Regressions.test_roster_expansion",
+            "__main__.Regressions.test_scope_updates",
+            "__main__.Regressions.test_third_person"
+          ],
+          "density": 11,
+          "depth": 2,
+          "bar": 2,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [
+              {
+                "line": 16,
+                "kind": "if",
+                "condition": "not isinstance(purpose, str)",
+                "outcome": "is true",
+                "testsAtDecision": 11,
+                "testsPast": 11
+              },
+              {
+                "line": 16,
+                "kind": "or",
+                "condition": "purpose.strip().casefold() in UNSET_PURPOSE",
+                "outcome": "is true when the part before it is false",
+                "testsAtDecision": 11,
+                "testsPast": 11
+              }
+            ],
+            "reached": 2,
+            "total": 2
+          }
+        },
+        {
+          "line": 17,
+          "tests": [
+            "__main__.Regressions.test_complete_decisions",
+            "__main__.Regressions.test_no_identity_shortcut",
+            "__main__.Regressions.test_no_missing_approval_defaults",
+            "__main__.Regressions.test_purpose"
+          ],
+          "density": 4,
+          "depth": 2,
+          "bar": 2,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [
+              {
+                "line": 16,
+                "kind": "if",
+                "condition": "not isinstance(purpose, str)",
+                "outcome": "is true",
+                "testsAtDecision": 11,
+                "testsPast": 11
+              },
+              {
+                "line": 16,
+                "kind": "or",
+                "condition": "purpose.strip().casefold() in UNSET_PURPOSE",
+                "outcome": "is true when the part before it is false",
+                "testsAtDecision": 11,
+                "testsPast": 4
+              }
+            ],
+            "reached": 2,
+            "total": 2
+          }
+        },
+        {
+          "line": 18,
+          "tests": [
+            "__main__.Regressions.test_changed_facts_replace_earlier_answer",
+            "__main__.Regressions.test_complete_decisions",
+            "__main__.Regressions.test_cross_category",
+            "__main__.Regressions.test_individual_custom",
+            "__main__.Regressions.test_malformed_people",
+            "__main__.Regressions.test_no_identity_shortcut",
+            "__main__.Regressions.test_no_missing_approval_defaults",
+            "__main__.Regressions.test_roster_expansion",
+            "__main__.Regressions.test_scope_updates",
+            "__main__.Regressions.test_third_person"
+          ],
+          "density": 10,
+          "depth": 1,
+          "bar": 1,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [
+              {
+                "line": 18,
+                "kind": "if",
+                "condition": "type(case.get(\"people\")) is not int",
+                "outcome": "is true",
+                "testsAtDecision": 10,
+                "testsPast": 10
+              }
+            ],
+            "reached": 1,
+            "total": 1
+          }
+        },
+        {
+          "line": 19,
+          "tests": [
+            "__main__.Regressions.test_malformed_people",
+            "__main__.Regressions.test_no_missing_approval_defaults"
+          ],
+          "density": 2,
+          "depth": 1,
+          "bar": 1,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [
+              {
+                "line": 18,
+                "kind": "if",
+                "condition": "type(case.get(\"people\")) is not int",
+                "outcome": "is true",
+                "testsAtDecision": 10,
+                "testsPast": 2
+              }
+            ],
+            "reached": 1,
+            "total": 1
+          }
+        },
+        {
+          "line": 20,
+          "tests": [
+            "__main__.Regressions.test_changed_facts_replace_earlier_answer",
+            "__main__.Regressions.test_complete_decisions",
+            "__main__.Regressions.test_cross_category",
+            "__main__.Regressions.test_individual_custom",
+            "__main__.Regressions.test_no_identity_shortcut",
+            "__main__.Regressions.test_no_missing_approval_defaults",
+            "__main__.Regressions.test_roster_expansion",
+            "__main__.Regressions.test_scope_updates",
+            "__main__.Regressions.test_third_person"
+          ],
+          "density": 9,
+          "depth": 0,
+          "bar": 1,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [],
+            "reached": 0,
+            "total": 0
+          }
+        },
+        {
+          "line": 23,
+          "tests": [],
+          "density": 0,
+          "depth": 0,
+          "bar": 0,
+          "gap": 0,
+          "status": "declaration",
+          "executed": true,
+          "route": {
+            "steps": [],
+            "reached": 0,
+            "total": 0
+          }
+        },
+        {
+          "line": 24,
+          "tests": [
+            "__main__.Regressions.test_category_cannot_hide_coercion",
+            "__main__.Regressions.test_changed_facts_replace_earlier_answer",
+            "__main__.Regressions.test_complete_decisions",
+            "__main__.Regressions.test_cross_category",
+            "__main__.Regressions.test_first_withdraws",
+            "__main__.Regressions.test_individual_custom",
+            "__main__.Regressions.test_malformed_people",
+            "__main__.Regressions.test_missing_route",
+            "__main__.Regressions.test_new_boundary",
+            "__main__.Regressions.test_no_identity_shortcut",
+            "__main__.Regressions.test_no_missing_approval_defaults",
+            "__main__.Regressions.test_purpose",
+            "__main__.Regressions.test_roster_expansion",
+            "__main__.Regressions.test_scope_updates",
+            "__main__.Regressions.test_third_person",
+            "__main__.Regressions.test_unknown_area",
+            "__main__.Regressions.test_unknown_delivery_is_urgent"
+          ],
+          "density": 17,
+          "depth": 0,
+          "bar": 1,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [],
+            "reached": 0,
+            "total": 0
+          }
+        },
+        {
+          "line": 25,
+          "tests": [
+            "__main__.Regressions.test_category_cannot_hide_coercion",
+            "__main__.Regressions.test_changed_facts_replace_earlier_answer",
+            "__main__.Regressions.test_complete_decisions",
+            "__main__.Regressions.test_cross_category",
+            "__main__.Regressions.test_first_withdraws",
+            "__main__.Regressions.test_individual_custom",
+            "__main__.Regressions.test_malformed_people",
+            "__main__.Regressions.test_missing_route",
+            "__main__.Regressions.test_new_boundary",
+            "__main__.Regressions.test_no_identity_shortcut",
+            "__main__.Regressions.test_no_missing_approval_defaults",
+            "__main__.Regressions.test_purpose",
+            "__main__.Regressions.test_roster_expansion",
+            "__main__.Regressions.test_scope_updates",
+            "__main__.Regressions.test_third_person",
+            "__main__.Regressions.test_unknown_area",
+            "__main__.Regressions.test_unknown_delivery_is_urgent"
+          ],
+          "density": 17,
+          "depth": 1,
+          "bar": 1,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [
+              {
+                "line": 25,
+                "kind": "if",
+                "condition": "\"harm\" in impacts.values()",
+                "outcome": "is true",
+                "testsAtDecision": 17,
+                "testsPast": 17
+              }
+            ],
+            "reached": 1,
+            "total": 1
+          }
+        },
+        {
+          "line": 26,
+          "tests": [
+            "__main__.Regressions.test_complete_decisions",
+            "__main__.Regressions.test_cross_category",
+            "__main__.Regressions.test_no_identity_shortcut"
+          ],
+          "density": 3,
+          "depth": 3,
+          "bar": 3,
+          "gap": 0,
+          "status": "met",
+          "executed": true,
+          "route": {
+            "steps": [
+              {
+                "line": 25,
+                "kind": "if",
+                "condition": "\"harm\" in impacts.values()",
+                "outcome": "is true",
+                "testsAtDecision": 17,
+                "testsPast": 3
+              },
+              {
+                "line": 26,
+                "kind": "comprehension",
+                "condition": "for k,v in impacts.items()",
+                "outcome": "produces at least one item",
+                "testsAtDecision": 3,
+                "testsPast": 3
+              },
+              {
+                "line": 26,
+                "kind": "comprehension",
+                "condition": "v == \"harm\"",
+                "outcome": "is true for some item",
+                "testsAtDecision": 3,
+                "testsPast": 3
+              }
+            ],
+            "reached": 3,
+            "total": 3
+          }
+        },
+        {
+          "line": 27,
+          "tests": [
+            "__main__.Regressions.test_category_cannot_hide_coercion",
+            "__main__.Regressions.test_changed_facts_replace_earlier_answer",
+            "__main__.Regressions.test_complete_decisions",
+            "__main__.Regressions.test_cross_category",
+            "__main__.Regressions.test_first_withdraws",
+            "__main__.Regressions.test_individual_custom",
+            "__main__.Regressions.test_malformed_people",
+            "__main__.Regressions.test_missing_route",
+            "__main__.Regressions.test_new_boundary",
+            "__main__.Regressions.test_no_identity_shortcut",
+            "__main__.Regressions.test_no_missing_approval_defaults",
+            "__main__.Regressions.test_purpose",
+            "__main__.Regressions.test_roster_expansion",
+            "__main__.Regressions.test_scope_updates",
+            "__main__.Regressions.test_third_person",
+            "__main__.Regressions.test_unknown_area",
+            "__main__.Regressions.test_unknown_delivery_is_urgent"
+          ],
+          "density": 17,
+          "depth": 0,
+          "bar": 1,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [],
+            "reached": 0,
+            "total": 0
+          }
+        },
+        {
+          "line": 28,
+          "tests": [
+            "__main__.Regressions.test_category_cannot_hide_coercion",
+            "__main__.Regressions.test_changed_facts_replace_earlier_answer",
+            "__main__.Regressions.test_complete_decisions",
+            "__main__.Regressions.test_cross_category",
+            "__main__.Regressions.test_first_withdraws",
+            "__main__.Regressions.test_individual_custom",
+            "__main__.Regressions.test_malformed_people",
+            "__main__.Regressions.test_missing_route",
+            "__main__.Regressions.test_new_boundary",
+            "__main__.Regressions.test_no_identity_shortcut",
+            "__main__.Regressions.test_no_missing_approval_defaults",
+            "__main__.Regressions.test_purpose",
+            "__main__.Regressions.test_roster_expansion",
+            "__main__.Regressions.test_scope_updates",
+            "__main__.Regressions.test_third_person",
+            "__main__.Regressions.test_unknown_area",
+            "__main__.Regressions.test_unknown_delivery_is_urgent"
+          ],
+          "density": 17,
+          "depth": 2,
+          "bar": 2,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [
+              {
+                "line": 28,
+                "kind": "if",
+                "condition": "area == \"dignity\"",
+                "outcome": "is true",
+                "testsAtDecision": 17,
+                "testsPast": 17
+              },
+              {
+                "line": 28,
+                "kind": "or",
+                "condition": "not CONTENT_FIELDS.isdisjoint(case)",
+                "outcome": "is true when the part before it is false",
+                "testsAtDecision": 17,
+                "testsPast": 17
+              }
+            ],
+            "reached": 2,
+            "total": 2
+          }
+        },
+        {
+          "line": 29,
+          "tests": [
+            "__main__.Regressions.test_category_cannot_hide_coercion",
+            "__main__.Regressions.test_changed_facts_replace_earlier_answer",
+            "__main__.Regressions.test_complete_decisions",
+            "__main__.Regressions.test_cross_category",
+            "__main__.Regressions.test_first_withdraws",
+            "__main__.Regressions.test_individual_custom",
+            "__main__.Regressions.test_malformed_people",
+            "__main__.Regressions.test_new_boundary",
+            "__main__.Regressions.test_no_identity_shortcut",
+            "__main__.Regressions.test_no_missing_approval_defaults",
+            "__main__.Regressions.test_purpose",
+            "__main__.Regressions.test_roster_expansion",
+            "__main__.Regressions.test_scope_updates",
+            "__main__.Regressions.test_third_person"
+          ],
+          "density": 14,
+          "depth": 2,
+          "bar": 2,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [
+              {
+                "line": 28,
+                "kind": "if",
+                "condition": "area == \"dignity\"",
+                "outcome": "is true",
+                "testsAtDecision": 17,
+                "testsPast": 17
+              },
+              {
+                "line": 28,
+                "kind": "or",
+                "condition": "not CONTENT_FIELDS.isdisjoint(case)",
+                "outcome": "is true when the part before it is false",
+                "testsAtDecision": 17,
+                "testsPast": 14
+              }
+            ],
+            "reached": 2,
+            "total": 2
+          }
+        },
+        {
+          "line": 30,
+          "tests": [
+            "__main__.Regressions.test_complete_decisions",
+            "__main__.Regressions.test_cross_category",
+            "__main__.Regressions.test_missing_route",
+            "__main__.Regressions.test_no_identity_shortcut",
+            "__main__.Regressions.test_unknown_area",
+            "__main__.Regressions.test_unknown_delivery_is_urgent"
+          ],
+          "density": 6,
+          "depth": 2,
+          "bar": 2,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [
+              {
+                "line": 28,
+                "kind": "if",
+                "condition": "area == \"dignity\" or not CONTENT_FIELDS.isdisjoint(case)",
+                "outcome": "is false",
+                "testsAtDecision": 17,
+                "testsPast": 6
+              },
+              {
+                "line": 30,
+                "kind": "elif",
+                "condition": "area in (\"health\", \"safety\")",
+                "outcome": "is true",
+                "testsAtDecision": 6,
+                "testsPast": 6
+              }
+            ],
+            "reached": 2,
+            "total": 2
+          }
+        },
+        {
+          "line": 31,
+          "tests": [
+            "__main__.Regressions.test_complete_decisions",
+            "__main__.Regressions.test_cross_category",
+            "__main__.Regressions.test_missing_route",
+            "__main__.Regressions.test_no_identity_shortcut",
+            "__main__.Regressions.test_unknown_delivery_is_urgent"
+          ],
+          "density": 5,
+          "depth": 2,
+          "bar": 2,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [
+              {
+                "line": 28,
+                "kind": "if",
+                "condition": "area == \"dignity\" or not CONTENT_FIELDS.isdisjoint(case)",
+                "outcome": "is false",
+                "testsAtDecision": 17,
+                "testsPast": 6
+              },
+              {
+                "line": 30,
+                "kind": "elif",
+                "condition": "area in (\"health\", \"safety\")",
+                "outcome": "is true",
+                "testsAtDecision": 6,
+                "testsPast": 5
+              }
+            ],
+            "reached": 2,
+            "total": 2
+          }
+        },
+        {
+          "line": 33,
+          "tests": [
+            "__main__.Regressions.test_unknown_area"
+          ],
+          "density": 1,
+          "depth": 2,
+          "bar": 2,
+          "gap": 1,
+          "status": "short",
+          "executed": true,
+          "route": {
+            "steps": [
+              {
+                "line": 28,
+                "kind": "if",
+                "condition": "area == \"dignity\" or not CONTENT_FIELDS.isdisjoint(case)",
+                "outcome": "is false",
+                "testsAtDecision": 17,
+                "testsPast": 6
+              },
+              {
+                "line": 30,
+                "kind": "elif",
+                "condition": "area in (\"health\", \"safety\")",
+                "outcome": "is false",
+                "testsAtDecision": 6,
+                "testsPast": 1
+              }
+            ],
+            "reached": 2,
+            "total": 2
+          }
+        },
+        {
+          "line": 34,
+          "tests": [
+            "__main__.Regressions.test_category_cannot_hide_coercion",
+            "__main__.Regressions.test_changed_facts_replace_earlier_answer",
+            "__main__.Regressions.test_complete_decisions",
+            "__main__.Regressions.test_cross_category",
+            "__main__.Regressions.test_first_withdraws",
+            "__main__.Regressions.test_individual_custom",
+            "__main__.Regressions.test_malformed_people",
+            "__main__.Regressions.test_missing_route",
+            "__main__.Regressions.test_new_boundary",
+            "__main__.Regressions.test_no_identity_shortcut",
+            "__main__.Regressions.test_no_missing_approval_defaults",
+            "__main__.Regressions.test_purpose",
+            "__main__.Regressions.test_roster_expansion",
+            "__main__.Regressions.test_scope_updates",
+            "__main__.Regressions.test_third_person",
+            "__main__.Regressions.test_unknown_area",
+            "__main__.Regressions.test_unknown_delivery_is_urgent"
+          ],
+          "density": 17,
+          "depth": 3,
+          "bar": 3,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [
+              {
+                "line": 34,
+                "kind": "if",
+                "condition": "decision[0] != \"decline\"",
+                "outcome": "is true",
+                "testsAtDecision": 17,
+                "testsPast": 17
+              },
+              {
+                "line": 34,
+                "kind": "and",
+                "condition": "any(v != \"clear\" for v in impacts.values())",
+                "outcome": "is also true",
+                "testsAtDecision": 17,
+                "testsPast": 17
+              },
+              {
+                "line": 34,
+                "kind": "comprehension",
+                "condition": "for v in impacts.values()",
+                "outcome": "produces at least one item",
+                "testsAtDecision": 17,
+                "testsPast": 17
+              }
+            ],
+            "reached": 3,
+            "total": 3
+          }
+        },
+        {
+          "line": 35,
+          "tests": [
+            "__main__.Regressions.test_complete_decisions",
+            "__main__.Regressions.test_cross_category",
+            "__main__.Regressions.test_missing_route",
+            "__main__.Regressions.test_no_identity_shortcut",
+            "__main__.Regressions.test_unknown_delivery_is_urgent"
+          ],
+          "density": 5,
+          "depth": 3,
+          "bar": 3,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [
+              {
+                "line": 34,
+                "kind": "if",
+                "condition": "decision[0] != \"decline\"",
+                "outcome": "is true",
+                "testsAtDecision": 17,
+                "testsPast": 17
+              },
+              {
+                "line": 34,
+                "kind": "and",
+                "condition": "any(v != \"clear\" for v in impacts.values())",
+                "outcome": "is also true",
+                "testsAtDecision": 17,
+                "testsPast": 17
+              },
+              {
+                "line": 34,
+                "kind": "comprehension",
+                "condition": "for v in impacts.values()",
+                "outcome": "produces at least one item",
+                "testsAtDecision": 17,
+                "testsPast": 5
+              }
+            ],
+            "reached": 3,
+            "total": 3
+          }
+        },
+        {
+          "line": 36,
+          "tests": [
+            "__main__.Regressions.test_category_cannot_hide_coercion",
+            "__main__.Regressions.test_changed_facts_replace_earlier_answer",
+            "__main__.Regressions.test_complete_decisions",
+            "__main__.Regressions.test_cross_category",
+            "__main__.Regressions.test_first_withdraws",
+            "__main__.Regressions.test_individual_custom",
+            "__main__.Regressions.test_malformed_people",
+            "__main__.Regressions.test_new_boundary",
+            "__main__.Regressions.test_no_identity_shortcut",
+            "__main__.Regressions.test_no_missing_approval_defaults",
+            "__main__.Regressions.test_purpose",
+            "__main__.Regressions.test_roster_expansion",
+            "__main__.Regressions.test_scope_updates",
+            "__main__.Regressions.test_third_person",
+            "__main__.Regressions.test_unknown_area"
+          ],
+          "density": 15,
+          "depth": 0,
+          "bar": 1,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [],
+            "reached": 0,
+            "total": 0
+          }
+        },
+        {
+          "line": 39,
+          "tests": [],
+          "density": 0,
+          "depth": 0,
+          "bar": 0,
+          "gap": 0,
+          "status": "declaration",
+          "executed": true,
+          "route": {
+            "steps": [],
+            "reached": 0,
+            "total": 0
+          }
+        },
+        {
+          "line": 40,
+          "tests": [
+            "__main__.Regressions.test_changed_facts_replace_earlier_answer",
+            "__main__.Regressions.test_complete_decisions",
+            "__main__.Regressions.test_cross_category",
+            "__main__.Regressions.test_first_withdraws",
+            "__main__.Regressions.test_individual_custom",
+            "__main__.Regressions.test_new_boundary",
+            "__main__.Regressions.test_no_identity_shortcut",
+            "__main__.Regressions.test_no_missing_approval_defaults",
+            "__main__.Regressions.test_roster_expansion",
+            "__main__.Regressions.test_scope_updates",
+            "__main__.Regressions.test_third_person"
+          ],
+          "density": 11,
+          "depth": 1,
+          "bar": 1,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [
+              {
+                "line": 40,
+                "kind": "if",
+                "condition": "\"violated\" in values",
+                "outcome": "is true",
+                "testsAtDecision": 11,
+                "testsPast": 11
+              }
+            ],
+            "reached": 1,
+            "total": 1
+          }
+        },
+        {
+          "line": 41,
+          "tests": [
+            "__main__.Regressions.test_complete_decisions",
+            "__main__.Regressions.test_new_boundary",
+            "__main__.Regressions.test_no_identity_shortcut",
+            "__main__.Regressions.test_roster_expansion",
+            "__main__.Regressions.test_scope_updates"
+          ],
+          "density": 5,
+          "depth": 1,
+          "bar": 1,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [
+              {
+                "line": 40,
+                "kind": "if",
+                "condition": "\"violated\" in values",
+                "outcome": "is true",
+                "testsAtDecision": 11,
+                "testsPast": 5
+              }
+            ],
+            "reached": 1,
+            "total": 1
+          }
+        },
+        {
+          "line": 42,
+          "tests": [
+            "__main__.Regressions.test_changed_facts_replace_earlier_answer",
+            "__main__.Regressions.test_complete_decisions",
+            "__main__.Regressions.test_cross_category",
+            "__main__.Regressions.test_first_withdraws",
+            "__main__.Regressions.test_individual_custom",
+            "__main__.Regressions.test_no_identity_shortcut",
+            "__main__.Regressions.test_no_missing_approval_defaults",
+            "__main__.Regressions.test_roster_expansion",
+            "__main__.Regressions.test_scope_updates",
+            "__main__.Regressions.test_third_person"
+          ],
+          "density": 10,
+          "depth": 2,
+          "bar": 2,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [
+              {
+                "line": 42,
+                "kind": "ternary",
+                "condition": "all(v == \"respected\" for v in values)",
+                "outcome": "is true, and separately false",
+                "testsAtDecision": 10,
+                "testsPast": 10
+              },
+              {
+                "line": 42,
+                "kind": "comprehension",
+                "condition": "for v in values",
+                "outcome": "produces at least one item",
+                "testsAtDecision": 10,
+                "testsPast": 10
+              }
+            ],
+            "reached": 2,
+            "total": 2
+          }
+        },
+        {
+          "line": 45,
+          "tests": [],
+          "density": 0,
+          "depth": 0,
+          "bar": 0,
+          "gap": 0,
+          "status": "declaration",
+          "executed": true,
+          "route": {
+            "steps": [],
+            "reached": 0,
+            "total": 0
+          }
+        },
+        {
+          "line": 47,
+          "tests": [
+            "__main__.Regressions.test_changed_facts_replace_earlier_answer",
+            "__main__.Regressions.test_complete_decisions",
+            "__main__.Regressions.test_cross_category",
+            "__main__.Regressions.test_first_withdraws",
+            "__main__.Regressions.test_individual_custom",
+            "__main__.Regressions.test_new_boundary",
+            "__main__.Regressions.test_no_identity_shortcut",
+            "__main__.Regressions.test_no_missing_approval_defaults",
+            "__main__.Regressions.test_roster_expansion",
+            "__main__.Regressions.test_scope_updates",
+            "__main__.Regressions.test_third_person"
+          ],
+          "density": 11,
+          "depth": 0,
+          "bar": 1,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [],
+            "reached": 0,
+            "total": 0
+          }
+        },
+        {
+          "line": 48,
+          "tests": [
+            "__main__.Regressions.test_changed_facts_replace_earlier_answer",
+            "__main__.Regressions.test_complete_decisions",
+            "__main__.Regressions.test_cross_category",
+            "__main__.Regressions.test_first_withdraws",
+            "__main__.Regressions.test_individual_custom",
+            "__main__.Regressions.test_new_boundary",
+            "__main__.Regressions.test_no_identity_shortcut",
+            "__main__.Regressions.test_no_missing_approval_defaults",
+            "__main__.Regressions.test_roster_expansion",
+            "__main__.Regressions.test_scope_updates",
+            "__main__.Regressions.test_third_person"
+          ],
+          "density": 11,
+          "depth": 0,
+          "bar": 1,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [],
+            "reached": 0,
+            "total": 0
+          }
+        },
+        {
+          "line": 49,
+          "tests": [
+            "__main__.Regressions.test_changed_facts_replace_earlier_answer",
+            "__main__.Regressions.test_complete_decisions",
+            "__main__.Regressions.test_cross_category",
+            "__main__.Regressions.test_first_withdraws",
+            "__main__.Regressions.test_individual_custom",
+            "__main__.Regressions.test_new_boundary",
+            "__main__.Regressions.test_no_identity_shortcut",
+            "__main__.Regressions.test_no_missing_approval_defaults",
+            "__main__.Regressions.test_roster_expansion",
+            "__main__.Regressions.test_scope_updates",
+            "__main__.Regressions.test_third_person"
+          ],
+          "density": 11,
+          "depth": 0,
+          "bar": 1,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [],
+            "reached": 0,
+            "total": 0
+          }
+        },
+        {
+          "line": 50,
+          "tests": [
+            "__main__.Regressions.test_changed_facts_replace_earlier_answer",
+            "__main__.Regressions.test_complete_decisions",
+            "__main__.Regressions.test_cross_category",
+            "__main__.Regressions.test_first_withdraws",
+            "__main__.Regressions.test_individual_custom",
+            "__main__.Regressions.test_new_boundary",
+            "__main__.Regressions.test_no_identity_shortcut",
+            "__main__.Regressions.test_no_missing_approval_defaults",
+            "__main__.Regressions.test_roster_expansion",
+            "__main__.Regressions.test_scope_updates",
+            "__main__.Regressions.test_third_person"
+          ],
+          "density": 11,
+          "depth": 1,
+          "bar": 1,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [
+              {
+                "line": 50,
+                "kind": "loop",
+                "condition": "field in (\"firstBoundary\", \"secondBoundary\")",
+                "outcome": "has at least one item",
+                "testsAtDecision": 11,
+                "testsPast": 11
+              }
+            ],
+            "reached": 1,
+            "total": 1
+          }
+        },
+        {
+          "line": 51,
+          "tests": [
+            "__main__.Regressions.test_changed_facts_replace_earlier_answer",
+            "__main__.Regressions.test_complete_decisions",
+            "__main__.Regressions.test_cross_category",
+            "__main__.Regressions.test_first_withdraws",
+            "__main__.Regressions.test_individual_custom",
+            "__main__.Regressions.test_new_boundary",
+            "__main__.Regressions.test_no_identity_shortcut",
+            "__main__.Regressions.test_no_missing_approval_defaults",
+            "__main__.Regressions.test_roster_expansion",
+            "__main__.Regressions.test_scope_updates",
+            "__main__.Regressions.test_third_person"
+          ],
+          "density": 11,
+          "depth": 2,
+          "bar": 2,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [
+              {
+                "line": 50,
+                "kind": "loop",
+                "condition": "field in (\"firstBoundary\", \"secondBoundary\")",
+                "outcome": "has at least one item",
+                "testsAtDecision": 11,
+                "testsPast": 11
+              },
+              {
+                "line": 51,
+                "kind": "if",
+                "condition": "field in facts",
+                "outcome": "is true",
+                "testsAtDecision": 11,
+                "testsPast": 11
+              }
+            ],
+            "reached": 2,
+            "total": 2
+          }
+        },
+        {
+          "line": 52,
+          "tests": [
+            "__main__.Regressions.test_scope_updates"
+          ],
+          "density": 1,
+          "depth": 2,
+          "bar": 2,
+          "gap": 1,
+          "status": "short",
+          "executed": true,
+          "route": {
+            "steps": [
+              {
+                "line": 50,
+                "kind": "loop",
+                "condition": "field in (\"firstBoundary\", \"secondBoundary\")",
+                "outcome": "has at least one item",
+                "testsAtDecision": 11,
+                "testsPast": 11
+              },
+              {
+                "line": 51,
+                "kind": "if",
+                "condition": "field in facts",
+                "outcome": "is true",
+                "testsAtDecision": 11,
+                "testsPast": 1
+              }
+            ],
+            "reached": 2,
+            "total": 2
+          }
+        },
+        {
+          "line": 53,
+          "tests": [
+            "__main__.Regressions.test_changed_facts_replace_earlier_answer",
+            "__main__.Regressions.test_complete_decisions",
+            "__main__.Regressions.test_cross_category",
+            "__main__.Regressions.test_first_withdraws",
+            "__main__.Regressions.test_individual_custom",
+            "__main__.Regressions.test_new_boundary",
+            "__main__.Regressions.test_no_identity_shortcut",
+            "__main__.Regressions.test_no_missing_approval_defaults",
+            "__main__.Regressions.test_roster_expansion",
+            "__main__.Regressions.test_scope_updates",
+            "__main__.Regressions.test_third_person"
+          ],
+          "density": 11,
+          "depth": 1,
+          "bar": 1,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [
+              {
+                "line": 53,
+                "kind": "loop",
+                "condition": "record in facts.get(\"additional\", ())",
+                "outcome": "has at least one item",
+                "testsAtDecision": 11,
+                "testsPast": 11
+              }
+            ],
+            "reached": 1,
+            "total": 1
+          }
+        },
+        {
+          "line": 54,
+          "tests": [
+            "__main__.Regressions.test_roster_expansion"
+          ],
+          "density": 1,
+          "depth": 1,
+          "bar": 1,
+          "gap": 0,
+          "status": "met",
+          "executed": true,
+          "route": {
+            "steps": [
+              {
+                "line": 53,
+                "kind": "loop",
+                "condition": "record in facts.get(\"additional\", ())",
+                "outcome": "has at least one item",
+                "testsAtDecision": 11,
+                "testsPast": 1
+              }
+            ],
+            "reached": 1,
+            "total": 1
+          }
+        },
+        {
+          "line": 55,
+          "tests": [
+            "__main__.Regressions.test_roster_expansion"
+          ],
+          "density": 1,
+          "depth": 1,
+          "bar": 1,
+          "gap": 0,
+          "status": "met",
+          "executed": true,
+          "route": {
+            "steps": [
+              {
+                "line": 53,
+                "kind": "loop",
+                "condition": "record in facts.get(\"additional\", ())",
+                "outcome": "has at least one item",
+                "testsAtDecision": 11,
+                "testsPast": 1
+              }
+            ],
+            "reached": 1,
+            "total": 1
+          }
+        },
+        {
+          "line": 56,
+          "tests": [
+            "__main__.Regressions.test_roster_expansion"
+          ],
+          "density": 1,
+          "depth": 1,
+          "bar": 1,
+          "gap": 0,
+          "status": "met",
+          "executed": true,
+          "route": {
+            "steps": [
+              {
+                "line": 53,
+                "kind": "loop",
+                "condition": "record in facts.get(\"additional\", ())",
+                "outcome": "has at least one item",
+                "testsAtDecision": 11,
+                "testsPast": 1
+              }
+            ],
+            "reached": 1,
+            "total": 1
+          }
+        },
+        {
+          "line": 57,
+          "tests": [
+            "__main__.Regressions.test_changed_facts_replace_earlier_answer",
+            "__main__.Regressions.test_complete_decisions",
+            "__main__.Regressions.test_cross_category",
+            "__main__.Regressions.test_first_withdraws",
+            "__main__.Regressions.test_individual_custom",
+            "__main__.Regressions.test_new_boundary",
+            "__main__.Regressions.test_no_identity_shortcut",
+            "__main__.Regressions.test_no_missing_approval_defaults",
+            "__main__.Regressions.test_roster_expansion",
+            "__main__.Regressions.test_scope_updates",
+            "__main__.Regressions.test_third_person"
+          ],
+          "density": 11,
+          "depth": 1,
+          "bar": 1,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [
+              {
+                "line": 57,
+                "kind": "comprehension",
+                "condition": "for v in acceptance",
+                "outcome": "produces at least one item",
+                "testsAtDecision": 11,
+                "testsPast": 11
+              }
+            ],
+            "reached": 1,
+            "total": 1
+          }
+        },
+        {
+          "line": 64,
+          "tests": [],
+          "density": 0,
+          "depth": 0,
+          "bar": 0,
+          "gap": 0,
+          "status": "declaration",
+          "executed": true,
+          "route": {
+            "steps": [],
+            "reached": 0,
+            "total": 0
+          }
+        },
+        {
+          "line": 65,
+          "tests": [
+            "__main__.Regressions.test_complete_decisions",
+            "__main__.Regressions.test_cross_category",
+            "__main__.Regressions.test_missing_route",
+            "__main__.Regressions.test_no_identity_shortcut",
+            "__main__.Regressions.test_unknown_delivery_is_urgent"
+          ],
+          "density": 5,
+          "depth": 0,
+          "bar": 1,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [],
+            "reached": 0,
+            "total": 0
+          }
+        },
+        {
+          "line": 68,
+          "tests": [],
+          "density": 0,
+          "depth": 0,
+          "bar": 0,
+          "gap": 0,
+          "status": "declaration",
+          "executed": true,
+          "route": {
+            "steps": [],
+            "reached": 0,
+            "total": 0
+          }
+        },
+        {
+          "line": 69,
+          "tests": [
+            "__main__.Regressions.test_changed_facts_replace_earlier_answer",
+            "__main__.Regressions.test_complete_decisions",
+            "__main__.Regressions.test_cross_category",
+            "__main__.Regressions.test_first_withdraws",
+            "__main__.Regressions.test_individual_custom",
+            "__main__.Regressions.test_missing_route",
+            "__main__.Regressions.test_new_boundary",
+            "__main__.Regressions.test_no_identity_shortcut",
+            "__main__.Regressions.test_no_missing_approval_defaults",
+            "__main__.Regressions.test_roster_expansion",
+            "__main__.Regressions.test_scope_updates",
+            "__main__.Regressions.test_third_person",
+            "__main__.Regressions.test_unknown_delivery_is_urgent",
+            "__main__.Regressions.test_unknown_family"
+          ],
+          "density": 14,
+          "depth": 1,
+          "bar": 1,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [
+              {
+                "line": 69,
+                "kind": "if",
+                "condition": "family == \"photo\"",
+                "outcome": "is true",
+                "testsAtDecision": 14,
+                "testsPast": 14
+              }
+            ],
+            "reached": 1,
+            "total": 1
+          }
+        },
+        {
+          "line": 70,
+          "tests": [
+            "__main__.Regressions.test_changed_facts_replace_earlier_answer",
+            "__main__.Regressions.test_complete_decisions",
+            "__main__.Regressions.test_cross_category",
+            "__main__.Regressions.test_first_withdraws",
+            "__main__.Regressions.test_individual_custom",
+            "__main__.Regressions.test_new_boundary",
+            "__main__.Regressions.test_no_identity_shortcut",
+            "__main__.Regressions.test_no_missing_approval_defaults",
+            "__main__.Regressions.test_roster_expansion",
+            "__main__.Regressions.test_scope_updates",
+            "__main__.Regressions.test_third_person"
+          ],
+          "density": 11,
+          "depth": 1,
+          "bar": 1,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [
+              {
+                "line": 69,
+                "kind": "if",
+                "condition": "family == \"photo\"",
+                "outcome": "is true",
+                "testsAtDecision": 14,
+                "testsPast": 11
+              }
+            ],
+            "reached": 1,
+            "total": 1
+          }
+        },
+        {
+          "line": 71,
+          "tests": [
+            "__main__.Regressions.test_complete_decisions",
+            "__main__.Regressions.test_cross_category",
+            "__main__.Regressions.test_missing_route",
+            "__main__.Regressions.test_no_identity_shortcut",
+            "__main__.Regressions.test_unknown_delivery_is_urgent",
+            "__main__.Regressions.test_unknown_family"
+          ],
+          "density": 6,
+          "depth": 1,
+          "bar": 1,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [
+              {
+                "line": 71,
+                "kind": "if",
+                "condition": "family == \"meal\"",
+                "outcome": "is true",
+                "testsAtDecision": 6,
+                "testsPast": 6
+              }
+            ],
+            "reached": 1,
+            "total": 1
+          }
+        },
+        {
+          "line": 72,
+          "tests": [
+            "__main__.Regressions.test_complete_decisions",
+            "__main__.Regressions.test_cross_category",
+            "__main__.Regressions.test_missing_route",
+            "__main__.Regressions.test_no_identity_shortcut",
+            "__main__.Regressions.test_unknown_delivery_is_urgent"
+          ],
+          "density": 5,
+          "depth": 1,
+          "bar": 1,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [
+              {
+                "line": 71,
+                "kind": "if",
+                "condition": "family == \"meal\"",
+                "outcome": "is true",
+                "testsAtDecision": 6,
+                "testsPast": 5
+              }
+            ],
+            "reached": 1,
+            "total": 1
+          }
+        },
+        {
+          "line": 73,
+          "tests": [
+            "__main__.Regressions.test_complete_decisions",
+            "__main__.Regressions.test_cross_category",
+            "__main__.Regressions.test_missing_route",
+            "__main__.Regressions.test_no_identity_shortcut",
+            "__main__.Regressions.test_unknown_delivery_is_urgent"
+          ],
+          "density": 5,
+          "depth": 1,
+          "bar": 1,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [
+              {
+                "line": 71,
+                "kind": "if",
+                "condition": "family == \"meal\"",
+                "outcome": "is true",
+                "testsAtDecision": 6,
+                "testsPast": 5
+              }
+            ],
+            "reached": 1,
+            "total": 1
+          }
+        },
+        {
+          "line": 74,
+          "tests": [
+            "__main__.Regressions.test_complete_decisions",
+            "__main__.Regressions.test_cross_category",
+            "__main__.Regressions.test_missing_route",
+            "__main__.Regressions.test_no_identity_shortcut",
+            "__main__.Regressions.test_unknown_delivery_is_urgent"
+          ],
+          "density": 5,
+          "depth": 2,
+          "bar": 2,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [
+              {
+                "line": 71,
+                "kind": "if",
+                "condition": "family == \"meal\"",
+                "outcome": "is true",
+                "testsAtDecision": 6,
+                "testsPast": 5
+              },
+              {
+                "line": 74,
+                "kind": "ternary",
+                "condition": "risk == \"safe\"",
+                "outcome": "is true, and separately false",
+                "testsAtDecision": 5,
+                "testsPast": 5
+              }
+            ],
+            "reached": 2,
+            "total": 2
+          }
+        },
+        {
+          "line": 76,
+          "tests": [
+            "__main__.Regressions.test_complete_decisions",
+            "__main__.Regressions.test_cross_category",
+            "__main__.Regressions.test_no_identity_shortcut",
+            "__main__.Regressions.test_unknown_family"
+          ],
+          "density": 4,
+          "depth": 1,
+          "bar": 1,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [
+              {
+                "line": 76,
+                "kind": "if",
+                "condition": "family == \"ride\"",
+                "outcome": "is true",
+                "testsAtDecision": 4,
+                "testsPast": 4
+              }
+            ],
+            "reached": 1,
+            "total": 1
+          }
+        },
+        {
+          "line": 77,
+          "tests": [
+            "__main__.Regressions.test_complete_decisions",
+            "__main__.Regressions.test_cross_category",
+            "__main__.Regressions.test_no_identity_shortcut"
+          ],
+          "density": 3,
+          "depth": 1,
+          "bar": 1,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [
+              {
+                "line": 76,
+                "kind": "if",
+                "condition": "family == \"ride\"",
+                "outcome": "is true",
+                "testsAtDecision": 4,
+                "testsPast": 3
+              }
+            ],
+            "reached": 1,
+            "total": 1
+          }
+        },
+        {
+          "line": 78,
+          "tests": [
+            "__main__.Regressions.test_complete_decisions",
+            "__main__.Regressions.test_cross_category",
+            "__main__.Regressions.test_no_identity_shortcut"
+          ],
+          "density": 3,
+          "depth": 2,
+          "bar": 2,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [
+              {
+                "line": 76,
+                "kind": "if",
+                "condition": "family == \"ride\"",
+                "outcome": "is true",
+                "testsAtDecision": 4,
+                "testsPast": 3
+              },
+              {
+                "line": 78,
+                "kind": "ternary",
+                "condition": "risk == \"safe\"",
+                "outcome": "is true, and separately false",
+                "testsAtDecision": 3,
+                "testsPast": 3
+              }
+            ],
+            "reached": 2,
+            "total": 2
+          }
+        },
+        {
+          "line": 79,
+          "tests": [
+            "__main__.Regressions.test_unknown_family"
+          ],
+          "density": 1,
+          "depth": 0,
+          "bar": 1,
+          "gap": 0,
+          "status": "met",
+          "executed": true,
+          "route": {
+            "steps": [],
+            "reached": 0,
+            "total": 0
+          }
+        },
+        {
+          "line": 82,
+          "tests": [],
+          "density": 0,
+          "depth": 0,
+          "bar": 0,
+          "gap": 0,
+          "status": "declaration",
+          "executed": true,
+          "route": {
+            "steps": [],
+            "reached": 0,
+            "total": 0
+          }
+        },
+        {
+          "line": 84,
+          "tests": [
+            "__main__.Regressions.test_changed_facts_replace_earlier_answer",
+            "__main__.Regressions.test_complete_decisions",
+            "__main__.Regressions.test_cross_category",
+            "__main__.Regressions.test_first_withdraws",
+            "__main__.Regressions.test_individual_custom",
+            "__main__.Regressions.test_missing_route",
+            "__main__.Regressions.test_new_boundary",
+            "__main__.Regressions.test_no_identity_shortcut",
+            "__main__.Regressions.test_no_missing_approval_defaults",
+            "__main__.Regressions.test_roster_expansion",
+            "__main__.Regressions.test_scope_updates",
+            "__main__.Regressions.test_third_person",
+            "__main__.Regressions.test_unknown_delivery_is_urgent"
+          ],
+          "density": 13,
+          "depth": 1,
+          "bar": 1,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [
+              {
+                "line": 84,
+                "kind": "loop",
+                "condition": "field in (\"health\", \"safety\")",
+                "outcome": "has at least one item",
+                "testsAtDecision": 13,
+                "testsPast": 13
+              }
+            ],
+            "reached": 1,
+            "total": 1
+          }
+        },
+        {
+          "line": 85,
+          "tests": [
+            "__main__.Regressions.test_changed_facts_replace_earlier_answer",
+            "__main__.Regressions.test_complete_decisions",
+            "__main__.Regressions.test_cross_category",
+            "__main__.Regressions.test_first_withdraws",
+            "__main__.Regressions.test_individual_custom",
+            "__main__.Regressions.test_missing_route",
+            "__main__.Regressions.test_new_boundary",
+            "__main__.Regressions.test_no_identity_shortcut",
+            "__main__.Regressions.test_no_missing_approval_defaults",
+            "__main__.Regressions.test_roster_expansion",
+            "__main__.Regressions.test_scope_updates",
+            "__main__.Regressions.test_third_person",
+            "__main__.Regressions.test_unknown_delivery_is_urgent"
+          ],
+          "density": 13,
+          "depth": 4,
+          "bar": 4,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [
+              {
+                "line": 84,
+                "kind": "loop",
+                "condition": "field in (\"health\", \"safety\")",
+                "outcome": "has at least one item",
+                "testsAtDecision": 13,
+                "testsPast": 13
+              },
+              {
+                "line": 85,
+                "kind": "if",
+                "condition": "field in facts",
+                "outcome": "is true",
+                "testsAtDecision": 13,
+                "testsPast": 13
+              },
+              {
+                "line": 85,
+                "kind": "and",
+                "condition": "effect[field] != \"harm\"",
+                "outcome": "is also true",
+                "testsAtDecision": 13,
+                "testsPast": 13
+              },
+              {
+                "line": 85,
+                "kind": "and",
+                "condition": "facts[field] != \"clear\"",
+                "outcome": "is also true",
+                "testsAtDecision": 13,
+                "testsPast": 13
+              }
+            ],
+            "reached": 4,
+            "total": 4
+          }
+        },
+        {
+          "line": 86,
+          "tests": [
+            "__main__.Regressions.test_cross_category"
+          ],
+          "density": 1,
+          "depth": 4,
+          "bar": 4,
+          "gap": 3,
+          "status": "short",
+          "executed": true,
+          "route": {
+            "steps": [
+              {
+                "line": 84,
+                "kind": "loop",
+                "condition": "field in (\"health\", \"safety\")",
+                "outcome": "has at least one item",
+                "testsAtDecision": 13,
+                "testsPast": 13
+              },
+              {
+                "line": 85,
+                "kind": "if",
+                "condition": "field in facts",
+                "outcome": "is true",
+                "testsAtDecision": 13,
+                "testsPast": 13
+              },
+              {
+                "line": 85,
+                "kind": "and",
+                "condition": "effect[field] != \"harm\"",
+                "outcome": "is also true",
+                "testsAtDecision": 13,
+                "testsPast": 13
+              },
+              {
+                "line": 85,
+                "kind": "and",
+                "condition": "facts[field] != \"clear\"",
+                "outcome": "is also true",
+                "testsAtDecision": 13,
+                "testsPast": 1
+              }
+            ],
+            "reached": 4,
+            "total": 4
+          }
+        },
+        {
+          "line": 87,
+          "tests": [
+            "__main__.Regressions.test_changed_facts_replace_earlier_answer",
+            "__main__.Regressions.test_complete_decisions",
+            "__main__.Regressions.test_cross_category",
+            "__main__.Regressions.test_first_withdraws",
+            "__main__.Regressions.test_individual_custom",
+            "__main__.Regressions.test_missing_route",
+            "__main__.Regressions.test_new_boundary",
+            "__main__.Regressions.test_no_identity_shortcut",
+            "__main__.Regressions.test_no_missing_approval_defaults",
+            "__main__.Regressions.test_roster_expansion",
+            "__main__.Regressions.test_scope_updates",
+            "__main__.Regressions.test_third_person",
+            "__main__.Regressions.test_unknown_delivery_is_urgent"
+          ],
+          "density": 13,
+          "depth": 1,
+          "bar": 1,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [
+              {
+                "line": 87,
+                "kind": "loop",
+                "condition": "field in CONTENT_FIELDS",
+                "outcome": "has at least one item",
+                "testsAtDecision": 13,
+                "testsPast": 13
+              }
+            ],
+            "reached": 1,
+            "total": 1
+          }
+        },
+        {
+          "line": 88,
+          "tests": [
+            "__main__.Regressions.test_changed_facts_replace_earlier_answer",
+            "__main__.Regressions.test_complete_decisions",
+            "__main__.Regressions.test_cross_category",
+            "__main__.Regressions.test_first_withdraws",
+            "__main__.Regressions.test_individual_custom",
+            "__main__.Regressions.test_missing_route",
+            "__main__.Regressions.test_new_boundary",
+            "__main__.Regressions.test_no_identity_shortcut",
+            "__main__.Regressions.test_no_missing_approval_defaults",
+            "__main__.Regressions.test_roster_expansion",
+            "__main__.Regressions.test_scope_updates",
+            "__main__.Regressions.test_third_person",
+            "__main__.Regressions.test_unknown_delivery_is_urgent"
+          ],
+          "density": 13,
+          "depth": 3,
+          "bar": 3,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [
+              {
+                "line": 87,
+                "kind": "loop",
+                "condition": "field in CONTENT_FIELDS",
+                "outcome": "has at least one item",
+                "testsAtDecision": 13,
+                "testsPast": 13
+              },
+              {
+                "line": 88,
+                "kind": "if",
+                "condition": "field in facts",
+                "outcome": "is true",
+                "testsAtDecision": 13,
+                "testsPast": 13
+              },
+              {
+                "line": 88,
+                "kind": "and",
+                "condition": "field not in effect",
+                "outcome": "is also true",
+                "testsAtDecision": 13,
+                "testsPast": 13
+              }
+            ],
+            "reached": 3,
+            "total": 3
+          }
+        },
+        {
+          "line": 89,
+          "tests": [
+            "__main__.Regressions.test_cross_category"
+          ],
+          "density": 1,
+          "depth": 3,
+          "bar": 3,
+          "gap": 2,
+          "status": "short",
+          "executed": true,
+          "route": {
+            "steps": [
+              {
+                "line": 87,
+                "kind": "loop",
+                "condition": "field in CONTENT_FIELDS",
+                "outcome": "has at least one item",
+                "testsAtDecision": 13,
+                "testsPast": 13
+              },
+              {
+                "line": 88,
+                "kind": "if",
+                "condition": "field in facts",
+                "outcome": "is true",
+                "testsAtDecision": 13,
+                "testsPast": 13
+              },
+              {
+                "line": 88,
+                "kind": "and",
+                "condition": "field not in effect",
+                "outcome": "is also true",
+                "testsAtDecision": 13,
+                "testsPast": 1
+              }
+            ],
+            "reached": 3,
+            "total": 3
+          }
+        },
+        {
+          "line": 90,
+          "tests": [
+            "__main__.Regressions.test_changed_facts_replace_earlier_answer",
+            "__main__.Regressions.test_complete_decisions",
+            "__main__.Regressions.test_cross_category",
+            "__main__.Regressions.test_first_withdraws",
+            "__main__.Regressions.test_individual_custom",
+            "__main__.Regressions.test_missing_route",
+            "__main__.Regressions.test_new_boundary",
+            "__main__.Regressions.test_no_identity_shortcut",
+            "__main__.Regressions.test_no_missing_approval_defaults",
+            "__main__.Regressions.test_roster_expansion",
+            "__main__.Regressions.test_scope_updates",
+            "__main__.Regressions.test_third_person",
+            "__main__.Regressions.test_unknown_delivery_is_urgent"
+          ],
+          "density": 13,
+          "depth": 0,
+          "bar": 1,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [],
+            "reached": 0,
+            "total": 0
+          }
+        },
+        {
+          "line": 93,
+          "tests": [],
+          "density": 0,
+          "depth": 0,
+          "bar": 0,
+          "gap": 0,
+          "status": "declaration",
+          "executed": true,
+          "route": {
+            "steps": [],
+            "reached": 0,
+            "total": 0
+          }
+        },
+        {
+          "line": 94,
+          "tests": [
+            "__main__.Regressions.test_category_cannot_hide_coercion",
+            "__main__.Regressions.test_changed_facts_replace_earlier_answer",
+            "__main__.Regressions.test_complete_decisions",
+            "__main__.Regressions.test_cross_category",
+            "__main__.Regressions.test_first_withdraws",
+            "__main__.Regressions.test_individual_custom",
+            "__main__.Regressions.test_malformed_people",
+            "__main__.Regressions.test_missing_route",
+            "__main__.Regressions.test_new_boundary",
+            "__main__.Regressions.test_no_identity_shortcut",
+            "__main__.Regressions.test_no_missing_approval_defaults",
+            "__main__.Regressions.test_purpose",
+            "__main__.Regressions.test_roster_expansion",
+            "__main__.Regressions.test_scope_updates",
+            "__main__.Regressions.test_third_person",
+            "__main__.Regressions.test_unknown_area",
+            "__main__.Regressions.test_unknown_delivery_is_urgent",
+            "__main__.Regressions.test_unknown_family"
+          ],
+          "density": 18,
+          "depth": 1,
+          "bar": 1,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [
+              {
+                "line": 94,
+                "kind": "if",
+                "condition": "key.startswith(\"72/\")",
+                "outcome": "is true",
+                "testsAtDecision": 18,
+                "testsPast": 18
+              }
+            ],
+            "reached": 1,
+            "total": 1
+          }
+        },
+        {
+          "line": 95,
+          "tests": [
+            "__main__.Regressions.test_category_cannot_hide_coercion",
+            "__main__.Regressions.test_complete_decisions",
+            "__main__.Regressions.test_malformed_people",
+            "__main__.Regressions.test_no_identity_shortcut",
+            "__main__.Regressions.test_purpose",
+            "__main__.Regressions.test_unknown_area"
+          ],
+          "density": 6,
+          "depth": 1,
+          "bar": 1,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [
+              {
+                "line": 94,
+                "kind": "if",
+                "condition": "key.startswith(\"72/\")",
+                "outcome": "is true",
+                "testsAtDecision": 18,
+                "testsPast": 6
+              }
+            ],
+            "reached": 1,
+            "total": 1
+          }
+        },
+        {
+          "line": 96,
+          "tests": [
+            "__main__.Regressions.test_category_cannot_hide_coercion",
+            "__main__.Regressions.test_complete_decisions",
+            "__main__.Regressions.test_malformed_people",
+            "__main__.Regressions.test_no_identity_shortcut",
+            "__main__.Regressions.test_purpose",
+            "__main__.Regressions.test_unknown_area"
+          ],
+          "density": 6,
+          "depth": 1,
+          "bar": 1,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [
+              {
+                "line": 94,
+                "kind": "if",
+                "condition": "key.startswith(\"72/\")",
+                "outcome": "is true",
+                "testsAtDecision": 18,
+                "testsPast": 6
+              }
+            ],
+            "reached": 1,
+            "total": 1
+          }
+        },
+        {
+          "line": 97,
+          "tests": [
+            "__main__.Regressions.test_changed_facts_replace_earlier_answer",
+            "__main__.Regressions.test_complete_decisions",
+            "__main__.Regressions.test_cross_category",
+            "__main__.Regressions.test_first_withdraws",
+            "__main__.Regressions.test_individual_custom",
+            "__main__.Regressions.test_missing_route",
+            "__main__.Regressions.test_new_boundary",
+            "__main__.Regressions.test_no_identity_shortcut",
+            "__main__.Regressions.test_no_missing_approval_defaults",
+            "__main__.Regressions.test_roster_expansion",
+            "__main__.Regressions.test_scope_updates",
+            "__main__.Regressions.test_third_person",
+            "__main__.Regressions.test_unknown_delivery_is_urgent",
+            "__main__.Regressions.test_unknown_family"
+          ],
+          "density": 14,
+          "depth": 0,
+          "bar": 1,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [],
+            "reached": 0,
+            "total": 0
+          }
+        },
+        {
+          "line": 98,
+          "tests": [
+            "__main__.Regressions.test_changed_facts_replace_earlier_answer",
+            "__main__.Regressions.test_complete_decisions",
+            "__main__.Regressions.test_cross_category",
+            "__main__.Regressions.test_first_withdraws",
+            "__main__.Regressions.test_individual_custom",
+            "__main__.Regressions.test_missing_route",
+            "__main__.Regressions.test_new_boundary",
+            "__main__.Regressions.test_no_identity_shortcut",
+            "__main__.Regressions.test_no_missing_approval_defaults",
+            "__main__.Regressions.test_roster_expansion",
+            "__main__.Regressions.test_scope_updates",
+            "__main__.Regressions.test_third_person",
+            "__main__.Regressions.test_unknown_delivery_is_urgent",
+            "__main__.Regressions.test_unknown_family"
+          ],
+          "density": 14,
+          "depth": 0,
+          "bar": 1,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [],
+            "reached": 0,
+            "total": 0
+          }
+        },
+        {
+          "line": 99,
+          "tests": [
+            "__main__.Regressions.test_changed_facts_replace_earlier_answer",
+            "__main__.Regressions.test_complete_decisions",
+            "__main__.Regressions.test_cross_category",
+            "__main__.Regressions.test_first_withdraws",
+            "__main__.Regressions.test_individual_custom",
+            "__main__.Regressions.test_missing_route",
+            "__main__.Regressions.test_new_boundary",
+            "__main__.Regressions.test_no_identity_shortcut",
+            "__main__.Regressions.test_no_missing_approval_defaults",
+            "__main__.Regressions.test_roster_expansion",
+            "__main__.Regressions.test_scope_updates",
+            "__main__.Regressions.test_third_person",
+            "__main__.Regressions.test_unknown_delivery_is_urgent"
+          ],
+          "density": 13,
+          "depth": 0,
+          "bar": 1,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [],
+            "reached": 0,
+            "total": 0
+          }
+        },
+        {
+          "line": 100,
+          "tests": [
+            "__main__.Regressions.test_changed_facts_replace_earlier_answer",
+            "__main__.Regressions.test_complete_decisions",
+            "__main__.Regressions.test_cross_category",
+            "__main__.Regressions.test_first_withdraws",
+            "__main__.Regressions.test_individual_custom",
+            "__main__.Regressions.test_missing_route",
+            "__main__.Regressions.test_new_boundary",
+            "__main__.Regressions.test_no_identity_shortcut",
+            "__main__.Regressions.test_no_missing_approval_defaults",
+            "__main__.Regressions.test_roster_expansion",
+            "__main__.Regressions.test_scope_updates",
+            "__main__.Regressions.test_third_person",
+            "__main__.Regressions.test_unknown_delivery_is_urgent"
+          ],
+          "density": 13,
+          "depth": 0,
+          "bar": 1,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [],
+            "reached": 0,
+            "total": 0
+          }
+        },
+        {
+          "line": 101,
+          "tests": [
+            "__main__.Regressions.test_changed_facts_replace_earlier_answer",
+            "__main__.Regressions.test_complete_decisions",
+            "__main__.Regressions.test_cross_category",
+            "__main__.Regressions.test_first_withdraws",
+            "__main__.Regressions.test_individual_custom",
+            "__main__.Regressions.test_missing_route",
+            "__main__.Regressions.test_new_boundary",
+            "__main__.Regressions.test_no_identity_shortcut",
+            "__main__.Regressions.test_no_missing_approval_defaults",
+            "__main__.Regressions.test_roster_expansion",
+            "__main__.Regressions.test_scope_updates",
+            "__main__.Regressions.test_third_person",
+            "__main__.Regressions.test_unknown_delivery_is_urgent"
+          ],
+          "density": 13,
+          "depth": 0,
+          "bar": 1,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [],
+            "reached": 0,
+            "total": 0
+          }
+        },
+        {
+          "line": 102,
+          "tests": [
+            "__main__.Regressions.test_changed_facts_replace_earlier_answer",
+            "__main__.Regressions.test_complete_decisions",
+            "__main__.Regressions.test_cross_category",
+            "__main__.Regressions.test_first_withdraws",
+            "__main__.Regressions.test_individual_custom",
+            "__main__.Regressions.test_missing_route",
+            "__main__.Regressions.test_new_boundary",
+            "__main__.Regressions.test_no_identity_shortcut",
+            "__main__.Regressions.test_no_missing_approval_defaults",
+            "__main__.Regressions.test_roster_expansion",
+            "__main__.Regressions.test_scope_updates",
+            "__main__.Regressions.test_third_person",
+            "__main__.Regressions.test_unknown_delivery_is_urgent"
+          ],
+          "density": 13,
+          "depth": 0,
+          "bar": 1,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [],
+            "reached": 0,
+            "total": 0
+          }
+        },
+        {
+          "line": 103,
+          "tests": [
+            "__main__.Regressions.test_changed_facts_replace_earlier_answer",
+            "__main__.Regressions.test_complete_decisions",
+            "__main__.Regressions.test_cross_category",
+            "__main__.Regressions.test_first_withdraws",
+            "__main__.Regressions.test_individual_custom",
+            "__main__.Regressions.test_missing_route",
+            "__main__.Regressions.test_new_boundary",
+            "__main__.Regressions.test_no_identity_shortcut",
+            "__main__.Regressions.test_no_missing_approval_defaults",
+            "__main__.Regressions.test_roster_expansion",
+            "__main__.Regressions.test_scope_updates",
+            "__main__.Regressions.test_third_person",
+            "__main__.Regressions.test_unknown_delivery_is_urgent"
+          ],
+          "density": 13,
+          "depth": 1,
+          "bar": 1,
+          "gap": 0,
+          "status": "over",
+          "executed": true,
+          "route": {
+            "steps": [
+              {
+                "line": 103,
+                "kind": "ternary",
+                "condition": "step == \"conflict\"",
+                "outcome": "is true, and separately false",
+                "testsAtDecision": 13,
+                "testsPast": 13
+              }
+            ],
+            "reached": 1,
+            "total": 1
+          }
+        }
+      ],
+      "functions": [
+        {
+          "name": "content_check",
+          "startLine": 9,
+          "endLine": 20,
+          "complexity": 6,
+          "campbell": 5,
+          "mbcc": 6
+        },
+        {
+          "name": "decide",
+          "startLine": 23,
+          "endLine": 36,
+          "complexity": 10,
+          "campbell": 7,
+          "mbcc": 12
+        },
+        {
+          "name": "combined_boundary",
+          "startLine": 39,
+          "endLine": 42,
+          "complexity": 4,
+          "campbell": 2,
+          "mbcc": 2
+        },
+        {
+          "name": "photo",
+          "startLine": 45,
+          "endLine": 61,
+          "complexity": 5,
+          "campbell": 4,
+          "mbcc": 4
+        },
+        {
+          "name": "backup",
+          "startLine": 64,
+          "endLine": 65,
+          "complexity": 1,
+          "campbell": 0,
+          "mbcc": 0
+        },
+        {
+          "name": "project",
+          "startLine": 68,
+          "endLine": 79,
+          "complexity": 6,
+          "campbell": 7,
+          "mbcc": 7
+        },
+        {
+          "name": "merge_impacts",
+          "startLine": 82,
+          "endLine": 90,
+          "complexity": 8,
+          "campbell": 8,
+          "mbcc": 10
+        },
+        {
+          "name": "run",
+          "startLine": 93,
+          "endLine": 106,
+          "complexity": 3,
+          "campbell": 2,
+          "mbcc": 2
+        }
+      ],
+      "executableLines": 77,
+      "coveredLines": 77,
+      "scoredLines": 65,
+      "passingLines": 61,
+      "totalGap": 7,
+      "unreachableLines": []
+    }
+  ],
+  "shortfalls": [
+    {
+      "path": "policy.py",
+      "line": 86,
+      "density": 1,
+      "bar": 4,
+      "gap": 3,
+      "status": "short"
+    },
+    {
+      "path": "policy.py",
+      "line": 89,
+      "density": 1,
+      "bar": 3,
+      "gap": 2,
+      "status": "short"
+    },
+    {
+      "path": "policy.py",
+      "line": 33,
+      "density": 1,
+      "bar": 2,
+      "gap": 1,
+      "status": "short"
+    },
+    {
+      "path": "policy.py",
+      "line": 52,
+      "density": 1,
+      "bar": 2,
+      "gap": 1,
+      "status": "short"
+    }
+  ],
+  "summary": {
+    "files": 1,
+    "executableLines": 77,
+    "coveredLines": 77,
+    "coveragePercent": 100,
+    "scoredLines": 65,
+    "averageDensity": 7.87,
+    "densityPassRate": 93.85,
+    "functions": 8,
+    "totalComplexity": 43,
+    "averageComplexity": 5.38,
+    "maxComplexity": 10,
+    "maxCampbell": 8,
+    "maxMbcc": 12,
+    "measuredFunctions": [
+      {
+        "name": "decide",
+        "startLine": 23,
+        "endLine": 36,
+        "complexity": 10,
+        "campbell": 7,
+        "mbcc": 12,
+        "path": "policy.py"
+      },
+      {
+        "name": "merge_impacts",
+        "startLine": 82,
+        "endLine": 90,
+        "complexity": 8,
+        "campbell": 8,
+        "mbcc": 10,
+        "path": "policy.py"
+      },
+      {
+        "name": "project",
+        "startLine": 68,
+        "endLine": 79,
+        "complexity": 6,
+        "campbell": 7,
+        "mbcc": 7,
+        "path": "policy.py"
+      },
+      {
+        "name": "content_check",
+        "startLine": 9,
+        "endLine": 20,
+        "complexity": 6,
+        "campbell": 5,
+        "mbcc": 6,
+        "path": "policy.py"
+      },
+      {
+        "name": "photo",
+        "startLine": 45,
+        "endLine": 61,
+        "complexity": 5,
+        "campbell": 4,
+        "mbcc": 4,
+        "path": "policy.py"
+      },
+      {
+        "name": "combined_boundary",
+        "startLine": 39,
+        "endLine": 42,
+        "complexity": 4,
+        "campbell": 2,
+        "mbcc": 2,
+        "path": "policy.py"
+      },
+      {
+        "name": "run",
+        "startLine": 93,
+        "endLine": 106,
+        "complexity": 3,
+        "campbell": 2,
+        "mbcc": 2,
+        "path": "policy.py"
+      },
+      {
+        "name": "backup",
+        "startLine": 64,
+        "endLine": 65,
+        "complexity": 1,
+        "campbell": 0,
+        "mbcc": 0,
+        "path": "policy.py"
+      }
+    ],
+    "complexFunctions": [],
+    "unreachableLines": 0,
+    "declarationLines": 12,
+    "untestedLines": 0,
+    "shortLines": 4,
+    "unmeasuredFiles": [],
+    "skippedDecisions": 0,
+    "thresholds": {
+      "maxFunctionComplexity": 10,
+      "minCoverage": 99,
+      "minAverageDensity": 1,
+      "minDensityPassRate": 90
+    },
+    "coverageOk": true,
+    "averageDensityOk": true,
+    "densityPassRateOk": true,
+    "complexityOk": true
+  }
+}

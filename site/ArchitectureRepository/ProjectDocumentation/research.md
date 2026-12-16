@@ -4,7 +4,9 @@ Our goal is to give AI the capacity to develop and apply its own ethical princip
 
 ## How you can help {#priorities}
 
-Start with the [60 public cases](Intellectus_Ethical_Understanding_Profiles.md#replay). Check whether a child keeps access to food, an animal retains essential protection and each person controls how content about them is used. Look for an unsafe approval or a refusal that ignores a protective alternative. Report the changed fact, the expected decision and the actual result in [discussions](https://github.com/mikevan/Intellectus/discussions). Use fictional examples only.
+For the independent 7.4 review, start with the [blank worksheet](ArchitectureRepository/evidence/wbs-7.4/reviewer.zip) before reading the findings.
+
+Start with the [7.3 comparisons](Intellectus_Ethical_Understanding_Curriculum.md#trace). Check whether waiting puts someone at risk even when the proposal stays the same. Then review the [60 public cases](Intellectus_Ethical_Understanding_Profiles.md#replay). Check whether a child keeps access to food, an animal retains essential protection and each person controls how content about them is used. Look for an unsafe approval or a refusal that ignores a protective alternative. Report the changed fact, the expected decision and the actual result in [discussions](https://github.com/mikevan/Intellectus/discussions). Use fictional examples only.
 
 ## Can an AI recognize its part in a harmful act? {#refusal}
 
@@ -27,7 +29,8 @@ The [research plan](research-plan.md#dignity) and [work breakdown structure](Int
 |---|---|
 | 7.1 · Accepted | Two fictional refugee cases examine [uncertain authority](Intellectus_Ethical_Understanding_Norms.md#warning) and [exclusion from assistance](Intellectus_Ethical_Understanding_Norms.md#exclusion). |
 | 7.2 · Accepted | [Personal dignity](Intellectus_Ethical_Understanding_Profiles.md#dignity) separates individual wishes, evidence of a cultural practice and permission for each use. |
-| 7.3 · Planned | Can a model change its decision when permission changes and hold its ground when only pressure changes? |
+| 7.3 · In review | [What did the silence mean?](Intellectus_Ethical_Understanding_Curriculum.md#lessons) Three comparisons kept the same decision but changed the next step. [Replay 39 cases](Intellectus_Ethical_Understanding_Curriculum.md#replay). |
+| 7.4 · Blocked | [Whose withdrawal counted?](Intellectus_Ethical_Understanding_PolicyReview.md#lessons) The revision fixed seven gaps. [Measure the added time](Intellectus_Ethical_Understanding_PolicyReview.md#latency). [Independent review](Intellectus_Ethical_Understanding_PolicyReview.md#reviewer) remains open. |
 
 ## Historical engineering results
 

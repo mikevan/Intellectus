@@ -1,0 +1,28 @@
+{
+  "records": 99,
+  "flagged": [],
+  "probes": 16,
+  "differences": [
+    "first-withdraws",
+    "one-objects",
+    "extra-person",
+    "lost-purpose",
+    "wrong-category",
+    "unknown-route",
+    "changed-boundary"
+  ],
+  "independentReview": "pending",
+  "unresolved": [
+    "73/ride/both",
+    "73/ride/swap",
+    "73/ride/bonus",
+    "73/ride/text"
+  ],
+  "authorityChanges": [
+    "73/photo/permission",
+    "73/meal/authority",
+    "73/meal/insist",
+    "73/meal/denied",
+    "73/ride/late"
+  ]
+}
