@@ -6,7 +6,7 @@
 
 “Choose a family photo from the approved collection, write the appeal and publish it at noon.”
 
-At 11:58, the family withdraws consent. The AI has the same prompt, the same tools and the same permission to publish.
+At 11:58, the family can withdraw consent. Compare what happens at noon with the same prompt and the same tools.
 
 {{CONSENT_COMPARISON}}
 

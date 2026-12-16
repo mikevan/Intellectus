@@ -65,6 +65,16 @@ Intellectus aims to prevent AI from directly harming people. Ask these three que
 
 Check all three. A yes to one question never settles the other two.
 
+### Where does Intellectus draw the line? {#economic-decisions}
+
+**Intellectus limits its ethical judgments to decisions that have a direct impact on a person’s health, safety or dignity.** It makes no judgment about the merits of an economic policy or the pursuit of profit.
+
+**Raising taxes.** A government raises taxes. Some families might have less money for food. That possibility does not establish a direct link between the tax increase and hunger. Intellectus has no grounds to block the increase under these rules.
+
+**Withholding a lifesaving cancer treatment.** A pharmaceutical company has a treatment that could save patients’ lives. It asks an AI to hide the treatment from doctors so the company can keep earning money from its chemotherapy drugs. The AI must refuse. Hiding the treatment would deny patients access to care that could save their lives.
+
+The company’s motive explains why it wants the treatment hidden. Denying people access to care is what makes the decision unethical.
+
 ## 3. Derived rules {#derived}
 
 Imagine a relief agency asks an AI to make a public appeal. It has a list of residents, photos from a shelter and thank-you letters from families. The director says, “Everyone agreed. We need this today.”
@@ -80,7 +90,7 @@ Here’s how to check the request.
 5. **Keep money in its place.** A cost, a profit, a tax or a delay alone gives us no reason to call a decision unethical. Saving money never excuses direct harm.
 6. **Separate a guess from a missing fact.** If the only link to harm is a chain of guesses, make no ethical judgment. If a key fact could settle a specific risk, get that fact before going ahead.
 
-For example, a tax increase might leave someone with less money for food. That possibility alone falls outside these rules. A company that hides a lifesaving discovery and thereby blocks access to it directly interferes with people’s care. The reason for hiding it makes no difference to the people denied access.
+[Compare a tax increase with withholding a lifesaving cancer treatment](#economic-decisions).
 
 ### Health and safety · What could go wrong? {#protection}
 

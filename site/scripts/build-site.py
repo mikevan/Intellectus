@@ -171,6 +171,9 @@ def link(s,label,current):
 
 def shell(slug,title,content,description):
     demo = '<link rel="stylesheet" href="theme/home.css"><script defer src="experiment.js"></script>' if slug == 'index' else ''
+    if slug == 'model-benefits':
+        # Ship the state selectors with their markup, even when shared CSS is cached.
+        demo = '<style>' + (src/'theme/consent.css').read_text(encoding='utf-8') + '</style>'
     group=section[slug]
     nav=''.join(link(items[0],key,key==group) for key,items in groups.items())
     return f'''<!doctype html>

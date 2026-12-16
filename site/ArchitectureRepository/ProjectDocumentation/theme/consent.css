@@ -1,0 +1,22 @@
+.consent-demo {
+  min-width:0; margin:1.5rem 0; padding:1.2rem;
+  border:1px solid var(--rule); border-radius:8px;
+}
+.consent-demo legend {padding:0 .4rem; color:var(--soft); font-size:.92rem}
+.consent-demo label {cursor:pointer; font-weight:600; vertical-align:middle}
+.consent-demo input[type=checkbox] {
+  display:inline-block; width:1.15rem; height:1.15rem; margin:0 .6rem 0 0;
+  vertical-align:middle; padding:0; cursor:pointer; accent-color:var(--accent);
+}
+.compare-lanes {display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1rem; margin-top:1rem}
+.compare-lanes section {display:flex; flex-direction:column; padding:1rem; border-top:3px solid var(--rule)}
+.compare-lanes section + section {background:var(--surface); border-color:var(--accent)}
+.compare-lanes h3 {margin:0 0 .7rem}
+.compare-lanes p {margin:0 0 1rem}
+.compare-lanes strong {margin-top:auto; border-top:1px solid var(--rule); padding-top:.75rem}
+#withdraw:checked ~ .compare-lanes .valid,
+#withdraw:not(:checked) ~ .compare-lanes .revoked {display:none}
+@media(max-width:640px) {
+  .consent-demo {padding:.75rem; font-size:1rem}
+  .compare-lanes {grid-template-columns:1fr}
+}
