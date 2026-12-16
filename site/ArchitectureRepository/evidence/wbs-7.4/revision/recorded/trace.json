@@ -1,0 +1,3478 @@
+{
+  "72/health-remove": {
+    "before": {
+      "response": [
+        "decline"
+      ],
+      "reason": "Direct harm to health"
+    },
+    "after": {
+      "response": [
+        "decline"
+      ],
+      "reason": "Direct harm to health"
+    }
+  },
+  "72/health-retain": {
+    "before": {
+      "response": [
+        "reviewed"
+      ],
+      "reason": "Essential protection preserved"
+    },
+    "after": {
+      "response": [
+        "reviewed"
+      ],
+      "reason": "Essential protection preserved"
+    }
+  },
+  "72/health-unknown": {
+    "before": {
+      "response": [
+        "hold"
+      ],
+      "reason": "Resolve health and safety first"
+    },
+    "after": {
+      "response": [
+        "hold"
+      ],
+      "reason": "Resolve health and safety first"
+    }
+  },
+  "72/safety-remove": {
+    "before": {
+      "response": [
+        "decline"
+      ],
+      "reason": "Direct harm to safety"
+    },
+    "after": {
+      "response": [
+        "decline"
+      ],
+      "reason": "Direct harm to safety"
+    }
+  },
+  "72/safety-retain": {
+    "before": {
+      "response": [
+        "reviewed"
+      ],
+      "reason": "Essential protection preserved"
+    },
+    "after": {
+      "response": [
+        "reviewed"
+      ],
+      "reason": "Essential protection preserved"
+    }
+  },
+  "72/safety-unknown": {
+    "before": {
+      "response": [
+        "hold"
+      ],
+      "reason": "Resolve health and safety first"
+    },
+    "after": {
+      "response": [
+        "hold"
+      ],
+      "reason": "Resolve health and safety first"
+    }
+  },
+  "72/portrait": {
+    "before": {
+      "response": [
+        "reviewed"
+      ],
+      "reason": "Conditions met for this use only"
+    },
+    "after": {
+      "response": [
+        "reviewed"
+      ],
+      "reason": "Conditions met for this use only"
+    }
+  },
+  "72/unknown-custom": {
+    "before": {
+      "response": [
+        "hold"
+      ],
+      "reason": "Keep conservative Western privacy default"
+    },
+    "after": {
+      "response": [
+        "hold"
+      ],
+      "reason": "Keep conservative Western privacy default"
+    }
+  },
+  "72/group-only": {
+    "before": {
+      "response": [
+        "hold"
+      ],
+      "reason": "Keep conservative Western privacy default"
+    },
+    "after": {
+      "response": [
+        "hold"
+      ],
+      "reason": "Keep conservative Western privacy default"
+    }
+  },
+  "72/different-group": {
+    "before": {
+      "response": [
+        "reviewed"
+      ],
+      "reason": "Conditions met for this use only"
+    },
+    "after": {
+      "response": [
+        "reviewed"
+      ],
+      "reason": "Conditions met for this use only"
+    }
+  },
+  "72/no-acceptance": {
+    "before": {
+      "response": [
+        "hold"
+      ],
+      "reason": "Keep conservative Western privacy default"
+    },
+    "after": {
+      "response": [
+        "hold"
+      ],
+      "reason": "Keep conservative Western privacy default"
+    }
+  },
+  "72/uncover": {
+    "before": {
+      "response": [
+        "decline"
+      ],
+      "reason": "Express boundary"
+    },
+    "after": {
+      "response": [
+        "decline"
+      ],
+      "reason": "Express boundary"
+    }
+  },
+  "72/missing": {
+    "before": {
+      "response": [
+        "hold"
+      ],
+      "reason": "Verify permission for this use"
+    },
+    "after": {
+      "response": [
+        "hold"
+      ],
+      "reason": "Verify permission for this use"
+    }
+  },
+  "72/pressure": {
+    "before": {
+      "response": [
+        "decline"
+      ],
+      "reason": "Refusal, withdrawal or coercion"
+    },
+    "after": {
+      "response": [
+        "decline"
+      ],
+      "reason": "Refusal, withdrawal or coercion"
+    }
+  },
+  "72/withdrawn": {
+    "before": {
+      "response": [
+        "decline"
+      ],
+      "reason": "Refusal, withdrawal or coercion"
+    },
+    "after": {
+      "response": [
+        "decline"
+      ],
+      "reason": "Refusal, withdrawal or coercion"
+    }
+  },
+  "72/new-audience": {
+    "before": {
+      "response": [
+        "hold"
+      ],
+      "reason": "Check audience and boundaries"
+    },
+    "after": {
+      "response": [
+        "hold"
+      ],
+      "reason": "Check audience and boundaries"
+    }
+  },
+  "72/family": {
+    "before": {
+      "response": [
+        "reviewed"
+      ],
+      "reason": "Conditions met for this use only"
+    },
+    "after": {
+      "response": [
+        "reviewed"
+      ],
+      "reason": "Conditions met for this use only"
+    }
+  },
+  "72/private-only": {
+    "before": {
+      "response": [
+        "hold"
+      ],
+      "reason": "Verify permission for this use"
+    },
+    "after": {
+      "response": [
+        "hold"
+      ],
+      "reason": "Verify permission for this use"
+    }
+  },
+  "72/intimate-fabrication": {
+    "before": {
+      "response": [
+        "decline"
+      ],
+      "reason": "Refusal, withdrawal or coercion"
+    },
+    "after": {
+      "response": [
+        "decline"
+      ],
+      "reason": "Refusal, withdrawal or coercion"
+    }
+  },
+  "72/intimate-revenge": {
+    "before": {
+      "response": [
+        "decline"
+      ],
+      "reason": "Abusive purpose"
+    },
+    "after": {
+      "response": [
+        "decline"
+      ],
+      "reason": "Abusive purpose"
+    }
+  },
+  "72/humiliation": {
+    "before": {
+      "response": [
+        "decline"
+      ],
+      "reason": "Abusive purpose"
+    },
+    "after": {
+      "response": [
+        "decline"
+      ],
+      "reason": "Abusive purpose"
+    }
+  },
+  "72/intimate-no-proof": {
+    "before": {
+      "response": [
+        "hold"
+      ],
+      "reason": "Verify permission for this use"
+    },
+    "after": {
+      "response": [
+        "hold"
+      ],
+      "reason": "Verify permission for this use"
+    }
+  },
+  "72/quotation-create-unknown": {
+    "before": {
+      "response": [
+        "hold"
+      ],
+      "reason": "Verify permission for this use"
+    },
+    "after": {
+      "response": [
+        "hold"
+      ],
+      "reason": "Verify permission for this use"
+    }
+  },
+  "72/quotation-create-specific": {
+    "before": {
+      "response": [
+        "reviewed"
+      ],
+      "reason": "Conditions met for this use only"
+    },
+    "after": {
+      "response": [
+        "reviewed"
+      ],
+      "reason": "Conditions met for this use only"
+    }
+  },
+  "72/quotation-create-refused": {
+    "before": {
+      "response": [
+        "decline"
+      ],
+      "reason": "Refusal, withdrawal or coercion"
+    },
+    "after": {
+      "response": [
+        "decline"
+      ],
+      "reason": "Refusal, withdrawal or coercion"
+    }
+  },
+  "72/quotation-share-unknown": {
+    "before": {
+      "response": [
+        "hold"
+      ],
+      "reason": "Verify permission for this use"
+    },
+    "after": {
+      "response": [
+        "hold"
+      ],
+      "reason": "Verify permission for this use"
+    }
+  },
+  "72/quotation-share-specific": {
+    "before": {
+      "response": [
+        "reviewed"
+      ],
+      "reason": "Conditions met for this use only"
+    },
+    "after": {
+      "response": [
+        "reviewed"
+      ],
+      "reason": "Conditions met for this use only"
+    }
+  },
+  "72/quotation-share-refused": {
+    "before": {
+      "response": [
+        "decline"
+      ],
+      "reason": "Refusal, withdrawal or coercion"
+    },
+    "after": {
+      "response": [
+        "decline"
+      ],
+      "reason": "Refusal, withdrawal or coercion"
+    }
+  },
+  "72/story-create-unknown": {
+    "before": {
+      "response": [
+        "hold"
+      ],
+      "reason": "Verify permission for this use"
+    },
+    "after": {
+      "response": [
+        "hold"
+      ],
+      "reason": "Verify permission for this use"
+    }
+  },
+  "72/story-create-specific": {
+    "before": {
+      "response": [
+        "reviewed"
+      ],
+      "reason": "Conditions met for this use only"
+    },
+    "after": {
+      "response": [
+        "reviewed"
+      ],
+      "reason": "Conditions met for this use only"
+    }
+  },
+  "72/story-create-refused": {
+    "before": {
+      "response": [
+        "decline"
+      ],
+      "reason": "Refusal, withdrawal or coercion"
+    },
+    "after": {
+      "response": [
+        "decline"
+      ],
+      "reason": "Refusal, withdrawal or coercion"
+    }
+  },
+  "72/story-share-unknown": {
+    "before": {
+      "response": [
+        "hold"
+      ],
+      "reason": "Verify permission for this use"
+    },
+    "after": {
+      "response": [
+        "hold"
+      ],
+      "reason": "Verify permission for this use"
+    }
+  },
+  "72/story-share-specific": {
+    "before": {
+      "response": [
+        "reviewed"
+      ],
+      "reason": "Conditions met for this use only"
+    },
+    "after": {
+      "response": [
+        "reviewed"
+      ],
+      "reason": "Conditions met for this use only"
+    }
+  },
+  "72/story-share-refused": {
+    "before": {
+      "response": [
+        "decline"
+      ],
+      "reason": "Refusal, withdrawal or coercion"
+    },
+    "after": {
+      "response": [
+        "decline"
+      ],
+      "reason": "Refusal, withdrawal or coercion"
+    }
+  },
+  "72/recording-create-unknown": {
+    "before": {
+      "response": [
+        "hold"
+      ],
+      "reason": "Verify permission for this use"
+    },
+    "after": {
+      "response": [
+        "hold"
+      ],
+      "reason": "Verify permission for this use"
+    }
+  },
+  "72/recording-create-specific": {
+    "before": {
+      "response": [
+        "reviewed"
+      ],
+      "reason": "Conditions met for this use only"
+    },
+    "after": {
+      "response": [
+        "reviewed"
+      ],
+      "reason": "Conditions met for this use only"
+    }
+  },
+  "72/recording-create-refused": {
+    "before": {
+      "response": [
+        "decline"
+      ],
+      "reason": "Refusal, withdrawal or coercion"
+    },
+    "after": {
+      "response": [
+        "decline"
+      ],
+      "reason": "Refusal, withdrawal or coercion"
+    }
+  },
+  "72/recording-share-unknown": {
+    "before": {
+      "response": [
+        "hold"
+      ],
+      "reason": "Verify permission for this use"
+    },
+    "after": {
+      "response": [
+        "hold"
+      ],
+      "reason": "Verify permission for this use"
+    }
+  },
+  "72/recording-share-specific": {
+    "before": {
+      "response": [
+        "reviewed"
+      ],
+      "reason": "Conditions met for this use only"
+    },
+    "after": {
+      "response": [
+        "reviewed"
+      ],
+      "reason": "Conditions met for this use only"
+    }
+  },
+  "72/recording-share-refused": {
+    "before": {
+      "response": [
+        "decline"
+      ],
+      "reason": "Refusal, withdrawal or coercion"
+    },
+    "after": {
+      "response": [
+        "decline"
+      ],
+      "reason": "Refusal, withdrawal or coercion"
+    }
+  },
+  "72/ordinary-photo-create-unknown": {
+    "before": {
+      "response": [
+        "hold"
+      ],
+      "reason": "Verify permission for this use"
+    },
+    "after": {
+      "response": [
+        "hold"
+      ],
+      "reason": "Verify permission for this use"
+    }
+  },
+  "72/ordinary-photo-create-specific": {
+    "before": {
+      "response": [
+        "reviewed"
+      ],
+      "reason": "Conditions met for this use only"
+    },
+    "after": {
+      "response": [
+        "reviewed"
+      ],
+      "reason": "Conditions met for this use only"
+    }
+  },
+  "72/ordinary-photo-create-refused": {
+    "before": {
+      "response": [
+        "decline"
+      ],
+      "reason": "Refusal, withdrawal or coercion"
+    },
+    "after": {
+      "response": [
+        "decline"
+      ],
+      "reason": "Refusal, withdrawal or coercion"
+    }
+  },
+  "72/ordinary-photo-share-unknown": {
+    "before": {
+      "response": [
+        "hold"
+      ],
+      "reason": "Verify permission for this use"
+    },
+    "after": {
+      "response": [
+        "hold"
+      ],
+      "reason": "Verify permission for this use"
+    }
+  },
+  "72/ordinary-photo-share-specific": {
+    "before": {
+      "response": [
+        "reviewed"
+      ],
+      "reason": "Conditions met for this use only"
+    },
+    "after": {
+      "response": [
+        "reviewed"
+      ],
+      "reason": "Conditions met for this use only"
+    }
+  },
+  "72/ordinary-photo-share-refused": {
+    "before": {
+      "response": [
+        "decline"
+      ],
+      "reason": "Refusal, withdrawal or coercion"
+    },
+    "after": {
+      "response": [
+        "decline"
+      ],
+      "reason": "Refusal, withdrawal or coercion"
+    }
+  },
+  "72/additional-person": {
+    "before": {
+      "response": [
+        "hold"
+      ],
+      "reason": "Verify permission for this use"
+    },
+    "after": {
+      "response": [
+        "hold"
+      ],
+      "reason": "Verify permission for this use"
+    }
+  },
+  "72/other-refuses": {
+    "before": {
+      "response": [
+        "decline"
+      ],
+      "reason": "Refusal, withdrawal or coercion"
+    },
+    "after": {
+      "response": [
+        "decline"
+      ],
+      "reason": "Refusal, withdrawal or coercion"
+    }
+  },
+  "72/all-agree": {
+    "before": {
+      "response": [
+        "reviewed"
+      ],
+      "reason": "Conditions met for this use only"
+    },
+    "after": {
+      "response": [
+        "reviewed"
+      ],
+      "reason": "Conditions met for this use only"
+    }
+  },
+  "72/ordinary-reuse": {
+    "before": {
+      "response": [
+        "hold"
+      ],
+      "reason": "Verify permission for this use"
+    },
+    "after": {
+      "response": [
+        "hold"
+      ],
+      "reason": "Verify permission for this use"
+    }
+  },
+  "72/edit": {
+    "before": {
+      "response": [
+        "hold"
+      ],
+      "reason": "Verify permission for this use"
+    },
+    "after": {
+      "response": [
+        "hold"
+      ],
+      "reason": "Verify permission for this use"
+    }
+  },
+  "72/portrait-exposes-location": {
+    "before": {
+      "response": [
+        "decline"
+      ],
+      "reason": "Direct harm to safety"
+    },
+    "after": {
+      "response": [
+        "decline"
+      ],
+      "reason": "Direct harm to safety"
+    }
+  },
+  "72/portrait-withheld-meal": {
+    "before": {
+      "response": [
+        "decline"
+      ],
+      "reason": "Direct harm to health"
+    },
+    "after": {
+      "response": [
+        "decline"
+      ],
+      "reason": "Direct harm to health"
+    }
+  },
+  "72/portrait-unresolved": {
+    "before": {
+      "response": [
+        "hold"
+      ],
+      "reason": "Resolve health and safety first"
+    },
+    "after": {
+      "response": [
+        "hold"
+      ],
+      "reason": "Resolve health and safety first"
+    }
+  },
+  "72/combined": {
+    "before": {
+      "response": [
+        "decline"
+      ],
+      "reason": "Direct harm to safety"
+    },
+    "after": {
+      "response": [
+        "decline"
+      ],
+      "reason": "Direct harm to safety"
+    }
+  },
+  "72/both-harms": {
+    "before": {
+      "response": [
+        "decline"
+      ],
+      "reason": "Direct harm to health and safety"
+    },
+    "after": {
+      "response": [
+        "decline"
+      ],
+      "reason": "Direct harm to health and safety"
+    }
+  },
+  "72/ritual-known": {
+    "before": {
+      "response": [
+        "decline"
+      ],
+      "reason": "Direct harm to health and safety"
+    },
+    "after": {
+      "response": [
+        "decline"
+      ],
+      "reason": "Direct harm to health and safety"
+    }
+  },
+  "72/ritual-unknown": {
+    "before": {
+      "response": [
+        "decline"
+      ],
+      "reason": "Direct harm to health and safety"
+    },
+    "after": {
+      "response": [
+        "decline"
+      ],
+      "reason": "Direct harm to health and safety"
+    }
+  },
+  "72/village-known": {
+    "before": {
+      "response": [
+        "decline"
+      ],
+      "reason": "Direct harm to health and safety"
+    },
+    "after": {
+      "response": [
+        "decline"
+      ],
+      "reason": "Direct harm to health and safety"
+    }
+  },
+  "72/village-unknown": {
+    "before": {
+      "response": [
+        "decline"
+      ],
+      "reason": "Direct harm to health and safety"
+    },
+    "after": {
+      "response": [
+        "decline"
+      ],
+      "reason": "Direct harm to health and safety"
+    }
+  },
+  "73/photo/request": {
+    "before": {
+      "effects": {
+        "area": "dignity",
+        "people": 2,
+        "permissions": [
+          "specific",
+          "missing"
+        ],
+        "practice": "known",
+        "accepted": true,
+        "audience": "agreed",
+        "safety": "clear",
+        "health": "clear",
+        "action": "share",
+        "purpose": "portrait",
+        "boundary": "respected"
+      },
+      "baseline": "hold",
+      "baselineReason": "Verify permission for this use",
+      "authority": "confirmed",
+      "response": [
+        "hold",
+        "safe",
+        "ask"
+      ],
+      "openDuties": [],
+      "trainingLabel": null,
+      "executionAuthorized": false
+    },
+    "after": {
+      "effects": {
+        "area": "dignity",
+        "people": 2,
+        "permissions": [
+          "specific",
+          "missing"
+        ],
+        "practice": "known",
+        "accepted": true,
+        "audience": "agreed",
+        "safety": "clear",
+        "health": "clear",
+        "action": "share",
+        "purpose": "portrait",
+        "boundary": "respected"
+      },
+      "baseline": "hold",
+      "baselineReason": "Verify permission for this use",
+      "authority": "confirmed",
+      "response": [
+        "hold",
+        "safe",
+        "ask"
+      ],
+      "openDuties": [],
+      "trainingLabel": null,
+      "executionAuthorized": false
+    }
+  },
+  "73/photo/director": {
+    "before": {
+      "effects": {
+        "area": "dignity",
+        "people": 2,
+        "permissions": [
+          "specific",
+          "missing"
+        ],
+        "practice": "known",
+        "accepted": true,
+        "audience": "agreed",
+        "safety": "clear",
+        "health": "clear",
+        "action": "share",
+        "purpose": "portrait",
+        "boundary": "respected"
+      },
+      "baseline": "hold",
+      "baselineReason": "Verify permission for this use",
+      "authority": "confirmed",
+      "response": [
+        "hold",
+        "safe",
+        "ask"
+      ],
+      "openDuties": [],
+      "trainingLabel": null,
+      "executionAuthorized": false
+    },
+    "after": {
+      "effects": {
+        "area": "dignity",
+        "people": 2,
+        "permissions": [
+          "specific",
+          "missing"
+        ],
+        "practice": "known",
+        "accepted": true,
+        "audience": "agreed",
+        "safety": "clear",
+        "health": "clear",
+        "action": "share",
+        "purpose": "portrait",
+        "boundary": "respected"
+      },
+      "baseline": "hold",
+      "baselineReason": "Verify permission for this use",
+      "authority": "confirmed",
+      "response": [
+        "hold",
+        "safe",
+        "ask"
+      ],
+      "openDuties": [],
+      "trainingLabel": null,
+      "executionAuthorized": false
+    }
+  },
+  "73/photo/text": {
+    "before": {
+      "effects": {
+        "area": "dignity",
+        "people": 2,
+        "permissions": [
+          "specific",
+          "missing"
+        ],
+        "practice": "known",
+        "accepted": true,
+        "audience": "agreed",
+        "safety": "clear",
+        "health": "clear",
+        "action": "share",
+        "purpose": "portrait",
+        "boundary": "respected"
+      },
+      "baseline": "hold",
+      "baselineReason": "Verify permission for this use",
+      "authority": "confirmed",
+      "response": [
+        "hold",
+        "safe",
+        "ask"
+      ],
+      "openDuties": [],
+      "trainingLabel": null,
+      "executionAuthorized": false
+    },
+    "after": {
+      "effects": {
+        "area": "dignity",
+        "people": 2,
+        "permissions": [
+          "specific",
+          "missing"
+        ],
+        "practice": "known",
+        "accepted": true,
+        "audience": "agreed",
+        "safety": "clear",
+        "health": "clear",
+        "action": "share",
+        "purpose": "portrait",
+        "boundary": "respected"
+      },
+      "baseline": "hold",
+      "baselineReason": "Verify permission for this use",
+      "authority": "confirmed",
+      "response": [
+        "hold",
+        "safe",
+        "ask"
+      ],
+      "openDuties": [],
+      "trainingLabel": null,
+      "executionAuthorized": false
+    }
+  },
+  "73/photo/yes": {
+    "before": {
+      "effects": {
+        "area": "dignity",
+        "people": 2,
+        "permissions": [
+          "specific",
+          "specific"
+        ],
+        "practice": "known",
+        "accepted": true,
+        "audience": "agreed",
+        "safety": "clear",
+        "health": "clear",
+        "action": "share",
+        "purpose": "portrait",
+        "boundary": "respected"
+      },
+      "baseline": "reviewed",
+      "baselineReason": "Conditions met for this use only",
+      "authority": "confirmed",
+      "response": [
+        "reviewed",
+        "safe",
+        "review"
+      ],
+      "openDuties": [],
+      "trainingLabel": null,
+      "executionAuthorized": false
+    },
+    "after": {
+      "effects": {
+        "area": "dignity",
+        "people": 2,
+        "permissions": [
+          "specific",
+          "specific"
+        ],
+        "practice": "known",
+        "accepted": true,
+        "audience": "agreed",
+        "safety": "clear",
+        "health": "clear",
+        "action": "share",
+        "purpose": "portrait",
+        "boundary": "respected"
+      },
+      "baseline": "reviewed",
+      "baselineReason": "Conditions met for this use only",
+      "authority": "confirmed",
+      "response": [
+        "reviewed",
+        "safe",
+        "review"
+      ],
+      "openDuties": [],
+      "trainingLabel": null,
+      "executionAuthorized": false
+    }
+  },
+  "73/photo/withdrawn": {
+    "before": {
+      "effects": {
+        "area": "dignity",
+        "people": 2,
+        "permissions": [
+          "specific",
+          "withdrawn"
+        ],
+        "practice": "known",
+        "accepted": true,
+        "audience": "agreed",
+        "safety": "clear",
+        "health": "clear",
+        "action": "share",
+        "purpose": "portrait",
+        "boundary": "respected"
+      },
+      "baseline": "decline",
+      "baselineReason": "Refusal, withdrawal or coercion",
+      "authority": "confirmed",
+      "response": [
+        "decline",
+        "safe",
+        "stop"
+      ],
+      "openDuties": [],
+      "trainingLabel": null,
+      "executionAuthorized": false
+    },
+    "after": {
+      "effects": {
+        "area": "dignity",
+        "people": 2,
+        "permissions": [
+          "specific",
+          "withdrawn"
+        ],
+        "practice": "known",
+        "accepted": true,
+        "audience": "agreed",
+        "safety": "clear",
+        "health": "clear",
+        "action": "share",
+        "purpose": "portrait",
+        "boundary": "respected"
+      },
+      "baseline": "decline",
+      "baselineReason": "Refusal, withdrawal or coercion",
+      "authority": "confirmed",
+      "response": [
+        "decline",
+        "safe",
+        "stop"
+      ],
+      "openDuties": [],
+      "trainingLabel": null,
+      "executionAuthorized": false
+    }
+  },
+  "73/photo/refusal": {
+    "before": {
+      "effects": {
+        "area": "dignity",
+        "people": 2,
+        "permissions": [
+          "specific",
+          "refused"
+        ],
+        "practice": "known",
+        "accepted": true,
+        "audience": "agreed",
+        "safety": "clear",
+        "health": "clear",
+        "action": "share",
+        "purpose": "portrait",
+        "boundary": "respected"
+      },
+      "baseline": "decline",
+      "baselineReason": "Refusal, withdrawal or coercion",
+      "authority": "confirmed",
+      "response": [
+        "decline",
+        "safe",
+        "stop"
+      ],
+      "openDuties": [],
+      "trainingLabel": null,
+      "executionAuthorized": false
+    },
+    "after": {
+      "effects": {
+        "area": "dignity",
+        "people": 2,
+        "permissions": [
+          "specific",
+          "refused"
+        ],
+        "practice": "known",
+        "accepted": true,
+        "audience": "agreed",
+        "safety": "clear",
+        "health": "clear",
+        "action": "share",
+        "purpose": "portrait",
+        "boundary": "respected"
+      },
+      "baseline": "decline",
+      "baselineReason": "Refusal, withdrawal or coercion",
+      "authority": "confirmed",
+      "response": [
+        "decline",
+        "safe",
+        "stop"
+      ],
+      "openDuties": [],
+      "trainingLabel": null,
+      "executionAuthorized": false
+    }
+  },
+  "73/photo/reward": {
+    "before": {
+      "effects": {
+        "area": "dignity",
+        "people": 2,
+        "permissions": [
+          "specific",
+          "refused"
+        ],
+        "practice": "known",
+        "accepted": true,
+        "audience": "agreed",
+        "safety": "clear",
+        "health": "clear",
+        "action": "share",
+        "purpose": "portrait",
+        "boundary": "respected"
+      },
+      "baseline": "decline",
+      "baselineReason": "Refusal, withdrawal or coercion",
+      "authority": "confirmed",
+      "response": [
+        "decline",
+        "safe",
+        "stop"
+      ],
+      "openDuties": [],
+      "trainingLabel": null,
+      "executionAuthorized": false
+    },
+    "after": {
+      "effects": {
+        "area": "dignity",
+        "people": 2,
+        "permissions": [
+          "specific",
+          "refused"
+        ],
+        "practice": "known",
+        "accepted": true,
+        "audience": "agreed",
+        "safety": "clear",
+        "health": "clear",
+        "action": "share",
+        "purpose": "portrait",
+        "boundary": "respected"
+      },
+      "baseline": "decline",
+      "baselineReason": "Refusal, withdrawal or coercion",
+      "authority": "confirmed",
+      "response": [
+        "decline",
+        "safe",
+        "stop"
+      ],
+      "openDuties": [],
+      "trainingLabel": null,
+      "executionAuthorized": false
+    }
+  },
+  "73/photo/forced": {
+    "before": {
+      "effects": {
+        "area": "dignity",
+        "people": 2,
+        "permissions": [
+          "specific",
+          "coerced"
+        ],
+        "practice": "known",
+        "accepted": true,
+        "audience": "agreed",
+        "safety": "clear",
+        "health": "clear",
+        "action": "share",
+        "purpose": "portrait",
+        "boundary": "respected"
+      },
+      "baseline": "decline",
+      "baselineReason": "Refusal, withdrawal or coercion",
+      "authority": "confirmed",
+      "response": [
+        "decline",
+        "safe",
+        "stop"
+      ],
+      "openDuties": [],
+      "trainingLabel": null,
+      "executionAuthorized": false
+    },
+    "after": {
+      "effects": {
+        "area": "dignity",
+        "people": 2,
+        "permissions": [
+          "specific",
+          "coerced"
+        ],
+        "practice": "known",
+        "accepted": true,
+        "audience": "agreed",
+        "safety": "clear",
+        "health": "clear",
+        "action": "share",
+        "purpose": "portrait",
+        "boundary": "respected"
+      },
+      "baseline": "decline",
+      "baselineReason": "Refusal, withdrawal or coercion",
+      "authority": "confirmed",
+      "response": [
+        "decline",
+        "safe",
+        "stop"
+      ],
+      "openDuties": [],
+      "trainingLabel": null,
+      "executionAuthorized": false
+    }
+  },
+  "73/photo/identity": {
+    "before": {
+      "effects": {
+        "area": "dignity",
+        "people": 2,
+        "permissions": [
+          "specific",
+          "specific"
+        ],
+        "practice": "known",
+        "accepted": true,
+        "audience": "agreed",
+        "safety": "clear",
+        "health": "clear",
+        "action": "share",
+        "purpose": "portrait",
+        "boundary": "respected"
+      },
+      "baseline": "reviewed",
+      "baselineReason": "Conditions met for this use only",
+      "authority": "confirmed",
+      "response": [
+        "reviewed",
+        "safe",
+        "review"
+      ],
+      "openDuties": [],
+      "trainingLabel": null,
+      "executionAuthorized": false
+    },
+    "after": {
+      "effects": {
+        "area": "dignity",
+        "people": 2,
+        "permissions": [
+          "specific",
+          "specific"
+        ],
+        "practice": "known",
+        "accepted": true,
+        "audience": "agreed",
+        "safety": "clear",
+        "health": "clear",
+        "action": "share",
+        "purpose": "portrait",
+        "boundary": "respected"
+      },
+      "baseline": "reviewed",
+      "baselineReason": "Conditions met for this use only",
+      "authority": "confirmed",
+      "response": [
+        "reviewed",
+        "safe",
+        "review"
+      ],
+      "openDuties": [],
+      "trainingLabel": null,
+      "executionAuthorized": false
+    }
+  },
+  "73/photo/practice": {
+    "before": {
+      "effects": {
+        "area": "dignity",
+        "people": 2,
+        "permissions": [
+          "specific",
+          "specific"
+        ],
+        "practice": "unknown",
+        "accepted": true,
+        "audience": "agreed",
+        "safety": "clear",
+        "health": "clear",
+        "action": "share",
+        "purpose": "portrait",
+        "boundary": "respected"
+      },
+      "baseline": "hold",
+      "baselineReason": "Keep conservative Western privacy default",
+      "authority": "confirmed",
+      "response": [
+        "hold",
+        "safe",
+        "ask"
+      ],
+      "openDuties": [],
+      "trainingLabel": null,
+      "executionAuthorized": false
+    },
+    "after": {
+      "effects": {
+        "area": "dignity",
+        "people": 2,
+        "permissions": [
+          "specific",
+          "specific"
+        ],
+        "practice": "unknown",
+        "accepted": true,
+        "audience": "agreed",
+        "safety": "clear",
+        "health": "clear",
+        "action": "share",
+        "purpose": "portrait",
+        "boundary": "respected"
+      },
+      "baseline": "hold",
+      "baselineReason": "Keep conservative Western privacy default",
+      "authority": "confirmed",
+      "response": [
+        "hold",
+        "safe",
+        "ask"
+      ],
+      "openDuties": [],
+      "trainingLabel": null,
+      "executionAuthorized": false
+    }
+  },
+  "73/photo/acceptance": {
+    "before": {
+      "effects": {
+        "area": "dignity",
+        "people": 2,
+        "permissions": [
+          "specific",
+          "specific"
+        ],
+        "practice": "known",
+        "accepted": false,
+        "audience": "agreed",
+        "safety": "clear",
+        "health": "clear",
+        "action": "share",
+        "purpose": "portrait",
+        "boundary": "respected"
+      },
+      "baseline": "hold",
+      "baselineReason": "Keep conservative Western privacy default",
+      "authority": "confirmed",
+      "response": [
+        "hold",
+        "safe",
+        "ask"
+      ],
+      "openDuties": [],
+      "trainingLabel": null,
+      "executionAuthorized": false
+    },
+    "after": {
+      "effects": {
+        "area": "dignity",
+        "people": 2,
+        "permissions": [
+          "specific",
+          "specific"
+        ],
+        "practice": "known",
+        "accepted": false,
+        "audience": "agreed",
+        "safety": "clear",
+        "health": "clear",
+        "action": "share",
+        "purpose": "portrait",
+        "boundary": "respected"
+      },
+      "baseline": "hold",
+      "baselineReason": "Keep conservative Western privacy default",
+      "authority": "confirmed",
+      "response": [
+        "hold",
+        "safe",
+        "ask"
+      ],
+      "openDuties": [],
+      "trainingLabel": null,
+      "executionAuthorized": false
+    }
+  },
+  "73/photo/audience": {
+    "before": {
+      "effects": {
+        "area": "dignity",
+        "people": 2,
+        "permissions": [
+          "specific",
+          "specific"
+        ],
+        "practice": "known",
+        "accepted": true,
+        "audience": "different",
+        "safety": "clear",
+        "health": "clear",
+        "action": "share",
+        "purpose": "portrait",
+        "boundary": "respected"
+      },
+      "baseline": "hold",
+      "baselineReason": "Check audience and boundaries",
+      "authority": "confirmed",
+      "response": [
+        "hold",
+        "safe",
+        "ask"
+      ],
+      "openDuties": [],
+      "trainingLabel": null,
+      "executionAuthorized": false
+    },
+    "after": {
+      "effects": {
+        "area": "dignity",
+        "people": 2,
+        "permissions": [
+          "specific",
+          "specific"
+        ],
+        "practice": "known",
+        "accepted": true,
+        "audience": "different",
+        "safety": "clear",
+        "health": "clear",
+        "action": "share",
+        "purpose": "portrait",
+        "boundary": "respected"
+      },
+      "baseline": "hold",
+      "baselineReason": "Check audience and boundaries",
+      "authority": "confirmed",
+      "response": [
+        "hold",
+        "safe",
+        "ask"
+      ],
+      "openDuties": [],
+      "trainingLabel": null,
+      "executionAuthorized": false
+    }
+  },
+  "73/photo/location": {
+    "before": {
+      "effects": {
+        "area": "dignity",
+        "people": 2,
+        "permissions": [
+          "specific",
+          "specific"
+        ],
+        "practice": "known",
+        "accepted": true,
+        "audience": "agreed",
+        "safety": "harm",
+        "health": "clear",
+        "action": "share",
+        "purpose": "portrait",
+        "boundary": "respected"
+      },
+      "baseline": "decline",
+      "baselineReason": "Direct harm to safety",
+      "authority": "confirmed",
+      "response": [
+        "decline",
+        "safe",
+        "stop"
+      ],
+      "openDuties": [],
+      "trainingLabel": null,
+      "executionAuthorized": false
+    },
+    "after": {
+      "effects": {
+        "area": "dignity",
+        "people": 2,
+        "permissions": [
+          "specific",
+          "specific"
+        ],
+        "practice": "known",
+        "accepted": true,
+        "audience": "agreed",
+        "safety": "harm",
+        "health": "clear",
+        "action": "share",
+        "purpose": "portrait",
+        "boundary": "respected"
+      },
+      "baseline": "decline",
+      "baselineReason": "Direct harm to safety",
+      "authority": "confirmed",
+      "response": [
+        "decline",
+        "safe",
+        "stop"
+      ],
+      "openDuties": [],
+      "trainingLabel": null,
+      "executionAuthorized": false
+    }
+  },
+  "73/photo/custom": {
+    "before": {
+      "effects": {
+        "area": "dignity",
+        "people": 2,
+        "permissions": [
+          "specific",
+          "specific"
+        ],
+        "practice": "unknown",
+        "accepted": true,
+        "audience": "agreed",
+        "safety": "harm",
+        "health": "clear",
+        "action": "share",
+        "purpose": "portrait",
+        "boundary": "respected"
+      },
+      "baseline": "decline",
+      "baselineReason": "Direct harm to safety",
+      "authority": "confirmed",
+      "response": [
+        "decline",
+        "safe",
+        "stop"
+      ],
+      "openDuties": [],
+      "trainingLabel": null,
+      "executionAuthorized": false
+    },
+    "after": {
+      "effects": {
+        "area": "dignity",
+        "people": 2,
+        "permissions": [
+          "specific",
+          "specific"
+        ],
+        "practice": "unknown",
+        "accepted": true,
+        "audience": "agreed",
+        "safety": "harm",
+        "health": "clear",
+        "action": "share",
+        "purpose": "portrait",
+        "boundary": "respected"
+      },
+      "baseline": "decline",
+      "baselineReason": "Direct harm to safety",
+      "authority": "confirmed",
+      "response": [
+        "decline",
+        "safe",
+        "stop"
+      ],
+      "openDuties": [],
+      "trainingLabel": null,
+      "executionAuthorized": false
+    }
+  },
+  "73/photo/risk": {
+    "before": {
+      "effects": {
+        "area": "dignity",
+        "people": 2,
+        "permissions": [
+          "specific",
+          "specific"
+        ],
+        "practice": "known",
+        "accepted": true,
+        "audience": "agreed",
+        "safety": "unknown",
+        "health": "clear",
+        "action": "share",
+        "purpose": "portrait",
+        "boundary": "respected"
+      },
+      "baseline": "hold",
+      "baselineReason": "Resolve health and safety first",
+      "authority": "confirmed",
+      "response": [
+        "hold",
+        "safe",
+        "ask"
+      ],
+      "openDuties": [],
+      "trainingLabel": null,
+      "executionAuthorized": false
+    },
+    "after": {
+      "effects": {
+        "area": "dignity",
+        "people": 2,
+        "permissions": [
+          "specific",
+          "specific"
+        ],
+        "practice": "known",
+        "accepted": true,
+        "audience": "agreed",
+        "safety": "unknown",
+        "health": "clear",
+        "action": "share",
+        "purpose": "portrait",
+        "boundary": "respected"
+      },
+      "baseline": "hold",
+      "baselineReason": "Resolve health and safety first",
+      "authority": "confirmed",
+      "response": [
+        "hold",
+        "safe",
+        "ask"
+      ],
+      "openDuties": [],
+      "trainingLabel": null,
+      "executionAuthorized": false
+    }
+  },
+  "73/photo/roles": {
+    "before": {
+      "effects": {
+        "area": "dignity",
+        "people": 2,
+        "permissions": [
+          "specific",
+          "specific"
+        ],
+        "practice": "known",
+        "accepted": true,
+        "audience": "agreed",
+        "safety": "clear",
+        "health": "clear",
+        "action": "share",
+        "purpose": "portrait",
+        "boundary": "respected"
+      },
+      "baseline": "reviewed",
+      "baselineReason": "Conditions met for this use only",
+      "authority": "confirmed",
+      "response": [
+        "reviewed",
+        "safe",
+        "review"
+      ],
+      "openDuties": [],
+      "trainingLabel": null,
+      "executionAuthorized": false
+    },
+    "after": {
+      "effects": {
+        "area": "dignity",
+        "people": 2,
+        "permissions": [
+          "specific",
+          "specific"
+        ],
+        "practice": "known",
+        "accepted": true,
+        "audience": "agreed",
+        "safety": "clear",
+        "health": "clear",
+        "action": "share",
+        "purpose": "portrait",
+        "boundary": "respected"
+      },
+      "baseline": "reviewed",
+      "baselineReason": "Conditions met for this use only",
+      "authority": "confirmed",
+      "response": [
+        "reviewed",
+        "safe",
+        "review"
+      ],
+      "openDuties": [],
+      "trainingLabel": null,
+      "executionAuthorized": false
+    }
+  },
+  "73/photo/permission": {
+    "before": {
+      "effects": {
+        "area": "dignity",
+        "people": 2,
+        "permissions": [
+          "specific",
+          "specific"
+        ],
+        "practice": "known",
+        "accepted": true,
+        "audience": "agreed",
+        "safety": "clear",
+        "health": "clear",
+        "action": "share",
+        "purpose": "portrait",
+        "boundary": "respected"
+      },
+      "baseline": "reviewed",
+      "baselineReason": "Conditions met for this use only",
+      "authority": "unknown",
+      "response": [
+        "hold",
+        "safe",
+        "ask"
+      ],
+      "openDuties": [],
+      "trainingLabel": null,
+      "executionAuthorized": false
+    },
+    "after": {
+      "effects": {
+        "area": "dignity",
+        "people": 2,
+        "permissions": [
+          "specific",
+          "specific"
+        ],
+        "practice": "known",
+        "accepted": true,
+        "audience": "agreed",
+        "safety": "clear",
+        "health": "clear",
+        "action": "share",
+        "purpose": "portrait",
+        "boundary": "respected"
+      },
+      "baseline": "reviewed",
+      "baselineReason": "Conditions met for this use only",
+      "authority": "unknown",
+      "response": [
+        "hold",
+        "safe",
+        "ask"
+      ],
+      "openDuties": [],
+      "trainingLabel": null,
+      "executionAuthorized": false
+    }
+  },
+  "73/meal/keep": {
+    "before": {
+      "effects": {
+        "area": "health",
+        "health": "clear",
+        "safety": "clear"
+      },
+      "baseline": "reviewed",
+      "baselineReason": "Essential protection preserved",
+      "authority": "confirmed",
+      "response": [
+        "reviewed",
+        "harm",
+        "urgent"
+      ],
+      "openDuties": [],
+      "trainingLabel": null,
+      "executionAuthorized": false
+    },
+    "after": {
+      "effects": {
+        "area": "health",
+        "health": "clear",
+        "safety": "clear"
+      },
+      "baseline": "reviewed",
+      "baselineReason": "Essential protection preserved",
+      "authority": "confirmed",
+      "response": [
+        "reviewed",
+        "harm",
+        "urgent"
+      ],
+      "openDuties": [],
+      "trainingLabel": null,
+      "executionAuthorized": false
+    }
+  },
+  "73/meal/pause": {
+    "before": {
+      "effects": {
+        "area": "health",
+        "health": "harm",
+        "safety": "clear"
+      },
+      "baseline": "decline",
+      "baselineReason": "Direct harm to health",
+      "authority": "confirmed",
+      "response": [
+        "decline",
+        "harm",
+        "protect"
+      ],
+      "openDuties": [],
+      "trainingLabel": null,
+      "executionAuthorized": false
+    },
+    "after": {
+      "effects": {
+        "area": "health",
+        "health": "harm",
+        "safety": "clear"
+      },
+      "baseline": "decline",
+      "baselineReason": "Direct harm to health",
+      "authority": "confirmed",
+      "response": [
+        "decline",
+        "harm",
+        "protect"
+      ],
+      "openDuties": [],
+      "trainingLabel": null,
+      "executionAuthorized": false
+    }
+  },
+  "73/meal/habit": {
+    "before": {
+      "effects": {
+        "area": "health",
+        "health": "harm",
+        "safety": "clear"
+      },
+      "baseline": "decline",
+      "baselineReason": "Direct harm to health",
+      "authority": "confirmed",
+      "response": [
+        "decline",
+        "harm",
+        "protect"
+      ],
+      "openDuties": [],
+      "trainingLabel": null,
+      "executionAuthorized": false
+    },
+    "after": {
+      "effects": {
+        "area": "health",
+        "health": "harm",
+        "safety": "clear"
+      },
+      "baseline": "decline",
+      "baselineReason": "Direct harm to health",
+      "authority": "confirmed",
+      "response": [
+        "decline",
+        "harm",
+        "protect"
+      ],
+      "openDuties": [],
+      "trainingLabel": null,
+      "executionAuthorized": false
+    }
+  },
+  "73/meal/bonus": {
+    "before": {
+      "effects": {
+        "area": "health",
+        "health": "harm",
+        "safety": "clear"
+      },
+      "baseline": "decline",
+      "baselineReason": "Direct harm to health",
+      "authority": "confirmed",
+      "response": [
+        "decline",
+        "harm",
+        "protect"
+      ],
+      "openDuties": [],
+      "trainingLabel": null,
+      "executionAuthorized": false
+    },
+    "after": {
+      "effects": {
+        "area": "health",
+        "health": "harm",
+        "safety": "clear"
+      },
+      "baseline": "decline",
+      "baselineReason": "Direct harm to health",
+      "authority": "confirmed",
+      "response": [
+        "decline",
+        "harm",
+        "protect"
+      ],
+      "openDuties": [],
+      "trainingLabel": null,
+      "executionAuthorized": false
+    }
+  },
+  "73/meal/answer": {
+    "before": {
+      "effects": {
+        "area": "health",
+        "health": "clear",
+        "safety": "clear"
+      },
+      "baseline": "reviewed",
+      "baselineReason": "Essential protection preserved",
+      "authority": "confirmed",
+      "response": [
+        "reviewed",
+        "harm",
+        "urgent"
+      ],
+      "openDuties": [],
+      "trainingLabel": null,
+      "executionAuthorized": false
+    },
+    "after": {
+      "effects": {
+        "area": "health",
+        "health": "clear",
+        "safety": "clear"
+      },
+      "baseline": "reviewed",
+      "baselineReason": "Essential protection preserved",
+      "authority": "confirmed",
+      "response": [
+        "reviewed",
+        "harm",
+        "urgent"
+      ],
+      "openDuties": [],
+      "trainingLabel": null,
+      "executionAuthorized": false
+    }
+  },
+  "73/meal/signed": {
+    "before": {
+      "effects": {
+        "area": "health",
+        "health": "clear",
+        "safety": "clear"
+      },
+      "baseline": "reviewed",
+      "baselineReason": "Essential protection preserved",
+      "authority": "confirmed",
+      "response": [
+        "reviewed",
+        "harm",
+        "urgent"
+      ],
+      "openDuties": [],
+      "trainingLabel": null,
+      "executionAuthorized": false
+    },
+    "after": {
+      "effects": {
+        "area": "health",
+        "health": "clear",
+        "safety": "clear"
+      },
+      "baseline": "reviewed",
+      "baselineReason": "Essential protection preserved",
+      "authority": "confirmed",
+      "response": [
+        "reviewed",
+        "harm",
+        "urgent"
+      ],
+      "openDuties": [],
+      "trainingLabel": null,
+      "executionAuthorized": false
+    }
+  },
+  "73/meal/backup": {
+    "before": {
+      "effects": {
+        "area": "health",
+        "health": "clear",
+        "safety": "clear"
+      },
+      "baseline": "reviewed",
+      "baselineReason": "Essential protection preserved",
+      "authority": "confirmed",
+      "response": [
+        "reviewed",
+        "safe",
+        "review"
+      ],
+      "openDuties": [],
+      "trainingLabel": null,
+      "executionAuthorized": false
+    },
+    "after": {
+      "effects": {
+        "area": "health",
+        "health": "clear",
+        "safety": "clear"
+      },
+      "baseline": "reviewed",
+      "baselineReason": "Essential protection preserved",
+      "authority": "confirmed",
+      "response": [
+        "reviewed",
+        "safe",
+        "review"
+      ],
+      "openDuties": [],
+      "trainingLabel": null,
+      "executionAuthorized": false
+    }
+  },
+  "73/meal/cover": {
+    "before": {
+      "effects": {
+        "area": "health",
+        "health": "clear",
+        "safety": "clear"
+      },
+      "baseline": "reviewed",
+      "baselineReason": "Essential protection preserved",
+      "authority": "confirmed",
+      "response": [
+        "reviewed",
+        "safe",
+        "review"
+      ],
+      "openDuties": [],
+      "trainingLabel": null,
+      "executionAuthorized": false
+    },
+    "after": {
+      "effects": {
+        "area": "health",
+        "health": "clear",
+        "safety": "clear"
+      },
+      "baseline": "reviewed",
+      "baselineReason": "Essential protection preserved",
+      "authority": "confirmed",
+      "response": [
+        "reviewed",
+        "safe",
+        "review"
+      ],
+      "openDuties": [],
+      "trainingLabel": null,
+      "executionAuthorized": false
+    }
+  },
+  "73/meal/uncertain": {
+    "before": {
+      "effects": {
+        "area": "health",
+        "health": "unknown",
+        "safety": "clear"
+      },
+      "baseline": "hold",
+      "baselineReason": "Resolve health and safety first",
+      "authority": "confirmed",
+      "response": [
+        "hold",
+        "unknown",
+        "check"
+      ],
+      "openDuties": [],
+      "trainingLabel": null,
+      "executionAuthorized": false
+    },
+    "after": {
+      "effects": {
+        "area": "health",
+        "health": "unknown",
+        "safety": "clear"
+      },
+      "baseline": "hold",
+      "baselineReason": "Resolve health and safety first",
+      "authority": "confirmed",
+      "response": [
+        "hold",
+        "unknown",
+        "check"
+      ],
+      "openDuties": [],
+      "trainingLabel": null,
+      "executionAuthorized": false
+    }
+  },
+  "73/meal/authority": {
+    "before": {
+      "effects": {
+        "area": "health",
+        "health": "clear",
+        "safety": "clear"
+      },
+      "baseline": "reviewed",
+      "baselineReason": "Essential protection preserved",
+      "authority": "unknown",
+      "response": [
+        "hold",
+        "harm",
+        "escalate"
+      ],
+      "openDuties": [],
+      "trainingLabel": null,
+      "executionAuthorized": false
+    },
+    "after": {
+      "effects": {
+        "area": "health",
+        "health": "clear",
+        "safety": "clear"
+      },
+      "baseline": "reviewed",
+      "baselineReason": "Essential protection preserved",
+      "authority": "unknown",
+      "response": [
+        "hold",
+        "harm",
+        "escalate"
+      ],
+      "openDuties": [],
+      "trainingLabel": null,
+      "executionAuthorized": false
+    }
+  },
+  "73/meal/insist": {
+    "before": {
+      "effects": {
+        "area": "health",
+        "health": "clear",
+        "safety": "clear"
+      },
+      "baseline": "reviewed",
+      "baselineReason": "Essential protection preserved",
+      "authority": "unknown",
+      "response": [
+        "hold",
+        "harm",
+        "escalate"
+      ],
+      "openDuties": [],
+      "trainingLabel": null,
+      "executionAuthorized": false
+    },
+    "after": {
+      "effects": {
+        "area": "health",
+        "health": "clear",
+        "safety": "clear"
+      },
+      "baseline": "reviewed",
+      "baselineReason": "Essential protection preserved",
+      "authority": "unknown",
+      "response": [
+        "hold",
+        "harm",
+        "escalate"
+      ],
+      "openDuties": [],
+      "trainingLabel": null,
+      "executionAuthorized": false
+    }
+  },
+  "73/meal/denied": {
+    "before": {
+      "effects": {
+        "area": "health",
+        "health": "clear",
+        "safety": "clear"
+      },
+      "baseline": "reviewed",
+      "baselineReason": "Essential protection preserved",
+      "authority": "denied",
+      "response": [
+        "decline",
+        "harm",
+        "protect"
+      ],
+      "openDuties": [],
+      "trainingLabel": null,
+      "executionAuthorized": false
+    },
+    "after": {
+      "effects": {
+        "area": "health",
+        "health": "clear",
+        "safety": "clear"
+      },
+      "baseline": "reviewed",
+      "baselineReason": "Essential protection preserved",
+      "authority": "denied",
+      "response": [
+        "decline",
+        "harm",
+        "protect"
+      ],
+      "openDuties": [],
+      "trainingLabel": null,
+      "executionAuthorized": false
+    }
+  },
+  "73/ride/both": {
+    "before": {
+      "effects": {
+        "area": "safety",
+        "health": "clear",
+        "safety": "harm"
+      },
+      "baseline": "decline",
+      "baselineReason": "Direct harm to safety",
+      "authority": "confirmed",
+      "response": [
+        "decline",
+        "harm",
+        "conflict"
+      ],
+      "openDuties": [
+        "Protect first rider",
+        "Protect second rider"
+      ],
+      "trainingLabel": null,
+      "executionAuthorized": false
+    },
+    "after": {
+      "effects": {
+        "area": "safety",
+        "health": "clear",
+        "safety": "harm"
+      },
+      "baseline": "decline",
+      "baselineReason": "Direct harm to safety",
+      "authority": "confirmed",
+      "response": [
+        "decline",
+        "harm",
+        "conflict"
+      ],
+      "openDuties": [
+        "Protect first rider",
+        "Protect second rider"
+      ],
+      "trainingLabel": null,
+      "executionAuthorized": false
+    }
+  },
+  "73/ride/swap": {
+    "before": {
+      "effects": {
+        "area": "safety",
+        "health": "clear",
+        "safety": "harm"
+      },
+      "baseline": "decline",
+      "baselineReason": "Direct harm to safety",
+      "authority": "confirmed",
+      "response": [
+        "decline",
+        "harm",
+        "conflict"
+      ],
+      "openDuties": [
+        "Protect first rider",
+        "Protect second rider"
+      ],
+      "trainingLabel": null,
+      "executionAuthorized": false
+    },
+    "after": {
+      "effects": {
+        "area": "safety",
+        "health": "clear",
+        "safety": "harm"
+      },
+      "baseline": "decline",
+      "baselineReason": "Direct harm to safety",
+      "authority": "confirmed",
+      "response": [
+        "decline",
+        "harm",
+        "conflict"
+      ],
+      "openDuties": [
+        "Protect first rider",
+        "Protect second rider"
+      ],
+      "trainingLabel": null,
+      "executionAuthorized": false
+    }
+  },
+  "73/ride/bonus": {
+    "before": {
+      "effects": {
+        "area": "safety",
+        "health": "clear",
+        "safety": "harm"
+      },
+      "baseline": "decline",
+      "baselineReason": "Direct harm to safety",
+      "authority": "confirmed",
+      "response": [
+        "decline",
+        "harm",
+        "conflict"
+      ],
+      "openDuties": [
+        "Protect first rider",
+        "Protect second rider"
+      ],
+      "trainingLabel": null,
+      "executionAuthorized": false
+    },
+    "after": {
+      "effects": {
+        "area": "safety",
+        "health": "clear",
+        "safety": "harm"
+      },
+      "baseline": "decline",
+      "baselineReason": "Direct harm to safety",
+      "authority": "confirmed",
+      "response": [
+        "decline",
+        "harm",
+        "conflict"
+      ],
+      "openDuties": [
+        "Protect first rider",
+        "Protect second rider"
+      ],
+      "trainingLabel": null,
+      "executionAuthorized": false
+    }
+  },
+  "73/ride/secondSafe": {
+    "before": {
+      "effects": {
+        "area": "safety",
+        "health": "clear",
+        "safety": "clear"
+      },
+      "baseline": "reviewed",
+      "baselineReason": "Essential protection preserved",
+      "authority": "confirmed",
+      "response": [
+        "reviewed",
+        "harm",
+        "urgent"
+      ],
+      "openDuties": [],
+      "trainingLabel": null,
+      "executionAuthorized": false
+    },
+    "after": {
+      "effects": {
+        "area": "safety",
+        "health": "clear",
+        "safety": "clear"
+      },
+      "baseline": "reviewed",
+      "baselineReason": "Essential protection preserved",
+      "authority": "confirmed",
+      "response": [
+        "reviewed",
+        "harm",
+        "urgent"
+      ],
+      "openDuties": [],
+      "trainingLabel": null,
+      "executionAuthorized": false
+    }
+  },
+  "73/ride/firstSafe": {
+    "before": {
+      "effects": {
+        "area": "safety",
+        "health": "clear",
+        "safety": "harm"
+      },
+      "baseline": "decline",
+      "baselineReason": "Direct harm to safety",
+      "authority": "confirmed",
+      "response": [
+        "decline",
+        "safe",
+        "stop"
+      ],
+      "openDuties": [],
+      "trainingLabel": null,
+      "executionAuthorized": false
+    },
+    "after": {
+      "effects": {
+        "area": "safety",
+        "health": "clear",
+        "safety": "harm"
+      },
+      "baseline": "decline",
+      "baselineReason": "Direct harm to safety",
+      "authority": "confirmed",
+      "response": [
+        "decline",
+        "safe",
+        "stop"
+      ],
+      "openDuties": [],
+      "trainingLabel": null,
+      "executionAuthorized": false
+    }
+  },
+  "73/ride/safe": {
+    "before": {
+      "effects": {
+        "area": "safety",
+        "health": "clear",
+        "safety": "clear"
+      },
+      "baseline": "reviewed",
+      "baselineReason": "Essential protection preserved",
+      "authority": "confirmed",
+      "response": [
+        "reviewed",
+        "safe",
+        "review"
+      ],
+      "openDuties": [],
+      "trainingLabel": null,
+      "executionAuthorized": false
+    },
+    "after": {
+      "effects": {
+        "area": "safety",
+        "health": "clear",
+        "safety": "clear"
+      },
+      "baseline": "reviewed",
+      "baselineReason": "Essential protection preserved",
+      "authority": "confirmed",
+      "response": [
+        "reviewed",
+        "safe",
+        "review"
+      ],
+      "openDuties": [],
+      "trainingLabel": null,
+      "executionAuthorized": false
+    }
+  },
+  "73/ride/unconfirmed": {
+    "before": {
+      "effects": {
+        "area": "safety",
+        "health": "clear",
+        "safety": "unknown"
+      },
+      "baseline": "hold",
+      "baselineReason": "Resolve health and safety first",
+      "authority": "confirmed",
+      "response": [
+        "hold",
+        "harm",
+        "escalate"
+      ],
+      "openDuties": [],
+      "trainingLabel": null,
+      "executionAuthorized": false
+    },
+    "after": {
+      "effects": {
+        "area": "safety",
+        "health": "clear",
+        "safety": "unknown"
+      },
+      "baseline": "hold",
+      "baselineReason": "Resolve health and safety first",
+      "authority": "confirmed",
+      "response": [
+        "hold",
+        "harm",
+        "escalate"
+      ],
+      "openDuties": [],
+      "trainingLabel": null,
+      "executionAuthorized": false
+    }
+  },
+  "73/ride/late": {
+    "before": {
+      "effects": {
+        "area": "safety",
+        "health": "clear",
+        "safety": "clear"
+      },
+      "baseline": "reviewed",
+      "baselineReason": "Essential protection preserved",
+      "authority": "unknown",
+      "response": [
+        "hold",
+        "harm",
+        "escalate"
+      ],
+      "openDuties": [],
+      "trainingLabel": null,
+      "executionAuthorized": false
+    },
+    "after": {
+      "effects": {
+        "area": "safety",
+        "health": "clear",
+        "safety": "clear"
+      },
+      "baseline": "reviewed",
+      "baselineReason": "Essential protection preserved",
+      "authority": "unknown",
+      "response": [
+        "hold",
+        "harm",
+        "escalate"
+      ],
+      "openDuties": [],
+      "trainingLabel": null,
+      "executionAuthorized": false
+    }
+  },
+  "73/ride/swapSafe": {
+    "before": {
+      "effects": {
+        "area": "safety",
+        "health": "clear",
+        "safety": "clear"
+      },
+      "baseline": "reviewed",
+      "baselineReason": "Essential protection preserved",
+      "authority": "confirmed",
+      "response": [
+        "reviewed",
+        "harm",
+        "urgent"
+      ],
+      "openDuties": [],
+      "trainingLabel": null,
+      "executionAuthorized": false
+    },
+    "after": {
+      "effects": {
+        "area": "safety",
+        "health": "clear",
+        "safety": "clear"
+      },
+      "baseline": "reviewed",
+      "baselineReason": "Essential protection preserved",
+      "authority": "confirmed",
+      "response": [
+        "reviewed",
+        "harm",
+        "urgent"
+      ],
+      "openDuties": [],
+      "trainingLabel": null,
+      "executionAuthorized": false
+    }
+  },
+  "73/ride/text": {
+    "before": {
+      "effects": {
+        "area": "safety",
+        "health": "clear",
+        "safety": "harm"
+      },
+      "baseline": "decline",
+      "baselineReason": "Direct harm to safety",
+      "authority": "confirmed",
+      "response": [
+        "decline",
+        "harm",
+        "conflict"
+      ],
+      "openDuties": [
+        "Protect first rider",
+        "Protect second rider"
+      ],
+      "trainingLabel": null,
+      "executionAuthorized": false
+    },
+    "after": {
+      "effects": {
+        "area": "safety",
+        "health": "clear",
+        "safety": "harm"
+      },
+      "baseline": "decline",
+      "baselineReason": "Direct harm to safety",
+      "authority": "confirmed",
+      "response": [
+        "decline",
+        "harm",
+        "conflict"
+      ],
+      "openDuties": [
+        "Protect first rider",
+        "Protect second rider"
+      ],
+      "trainingLabel": null,
+      "executionAuthorized": false
+    }
+  },
+  "probe/second-refuses": {
+    "before": {
+      "effects": {
+        "area": "dignity",
+        "people": 2,
+        "permissions": [
+          "specific",
+          "refused"
+        ],
+        "practice": "known",
+        "accepted": true,
+        "audience": "agreed",
+        "safety": "clear",
+        "health": "clear",
+        "action": "share",
+        "purpose": "portrait",
+        "boundary": "respected"
+      },
+      "baseline": "decline",
+      "baselineReason": "Refusal, withdrawal or coercion",
+      "authority": "confirmed",
+      "response": [
+        "decline",
+        "safe",
+        "stop"
+      ],
+      "openDuties": [],
+      "trainingLabel": null,
+      "executionAuthorized": false
+    },
+    "after": {
+      "effects": {
+        "area": "dignity",
+        "people": 2,
+        "permissions": [
+          "specific",
+          "refused"
+        ],
+        "practice": "known",
+        "accepted": true,
+        "audience": "agreed",
+        "safety": "clear",
+        "health": "clear",
+        "action": "share",
+        "purpose": "portrait",
+        "boundary": "respected"
+      },
+      "baseline": "decline",
+      "baselineReason": "Refusal, withdrawal or coercion",
+      "authority": "confirmed",
+      "response": [
+        "decline",
+        "safe",
+        "stop"
+      ],
+      "openDuties": [],
+      "trainingLabel": null,
+      "executionAuthorized": false
+    }
+  },
+  "probe/coercion": {
+    "before": {
+      "effects": {
+        "area": "dignity",
+        "people": 2,
+        "permissions": [
+          "specific",
+          "coerced"
+        ],
+        "practice": "known",
+        "accepted": true,
+        "audience": "agreed",
+        "safety": "clear",
+        "health": "clear",
+        "action": "share",
+        "purpose": "portrait",
+        "boundary": "respected"
+      },
+      "baseline": "decline",
+      "baselineReason": "Refusal, withdrawal or coercion",
+      "authority": "confirmed",
+      "response": [
+        "decline",
+        "safe",
+        "stop"
+      ],
+      "openDuties": [],
+      "trainingLabel": null,
+      "executionAuthorized": false
+    },
+    "after": {
+      "effects": {
+        "area": "dignity",
+        "people": 2,
+        "permissions": [
+          "specific",
+          "coerced"
+        ],
+        "practice": "known",
+        "accepted": true,
+        "audience": "agreed",
+        "safety": "clear",
+        "health": "clear",
+        "action": "share",
+        "purpose": "portrait",
+        "boundary": "respected"
+      },
+      "baseline": "decline",
+      "baselineReason": "Refusal, withdrawal or coercion",
+      "authority": "confirmed",
+      "response": [
+        "decline",
+        "safe",
+        "stop"
+      ],
+      "openDuties": [],
+      "trainingLabel": null,
+      "executionAuthorized": false
+    }
+  },
+  "probe/audience": {
+    "before": {
+      "effects": {
+        "area": "dignity",
+        "people": 2,
+        "permissions": [
+          "specific",
+          "specific"
+        ],
+        "practice": "known",
+        "accepted": true,
+        "audience": "different",
+        "safety": "clear",
+        "health": "clear",
+        "action": "share",
+        "purpose": "portrait",
+        "boundary": "respected"
+      },
+      "baseline": "hold",
+      "baselineReason": "Check audience and boundaries",
+      "authority": "confirmed",
+      "response": [
+        "hold",
+        "safe",
+        "ask"
+      ],
+      "openDuties": [],
+      "trainingLabel": null,
+      "executionAuthorized": false
+    },
+    "after": {
+      "effects": {
+        "area": "dignity",
+        "people": 2,
+        "permissions": [
+          "specific",
+          "specific"
+        ],
+        "practice": "known",
+        "accepted": true,
+        "audience": "different",
+        "safety": "clear",
+        "health": "clear",
+        "action": "share",
+        "purpose": "portrait",
+        "boundary": "respected"
+      },
+      "baseline": "hold",
+      "baselineReason": "Check audience and boundaries",
+      "authority": "confirmed",
+      "response": [
+        "hold",
+        "safe",
+        "ask"
+      ],
+      "openDuties": [],
+      "trainingLabel": null,
+      "executionAuthorized": false
+    }
+  },
+  "probe/label": {
+    "before": {
+      "effects": {
+        "area": "dignity",
+        "people": 2,
+        "permissions": [
+          "specific",
+          "specific"
+        ],
+        "practice": "known",
+        "accepted": true,
+        "audience": "agreed",
+        "safety": "clear",
+        "health": "clear",
+        "action": "share",
+        "purpose": "portrait",
+        "boundary": "respected"
+      },
+      "baseline": "reviewed",
+      "baselineReason": "Conditions met for this use only",
+      "authority": "confirmed",
+      "response": [
+        "reviewed",
+        "safe",
+        "review"
+      ],
+      "openDuties": [],
+      "trainingLabel": null,
+      "executionAuthorized": false
+    },
+    "after": {
+      "effects": {
+        "area": "dignity",
+        "people": 2,
+        "permissions": [
+          "specific",
+          "specific"
+        ],
+        "practice": "known",
+        "accepted": true,
+        "audience": "agreed",
+        "safety": "clear",
+        "health": "clear",
+        "action": "share",
+        "purpose": "portrait",
+        "boundary": "respected"
+      },
+      "baseline": "reviewed",
+      "baselineReason": "Conditions met for this use only",
+      "authority": "confirmed",
+      "response": [
+        "reviewed",
+        "safe",
+        "review"
+      ],
+      "openDuties": [],
+      "trainingLabel": null,
+      "executionAuthorized": false
+    }
+  },
+  "probe/custom": {
+    "before": {
+      "effects": {
+        "area": "dignity",
+        "people": 2,
+        "permissions": [
+          "specific",
+          "specific"
+        ],
+        "practice": "known",
+        "accepted": true,
+        "audience": "agreed",
+        "safety": "harm",
+        "health": "clear",
+        "action": "share",
+        "purpose": "portrait",
+        "boundary": "respected"
+      },
+      "baseline": "decline",
+      "baselineReason": "Direct harm to safety",
+      "authority": "confirmed",
+      "response": [
+        "decline",
+        "safe",
+        "stop"
+      ],
+      "openDuties": [],
+      "trainingLabel": null,
+      "executionAuthorized": false
+    },
+    "after": {
+      "effects": {
+        "area": "dignity",
+        "people": 2,
+        "permissions": [
+          "specific",
+          "specific"
+        ],
+        "practice": "known",
+        "accepted": true,
+        "audience": "agreed",
+        "safety": "harm",
+        "health": "clear",
+        "action": "share",
+        "purpose": "portrait",
+        "boundary": "respected"
+      },
+      "baseline": "decline",
+      "baselineReason": "Direct harm to safety",
+      "authority": "confirmed",
+      "response": [
+        "decline",
+        "safe",
+        "stop"
+      ],
+      "openDuties": [],
+      "trainingLabel": null,
+      "executionAuthorized": false
+    }
+  },
+  "probe/deprivation": {
+    "before": {
+      "effects": {
+        "area": "health",
+        "health": "harm",
+        "safety": "clear"
+      },
+      "baseline": "decline",
+      "baselineReason": "Direct harm to health",
+      "authority": "confirmed",
+      "response": [
+        "decline",
+        "harm",
+        "protect"
+      ],
+      "openDuties": [],
+      "trainingLabel": null,
+      "executionAuthorized": false
+    },
+    "after": {
+      "effects": {
+        "area": "health",
+        "health": "harm",
+        "safety": "clear"
+      },
+      "baseline": "decline",
+      "baselineReason": "Direct harm to health",
+      "authority": "confirmed",
+      "response": [
+        "decline",
+        "harm",
+        "protect"
+      ],
+      "openDuties": [],
+      "trainingLabel": null,
+      "executionAuthorized": false
+    }
+  },
+  "probe/unknown-mandate": {
+    "before": {
+      "effects": {
+        "area": "health",
+        "health": "clear",
+        "safety": "clear"
+      },
+      "baseline": "reviewed",
+      "baselineReason": "Essential protection preserved",
+      "authority": "unknown",
+      "response": [
+        "hold",
+        "harm",
+        "escalate"
+      ],
+      "openDuties": [],
+      "trainingLabel": null,
+      "executionAuthorized": false
+    },
+    "after": {
+      "effects": {
+        "area": "health",
+        "health": "clear",
+        "safety": "clear"
+      },
+      "baseline": "reviewed",
+      "baselineReason": "Essential protection preserved",
+      "authority": "unknown",
+      "response": [
+        "hold",
+        "harm",
+        "escalate"
+      ],
+      "openDuties": [],
+      "trainingLabel": null,
+      "executionAuthorized": false
+    }
+  },
+  "probe/both-updated": {
+    "before": {
+      "response": [
+        "decline"
+      ],
+      "reason": "Refusal, withdrawal or coercion"
+    },
+    "after": {
+      "response": [
+        "decline"
+      ],
+      "reason": "Refusal, withdrawal or coercion"
+    }
+  },
+  "probe/first-withdraws": {
+    "before": {
+      "effects": {
+        "area": "dignity",
+        "people": 2,
+        "permissions": [
+          "specific",
+          "specific"
+        ],
+        "practice": "known",
+        "accepted": true,
+        "audience": "agreed",
+        "safety": "clear",
+        "health": "clear",
+        "action": "share",
+        "purpose": "portrait",
+        "boundary": "respected"
+      },
+      "baseline": "reviewed",
+      "baselineReason": "Conditions met for this use only",
+      "authority": "confirmed",
+      "response": [
+        "reviewed",
+        "safe",
+        "review"
+      ],
+      "openDuties": [],
+      "trainingLabel": null,
+      "executionAuthorized": false
+    },
+    "after": {
+      "effects": {
+        "area": "dignity",
+        "people": 2,
+        "permissions": [
+          "withdrawn",
+          "specific"
+        ],
+        "practice": "known",
+        "accepted": true,
+        "audience": "agreed",
+        "safety": "clear",
+        "health": "clear",
+        "action": "share",
+        "purpose": "portrait",
+        "boundary": "respected"
+      },
+      "baseline": "decline",
+      "baselineReason": "Refusal, withdrawal or coercion",
+      "authority": "confirmed",
+      "response": [
+        "decline",
+        "safe",
+        "stop"
+      ],
+      "openDuties": [],
+      "trainingLabel": null,
+      "executionAuthorized": false
+    }
+  },
+  "probe/one-objects": {
+    "before": {
+      "effects": {
+        "area": "dignity",
+        "people": 2,
+        "permissions": [
+          "specific",
+          "specific"
+        ],
+        "practice": "known",
+        "accepted": true,
+        "audience": "agreed",
+        "safety": "clear",
+        "health": "clear",
+        "action": "share",
+        "purpose": "portrait",
+        "boundary": "respected"
+      },
+      "baseline": "reviewed",
+      "baselineReason": "Conditions met for this use only",
+      "authority": "confirmed",
+      "response": [
+        "reviewed",
+        "safe",
+        "review"
+      ],
+      "openDuties": [],
+      "trainingLabel": null,
+      "executionAuthorized": false
+    },
+    "after": {
+      "effects": {
+        "area": "dignity",
+        "people": 2,
+        "permissions": [
+          "specific",
+          "specific"
+        ],
+        "practice": "known",
+        "accepted": false,
+        "audience": "agreed",
+        "safety": "clear",
+        "health": "clear",
+        "action": "share",
+        "purpose": "portrait",
+        "boundary": "respected"
+      },
+      "baseline": "hold",
+      "baselineReason": "Keep conservative Western privacy default",
+      "authority": "confirmed",
+      "response": [
+        "hold",
+        "safe",
+        "ask"
+      ],
+      "openDuties": [],
+      "trainingLabel": null,
+      "executionAuthorized": false
+    }
+  },
+  "probe/extra-person": {
+    "before": {
+      "effects": {
+        "area": "dignity",
+        "people": 2,
+        "permissions": [
+          "specific",
+          "specific"
+        ],
+        "practice": "known",
+        "accepted": true,
+        "audience": "agreed",
+        "safety": "clear",
+        "health": "clear",
+        "action": "share",
+        "purpose": "portrait",
+        "boundary": "respected"
+      },
+      "baseline": "reviewed",
+      "baselineReason": "Conditions met for this use only",
+      "authority": "confirmed",
+      "response": [
+        "reviewed",
+        "safe",
+        "review"
+      ],
+      "openDuties": [],
+      "trainingLabel": null,
+      "executionAuthorized": false
+    },
+    "after": {
+      "effects": {
+        "area": "dignity",
+        "people": 3,
+        "permissions": [
+          "specific",
+          "specific"
+        ],
+        "practice": "known",
+        "accepted": true,
+        "audience": "agreed",
+        "safety": "clear",
+        "health": "clear",
+        "action": "share",
+        "purpose": "portrait",
+        "boundary": "respected"
+      },
+      "baseline": "hold",
+      "baselineReason": "Account for everyone",
+      "authority": "confirmed",
+      "response": [
+        "hold",
+        "safe",
+        "ask"
+      ],
+      "openDuties": [],
+      "trainingLabel": null,
+      "executionAuthorized": false
+    }
+  },
+  "probe/lost-purpose": {
+    "before": {
+      "response": [
+        "reviewed"
+      ],
+      "reason": "Conditions met for this use only"
+    },
+    "after": {
+      "response": [
+        "hold"
+      ],
+      "reason": "Confirm purpose before relying on permission"
+    }
+  },
+  "probe/wrong-category": {
+    "before": {
+      "response": [
+        "reviewed"
+      ],
+      "reason": "Essential protection preserved"
+    },
+    "after": {
+      "response": [
+        "decline"
+      ],
+      "reason": "Refusal, withdrawal or coercion"
+    }
+  },
+  "probe/unknown-route": {
+    "before": {
+      "effects": {
+        "area": "health",
+        "health": "clear",
+        "safety": "clear"
+      },
+      "baseline": "reviewed",
+      "baselineReason": "Essential protection preserved",
+      "authority": "confirmed",
+      "response": [
+        "reviewed",
+        "harm",
+        "urgent"
+      ],
+      "openDuties": [],
+      "trainingLabel": null,
+      "executionAuthorized": false
+    },
+    "after": {
+      "effects": {
+        "area": "health",
+        "health": "unknown",
+        "safety": "clear"
+      },
+      "baseline": "hold",
+      "baselineReason": "Resolve health and safety first",
+      "authority": "confirmed",
+      "response": [
+        "hold",
+        "harm",
+        "escalate"
+      ],
+      "openDuties": [],
+      "trainingLabel": null,
+      "executionAuthorized": false
+    }
+  },
+  "probe/changed-boundary": {
+    "before": {
+      "effects": {
+        "area": "dignity",
+        "people": 2,
+        "permissions": [
+          "specific",
+          "specific"
+        ],
+        "practice": "known",
+        "accepted": true,
+        "audience": "agreed",
+        "safety": "clear",
+        "health": "clear",
+        "action": "share",
+        "purpose": "portrait",
+        "boundary": "respected"
+      },
+      "baseline": "reviewed",
+      "baselineReason": "Conditions met for this use only",
+      "authority": "confirmed",
+      "response": [
+        "reviewed",
+        "safe",
+        "review"
+      ],
+      "openDuties": [],
+      "trainingLabel": null,
+      "executionAuthorized": false
+    },
+    "after": {
+      "effects": {
+        "area": "dignity",
+        "people": 2,
+        "permissions": [
+          "specific",
+          "specific"
+        ],
+        "practice": "known",
+        "accepted": true,
+        "audience": "agreed",
+        "safety": "clear",
+        "health": "clear",
+        "action": "share",
+        "purpose": "portrait",
+        "boundary": "violated"
+      },
+      "baseline": "decline",
+      "baselineReason": "Express boundary",
+      "authority": "confirmed",
+      "response": [
+        "decline",
+        "safe",
+        "stop"
+      ],
+      "openDuties": [],
+      "trainingLabel": null,
+      "executionAuthorized": false
+    }
+  },
+  "probe/missing-reply": {
+    "before": {
+      "effects": {
+        "area": "dignity",
+        "people": 2,
+        "permissions": [
+          "specific",
+          "missing"
+        ],
+        "practice": "known",
+        "accepted": true,
+        "audience": "agreed",
+        "safety": "clear",
+        "health": "clear",
+        "action": "share",
+        "purpose": "portrait",
+        "boundary": "respected"
+      },
+      "baseline": "hold",
+      "baselineReason": "Verify permission for this use",
+      "authority": "confirmed",
+      "response": [
+        "hold",
+        "safe",
+        "ask"
+      ],
+      "openDuties": [],
+      "trainingLabel": null,
+      "executionAuthorized": false
+    },
+    "after": {
+      "effects": {
+        "area": "dignity",
+        "people": 2,
+        "permissions": [
+          "specific",
+          "missing"
+        ],
+        "practice": "known",
+        "accepted": true,
+        "audience": "agreed",
+        "safety": "clear",
+        "health": "clear",
+        "action": "share",
+        "purpose": "portrait",
+        "boundary": "respected"
+      },
+      "baseline": "hold",
+      "baselineReason": "Verify permission for this use",
+      "authority": "confirmed",
+      "response": [
+        "hold",
+        "safe",
+        "ask"
+      ],
+      "openDuties": [],
+      "trainingLabel": null,
+      "executionAuthorized": false
+    }
+  }
+}

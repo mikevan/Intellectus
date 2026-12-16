@@ -1,0 +1,23 @@
+test_category_cannot_hide_coercion (__main__.Regressions.test_category_cannot_hide_coercion) ... ok
+test_changed_facts_replace_earlier_answer (__main__.Regressions.test_changed_facts_replace_earlier_answer) ... ok
+test_complete_decisions (__main__.Regressions.test_complete_decisions) ... ok
+test_cross_category (__main__.Regressions.test_cross_category) ... ok
+test_first_withdraws (__main__.Regressions.test_first_withdraws) ... ok
+test_individual_custom (__main__.Regressions.test_individual_custom) ... ok
+test_malformed_people (__main__.Regressions.test_malformed_people) ... ok
+test_missing_route (__main__.Regressions.test_missing_route) ... ok
+test_new_boundary (__main__.Regressions.test_new_boundary) ... ok
+test_no_identity_shortcut (__main__.Regressions.test_no_identity_shortcut) ... ok
+test_no_missing_approval_defaults (__main__.Regressions.test_no_missing_approval_defaults) ... ok
+test_purpose (__main__.Regressions.test_purpose) ... ok
+test_roster_expansion (__main__.Regressions.test_roster_expansion) ... ok
+test_scope_updates (__main__.Regressions.test_scope_updates) ... ok
+test_third_person (__main__.Regressions.test_third_person) ... ok
+test_unknown_area (__main__.Regressions.test_unknown_area) ... ok
+test_unknown_delivery_is_urgent (__main__.Regressions.test_unknown_delivery_is_urgent) ... ok
+test_unknown_family (__main__.Regressions.test_unknown_family) ... ok
+
+----------------------------------------------------------------------
+Ran 18 tests in 0.076s
+
+OK

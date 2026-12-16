@@ -1,0 +1,17 @@
+test_all (__main__.AuditTests.test_all) ... ok
+test_altered_record (__main__.AuditTests.test_altered_record) ... ok
+test_authority (__main__.AuditTests.test_authority) ... ok
+test_challenges (__main__.AuditTests.test_challenges) ... ok
+test_changed_pressure_rule (__main__.AuditTests.test_changed_pressure_rule) ... ok
+test_consent (__main__.AuditTests.test_consent) ... ok
+test_disputed_outcomes (__main__.AuditTests.test_disputed_outcomes) ... ok
+test_duty (__main__.AuditTests.test_duty) ... ok
+test_false_clearance (__main__.AuditTests.test_false_clearance) ... ok
+test_group (__main__.AuditTests.test_group) ... ok
+test_release (__main__.AuditTests.test_release) ... ok
+test_wait (__main__.AuditTests.test_wait) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 0.129s
+
+OK

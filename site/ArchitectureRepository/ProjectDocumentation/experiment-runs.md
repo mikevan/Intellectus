@@ -12,6 +12,10 @@ The [7.1 representation checks](Intellectus_Ethical_Understanding_Norms.md#repla
 
 [Replay the 60 current 7.2 health, safety and dignity checks](Intellectus_Ethical_Understanding_Profiles.md#replay) with Python alone. No model or live system participates.
 
+[Replay 7.3](Intellectus_Ethical_Understanding_Curriculum.md#replay) with Python alone. Check the proposed action, the consequences of waiting and the next step for 39 fictional cases.
+
+[Replay the 7.4 technical audit](Intellectus_Ethical_Understanding_PolicyReview.md#replay) with Python alone. Version 2 checks all seven corrections and includes a timing benchmark. Version 1 reproduces the failures.
+
 ## Integrated semantic orchestration
 
 Witness-first integration of actual structural, temporal, native verification and seven council roles. Test the complete platform before ablations. [Integrated research protocol](ArchitectureRepository/research/Integrated-Semantic-Orchestration.md).

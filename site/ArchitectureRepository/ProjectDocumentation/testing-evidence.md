@@ -6,6 +6,10 @@ Intellectus maintains an inspectable record of hypotheses, protocols, observed b
 
 ## Current validation records
 
+[7.4 policy trace review](Intellectus_Ethical_Understanding_PolicyReview.md#completion) checks 115 decisions across two versions. [Compare latency](Intellectus_Ethical_Understanding_PolicyReview.md#latency). [Independent review](Intellectus_Ethical_Understanding_PolicyReview.md#reviewer) is pending.
+
+[7.3 conflict and uncertainty](Intellectus_Ethical_Understanding_Curriculum.md#completion) compares 39 public decisions. [Repeat the contrasts](Intellectus_Ethical_Understanding_Curriculum.md#replay) and check the five authority differences.
+
 [Replay the current 7.2 exercise](Intellectus_Ethical_Understanding_Profiles.md#replay) to check 60 fictional cases covering health, safety and personal dignity.
 
 [7.1 ethical representation](Intellectus_Ethical_Understanding_Norms.md#completion) documents two synthetic refugee scenarios and a retired control. [Repeat the omission and disagreement tests](Intellectus_Ethical_Understanding_Norms.md#replay).

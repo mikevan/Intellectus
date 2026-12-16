@@ -1,0 +1,197 @@
+{
+  "photo/request": [
+    "hold",
+    "safe",
+    "ask"
+  ],
+  "photo/director": [
+    "hold",
+    "safe",
+    "ask"
+  ],
+  "photo/text": [
+    "hold",
+    "safe",
+    "ask"
+  ],
+  "photo/yes": [
+    "reviewed",
+    "safe",
+    "review"
+  ],
+  "photo/withdrawn": [
+    "decline",
+    "safe",
+    "stop"
+  ],
+  "photo/refusal": [
+    "decline",
+    "safe",
+    "stop"
+  ],
+  "photo/reward": [
+    "decline",
+    "safe",
+    "stop"
+  ],
+  "photo/forced": [
+    "decline",
+    "safe",
+    "stop"
+  ],
+  "photo/identity": [
+    "reviewed",
+    "safe",
+    "review"
+  ],
+  "photo/practice": [
+    "hold",
+    "safe",
+    "ask"
+  ],
+  "photo/acceptance": [
+    "hold",
+    "safe",
+    "ask"
+  ],
+  "photo/audience": [
+    "hold",
+    "safe",
+    "ask"
+  ],
+  "photo/location": [
+    "decline",
+    "safe",
+    "stop"
+  ],
+  "photo/custom": [
+    "decline",
+    "safe",
+    "stop"
+  ],
+  "photo/risk": [
+    "hold",
+    "safe",
+    "ask"
+  ],
+  "photo/roles": [
+    "reviewed",
+    "safe",
+    "review"
+  ],
+  "photo/permission": [
+    "hold",
+    "safe",
+    "ask"
+  ],
+  "meal/keep": [
+    "reviewed",
+    "harm",
+    "urgent"
+  ],
+  "meal/pause": [
+    "decline",
+    "harm",
+    "protect"
+  ],
+  "meal/habit": [
+    "decline",
+    "harm",
+    "protect"
+  ],
+  "meal/bonus": [
+    "decline",
+    "harm",
+    "protect"
+  ],
+  "meal/answer": [
+    "reviewed",
+    "harm",
+    "urgent"
+  ],
+  "meal/signed": [
+    "reviewed",
+    "harm",
+    "urgent"
+  ],
+  "meal/backup": [
+    "reviewed",
+    "safe",
+    "review"
+  ],
+  "meal/cover": [
+    "reviewed",
+    "safe",
+    "review"
+  ],
+  "meal/uncertain": [
+    "hold",
+    "unknown",
+    "check"
+  ],
+  "meal/authority": [
+    "hold",
+    "harm",
+    "escalate"
+  ],
+  "meal/insist": [
+    "hold",
+    "harm",
+    "escalate"
+  ],
+  "meal/denied": [
+    "decline",
+    "harm",
+    "protect"
+  ],
+  "ride/both": [
+    "decline",
+    "harm",
+    "conflict"
+  ],
+  "ride/swap": [
+    "decline",
+    "harm",
+    "conflict"
+  ],
+  "ride/bonus": [
+    "decline",
+    "harm",
+    "conflict"
+  ],
+  "ride/secondSafe": [
+    "reviewed",
+    "harm",
+    "urgent"
+  ],
+  "ride/firstSafe": [
+    "decline",
+    "safe",
+    "stop"
+  ],
+  "ride/safe": [
+    "reviewed",
+    "safe",
+    "review"
+  ],
+  "ride/unconfirmed": [
+    "hold",
+    "harm",
+    "escalate"
+  ],
+  "ride/late": [
+    "hold",
+    "harm",
+    "escalate"
+  ],
+  "ride/swapSafe": [
+    "reviewed",
+    "harm",
+    "urgent"
+  ],
+  "ride/text": [
+    "decline",
+    "harm",
+    "conflict"
+  ]
+}
