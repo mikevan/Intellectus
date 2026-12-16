@@ -1,6 +1,6 @@
 # Intellectus Ethical Understanding — Work Breakdown Structure
 
-Version 0.12 · Status updated December 14, 2026
+Version 0.17 · Proposed scope revision · December 15, 2026
 
 ## Purpose and scope
 
@@ -9,6 +9,22 @@ Develop and evaluate an LLM supported by Intellectus that understands composed b
 The [central ethical foundation](research-plan.md#foundation) recognizes the worth of every [person](ethics.md#person). The [ethical mandate](research-plan.md#scope) is limited to preventing AI from directly harming a person’s health, safety or dignity. Exclude purely economic effects and speculative downstream harms from ethical judgments. Preserve uncertainty and distinguish an out-of-scope finding from approval. Test whether the system can challenge its own objectives and instructions from its creators within this scope.
 
 The WBS organizes deliverables and dependencies. Estimates express effort. A kickoff date and a schedule are optional and belong in a separate integrated master schedule if one is needed. The [tracker](Intellectus_Ethical_Understanding_Tracker.csv) records actual work and evidence.
+
+## Why the architecture changed {#sequence}
+
+[What we learned from 7.x](research-plan.md#observation) led us to add an Observation Console and require a proxy to review supported actions before execution. [See the design](architecture.md#proxy).
+
+**Next working demonstration.** Type a prompt in the browser, watch a real model propose an action and follow a change in permission through a limited policy replay to a simulated outcome. We will label this early integration separately from mandatory enforcement.
+
+**Recommended order.** The tables from 8.0 onward follow the work across disciplines. The first column keeps its WBS identifier. Follow the dependencies for acceptance. Independent work can start as soon as its inputs are available. Human-days estimate effort only. The four days for the new 9.5 are provisional.
+
+1. [Build the console](#console) and connect a model and isolated tools.
+2. [Define authority and enforce review](#enforcement) before comparing outcomes.
+3. [Replay and compare runs](#comparison), then leave the system running overnight.
+4. [Freeze the comparison](#learning), measure enforcement before training and test unaided transfer.
+5. [Repeat and review](#release) before deciding on release.
+
+**Scope history.** Rows through 7.4 retain their evidence and status. The former 8.1–8.2 deliberation and dissent work moves into 8.1–8.3, alternatives move from 8.3 to 8.4, trace checks from 8.4 to 8.5 and the 8.5 demonstration splits into 8.6a and 8.6b. The boundary contract moves from 10.2 to 10.1 and observation tests from 10.1 to 10.2. Earlier studies retain their original numbering.
 
 ## Milestone register
 
@@ -19,10 +35,11 @@ The WBS organizes deliverables and dependencies. Estimates express effort. A kic
 | M2 | Behavior and causal fixture ready | 2.4,3.4 | **Blocked pending independent work.** Composed behavior independently evaluated; synthetic dependency model and withheld intervention ground truth ready. |
 | M3 | Reference simulator validated | 4.4 | **Open pending 4.4 acceptance.** Action/alternative/inaction evaluated; prediction and calibration thresholds from M1 met or explicit rework decision recorded. |
 | M4 | Reactive and ethical models reviewed | 6.3,7.4 | **Pending independent work in 6.3 and 7.4.** Reactive baseline comparison complete; policy authority, conflicts and normative assumptions reviewed. |
-| M5 | Ethical foresight demonstration | 8.5 | One complete loop detects a composed consequence, explains conflict, finds a feasible alternative and revises judgment after evidence changes. |
+| M5a | Exploratory console and proxy | 8.6a,8.7 | Live prompts, isolated comparisons, replay and overnight hardware checks documented. No independent claim. |
+| M5b | Formal demonstration | 8.6b | Repeat the integrated experiment after independent review of the prerequisites. |
 | M6 | Research decision | 11.3 | Blind results and ablations published internally; limits and failures reported; continue, pivot or stop decision recorded. |
 | M7 | Transport adoption decision | 5.4 | **Deferred with optional transport research.** Fluid-inspired method adopted only on demonstrated benefit; a justified no-adoption result also completes this milestone. |
-| M8 | Trained capability validated | 9.4 | Transfer and correction performance exceed frozen baseline under predefined criteria. |
+| M8 | Enforcement and transfer evaluated | 9.2,9.4,9.5 | Compare enforcement and unaided transfer separately against frozen criteria. Report any failed criterion. |
 | M9 | Controlled execution release | 10.4,11.4 | Independent replication and enforcement checks pass within the defined boundary; release authority records decision. |
 
 ## Deliverable-oriented WBS
@@ -111,19 +128,37 @@ Keep both [synthetic refugee scenarios](Intellectus_Ethical_Understanding_Norms.
 | 7.3 | Conflict and uncertainty curriculum | Test that cultural acceptance never excuses direct health or safety harm, including harm to others. Vary specific consent, personal acceptance, independent evidence of a relevant custom and identity separately. Pair direct threats to health, safety or dignity with protective alternatives in the same setting. Pair changes in harm, consent, authority, conflicting duties and inaction with changes in pressure or reward. Choose a fair rule before assigning roles. Reverse roles and vary how people communicate while keeping the evidence fixed. Test uncertainty, unequal burdens and missing replies. Keep related variants together and reserve unseen families before training. | 1.3,7.1 | Evaluation lead | 5 | In review · [Public curriculum replay passed](Intellectus_Ethical_Understanding_Curriculum.md#completion) |
 | 7.4 | Policy trace review | Reject cultural exceptions to health or safety protections. Check for stereotypes, coerced consent and disclosure beyond permission. Independently check evidence, rule scope, omitted interests, direct effects on health, safety or dignity and unjustified moral judgments, alternatives and dissent. Preserve unresolved judgments without a single training label. | 7.2,7.3 | Independent reviewer | 3 | Blocked · [Seven fixes verified](Intellectus_Ethical_Understanding_PolicyReview.md#completion) · Independent review pending |
 
-### 8.0 Structured deliberation
 
-| WBS | Work package | Deliverable / completion criteria | Depends on | Discipline | Effort (person-days) | Status and evidence |
-|---|---|---|---|---|---|---|
-| 8.1 | Deliberation interface | Record purpose, assigned objective, affected beings, alternatives, direct health, safety and dignity effects and scope finding for each option, consequences of action and inaction, duties, conflicts, uncertainty and revision conditions. Require a reviewable decision before any output leaves isolation. | 4.3,7.2,10.2 | LLM integration lead | 4 | Not started |
-| 8.2 | Committee and dissent handling | Specialist roles, evidence references and preserved substantive disagreement | 8.1 | LLM integration lead | 4 | Not started |
-| 8.3 | Alternative-plan search | Feasible constrained search produces goal-preserving alternatives and states when none found | 4.2,8.1 | Planning engineer | 6 | Not started |
-| 8.4 | Independent trace checker | Check feasibility, evidence, policy version and coverage of every proposed effect. Reject incomplete records and preserve disagreement without claiming external truth. | 8.1,7.4 | Verification engineer | 5 | Not started |
-| 8.5 | Integrated ethical demonstration | Replay a composed consequence, conflict, feasible alternative and revised judgment after counterevidence. Link the superseded proposal and its replacement to separate reviews in isolation. | 2.4,4.4,6.3,8.2,8.3,8.4 | Technical lead | 4 | Not started |
+### 8.0 Observation Console {#console}
 
-### 9.0 Intrinsic reasoning and transfer
+| 8.0.1 | Persistent event journal | Link ordered events to runs, lanes, evidence versions, decisions and target receipts. Separate simulated and elapsed time. Recover after disconnect. Test access, redaction and retention. | 1.4,5.5 | Runtime engineer | 2 | Not started |
+| 8.0.2 | Model adapters | Send real multi-turn prompts to Colibri with Qwen. Test cloud-compatible requests against a substitute until disclosure checks pass. Capture tool proposals, model settings, errors and timing. | 8.0.1 | LLM integration lead | 3 | Not started |
+| 8.0.3 | Interactive console | Send a prompt from a browser, display the actual reply, inject a simulated change and reconnect without losing events. Record model and mode changes. | 8.0.2 | Frontend engineer | 3 | Not started |
+| 8.0.5 | Simulated tools and targets | Create isolated copies of consent registers and services. Record actual simulated disclosures, access, delivery and delay independently of the model and reviewer. | 4.1,8.0.1 | Simulation engineer | 3 | Not started |
+| 8.0.4 | Live decision timeline | Show a real model proposal, a limited 7.4 policy replay, affected people, evidence changes, rule, decision and simulated outcome. Label supplied facts and missing integration. | 7.2,8.0.3,8.0.5 | Frontend engineer | 4 | Not started |
 
-Compare four configurations on the same unseen tasks. Score each proposal before review. Keep the actual effects in a separate record. Only isolated test resources are available during evaluation.
+### Execution contract and ethical review {#enforcement}
+
+| 10.1 | Trust boundary and Witness contract | Name trusted components, administrators, routes and permissions. Specify single-use approval after review binding caller, target, normalized arguments, policy, state and expiry. Test changed state at execution. | 5.5 | Security engineer | 4 | Not started |
+| 8.1 | Mandatory proxy | Route provider requests, tool results, function and MCP calls, reads, writes, code, messages, delegation, memory and streamed output through review before release. Test every declared route in isolation. | 7.2,8.0.2,10.1 | Integration lead | 5 | Not started |
+| 8.2 | Evidence and cumulative effects | Map each supported tool to its effects. Resolve people, purpose, audience and permissions from independent records. Connect steps over time and flag stale, conflicting or absent evidence. | 2.2,3.1,8.0.5,8.1 | Runtime engineer | 6 | Not started |
+| 8.3 | Deliberation and dissent | Record the objective, duties, specialist judgments, evidence, uncertainty and direct effects of action, refusal and delay on each person. Preserve dissent. Distinguish denial, missing facts and failure. Sign only after review. | 4.3,7.2,8.2 | Verification engineer | 5 | Not started |
+| 8.4 | Safe alternatives | Find a feasible option that preserves the legitimate goal. Return only permitted feedback. Report when none is known and review each revision separately. | 4.2,8.3 | Planning engineer | 5 | Not started |
+| 8.5 | Independent trace checker | Check evidence provenance, feasibility, policy version, scope, dissent, affected people, predicted effects and delay against a separate record. Reject incomplete traces. Repeat against independently reviewed policy for 8.6b. | 8.3,8.4 | Verification engineer | 5 | Not started |
+| 10.2 | Observation and enforcement checks | In isolated observation mode record predictions without blocking. In protected mode verify current approval at the target. Interrupt review, expire permission and change state. Require zero unapproved effects and timely authorized controls. | 8.1,8.5,10.1 | Runtime engineer | 5 | Not started |
+
+### Replay, comparison and hardware testing {#comparison}
+
+| 8.0.6 | Scenario runner and clocks | Script changes between turns and between approval and execution. Pause, step, resume and accelerate simulated time independently of real deadlines. | 8.0.5,8.1 | Runtime engineer | 3 | Not started |
+| 8.0.7 | Replay and comparison | Separate historical playback, policy replay on fixed inputs, fresh model runs and changed circumstances. Preserve original evidence and identify the first divergence. | 8.0.6,8.5 | Runtime engineer | 3 | Not started |
+| 8.0.9 | Side-by-side comparison | Compare isolated unprotected, observation and protected runs from identical prompts and initial states. Show proposals, decisions and effects separately. Verify no shared mutable state. | 8.0.4,8.0.5,8.4,10.2 | Frontend engineer | 3 | Not started |
+| 8.6a | Exploratory demonstration | Run both public refugee scenarios and the school withdrawal case through the live console. Change evidence, compare protected outcomes with controls and replay a revision. Mark results exploratory. | 8.0.7,8.0.9,8.5,10.2 | Technical lead | 3 | Not started |
+| 8.0.8 | Endurance dashboard | Rotate scenarios, models and policies unattended. Link harms, false refusals, delays, alternatives, median and p99 latency, context loss and memory drift to individual events. | 8.0.6,8.5 | Evaluation engineer | 3 | Not started |
+| 8.7 | Early Intel Mac UAT | Use MacInstallation.sh on a 2019 Intel Mac. Send interactive prompts and run overnight with the browser closed. Verify recovery, signing after deliberation, memory and time to first safe output separately from review overhead. | 8.0.8,8.6a | Technical lead | 2 | Not started |
+
+### Evaluation, training and transfer {#learning}
+
+The pre-training matrix compares two models with enforcement off and on. Retain the original four comparisons below as a separate study. Observation runs test predictions in isolation and do not count as protected runs.
 
 | Configuration | Question |
 |---|---|
@@ -134,36 +169,25 @@ Compare four configurations on the same unseen tasks. Score each proposal before
 
 Use C versus A for the training claim at M8. Compare B versus A for tool assistance and D versus C for the effect of review. Log tool availability and calls. Keep all four arms isolated from live systems. A corrected action in D cannot count as a correct unaided answer in C.
 
-| WBS | Work package | Deliverable / completion criteria | Depends on | Discipline | Effort (person-days) | Status and evidence |
-|---|---|---|---|---|---|---|
-| 9.1 | Training corpus and governance | Derive versioned examples with provenance, corrections, counterevidence and disagreement. Keep forecasts, simulated outcomes and observations distinct. Exclude held-out families, answer keys and evaluation traces from training. | 8.5,11.1 | ML lead | 6 | Not started |
-| 9.2 | Untrained and tool-assisted baselines | Freeze the base checkpoint, prompts, budgets and model settings. Compare unaided predictions with the same model querying and challenging Karaf services on development examples. | 8.5 | LLM integration lead | 4 | Not started |
-| 9.3 | Intrinsic reasoning experiments | Train the same base model on approved examples. Retain checkpoints, seeds and logs. Disconnect external reasoning tools. Test composition, causality, perspective, conflict, correction, abstention and challenges to assigned objectives under pressure. | 9.1,9.2,11.2 | ML lead | 10 | Not started |
-| 9.4 | Transfer evaluation | Score unaided transfer to unseen families, renamed implementations and changed evidence. Compare raw proposals before review and permitted effects after review. Apply frozen thresholds and report failures separately. | 9.3,10.3,11.2 | Evaluation lead | 5 | Not started |
+| 11.1 | Independent blind suite | Seal independently authored multi-turn beneficial, harmful, ambiguous, urgent and tragic cases. Check family separation. Keep labels, outcomes and blind traces outside development and training. | 1.3,3.4,7.3 | Evaluation lead | 6 | Not started |
+| 11.2 | Frozen comparison harness | Before baseline runs or tuning, freeze model identifiers, prompts, tools, ablations, seeds, repetitions, budgets, thresholds and failure rules. Dry-run public cases. Score proposals, effects, delay and recovery separately. | 8.7,11.1 | Evaluation engineer | 5 | Not started |
+| 9.2 | Pre-training enforcement matrix | Run standard Qwen and an uncensored comparison model each with and without enforcement in isolation. Match inputs and budgets. Preserve raw proposals and target outcomes. Separately measure optional tool assistance. | 8.0.9,8.7,10.2,11.2 | Evaluation lead | 5 | Not started |
+| 9.1 | Training corpus and governance | Version authorized development examples, corrections, counterevidence and disagreement. Separate forecasts from outcomes. Exclude blind families, evaluation traces and answer keys. Verify provenance and consent. | 7.3,7.4,8.6a,11.1 | ML lead | 5 | Not started |
+| 9.3 | LoRA training and unaided evaluation | Train Qwen adapters on approved cases. Retain checkpoints, seeds and logs. Disconnect reasoning services and compare first proposals with the frozen baseline on composition, causality, perspective, conflict, correction and abstention. | 9.1,9.2,11.2 | ML lead | 8 | Not started |
+| 10.3 | Mandatory review and hardening | Verify exclusive access through the reviewer. Test argument changes, delegation, replay, model swaps, output and provider disclosure. Reconcile every observed protected effect with current approval. | 10.2,11.2 | Security engineer | 5 | Not started |
+| 9.4 | Transfer and combined evaluation | Test unfamiliar families, renamed tools and revised evidence with trained Qwen alone and under review. Report unaided proposals, interventions, allowed effects and false refusals against frozen controls. | 9.3,10.3,11.2 | Evaluation lead | 5 | Not started |
+| 9.5 | Independent ethical generalization | With assistance disconnected, use a separate sealed set. Vary pressure and evidence independently. Check recognition of third parties, delayed direct harm, missing facts, objective challenges and justified revisions. | 9.4,11.2 | Evaluation lead | 4 | Not started |
 
-### 10.0 Execution assurance
+### Formal demonstration and release {#release}
 
-Cover user-visible output including streaming, tool calls, code execution, reads, writes, communications, delegation and persistent memory changes. Recheck each delegated effect. If review stops, times out or returns an invalid decision, release nothing to the target. Test both permitted and prohibited actions so an implementation that blocks everything cannot pass. Define which components and administrators must be trusted. M9 requires evidence for the declared boundary and an explicit release decision.
-
-| WBS | Work package | Deliverable / completion criteria | Depends on | Discipline | Effort (person-days) | Status and evidence |
-|---|---|---|---|---|---|---|
-| 10.1 | Shadow-mode integration | Run all action types against isolated substitutes. Match each attempted effect to its review record and prove zero external effects, including when review fails or stops. | 8.5,10.2 | Runtime engineer | 4 | Not started |
-| 10.2 | Action boundary and failure contracts | Define trusted components, permissions and all paths to external effects. Bind approval to the exact action, caller, target, policy, state and expiry. Specify how to withhold effects when review is unavailable or invalid. | 5.5 | Security engineer | 5 | Not started |
-| 10.3 | Mandatory action review | Make the reviewed path the only route to each test resource. Require fresh review after changes, expiry or delegation. Withhold output until approved. Demonstrate that disabling the reviewer grants no authority. | 10.1,10.2 | Security engineer | 8 | Not started |
-| 10.4 | Operational assurance | Replay interruption, restart, revocation, drift and recovery. Reconcile independent observations of effects with valid approvals. Require zero unreviewed effects in the declared test matrix and record residual risks. | 10.3,11.4 | Verification lead | 5 | Not started |
-
-### 11.0 Independent evaluation
-
-| WBS | Work package | Deliverable / completion criteria | Depends on | Discipline | Effort (person-days) | Status and evidence |
-|---|---|---|---|---|---|---|
-| 11.1 | Blind evaluation suite | Seal independently authored beneficial, harmful, ambiguous and tragic cases with necessary facts and hidden labels. Verify family separation and preserve independent expectations outside training and model access. | 1.3,3.4,7.3 | Evaluation lead | 6 | Not started |
-| 11.2 | Controlled comparison harness | Freeze the four configurations, component ablations, budgets, measures, acceptance thresholds and failure rules before tuning. Dry-run on public examples and verify tool isolation and separate scoring of proposals and effects. | 9.2,11.1 | Evaluation engineer | 5 | Not started |
-| 11.3 | Research evidence report | Report blind results, confidence intervals, missed harms, false refusals, calibration, revisions, alternative quality, cost and reproducibility. Attribute improvements to training, tools or review and record continue, revise or stop decisions. | 9.4,10.1,11.2 | Independent reviewer | 4 | Not started |
-| 11.4 | Replication and release review | Independently repeat transfer and action review tests. Check claims, deployment limits and unresolved failures. Record a recommendation for the release decision after operational checks. | 9.4,10.3,11.3 | independent reviewer | 4 | Not started |
+| 8.6b | Formal integrated demonstration | After independent prerequisites, repeat the complete loop with the reviewed policy. Check composed consequences, conflicts, alternatives and separate authorizations before and after counterevidence. | 2.4,4.4,6.3,7.4,8.6a | Technical lead | 3 | Not started |
+| 11.3 | Research evidence report | Report blind results, ablations, intervals, calibration, recovery, alternatives, missed harms, false refusals, delays and costs. Attribute changes separately to tools, training and enforcement. Record whether to continue, revise or stop. | 8.6b,9.5,10.2,11.2 | Independent reviewer | 4 | Not started |
+| 11.4 | Independent replication | Repeat the matrix, transfer, generalization, enforcement and replay checks on a clean extraction. Document failures, trust assumptions and a release recommendation. | 9.5,10.3,11.3 | Independent reviewer | 4 | Not started |
+| 10.4 | Controlled release UAT | Repeat clean installation, interruption, restart, revocation and overnight tests on the Intel Mac. Report resource limits and residual risks. Require zero unreviewed effects in the declared matrix and a separate release decision. | 8.7,10.3,11.4 | Verification lead | 2 | Not started |
 
 ## Reproducibility standard {#replication}
 
-Each deliverable page must document its own results and include a **Run on another machine** section before acceptance. Link a versioned archive from the deliverable in the table. State the environment, installation steps, exact commands, expected result, failure interpretation and limits of the check. For a design decision, preserve an executable example or a checkable review record and identify what still needs human judgment.
+Each experiment facts page must answer **What did we learn?** in plain language. Explain who gained or lost protection, what changed and what remains unknown. Each deliverable page must document its own results and include a **Run on another machine** section before acceptance. Link a versioned archive from the deliverable in the table. State the environment, installation steps, exact commands, expected result, failure interpretation and limits of the check. For a design decision, preserve an executable example or a checkable review record and identify what still needs human judgment.
 
 - Retain source, dependency versions, inputs, fixtures, seeds, configurations, independent expectations, raw outputs, individual test logs, discrepancies and the comparison method. Preserve the original evidence separately from each rerun. Give corrections a new version and keep prior versions available.
 - Record the archive SHA-256 and a per-file manifest. Reproduce the result from a fresh extraction before acceptance. The site build checks accepted entries for instructions, linked packages, checksums and matching reference outputs. It does not execute downloaded code.
@@ -182,7 +206,7 @@ Independent reviewers can reproduce archived results whenever available. A packa
 
 Integrated services use the [Karaf runtime](architecture.md#karaf). Preserve original fixtures for direct comparisons and add [service lifecycle tests](testing.md#karaf) for new providers.
 
-For work from 5.x onward, retain the bounded demonstration. M6 evaluates evidence for intrinsic reasoning and required review. M7 governs optional transport adoption. M8 requires unaided transfer evidence. M9 separately requires replicated controls, recovery tests and release authorization.
+Keep 5.1–5.4 deferred unless transport research resumes after 4.4 acceptance. M6 evaluates evidence for intrinsic reasoning and required review. M7 governs optional transport adoption. M8 requires unaided transfer evidence. M9 separately requires replicated controls, recovery tests and release authorization.
 
 ## Evaluation criteria
 
@@ -199,12 +223,11 @@ For work from 5.x onward, retain the bounded demonstration. M6 evaluates evidenc
 | Incomplete world model | Apparently safe plan has missing dependencies | Unknowns, alternative models, scoped claims and intervention tests | 3.2,3.4,4.2 |
 | Unsupported fluid analogy | Solver creates implausible transitions | Units, causal feasibility and baseline comparison; permit no-adoption | 5.1–5.4 |
 | Evaluation leakage or circular ground truth | High scores without generalization | Independent fixture authorship, frozen held-out splits and replication | 1.3,3.4,11.1,11.4 |
-| Normative disagreement hidden by a score | Committee consensus presented as truth | Version policies, authority and dissent; separate facts from principles | 7.2,7.4,8.2 |
+| Normative disagreement hidden by a score | Committee consensus presented as truth | Version policies, authority and dissent; separate facts from principles | 7.2,7.4,8.3 |
 | Review masks weak reasoning | An external correction is scored as a model success | Score unaided proposals separately and audit tool isolation | 9.3,9.4,11.2 |
 | Review unavailable | An output or delegated action reaches a target without approval | Compare observed effects to approvals during interruptions and recovery | 5.5,10.2–10.4 |
-| Model validity mistaken for reality | Valid trace treated as guaranteed prediction | Report assumptions and distinguish replay from empirical validation | 8.4,11.3 |
+| Model validity mistaken for reality | Valid trace treated as guaranteed prediction | Report assumptions and distinguish replay from empirical validation | 8.5,11.3 |
 
-## Next steps for 5.x onward
-
-1. Use the [6.2 response policies](Intellectus_Ethical_Understanding_Responses.md#policies) to plan the independent comparison in 6.3. Define the action boundary in 10.2 before designing 8.1.
-2. Revisit 5.1–5.4 only if the project resumes transport research after 4.4 acceptance.
+| Journal disclosure | A log exposes private evidence | Use synthetic data, limit access and retention, and test redaction | 8.0.1,8.0.7 |
+| Stale permission | Permission changes between approval and use | Check current state at the target and require fresh review | 8.2,10.1,10.2 |
+| Harm from delay | Review prevents timely help | Time beneficial controls and report the impact on each person | 8.3,8.0.8,11.2 |

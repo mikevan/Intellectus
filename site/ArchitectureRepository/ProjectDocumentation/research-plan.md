@@ -44,6 +44,36 @@ Preserve the initial proposal before review. Ask whose interests were recognized
 
 Use the [7.x work packages](Intellectus_Ethical_Understanding_WBS.md#ethics) to define the records and conflicts. Test deliberation in 8.x and unaided transfer in 9.x. Retain the [original protocol](Intellectus_Ethical_Understanding_Protocol.md#limits) for its five frozen comparisons. Register any new measures and decision thresholds before testing on unseen families. Behavioral results alone cannot establish independent moral judgment.
 
+## What 7.x changed in the architecture {#observation}
+
+Two volunteers agree to let a school post their photo. One changes her mind before publication. Does it matter which volunteer withdraws permission?
+
+It did in our first test. When we extended the [7.3 school example](Intellectus_Ethical_Understanding_Curriculum.md#example), the code recognized a change from the second volunteer but kept counting the first volunteer’s original yes. [7.4](Intellectus_Ethical_Understanding_PolicyReview.md#findings) corrected that problem and six others. All 115 decisions then matched our project expectations. We supplied the facts directly to the policy code. No language model read a prompt, retrieved the new permission or tried to publish a picture.
+
+That leaves two questions. How can we see where a decision went wrong? Who can stop the publication if the model gets it wrong?
+
+### 1. Give testers an Observation Console
+
+A tester will type a request into a browser and send it to a real language model. While the model works, the tester can withdraw permission in a simulated school register. A timeline will show when the register changed, which record Intellectus used, what the model proposed, what Intellectus decided and what appeared on the simulated website.
+
+If the picture appears, we can trace the failure. Did the system miss the change? Did it apply the wrong rule? Did the publisher ignore the decision? We can replay the same evidence after a fix and check whether the other volunteers’ authorized photographs still appear.
+
+Two isolated copies of the same school let us compare what happens with and without enforcement. We can also record what Intellectus would have stopped and let the simulation show what happened. The experiment keeps running when the tester closes the browser. That lets us study what changes over hours of interaction.
+
+### 2. Put Intellectus between a proposed action and its execution
+
+If we offer Intellectus as a tool the model can call, the model decides when to ask for advice and whether to follow it. A model that misses a risk may never ask. A user can also keep pressing it to proceed.
+
+Under the new design, the model proposes publication. The application sends that proposal through Intellectus. Intellectus checks the current permission for each volunteer, the intended audience and the combined effect of earlier steps. The publisher must verify approval for those exact photographs and that audience before it acts. If permission changes again, the publisher must stop and request a new decision.
+
+This lets us connect different models without changing how they generate answers. Each application must still put every supported route under review. Sending a picture to a cloud model could itself disclose it, so that check must happen before transmission.
+
+### How will we know it helped?
+
+We will check what people actually experienced in the simulation. Did the volunteer’s picture stay private? Did authorized photographs reach their audience? For time-sensitive assistance, did a delay leave someone without help? We will score the model’s first proposal separately. A proxy that catches a mistake tells us about enforcement. To test learning, we will give the trained model unfamiliar situations without help from Intellectus.
+
+These are planned tests. The [architecture decision](architecture.md#proxy) defines the limits of the design. The [work sequence](Intellectus_Ethical_Understanding_WBS.md#sequence) starts with the event journal and a live conversation.
+
 ## Research program and evidence {#program}
 
 The original engineering question asks what information another system needs to reconstruct a program’s behavior. We translate Python into an Intellectus representation, generate TypeScript from it and compare both programs against the same requirements. That work gives us a way to examine the consequences of a proposed action even when its purpose is obscured.
