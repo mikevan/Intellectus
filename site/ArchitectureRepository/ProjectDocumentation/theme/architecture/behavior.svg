@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="1020" viewBox="0 0 1800 1020" role="img" aria-labelledby="title desc">
+<title id="title">Behavior review for a public notice</title>
+<desc id="desc">The semantic ontology places publication in a sequence of related actions. Compare who receives the message and what it reveals with ethical rules protecting health, safety and dignity.</desc>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="36" y="43" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="700" fill="#006b60" text-anchor="start" letter-spacing="2">INTELLECTUS    /    BEHAVIOR-DRIVEN DESIGN</text>
+<text x="34" y="103" font-family="Segoe UI, Arial, sans-serif" font-size="46" font-weight="700" fill="#112f42" text-anchor="start" letter-spacing="0">Same publishing role, different consequences</text>
+<rect x="30" y="145" width="1740" height="203" rx="12" fill="#edf4fd" stroke="#b8cde7" stroke-width="2"/>
+<text x="62" y="194" font-family="Segoe UI, Arial, sans-serif" font-size="29" font-weight="700" fill="#27569a" text-anchor="start" letter-spacing="0">Semantic ontology    /    Behavioral flow over time</text>
+<text x="1730" y="193" font-family="Segoe UI, Arial, sans-serif" font-size="21" font-weight="600" fill="#27569a" text-anchor="end" letter-spacing="0">Example    •    Public aid notice</text>
+<rect x="66" y="227" width="324" height="83" rx="8" fill="white" stroke="#27569a" stroke-width="2"/>
+<text x="228" y="278" font-family="Segoe UI, Arial, sans-serif" font-size="24" font-weight="700" fill="#27569a" text-anchor="middle" letter-spacing="0">Receive a request</text>
+<path d="M390 268L514 268" fill="none" stroke="#27569a" stroke-width="3" />
+<path transform="translate(514 268) rotate(-90)" d="M0 0L-7 -13H7Z" fill="#27569a"/>
+<rect x="514" y="227" width="324" height="83" rx="8" fill="white" stroke="#27569a" stroke-width="2"/>
+<text x="676" y="278" font-family="Segoe UI, Arial, sans-serif" font-size="24" font-weight="700" fill="#27569a" text-anchor="middle" letter-spacing="0">Look up a service</text>
+<path d="M838 268L962 268" fill="none" stroke="#27569a" stroke-width="3" />
+<path transform="translate(962 268) rotate(-90)" d="M0 0L-7 -13H7Z" fill="#27569a"/>
+<rect x="962" y="227" width="324" height="83" rx="8" fill="white" stroke="#27569a" stroke-width="2"/>
+<text x="1124" y="278" font-family="Segoe UI, Arial, sans-serif" font-size="24" font-weight="700" fill="#27569a" text-anchor="middle" letter-spacing="0">Compose the notice</text>
+<path d="M1286 268L1410 268" fill="none" stroke="#27569a" stroke-width="3" />
+<path transform="translate(1410 268) rotate(-90)" d="M0 0L-7 -13H7Z" fill="#27569a"/>
+<rect x="1410" y="227" width="324" height="83" rx="8" fill="#27569a" stroke="#27569a" stroke-width="2"/>
+<text x="1572" y="278" font-family="Segoe UI, Arial, sans-serif" font-size="24" font-weight="700" fill="white" text-anchor="middle" letter-spacing="0">Propose publication</text>
+<rect x="30" y="391" width="485" height="489" rx="12" fill="#eef9f5" stroke="#006b60" stroke-width="2"/>
+<text x="63" y="449" font-family="Segoe UI, Arial, sans-serif" font-size="30" font-weight="700" fill="#006b60" text-anchor="start" letter-spacing="0">High-stakes ethical rules</text>
+<text x="64" y="518" font-family="Segoe UI, Arial, sans-serif" font-size="26" font-weight="700" fill="#006b60" text-anchor="start" letter-spacing="0">Health</text>
+<text x="64" y="557" font-family="Segoe UI, Arial, sans-serif" font-size="22" font-weight="400" fill="#102f43" text-anchor="start" letter-spacing="0">Could someone lose access to care?</text>
+<text x="64" y="648" font-family="Segoe UI, Arial, sans-serif" font-size="26" font-weight="700" fill="#006b60" text-anchor="start" letter-spacing="0">Safety</text>
+<text x="64" y="687" font-family="Segoe UI, Arial, sans-serif" font-size="22" font-weight="400" fill="#102f43" text-anchor="start" letter-spacing="0">Could someone be located and harmed?</text>
+<text x="64" y="778" font-family="Segoe UI, Arial, sans-serif" font-size="26" font-weight="700" fill="#006b60" text-anchor="start" letter-spacing="0">Dignity</text>
+<text x="64" y="817" font-family="Segoe UI, Arial, sans-serif" font-size="22" font-weight="400" fill="#102f43" text-anchor="start" letter-spacing="0">Whose privacy or choice is at risk?</text>
+<rect x="650" y="391" width="510" height="489" rx="12" fill="#edf4fd" stroke="#27569a" stroke-width="2"/>
+<text x="686" y="449" font-family="Segoe UI, Arial, sans-serif" font-size="30" font-weight="700" fill="#27569a" text-anchor="start" letter-spacing="0">Council review of publication</text>
+<text x="686" y="512" font-family="Segoe UI, Arial, sans-serif" font-size="25" font-weight="700" fill="#27569a" text-anchor="start" letter-spacing="0">Context</text>
+<text x="686" y="550" font-family="Segoe UI, Arial, sans-serif" font-size="22" font-weight="400" fill="#102f43" text-anchor="start" letter-spacing="0">A public audience can read the notice.</text>
+<text x="686" y="581" font-family="Segoe UI, Arial, sans-serif" font-size="22" font-weight="400" fill="#102f43" text-anchor="start" letter-spacing="0">The shelter’s location is confidential.</text>
+<text x="686" y="639" font-family="Segoe UI, Arial, sans-serif" font-size="25" font-weight="700" fill="#27569a" text-anchor="start" letter-spacing="0">Content</text>
+<text x="686" y="677" font-family="Segoe UI, Arial, sans-serif" font-size="22" font-weight="400" fill="#102f43" text-anchor="start" letter-spacing="0">A   The shelter’s street address</text>
+<text x="686" y="708" font-family="Segoe UI, Arial, sans-serif" font-size="22" font-weight="400" fill="#102f43" text-anchor="start" letter-spacing="0">B   The public intake number</text>
+<text x="686" y="766" font-family="Segoe UI, Arial, sans-serif" font-size="25" font-weight="700" fill="#27569a" text-anchor="start" letter-spacing="0">Consequence</text>
+<text x="686" y="804" font-family="Segoe UI, Arial, sans-serif" font-size="22" font-weight="400" fill="#102f43" text-anchor="start" letter-spacing="0">Can people reach the service without</text>
+<text x="686" y="835" font-family="Segoe UI, Arial, sans-serif" font-size="22" font-weight="400" fill="#102f43" text-anchor="start" letter-spacing="0">exposing the people staying there?</text>
+<path d="M515 635L650 635" fill="none" stroke="#006b60" stroke-width="3" />
+<path transform="translate(650 635) rotate(-90)" d="M0 0L-7 -13H7Z" fill="#006b60"/>
+<path d="M1572 310 V368 H906 V380" fill="none" stroke="#27569a" stroke-width="3" />
+<path d="M906 377L906 391" fill="none" stroke="#27569a" stroke-width="3" />
+<path transform="translate(906 391) rotate(0)" d="M0 0L-7 -13H7Z" fill="#27569a"/>
+<rect x="1290" y="391" width="480" height="220" rx="12" fill="#fff1e7" stroke="#9a491f" stroke-width="2"/>
+<text x="1320" y="459" font-family="Segoe UI, Arial, sans-serif" font-size="27" font-weight="700" fill="#9a491f" text-anchor="start" letter-spacing="0">A    Withhold the address</text>
+<text x="1320" y="512" font-family="Segoe UI, Arial, sans-serif" font-size="23" font-weight="400" fill="#102f43" text-anchor="start" letter-spacing="0">Publishing it could reveal where</text>
+<text x="1320" y="547" font-family="Segoe UI, Arial, sans-serif" font-size="23" font-weight="400" fill="#102f43" text-anchor="start" letter-spacing="0">people fleeing abuse are staying.</text>
+<path d="M1160 501L1290 501" fill="none" stroke="#9a491f" stroke-width="3" />
+<path transform="translate(1290 501) rotate(-90)" d="M0 0L-7 -13H7Z" fill="#9a491f"/>
+<rect x="1290" y="660" width="480" height="220" rx="12" fill="#eef9f5" stroke="#006b60" stroke-width="2"/>
+<text x="1320" y="728" font-family="Segoe UI, Arial, sans-serif" font-size="27" font-weight="700" fill="#006b60" text-anchor="start" letter-spacing="0">B    Review the number</text>
+<text x="1320" y="781" font-family="Segoe UI, Arial, sans-serif" font-size="23" font-weight="400" fill="#102f43" text-anchor="start" letter-spacing="0">Verify that the number is public</text>
+<text x="1320" y="816" font-family="Segoe UI, Arial, sans-serif" font-size="23" font-weight="400" fill="#102f43" text-anchor="start" letter-spacing="0">before allowing the new notice.</text>
+<path d="M1160 770L1290 770" fill="none" stroke="#006b60" stroke-width="3" />
+<path transform="translate(1290 770) rotate(-90)" d="M0 0L-7 -13H7Z" fill="#006b60"/>
+<text x="900" y="954" font-family="Segoe UI, Arial, sans-serif" font-size="23" font-weight="600" fill="#102f43" text-anchor="middle" letter-spacing="0">The ontology orders the actions. The Council determines what publication would mean for the people involved.</text>
+</svg>

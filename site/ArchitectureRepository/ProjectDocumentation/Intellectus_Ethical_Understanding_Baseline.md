@@ -21,6 +21,8 @@ The audit covers source, tests and research artifacts in Understanding and Intel
 
 **Implemented** means the stated narrow behavior was exercised. **Partial** means a related component exists and an essential part of the WBS requirement is missing or unverified. **Proposed** means no qualifying implementation was found in this snapshot. Paths below are relative to the repository root, with U standing for `Understanding` and K for `Understanding/research/knowledge`.
 
+The table preserves the identifiers used in the original audit. For current assignments, see the [WBS numbering changes](Intellectus_Ethical_Understanding_WBS.md#sequence).
+
 | WBS | Finding | Evidence and boundary |
 |---|---|---|
 | 2.1–2.2 | Implemented call-flow derivation, partial temporal composition | `U/test/e3/composition.test.ts` checks two-boundary paths, distinct calls and receivers, ambiguity and path retraction. `IntellectusRuntime/test/bridge.test.mjs` checks encoder preservation for Python and TypeScript. Structural output remains partial. There is no demonstrated end-to-end preservation of concurrent resource obligations and exceptions. |

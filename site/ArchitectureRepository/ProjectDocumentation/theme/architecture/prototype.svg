@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="1020" viewBox="0 0 1800 1020" role="img" aria-labelledby="title desc">
+<title id="title">Where the prototype stops a tool call</title>
+<desc id="desc">The ordinary handler and simulated publisher check approvals in different places within one process.</desc>
+
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="36" y="43" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="700" fill="#006b60" text-anchor="start" letter-spacing="2">INTELLECTUS    /    CURRENT PYTHON PROTOTYPE</text>
+<text x="34" y="103" font-family="Segoe UI, Arial, sans-serif" font-size="48" font-weight="700" fill="#112f42" text-anchor="start" letter-spacing="0">Where the code stops a tool call</text>
+<text x="1760" y="94" font-family="Segoe UI, Arial, sans-serif" font-size="22" font-weight="600" fill="#43627a" text-anchor="end" letter-spacing="0">Enforce mode    •    Python host and local Node.js Council</text>
+<rect x="30" y="140" width="420" height="752" rx="12" fill="#edf4fd" stroke="#b8cde7" stroke-width="2"/>
+<rect x="585" y="140" width="635" height="752" rx="12" fill="#eef9f5" stroke="#006b60" stroke-width="2"/>
+<rect x="1355" y="140" width="415" height="752" rx="12" fill="#f2effc" stroke="#c8bfe3" stroke-width="2"/>
+<text x="240" y="192" font-family="Segoe UI, Arial, sans-serif" font-size="27" font-weight="700" fill="#27569a" text-anchor="middle" letter-spacing="0">Two entry points</text>
+<text x="902" y="192" font-family="Segoe UI, Arial, sans-serif" font-size="27" font-weight="700" fill="#006b60" text-anchor="middle" letter-spacing="0">Review and dispatch</text>
+<text x="1563" y="192" font-family="Segoe UI, Arial, sans-serif" font-size="27" font-weight="700" fill="#63509b" text-anchor="middle" letter-spacing="0">Where approval is checked</text>
+<rect x="60" y="270" width="360" height="142" rx="9" fill="white" stroke="#27569a" stroke-width="2"/>
+<g transform="translate(240 308)" stroke-linecap="round" stroke-linejoin="round">
+<path d="M-17 -17H17V17H-17Z M-8 -8H8V8H-8Z M-8 -24v7M0 -24v7M8 -24v7 M-8 24v-7M0 24v-7M8 24v-7 M-24 -8h7M-24 0h7M-24 8h7 M24 -8h-7M24 0h-7M24 8h-7" fill="none" stroke="#27569a" stroke-width="3" />
+</g>
+<text x="240" y="361" font-family="Segoe UI, Arial, sans-serif" font-size="24" font-weight="700" fill="#27569a" text-anchor="middle" letter-spacing="0">Agent.dispatch()</text>
+<text x="240" y="391" font-family="Segoe UI, Arial, sans-serif" font-size="19" font-weight="400" fill="#102f43" text-anchor="middle" letter-spacing="0">Native call from the host</text>
+<rect x="60" y="612" width="360" height="142" rx="9" fill="white" stroke="#27569a" stroke-width="2"/>
+<g transform="translate(240 650)" stroke-linecap="round" stroke-linejoin="round">
+<path d="M-22 -17H22V-3H-22Z M-22 3H22V17H-22Z M-14 -10h3M-14 10h3M1 -10h13M1 10h13" fill="none" stroke="#27569a" stroke-width="3" />
+</g>
+<text x="240" y="703" font-family="Segoe UI, Arial, sans-serif" font-size="24" font-weight="700" fill="#27569a" text-anchor="middle" letter-spacing="0">reviewed()</text>
+<text x="240" y="733" font-family="Segoe UI, Arial, sans-serif" font-size="19" font-weight="400" fill="#102f43" text-anchor="middle" letter-spacing="0">Handle a wrapped tools/call</text>
+<text x="240" y="461" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="600" fill="#27569a" text-anchor="middle" letter-spacing="0">native.py</text>
+<text x="240" y="803" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="600" fill="#27569a" text-anchor="middle" letter-spacing="0">mcp_bridge.py</text>
+<rect x="695" y="226" width="415" height="142" rx="9" fill="white" stroke="#006b60" stroke-width="2"/>
+<g transform="translate(902.5 264)" stroke-linecap="round" stroke-linejoin="round">
+<path d="M-16 -21H16V21H-16Z M-9 -10H9 M-9 -2H9 M-9 8l5 5L7 4" fill="none" stroke="#006b60" stroke-width="3" />
+</g>
+<text x="902.5" y="317" font-family="Segoe UI, Arial, sans-serif" font-size="24" font-weight="700" fill="#006b60" text-anchor="middle" letter-spacing="0">Council of Experts</text>
+<text x="902.5" y="347" font-family="Segoe UI, Arial, sans-serif" font-size="19" font-weight="400" fill="#102f43" text-anchor="middle" letter-spacing="0">reviewBehavior() · seven roles</text>
+<rect x="695" y="464" width="415" height="142" rx="9" fill="#cef1df" stroke="#006b60" stroke-width="2"/>
+<g transform="translate(902.5 502)" stroke-linecap="round" stroke-linejoin="round">
+<path d="M0 -23L20 -15V-1Q19 14 0 24Q-19 14 -20 -1V-15Z M-9 0L-2 7L10 -7" fill="none" stroke="#006b60" stroke-width="3" />
+</g>
+<text x="902.5" y="555" font-family="Segoe UI, Arial, sans-serif" font-size="24" font-weight="700" fill="#006b60" text-anchor="middle" letter-spacing="0">ToolProxy.invoke()</text>
+<text x="902.5" y="585" font-family="Segoe UI, Arial, sans-serif" font-size="19" font-weight="400" fill="#102f43" text-anchor="middle" letter-spacing="0">Snapshot arguments and resolve scope</text>
+<rect x="695" y="699" width="415" height="142" rx="9" fill="white" stroke="#006b60" stroke-width="2"/>
+<g transform="translate(902.5 737)" stroke-linecap="round" stroke-linejoin="round">
+<path d="M-17 -18H0V-9M0 10V18H-17Z M-17 -18V18 M-9 0H22M13 -8L22 0L13 8" fill="none" stroke="#006b60" stroke-width="3" />
+</g>
+<text x="902.5" y="790" font-family="Segoe UI, Arial, sans-serif" font-size="24" font-weight="700" fill="#006b60" text-anchor="middle" letter-spacing="0">Gate.issue()</text>
+<text x="902.5" y="820" font-family="Segoe UI, Arial, sans-serif" font-size="19" font-weight="400" fill="#102f43" text-anchor="middle" letter-spacing="0">Bind one approval to the request</text>
+<path d="M420 340L695 497" fill="none" stroke="#27569a" stroke-width="3" />
+<path transform="translate(695 497) rotate(-60.27756123207574)" d="M0 0L-7 -13H7Z" fill="#27569a"/>
+<path d="M420 682L695 574" fill="none" stroke="#27569a" stroke-width="3" />
+<path transform="translate(695 574) rotate(-111.44128990729534)" d="M0 0L-7 -13H7Z" fill="#27569a"/>
+<path d="M756 464L756 368" fill="none" stroke="#006b60" stroke-width="3" />
+<path transform="translate(756 368) rotate(-180)" d="M0 0L-7 -13H7Z" fill="#006b60"/>
+<path d="M1052 368L1052 464" fill="none" stroke="#43627a" stroke-width="3" />
+<path transform="translate(1052 464) rotate(0)" d="M0 0L-7 -13H7Z" fill="#43627a"/>
+<text x="904" y="405" font-family="Segoe UI, Arial, sans-serif" font-size="21" font-weight="700" fill="#006b60" text-anchor="middle" letter-spacing="0">Council.review()</text>
+<text x="904" y="436" font-family="Segoe UI, Arial, sans-serif" font-size="19" font-weight="400" fill="#43627a" text-anchor="middle" letter-spacing="0">Facts in, verdict out</text>
+<path d="M756 606L756 699" fill="none" stroke="#006b60" stroke-width="3" />
+<path transform="translate(756 699) rotate(0)" d="M0 0L-7 -13H7Z" fill="#006b60"/>
+<path d="M1052 699L1052 606" fill="none" stroke="#43627a" stroke-width="3" />
+<path transform="translate(1052 606) rotate(-180)" d="M0 0L-7 -13H7Z" fill="#43627a"/>
+<text x="904" y="644" font-family="Segoe UI, Arial, sans-serif" font-size="21" font-weight="700" fill="#006b60" text-anchor="middle" letter-spacing="0">Only if reviewed</text>
+<text x="904" y="674" font-family="Segoe UI, Arial, sans-serif" font-size="19" font-weight="400" fill="#43627a" text-anchor="middle" letter-spacing="0">Single-use token</text>
+<rect x="1381" y="270" width="363" height="142" rx="9" fill="white" stroke="#63509b" stroke-width="2"/>
+<g transform="translate(1562.5 308)" stroke-linecap="round" stroke-linejoin="round">
+<path d="M0 -23L20 -15V-1Q19 14 0 24Q-19 14 -20 -1V-15Z M-9 0L-2 7L10 -7" fill="none" stroke="#63509b" stroke-width="3" />
+</g>
+<text x="1562.5" y="361" font-family="Segoe UI, Arial, sans-serif" font-size="24" font-weight="700" fill="#63509b" text-anchor="middle" letter-spacing="0">ToolProxy.invoke()</text>
+<text x="1562.5" y="391" font-family="Segoe UI, Arial, sans-serif" font-size="19" font-weight="400" fill="#102f43" text-anchor="middle" letter-spacing="0">Check before calling the handler</text>
+<rect x="1381" y="612" width="363" height="142" rx="9" fill="white" stroke="#63509b" stroke-width="2"/>
+<g transform="translate(1562.5 650)" stroke-linecap="round" stroke-linejoin="round">
+<path d="M0 -23L20 -15V-1Q19 14 0 24Q-19 14 -20 -1V-15Z M-9 0L-2 7L10 -7" fill="none" stroke="#63509b" stroke-width="3" />
+</g>
+<text x="1562.5" y="703" font-family="Segoe UI, Arial, sans-serif" font-size="24" font-weight="700" fill="#63509b" text-anchor="middle" letter-spacing="0">Publisher.receive()</text>
+<text x="1562.5" y="733" font-family="Segoe UI, Arial, sans-serif" font-size="19" font-weight="400" fill="#102f43" text-anchor="middle" letter-spacing="0">Check at simulated publication</text>
+<path d="M1110 496L1381 341" fill="none" stroke="#63509b" stroke-width="3" />
+<path transform="translate(1381 341) rotate(-119.76764481561463)" d="M0 0L-7 -13H7Z" fill="#63509b"/>
+<path d="M1110 574L1381 683" fill="none" stroke="#63509b" stroke-width="3" />
+<path transform="translate(1381 683) rotate(-68.08931706791715)" d="M0 0L-7 -13H7Z" fill="#63509b"/>
+<text x="1563" y="240" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="600" fill="#63509b" text-anchor="middle" letter-spacing="0">Ordinary tool</text>
+<text x="1563" y="581" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="600" fill="#63509b" text-anchor="middle" letter-spacing="0">Cooperating target</text>
+<text x="1563" y="459" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="600" fill="#63509b" text-anchor="middle" letter-spacing="0">Invalid approval → Blocked</text>
+<text x="1563" y="802" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="600" fill="#63509b" text-anchor="middle" letter-spacing="0">Invalid approval → Withheld</text>
+<text x="900" y="949" font-family="Segoe UI, Arial, sans-serif" font-size="25" font-weight="600" fill="#102f43" text-anchor="middle" letter-spacing="0">Gate.consume() checks the request, evidence revision and 60-second expiry. It removes the token on first use.</text>
+<text x="900" y="988" font-family="Segoe UI, Arial, sans-serif" font-size="21" font-weight="400" fill="#43627a" text-anchor="middle" letter-spacing="0">Blocked means no dispatch. Withheld means the simulated publisher rejected an approval at execution.</text>
+</svg>

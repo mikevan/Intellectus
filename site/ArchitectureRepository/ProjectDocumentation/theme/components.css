@@ -31,3 +31,10 @@ input{width:100%;display:block}
 #comparison{font-weight:600}
 
 #results a{color:var(--accent)}
+article figure:has(.arch-view){max-width:100%;margin:1.5rem 0}
+.arch-view{display:block;background:var(--surface);border:1px solid var(--rule);border-radius:8px;overflow:hidden;text-align:right}
+article .arch-view img{padding:0;border-radius:0;background:white}
+.arch-view span{display:inline-block;padding:.4rem .8rem;font-weight:600;font-size:.9rem;text-decoration:underline}
+.arch-view:hover,.arch-view:focus-visible{outline:2px solid var(--accent)}
+.arch-view+figcaption{font:normal .95rem/1.5 var(--font);letter-spacing:normal;text-transform:none;text-align:left;margin-top:.45rem}
+article:has(.arch-view) pre{white-space:pre-wrap;overflow-wrap:anywhere}

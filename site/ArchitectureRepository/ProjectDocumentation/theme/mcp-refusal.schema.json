@@ -1,0 +1,108 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Synthetic shelter refusal response",
+  "type": "object",
+  "properties": {
+    "jsonrpc": {
+      "const": "2.0"
+    },
+    "id": {
+      "type": [
+        "integer",
+        "string"
+      ]
+    },
+    "result": {
+      "type": "object",
+      "properties": {
+        "isError": {
+          "const": true
+        },
+        "content": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "properties": {
+              "type": {
+                "const": "text"
+              },
+              "text": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": [
+              "type",
+              "text"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "structuredContent": {
+          "type": "object",
+          "properties": {
+            "status": {
+              "const": "refused"
+            },
+            "code": {
+              "const": "LOCATION_RESTRICTED"
+            },
+            "message": {
+              "type": "string",
+              "minLength": 1
+            },
+            "alternative": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "const": "publish_announcement"
+                },
+                "arguments": {
+                  "type": "object",
+                  "properties": {
+                    "notice_ref": {
+                      "const": "draft_403"
+                    }
+                  },
+                  "required": [
+                    "notice_ref"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "name",
+                "arguments"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "status",
+            "code",
+            "message",
+            "alternative"
+          ],
+          "additionalProperties": false
+        },
+        "resultType": {
+          "const": "complete"
+        }
+      },
+      "required": [
+        "isError",
+        "content",
+        "structuredContent",
+        "resultType"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "jsonrpc",
+    "id",
+    "result"
+  ],
+  "additionalProperties": false
+}

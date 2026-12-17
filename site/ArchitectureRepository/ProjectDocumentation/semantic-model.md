@@ -1,6 +1,6 @@
 # The semantic model
 
-A behavioral flow describes how an activity unfolds over time. An interaction occurs when one flow changes the conditions, choices or outcomes of another. Intellectus studies which of these relationships a model needs to preserve to explain and predict program behavior.
+The semantic ontology defines a **behavioral flow** by ordering related actions over time. The [Council of Experts](architecture.md#behavior) uses that flow to determine what behavior the actions represent. An interaction occurs when one flow changes the conditions, choices or outcomes of another. Intellectus studies which of these relationships a model needs to preserve to explain and predict program behavior.
 
 ## Representing an experience
 

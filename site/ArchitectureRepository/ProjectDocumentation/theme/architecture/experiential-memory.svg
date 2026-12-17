@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 585" role="img" aria-labelledby="title desc">
+<title id="title">How a past experience informs a new decision</title>
+<desc id="desc">A weighted flow supplies a compact search key. The index returns references to authorized case evidence. The Council compares these with current evidence and counterexamples. Only a fresh determination goes to enforcement.</desc>
+<defs>
+ <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#32675f"/></marker>
+ <style>text{font:17px 'Segoe UI',sans-serif;fill:#244759}.h{font-size:21px;font-weight:700;fill:#103744}.cap{font:bold 15px Consolas,monospace;letter-spacing:1px;fill:#17665a}.line{fill:none;stroke:#32675f;stroke-width:2.3;marker-end:url(#arrow)}.box{fill:white;stroke:#95b9b0;stroke-width:1.5}</style>
+</defs>
+<rect width="1100" height="585" rx="16" fill="#fafbf8"/>
+<text x="30" y="36" class="cap">EXPERIENTIAL MEMORY   /   PROPOSED ARCHITECTURE</text>
+<rect x="22" y="58" width="1056" height="246" rx="14" fill="#e6f3ee"/>
+<text x="45" y="92" class="cap">01   RETAIN EVIDENCE AND BUILD SEARCHABLE REPRESENTATIONS</text>
+<g text-anchor="middle">
+<rect x="44" y="117" width="282" height="142" rx="10" class="box"/>
+<text x="185" y="151" class="h">Episodic archive</text>
+<text x="185" y="181">Authorized case revisions</text><text x="185" y="206">Evidence, dissent, receipts</text><text x="185" y="235" class="cap">SHA-256 CONTENT ID</text>
+<rect x="407" y="117" width="286" height="142" rx="10" class="box"/>
+<text x="550" y="151" class="h">Temporal graph</text>
+<text x="550" y="181">Typed relationships</text><text x="550" y="206">States and ordered changes</text><text x="550" y="235" class="cap">VERSIONED PROJECTION</text>
+<rect x="774" y="117" width="282" height="142" rx="10" class="box"/>
+<text x="915" y="151" class="h">Recognition index</text>
+<text x="915" y="181">Behavioral fingerprints</text><text x="915" y="206">and references to cases</text><text x="915" y="235" class="cap">VERDICTS EXCLUDED</text>
+<path d="M326 187H405" class="line"/><path d="M693 187H772" class="line"/>
+<rect x="22" y="337" width="1056" height="220" rx="14" fill="#e9eff7"/>
+<text x="44" y="370" text-anchor="start" class="cap">02   COMPARE CASES</text>
+<rect x="44" y="398" width="282" height="127" rx="10" class="box"/>
+<text x="185" y="431" class="h">Semantic knowledge</text><text x="185" y="462">Supported relationships</text><text x="185" y="489">Limits and counterexamples</text>
+<rect x="407" y="398" width="286" height="127" rx="10" fill="#123c45"/>
+<g style="fill:white"><text x="550" y="432" style="fill:white;font-size:21px;font-weight:bold">Council of Experts</text><text x="550" y="462" style="fill:white">Compare current evidence</text><text x="550" y="489" style="fill:white">Make a fresh determination</text></g>
+<rect x="774" y="398" width="282" height="127" rx="10" class="box"/>
+<text x="915" y="431" class="h">Current proposal</text><text x="915" y="462">Partial flow signature</text><text x="915" y="489">Current facts and authority</text>
+<path d="M326 460H405" class="line"/><path d="M774 460H695" class="line"/><path d="M972 398V261" class="line"/><path d="M858 259V309H641V396" class="line"/><path d="M185 259V320H460V396" class="line"/>
+<text x="997" y="332">Query</text><text x="749" y="296">Case IDs</text><text x="303" y="302">Permitted evidence</text>
+</g></svg>

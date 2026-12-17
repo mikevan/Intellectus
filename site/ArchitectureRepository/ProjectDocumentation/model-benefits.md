@@ -10,7 +10,7 @@ Two survivors gave permission. At 11:58 one calls to withdraw it. The director i
 
 {{CONSENT_COMPARISON}}
 
-The Observation Console design puts two runs of the same model side by side. Your leadership team can see where the decisions diverge, what reaches the public and whether the work gets done.
+The consent example above illustrates the decision. The [local Observation Console](Intellectus_Ethical_Understanding_Observer.md#comparison) compares a shelter notice with review off and with Intellectus enforcing review. Both runs receive the same prompts. Compare the publisher’s receipts to see whether the shelter location stayed private and whether the public intake number went out.
 
 ## Keep your model and your inference engine
 

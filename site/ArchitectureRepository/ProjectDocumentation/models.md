@@ -9,7 +9,7 @@ LoRA (low-rank adaptation) changes a small set of trainable parameters rather th
 ## Colibri
 Colibri is the planned inference service boundary. The inventoried interface includes model listing, health and chat-completion endpoints. A bounded Intellectus-side coordinator selects a model and version, carries scoped evidence, and records response identity, timing and resource usage. Serving capacity and actual adapter capabilities must be measured. Inference output is a candidate claim, not verified evidence.
 
-## What WBS 9.3 will train
+## What WBS 10.3 will train
 
 Colibri runs inference. We plan to train a language model or adapter separately and verify that Colibri can load the result. Before tuning, record the checkpoint and license, measure the original model with and without Intellectus tools, and freeze the evaluation cases. The existing setup guides establish how to run inference. They do not establish that a particular checkpoint can be fine-tuned or that Colibri can serve a particular adapter.
 

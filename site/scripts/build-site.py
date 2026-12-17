@@ -26,12 +26,15 @@ for p in src.iterdir():
         pos = svg.index(">") + 1
         (site/p.name).write_text(svg[:pos]+"<style>"+theme+chart+"</style>"+svg[pos:], encoding="utf-8")
 shutil.copytree(src/"theme",site/"theme",dirs_exist_ok=True,ignore=shutil.ignore_patterns("home.html", "experiment.js", "flow.inc", "consent.inc"))
+architecture_figure = (src/'theme/flow.inc').read_text(encoding='utf-8')
 def inline(s):
     s=html.escape(s)
     s=re.sub(r"\*\*(.+?)\*\*",r"<strong>\1</strong>",s)
     s=re.sub(r"`([^`]+)`",r"<code>\1</code>",s)
     def link(m):
         label,href=m.groups()
+        if re.fullmatch(r'theme/architecture/[a-z-]+\.svg', href):
+            return architecture_figure.format(href=href, label=label)
         if href.endswith(".svg"):return f'<figure><img src="{href}" alt="{label}"/><figcaption>{label}</figcaption></figure>'
         return f'<a href="{href}">{label}</a>'
     return re.sub(r'\[([^\]]+)\]\(([^)]+)\)',link,s)
@@ -80,7 +83,7 @@ groups = {
     "Home": "index vision",
     "Why Intellectus?": "model-benefits",
     "Getting Started": "get-started downloads portability experiment-setup experiment-setup-windows experiment-setup-mac-linux",
-    "Architecture": "architecture service-reference semantic-model models",
+    "Architecture": "architecture service-reference semantic-model experiential-memory models",
     "Ethics": "ethics",
     "Research": "research high-stakes research-plan archive",
     "Documentation": "documentation user-guide developer-guide projects runtime colibri-setup glossary",
@@ -196,8 +199,6 @@ for slug,(title,body) in docs.items():
     content=render(body) if slug!='index' else home
     if slug == 'model-benefits':
         content=content.replace('<p>{{CONSENT_COMPARISON}}</p>',(src/'theme/consent.inc').read_text(encoding='utf-8'))
-    if slug == 'architecture':
-        content=content.replace('<p>{{FLOW}}</p>',(src/'theme/flow.inc').read_text(encoding='utf-8'))
     if slug == 'Intellectus_Ethical_Understanding_WBS':
         content = '<p><a href="Intellectus_Ethical_Understanding_Tracker.csv" download>Download the planning tracker (CSV)</a></p>' + content
     if slug == 'equivalence':
@@ -224,7 +225,16 @@ for slug,(title,body) in docs.items():
         if len(toc)>2:
             siblings+='<strong>On this page</strong>'+''.join(toc)
         if slug in deliverables:
-            target = {'8': 'console', '1': 'foundation', '2': 'composition', '3': 'causal', '4': 'simulation', '5': 'design', '6': 'actors', '7': 'ethics'}[title.split()[1].split('.')[0]]
+            package = title.split()[1]
+            target = {'8': 'console', '9': 'journal', '10': 'learning', '11': 'enforcement', '12': 'learning', '1': 'foundation', '2': 'composition', '3': 'causal', '4': 'simulation', '5': 'design', '6': 'actors', '7': 'ethics'}[package.split('.')[0]]
+            if package in ('9.6b', '11.4', '12.3', '12.4'):
+                target = 'release'
+            elif package in ('9.0.6', '9.0.7', '9.0.8', '9.0.9', '9.6a', '9.7'):
+                target = 'comparison'
+            elif package in ('9.1', '9.2', '9.3', '9.4', '9.5'):
+                target = 'enforcement'
+            elif package == '11.3':
+                target = 'learning'
             paging=f'<a href="research.html">Research findings</a><a href="{wbs}.html#{target}">Work package</a>'
         else:
             i=items.index(slug)

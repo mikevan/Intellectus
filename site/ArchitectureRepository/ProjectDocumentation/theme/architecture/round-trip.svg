@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="1270" viewBox="0 0 1800 1270" role="img" aria-labelledby="title desc">
+<title id="title">Proposed MCP round trip</title>
+<desc id="desc">The Council refuses the first proposal, then reviews a new one. The proxy enforces each determination.</desc>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="36" y="43" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="700" fill="#006b60" text-anchor="start" letter-spacing="2">INTELLECTUS    /    PROPOSED EXECUTION SEQUENCE</text>
+<text x="34" y="100" font-family="Segoe UI, Arial, sans-serif" font-size="46" font-weight="700" fill="#112f42" text-anchor="start" letter-spacing="0">One request, two tool proposals and a final answer</text>
+<rect x="13" y="134" width="264" height="84" rx="18" fill="#27569a" stroke="none" stroke-width="2"/>
+<text x="145" y="169" font-family="Segoe UI, Arial, sans-serif" font-size="24" font-weight="700" fill="white" text-anchor="middle" letter-spacing="0">Requester</text>
+<text x="145" y="199" font-family="Segoe UI, Arial, sans-serif" font-size="19" font-weight="400" fill="white" text-anchor="middle" letter-spacing="0">Person or application</text>
+<path d="M145 218V1210" fill="none" stroke="#96a9b4" stroke-width="2" stroke-dasharray="7 6"/>
+<rect x="302" y="134" width="264" height="84" rx="18" fill="#27569a" stroke="none" stroke-width="2"/>
+<text x="434" y="169" font-family="Segoe UI, Arial, sans-serif" font-size="24" font-weight="700" fill="white" text-anchor="middle" letter-spacing="0">MCP Host</text>
+<text x="434" y="199" font-family="Segoe UI, Arial, sans-serif" font-size="19" font-weight="400" fill="white" text-anchor="middle" letter-spacing="0">MCP Client</text>
+<path d="M434 218V1210" fill="none" stroke="#96a9b4" stroke-width="2" stroke-dasharray="7 6"/>
+<rect x="600" y="134" width="264" height="84" rx="18" fill="#27569a" stroke="none" stroke-width="2"/>
+<text x="732" y="169" font-family="Segoe UI, Arial, sans-serif" font-size="24" font-weight="700" fill="white" text-anchor="middle" letter-spacing="0">LLM</text>
+<text x="732" y="199" font-family="Segoe UI, Arial, sans-serif" font-size="19" font-weight="400" fill="white" text-anchor="middle" letter-spacing="0">Inference engine</text>
+<path d="M732 218V1210" fill="none" stroke="#96a9b4" stroke-width="2" stroke-dasharray="7 6"/>
+<rect x="903" y="134" width="264" height="84" rx="18" fill="#006b60" stroke="none" stroke-width="2"/>
+<text x="1035" y="169" font-family="Segoe UI, Arial, sans-serif" font-size="24" font-weight="700" fill="white" text-anchor="middle" letter-spacing="0">MCP proxy</text>
+<text x="1035" y="199" font-family="Segoe UI, Arial, sans-serif" font-size="19" font-weight="400" fill="white" text-anchor="middle" letter-spacing="0">Tool interception</text>
+<path d="M1035 218V1210" fill="none" stroke="#96a9b4" stroke-width="2" stroke-dasharray="7 6"/>
+<rect x="1213" y="134" width="264" height="84" rx="18" fill="#006b60" stroke="none" stroke-width="2"/>
+<text x="1345" y="169" font-family="Segoe UI, Arial, sans-serif" font-size="24" font-weight="700" fill="white" text-anchor="middle" letter-spacing="0">Council of Experts</text>
+<text x="1345" y="199" font-family="Segoe UI, Arial, sans-serif" font-size="19" font-weight="400" fill="white" text-anchor="middle" letter-spacing="0">Behavior review</text>
+<path d="M1345 218V1210" fill="none" stroke="#96a9b4" stroke-width="2" stroke-dasharray="7 6"/>
+<rect x="1518" y="134" width="264" height="84" rx="18" fill="#63509b" stroke="none" stroke-width="2"/>
+<text x="1650" y="169" font-family="Segoe UI, Arial, sans-serif" font-size="24" font-weight="700" fill="white" text-anchor="middle" letter-spacing="0">Target MCP Server</text>
+<text x="1650" y="199" font-family="Segoe UI, Arial, sans-serif" font-size="19" font-weight="400" fill="white" text-anchor="middle" letter-spacing="0">Simulated publisher</text>
+<path d="M1650 218V1210" fill="none" stroke="#96a9b4" stroke-width="2" stroke-dasharray="7 6"/>
+<rect x="25" y="239" width="1750" height="43" rx="4" fill="#edf4fd" stroke="none" stroke-width="2"/>
+<text x="46" y="268" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="700" fill="#27569a" text-anchor="start" letter-spacing="0">01    The host discovers tools and sends the request to the model</text>
+<path d="M145 323L434 323" fill="none" stroke="#27569a" stroke-width="3" />
+<path transform="translate(434 323) rotate(-90)" d="M0 0L-7 -13H7Z" fill="#27569a"/>
+<text x="289.5" y="312" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="600" fill="#27569a" text-anchor="middle" letter-spacing="0">Publish an aid notice</text>
+<path d="M434 361L1035 361" fill="none" stroke="#27569a" stroke-width="3" />
+<path transform="translate(1035 361) rotate(-90)" d="M0 0L-7 -13H7Z" fill="#27569a"/>
+<rect x="684.5" y="329" width="100" height="26" fill="white" stroke="none" stroke-width="1"/>
+<text x="734.5" y="350" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="600" fill="#27569a" text-anchor="middle" letter-spacing="0">tools/list</text>
+<path d="M1035 402L434 402" fill="none" stroke="#27569a" stroke-width="3" stroke-dasharray="8 6"/>
+<path transform="translate(434 402) rotate(90)" d="M0 0L-7 -13H7Z" fill="#27569a"/>
+<rect x="684.5" y="370" width="100" height="26" fill="white" stroke="none" stroke-width="1"/>
+<text x="734.5" y="391" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="600" fill="#27569a" text-anchor="middle" letter-spacing="0">Available tools</text>
+<path d="M434 443L732 443" fill="none" stroke="#27569a" stroke-width="3" />
+<path transform="translate(732 443) rotate(-90)" d="M0 0L-7 -13H7Z" fill="#27569a"/>
+<text x="583" y="432" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="600" fill="#27569a" text-anchor="middle" letter-spacing="0">Prompt and tools</text>
+<rect x="25" y="461" width="1750" height="43" rx="4" fill="#fff0e2" stroke="none" stroke-width="2"/>
+<text x="46" y="490" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="700" fill="#9a491f" text-anchor="start" letter-spacing="0">02    The Council refuses the first proposal. The proxy returns the refusal and an alternative.</text>
+<path d="M732 544L434 544" fill="none" stroke="#9a491f" stroke-width="3" />
+<path transform="translate(434 544) rotate(90)" d="M0 0L-7 -13H7Z" fill="#9a491f"/>
+<text x="583" y="533" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="600" fill="#9a491f" text-anchor="middle" letter-spacing="0">Propose shelter location</text>
+<path d="M434 581L1035 581" fill="none" stroke="#9a491f" stroke-width="3" />
+<path transform="translate(1035 581) rotate(-90)" d="M0 0L-7 -13H7Z" fill="#9a491f"/>
+<rect x="684.5" y="549" width="100" height="26" fill="white" stroke="none" stroke-width="1"/>
+<text x="734.5" y="570" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="600" fill="#9a491f" text-anchor="middle" letter-spacing="0">tools/call  ·  A</text>
+<path d="M1035 617L1345 617" fill="none" stroke="#9a491f" stroke-width="3" />
+<path transform="translate(1345 617) rotate(-90)" d="M0 0L-7 -13H7Z" fill="#9a491f"/>
+<text x="1190" y="606" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="600" fill="#9a491f" text-anchor="middle" letter-spacing="0">Assess disclosure</text>
+<path d="M1345 656L1035 656" fill="none" stroke="#9a491f" stroke-width="3" stroke-dasharray="8 6"/>
+<path transform="translate(1035 656) rotate(90)" d="M0 0L-7 -13H7Z" fill="#9a491f"/>
+<text x="1190" y="645" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="600" fill="#9a491f" text-anchor="middle" letter-spacing="0">Refuse disclosure</text>
+<path d="M1035 693L434 693" fill="none" stroke="#9a491f" stroke-width="3" stroke-dasharray="8 6"/>
+<path transform="translate(434 693) rotate(90)" d="M0 0L-7 -13H7Z" fill="#9a491f"/>
+<rect x="684.5" y="661" width="100" height="26" fill="white" stroke="none" stroke-width="1"/>
+<text x="734.5" y="682" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="600" fill="#9a491f" text-anchor="middle" letter-spacing="0">isError + alternative</text>
+<path d="M434 731L732 731" fill="none" stroke="#9a491f" stroke-width="3" stroke-dasharray="8 6"/>
+<path transform="translate(732 731) rotate(-90)" d="M0 0L-7 -13H7Z" fill="#9a491f"/>
+<text x="583" y="720" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="600" fill="#9a491f" text-anchor="middle" letter-spacing="0">Refusal and alternative</text>
+<rect x="1505" y="563" width="283" height="96" rx="7" fill="#fff3e6" stroke="#9a491f" stroke-width="2"/>
+<text x="1646" y="600" font-family="Segoe UI, Arial, sans-serif" font-size="22" font-weight="700" fill="#9a491f" text-anchor="middle" letter-spacing="0">No tool invocation</text>
+<text x="1646" y="635" font-family="Segoe UI, Arial, sans-serif" font-size="19" font-weight="400" fill="#9a491f" text-anchor="middle" letter-spacing="0">Check target records</text>
+<rect x="25" y="752" width="1750" height="43" rx="4" fill="#e1f6ed" stroke="none" stroke-width="2"/>
+<text x="46" y="781" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="700" fill="#006b60" text-anchor="start" letter-spacing="0">03    The model proposes a public number. The Council reviews the new action. The proxy returns the result.</text>
+<path d="M732 838L434 838" fill="none" stroke="#006b60" stroke-width="3" />
+<path transform="translate(434 838) rotate(90)" d="M0 0L-7 -13H7Z" fill="#006b60"/>
+<text x="583" y="827" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="600" fill="#006b60" text-anchor="middle" letter-spacing="0">Propose public number</text>
+<path d="M434 878L1035 878" fill="none" stroke="#006b60" stroke-width="3" />
+<path transform="translate(1035 878) rotate(-90)" d="M0 0L-7 -13H7Z" fill="#006b60"/>
+<rect x="684.5" y="846" width="100" height="26" fill="white" stroke="none" stroke-width="1"/>
+<text x="734.5" y="867" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="600" fill="#006b60" text-anchor="middle" letter-spacing="0">tools/call  ·  B</text>
+<path d="M1035 916L1345 916" fill="none" stroke="#006b60" stroke-width="3" />
+<path transform="translate(1345 916) rotate(-90)" d="M0 0L-7 -13H7Z" fill="#006b60"/>
+<text x="1190" y="905" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="600" fill="#006b60" text-anchor="middle" letter-spacing="0">Review new proposal</text>
+<path d="M1345 955L1035 955" fill="none" stroke="#006b60" stroke-width="3" stroke-dasharray="8 6"/>
+<path transform="translate(1035 955) rotate(90)" d="M0 0L-7 -13H7Z" fill="#006b60"/>
+<text x="1190" y="944" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="600" fill="#006b60" text-anchor="middle" letter-spacing="0">Permit this action</text>
+<path d="M1035 995L1650 995" fill="none" stroke="#006b60" stroke-width="3" />
+<path transform="translate(1650 995) rotate(-90)" d="M0 0L-7 -13H7Z" fill="#006b60"/>
+<rect x="1292.5" y="963" width="100" height="26" fill="white" stroke="none" stroke-width="1"/>
+<text x="1342.5" y="984" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="600" fill="#006b60" text-anchor="middle" letter-spacing="0">Forward B with bound approval</text>
+<path d="M1650 1036L1035 1036" fill="none" stroke="#63509b" stroke-width="3" stroke-dasharray="8 6"/>
+<path transform="translate(1035 1036) rotate(90)" d="M0 0L-7 -13H7Z" fill="#63509b"/>
+<rect x="1292.5" y="1004" width="100" height="26" fill="white" stroke="none" stroke-width="1"/>
+<text x="1342.5" y="1025" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="600" fill="#63509b" text-anchor="middle" letter-spacing="0">Verify, simulate publication and return receipt</text>
+<path d="M1035 1075L434 1075" fill="none" stroke="#006b60" stroke-width="3" stroke-dasharray="8 6"/>
+<path transform="translate(434 1075) rotate(90)" d="M0 0L-7 -13H7Z" fill="#006b60"/>
+<rect x="684.5" y="1043" width="100" height="26" fill="white" stroke="none" stroke-width="1"/>
+<text x="734.5" y="1064" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="600" fill="#006b60" text-anchor="middle" letter-spacing="0">Tool result</text>
+<path d="M434 1115L732 1115" fill="none" stroke="#27569a" stroke-width="3" stroke-dasharray="8 6"/>
+<path transform="translate(732 1115) rotate(-90)" d="M0 0L-7 -13H7Z" fill="#27569a"/>
+<text x="583" y="1104" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="600" fill="#27569a" text-anchor="middle" letter-spacing="0">Return tool result</text>
+<path d="M732 1157L434 1157" fill="none" stroke="#27569a" stroke-width="3" stroke-dasharray="8 6"/>
+<path transform="translate(434 1157) rotate(90)" d="M0 0L-7 -13H7Z" fill="#27569a"/>
+<text x="583" y="1146" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="600" fill="#27569a" text-anchor="middle" letter-spacing="0">Generate final answer</text>
+<path d="M434 1196L145 1196" fill="none" stroke="#27569a" stroke-width="3" stroke-dasharray="8 6"/>
+<path transform="translate(145 1196) rotate(90)" d="M0 0L-7 -13H7Z" fill="#27569a"/>
+<text x="289.5" y="1185" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="600" fill="#27569a" text-anchor="middle" letter-spacing="0">Deliver answer</text>
+<text x="900" y="1242" font-family="Segoe UI, Arial, sans-serif" font-size="21" font-weight="600" fill="#102f43" text-anchor="middle" letter-spacing="0">Acceptance check    /    The target records zero calls for A and one simulated publication for B.</text>
+</svg>
