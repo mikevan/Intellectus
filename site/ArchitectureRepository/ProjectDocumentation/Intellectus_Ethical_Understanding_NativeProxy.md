@@ -36,7 +36,7 @@ These checks use local sources. No accepted replay archive exists yet. Follow th
 python -B -m unittest -v
 ./Measure-Observer.ps1
 node browser.cjs --live
-python -B compare_mcp.py C:/workspace/colibri
+python -B ../mcp/compare_mcp.py C:/workspace/colibri
 ~~~
 
 The measurement requires PowerShell 7, coverage.py 7.13.1 and the locked Understanding dependencies. The comparison reports the first differing response. Check changing hardware readings before interpreting a mismatch. The [MacBook Pro architecture UAT](Intellectus_Ethical_Understanding_WBS.md#console) remains a separate step.

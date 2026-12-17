@@ -1,6 +1,6 @@
 # Local MCP deployment
 
-The default console starts a separate stdio server and connects it to the installed Colibri MCP server. To use the standalone server in a local MCP host, set KARAF_HOME, start the configured Qwen service and register the command `python -B IntellectusRuntime/observation/mcp_proxy.py` from the repository root. Only register the proxy in that host. The server defaults to offline. Use `--online` only when network operations are intended. The reference launcher's connectivity check supplies this flag automatically. No external model SDK is required.
+The default console starts a separate stdio server and connects it to the installed Colibri MCP server. To use the standalone server in a local MCP host, set KARAF_HOME, start the configured Qwen service and register the command `python -B IntellectusRuntime/mcp/mcp_proxy.py` from the repository root. Only register the proxy in that host. The server defaults to offline. Use `--online` only when network operations are intended. The reference launcher's connectivity check supplies this flag automatically. No external model SDK is required.
 
 The supported interface is the MCP tools subset over stdio. It negotiates initialization, lists tools, refreshes the catalog and forwards approved calls and target results. Names must be unique across servers. Clients refresh with tools/list. Discovery does not imply authority. Unmapped tools remain visible but cannot execute. A backend application that independently registers another route could bypass this deployment. Colibri's unmodified target does not independently validate signed tokens. This is not OS containment.
 
@@ -30,34 +30,34 @@ Intellectus checks actions at the host that executes them. A model requests a to
 
 ## Model boundary
 
-[model_api.py](model_api.py) defines the common text and function-calling contract. A provider implements `model_id` and `stream(history, tools)`. The provider receives ordered Turn objects and the current Tool definitions. It yields text fragments and complete Call objects. A normal return confirms completion. On truncation, malformed data or interruption, raise an error. The host will not dispatch partial calls.
+[model_api.py](../host/model_api.py) defines the common text and function-calling contract. A provider implements `model_id` and `stream(history, tools)`. The provider receives ordered Turn objects and the current Tool definitions. It yields text fragments and complete Call objects. A normal return confirms completion. On truncation, malformed data or interruption, raise an error. The host will not dispatch partial calls.
 
 - A Tool holds the native name, description and parameter schema.
 - A Call holds its correlation ID, name and argument text. Preserve the ID when returning the result. Providers without IDs must assign stable IDs within the turn and translate them on the way back.
 - A Turn carries role, text, calls and, for a result, the call ID and failure flag. Keep provider-specific state such as signatures or continuation tokens in the adapter, scoped to one run. A stateful adapter must be replaced or explicitly reset when starting another run.
-- [model_session.py](model_session.py) converts the host’s existing transcript and current catalog at each request. It buffers calls until the response ends cleanly. Its optional text callback is for trusted host code only. The browser receives the observer’s restricted projection.
+- [model_session.py](../host/model_session.py) converts the host’s existing transcript and current catalog at each request. It buffers calls until the response ends cleanly. Its optional text callback is for trusted host code only. The browser receives the observer’s restricted projection.
 
-[Colibri](colibri.py) implements this contract for local Qwen using streamed chat completions. The adapter assembles indexed fragments, checks the responding model and terminal status, and closes the connection on failure. The fixed-choice control retains a separate nonstreaming Colibri client.
+[Colibri](../host/colibri.py) implements this contract for local Qwen using streamed chat completions. The adapter assembles indexed fragments, checks the responding model and terminal status, and closes the connection on failure. The fixed-choice control retains a separate nonstreaming Colibri client.
 
 ~~~python
-from colibri import Colibri
-from console import Console
+from IntellectusRuntime.host.colibri import Colibri
+from IntellectusRuntime.observation.console import Console
 
 with Console(8765, provider=Colibri(model_id="intellectus-qwen36", port=8000)) as app:
     app.serve_forever()
 ~~~
 
-The console defaults to this adapter. A different local implementation can be injected without changing Council logic or dispatch. The offline LocalModel in [test_tool_proxy.py](test_tool_proxy.py) shows a second implementation. OpenAI, Anthropic and Ollama would each need a tested adapter for their own request format and tool results. Provider-specific features outside text and function calls, such as hosted tools executing inside a provider, are outside this contract. Do not send protected prompts to external services. No cloud adapter or account is configured here.
+The console defaults to this adapter. A different local implementation can be injected without changing Council logic or dispatch. The offline LocalModel in [test_tool_proxy.py](../observation/test_tool_proxy.py) shows a second implementation. OpenAI, Anthropic and Ollama would each need a tested adapter for their own request format and tool results. Provider-specific features outside text and function calls, such as hosted tools executing inside a provider, are outside this contract. Do not send protected prompts to external services. No cloud adapter or account is configured here.
 
 ## Tool boundary
 
-[tool_proxy.py](tool_proxy.py) takes the original dispatch callback from the trusted host. The host retains ownership of discovery and schema validation. The proxy snapshots argument values before Council review, binds their canonical encoding and the call ID to a single-use approval, and checks the evidence revision and expiry at execution. The remaining binding includes the caller, action, target, tool name, sequence and Council version. A blocked call returns a structured decision with a next step.
+[tool_proxy.py](../review/tool_proxy.py) takes the original dispatch callback from the trusted host. The host retains ownership of discovery and schema validation. The proxy snapshots argument values before Council review, binds their canonical encoding and the call ID to a single-use approval, and checks the evidence revision and expiry at execution. The remaining binding includes the caller, action, target, tool name, sequence and Council version. A blocked call returns a structured decision with a next step.
 
 For ordinary synchronous tools, use the following pattern at the dispatch point. The host supplies the resolver and the dispatcher. Do not derive the resolver’s safety judgment from a model assertion.
 
 ~~~python
-from proxy import Proxy
-from tool_proxy import Blocked, ToolProxy
+from IntellectusRuntime.review.proxy import Proxy
+from IntellectusRuntime.review.tool_proxy import Blocked, ToolProxy
 
 def intercept(host, model_id, resolve):
     guard = ToolProxy(Proxy("enforce", model_id, specialist_model=dict(id=model_id, port=8000)), resolve)
@@ -80,10 +80,10 @@ def intercept(host, model_id, resolve):
 
 ## Verification and limits
 
-Run the [observer checks](README.md#verify) from the observation directory. With an existing local Colibri source checkout, also run the following.
+Run the [observer checks](../observation/README.md#verify) from the observation directory. With an existing local Colibri source checkout, also run the following.
 
 ~~~powershell
-python -B compare_mcp.py C:/workspace/colibri
+python -B ../mcp/compare_mcp.py C:/workspace/colibri
 ./Measure-Observer.ps1
 ~~~
 

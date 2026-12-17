@@ -2,7 +2,7 @@
 from copy import deepcopy
 from itertools import count
 
-from tool_proxy import Blocked, ToolProxy
+from IntellectusRuntime.review.tool_proxy import Blocked, ToolProxy
 
 
 def attach(server, policy, resolve, notify=None):

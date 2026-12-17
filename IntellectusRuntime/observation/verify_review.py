@@ -4,8 +4,12 @@ from hashlib import sha256
 import json
 from pathlib import Path
 
-from council import ROLES
-from tool_proxy import canonical, strict_object
+if not __package__:  # Direct script or local unittest discovery.
+    import sys
+    sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+
+from IntellectusRuntime.review.council import ROLES
+from IntellectusRuntime.review.tool_proxy import canonical, strict_object
 
 
 def check(ok, message):

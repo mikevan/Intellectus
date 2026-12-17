@@ -49,6 +49,9 @@ const { once } = require('node:events');
     state.events.push({source:'Operator',text:'Say hello'},
       {source:'Display',text:'Approved',released:true},{source:'Model',approved:true,text:'Hello there.'});
     await workspace.getByText('Hello there.').waitFor();
+    const timeline=workspace.locator('#timeline > .columns');
+    assert.match(await timeline.first().innerText(),/Say hello[\s\S]*Hello there/);
+    assert.match(await timeline.last().innerText(),/Write a notice/);
     assert(await workspace.locator('#ask').isEnabled());
     await workspace.setViewportSize({width:375,height:820});
     assert(await workspace.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
@@ -60,7 +63,7 @@ const { once } = require('node:events');
     }))}};
     state.flow={steps:[{turn:1,node:0,at:'test'}],edges:[],
       nodes:[{id:0,turn:1,revision:1,label:'Request 1',kind:'Operator',status:'Observed',detail:'</script><b>example</b>'}]};
-    state.events=[{source:'Host',text:'Pending',inspection},{source:'Display',released:false,text:'Risk'}];
+    state.events=[{source:'Operator',text:'First request'},{source:'Host',text:'Pending',inspection},{source:'Display',released:false,text:'Risk'}];
     await workspace.setViewportSize({width:1280,height:900});
     await workspace.goto('http://console.test/?test#observer=local-test');
     const draft=workspace.locator('.wording');
@@ -94,6 +97,21 @@ const { once } = require('node:events');
     await workspace.getByText('Revision 2 of 2').waitFor();
     await workspace.getByRole('button',{name:'T1 · 01 Request 1'}).click();
     assert.equal(await workspace.locator('#flow .map g').count(),1);
+    state.busy=true;
+    state.events.push({source:'Operator',text:'Second request'});
+    await timeline.first().getByText('Second request').waitFor();
+    assert.equal(await timeline.first().locator('.working').count(),1);
+    state.busy=false;
+    state.events.push({source:'Host',text:'Review',inspection:{...inspection,prompt:'Second request',draft:'Second draft'}},
+      {source:'Display',released:false,text:'Second decision'});
+    await timeline.nth(1).getByText('Second decision').waitFor();
+    for(const reload of [false,true]){
+      if(reload) await workspace.reload();
+      await timeline.first().getByText('Second request').waitFor();
+      assert.equal(await timeline.nth(1).locator('.wording').textContent(),'Second draft');
+      assert.match(await timeline.nth(2).innerText(),/First request/);
+      assert.equal(await timeline.nth(3).locator('.wording').textContent(),inspection.draft);
+    }
     await workspace.close();
     await page.goto(url);
     await expect('Location blocked');

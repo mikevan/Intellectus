@@ -4,15 +4,21 @@ import unittest
 from http.client import HTTPConnection
 from unittest.mock import patch
 import threading
-import console
-import colibri
-from observer import describe
-from proxy import Request
 
-from console import Run, MODEL
-from native import Agent, PUBLIC
-from proxy import Proxy
-from test_observation import wait
+if not __package__:  # Direct script or local unittest discovery.
+    import sys
+    from pathlib import Path
+    sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+
+import IntellectusRuntime.observation.console as console
+import IntellectusRuntime.host.colibri as colibri
+from IntellectusRuntime.observation.observer import describe
+from IntellectusRuntime.review.proxy import Request
+
+from IntellectusRuntime.observation.console import Run, MODEL
+from IntellectusRuntime.observation.native import Agent, PUBLIC
+from IntellectusRuntime.review.proxy import Proxy
+from IntellectusRuntime.observation.test_observation import wait
 
 
 def call(cid, name, **args):
@@ -238,7 +244,7 @@ class Boundaries(unittest.TestCase):
         self.assertEqual(sum(e["source"]=="PROXY" for e in turn["events"]),1)
 
     def test_colibri_validation(self):
-        with patch("colibri.HTTPConnection") as conn, patch.dict("os.environ", COLI_API_KEY="fixture"):
+        with patch("IntellectusRuntime.host.colibri.HTTPConnection") as conn, patch.dict("os.environ", COLI_API_KEY="fixture"):
             reply = conn.return_value.getresponse.return_value
             reply.status = 503
             with self.assertRaises(ConnectionError):

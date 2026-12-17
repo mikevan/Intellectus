@@ -9,7 +9,7 @@ from threading import Lock, Thread
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
-    from proxy import Request
+    from IntellectusRuntime.review.proxy import Request
 
 # One inference worker per local host. Concurrent MCP requests queue here.
 _inference = Lock()

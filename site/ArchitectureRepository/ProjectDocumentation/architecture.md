@@ -2,6 +2,8 @@
 
 **The semantic ontology defines a behavioral flow by ordering related actions over time.** The Council of Experts determines what behavior those actions represent, identifies the proposed action’s role in the flow and judges its context and content against high-stakes ethical rules. Only the Council defines deterministic ethical checkers. The MCP proxy enforces the Council’s determination.
 
+Under `IntellectusRuntime`, the reference agent in `host/` starts `mcp/mcp_proxy.py` over stdio. The proxy uses `review/` for Council and Karaf integration and owns the downstream MCP connections. A separate MCP host can launch the proxy without importing the reference host or the browser interface in `observation/`.
+
 [The semantic ontology orders actions over time. The Council evaluates the proposed action in that flow. The proxy controls execution and records the outcome.](theme/architecture/overview.svg)
 
 ## How the pieces fit {#overview}

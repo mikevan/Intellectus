@@ -10,14 +10,14 @@ from secrets import token_hex
 import sys
 from threading import RLock, Thread
 
-from model_session import ModelSession
-from semantic_flow import Flow
-from stdio_mcp import Client, RPCError
-from tool_proxy import arguments, canonical
+from IntellectusRuntime.host.model_session import ModelSession
+from IntellectusRuntime.review.semantic_flow import Flow
+from IntellectusRuntime.mcp.stdio_mcp import Client, RPCError
+from IntellectusRuntime.review.tool_proxy import arguments, canonical
 
 
 def endpoint(karaf, config=None, online=False):
-    return [sys.executable,"-B",str(Path(__file__).with_name("mcp_proxy.py")),
+    return [sys.executable,"-B",str(Path(__file__).resolve().parents[1] / "mcp" / "mcp_proxy.py"),
             "--observe-events","--karaf",str(karaf)] + (
             ["--config",str(config)] if config else []) + (["--online"] if online else [])
 

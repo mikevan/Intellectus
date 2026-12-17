@@ -2,9 +2,14 @@
 import argparse
 import json
 from pathlib import Path
-from semantic_flow import from_review
-from verify_review import verify
-from tool_proxy import strict_object
+
+if not __package__:  # Direct script or local unittest discovery.
+    import sys
+    sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+
+from IntellectusRuntime.review.semantic_flow import from_review
+from IntellectusRuntime.observation.verify_review import verify
+from IntellectusRuntime.review.tool_proxy import strict_object
 
 
 def report(review):

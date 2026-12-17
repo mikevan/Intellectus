@@ -5,7 +5,7 @@ from subprocess import PIPE, Popen
 from threading import Thread
 from time import monotonic
 
-from tool_proxy import strict_object
+from IntellectusRuntime.review.tool_proxy import strict_object
 
 VERSION = "2025-06-18"
 

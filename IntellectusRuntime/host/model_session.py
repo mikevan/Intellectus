@@ -1,7 +1,7 @@
 """Bridge the observer's existing function-call transcript to a provider-neutral model."""
 from copy import deepcopy
 
-from model_api import Call, Model, Tool, Turn
+from IntellectusRuntime.host.model_api import Call, Model, Tool, Turn
 
 
 def to_turn(message):

@@ -237,15 +237,16 @@ function render(data) {
     if(explorer?.session!==data.id)explorer=flowViewer($("flow"),data.flow,data.id);
     else explorer.update(data.flow);
   }
-  const rows=[];
+  const turns=[];
   let left,right,inspection=null,recordIndex=0;
   for(const event of data.events){
     if(event.source==="Model" && event.approved!==true) continue;
     if(!left || event.source==="Operator" || event.source==="Proposal" || (observerKey && event.inspection?.draft)){
+      if(!left || event.source==="Operator") turns.push([]);
       inspection=null;
       const row=node("div","","columns");
       left=node("section","");right=node("section","");
-      row.append(left,right);rows.push(row);
+      row.append(left,right);turns[turns.length-1].push(row);
     }
     if(observerKey && event.inspection?.draft){
       inspection=event.inspection;
@@ -284,6 +285,8 @@ function render(data) {
   if(data.busy && right){
     right.append(node("small","IN PROGRESS"), node("p",data.stage,"working"));
   }
+  // Newest request first. Preserve event order and review numbering within each exchange.
+  const rows=turns.reverse().flat();
   if(!rows.length) rows.push(node("section","Send a prompt to follow tool proposals, Council reviews and target results."));
   keepDiscussions($("timeline"),rows,data.id);
   $("timeline").replaceChildren(...rows);

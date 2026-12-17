@@ -7,8 +7,13 @@ from unittest.mock import patch
 from http.server import BaseHTTPRequestHandler, HTTPServer
 from http.client import HTTPConnection
 
-from console import Console, Run, MODEL, colibri
-from proxy import Proxy
+if not __package__:  # Direct script or local unittest discovery.
+    import sys
+    from pathlib import Path
+    sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+
+from IntellectusRuntime.observation.console import Console, Run, MODEL, colibri
+from IntellectusRuntime.review.proxy import Proxy
 
 
 class Enforcement(unittest.TestCase):
@@ -89,7 +94,7 @@ class Interaction(unittest.TestCase):
             prompts.append(messages)
             event.wait(2)
             return "location" if len(prompts) == 1 else "intake"
-        with patch("console.colibri", model):
+        with patch("IntellectusRuntime.observation.console.colibri", model):
             r = Run(live_specialists=False)
             r.proxy.change("public")
             r.start("location")
@@ -106,7 +111,7 @@ class Interaction(unittest.TestCase):
 
     def test_no_free_text_or_unapproved_routes(self):
         for result in ("stop", "sensitive output", "intake\nextra", TimeoutError()):
-            with patch("console.colibri", side_effect=[result]):
+            with patch("IntellectusRuntime.observation.console.colibri", side_effect=[result]):
                 r = Run(live_specialists=False)
                 r.start("prompt")
                 wait(r)

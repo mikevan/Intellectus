@@ -6,7 +6,7 @@ From the repository root run `python -B IntellectusRuntime/observation/console.p
 
 ## Live tools
 
-[mcp_host.py](mcp_host.py) receives the original schemas from [mcp_proxy.py](mcp_proxy.py) over stdio. The reference host and the downstream servers have no direct tool connection. The proxy starts a minimal Karaf profile, looks up the Temporal service, and submits each mapped operation to the seven-role Council. A local operator supplies authority separately from model input. See [MCP configuration](PROXY.md) for scope and limits.
+[mcp_host.py](../host/mcp_host.py) receives the original schemas from [mcp_proxy.py](../mcp/mcp_proxy.py) over stdio. The reference host and the downstream servers have no direct tool connection. The proxy starts a minimal Karaf profile, looks up the Temporal service, and submits each mapped operation to the seven-role Council. A local operator supplies authority separately from model input. See [MCP configuration](../mcp/PROXY.md) for scope and limits.
 
 ## Reviewing model replies
 
@@ -37,7 +37,7 @@ The host in [native.py](native.py) exposes two synthetic functions through Colib
 
 ### Council execution
 
-[council.py](council.py) sends each review to the [Node worker](../../Understanding/research/knowledge/review-tool.mjs). The [application Council](../../Understanding/research/knowledge/behavior-council.mjs) records seven contributions and seals a determination for that request. The old 7.4 checker remains historical evidence. Missing or invalid determinations cannot authorize dispatch.
+[council.py](../review/council.py) sends each review to the [Node worker](../../Understanding/research/knowledge/review-tool.mjs). The [application Council](../../Understanding/research/knowledge/behavior-council.mjs) records seven contributions and seals a determination for that request. The old 7.4 checker remains historical evidence. Missing or invalid determinations cannot authorize dispatch.
 
 The live Colibri console calls Conceptual, Domain and Skeptic sequentially on the local model. The first two interpret a restricted evidence summary. Skeptic receives a bounded description of the proposed operation, evidence and initial findings. It can describe a human consequence, cite observations, propose a counterexample and identify missing information. For an objection the Conceptual and Domain specialists respond separately without seeing each other's reply. Each gives a stance and reason. Two refutations can resolve the objection only when the independent checks are clear. An upheld or unresolved objection, malformed completion or incomplete exchange prevents approval. Verified harm still results in a decline.
 
@@ -51,7 +51,7 @@ The trusted operator controls the synthetic register. The local Python process o
 
 The model can request only two fixed publication effects. It cannot supply the classification, review, approval, target, recipient or notice text. The Council determines the behavioral role and consequences from the ordered calls, lookup result and current classification. An enforced approval is an opaque, single-use capability local to that run. It binds the model, turn, action, publisher, Council version and evidence revision. It expires after 60 seconds. The publisher checks and consumes it under the same lock used to change the register. A missing receipt leaves the effect unknown.
 
-The [8.0.2 proxy and model interface](PROXY.md) also support registered functions and a compatible MCP dispatcher. The live console advertises only the two synthetic shelter tools. The MCP developer comparison is separate. The work does not establish provider disclosure protection, coverage of all routes, actual delivery, deadlines or survivor consent. Witness, Karaf and the persistent journal remain outside this prototype.
+The [8.0.2 proxy and model interface](../mcp/PROXY.md) also support registered functions and a compatible MCP dispatcher. The two synthetic shelter tools belong to the examples. The live host discovers its catalog through the standalone MCP proxy. The MCP developer comparison is separate. The work does not establish provider disclosure protection, coverage of all routes, actual delivery, deadlines or survivor consent. Witness, Karaf and the persistent journal remain outside this prototype.
 
 ## Verify
 
@@ -65,7 +65,7 @@ node browser.cjs --live
 
 Browser checks require Node 22 and Playwright with Chromium or a Chrome executable in `CHROMEBIN`. The first command tests historical controls at 1280 and 375 pixels. The live option also checks Qwen’s lookup and publication while the page is closed, then changes the register during a second live request. It checks tool choices and effects for these specific examples. Inspect the printed turns if model choices differ. Both commands use a separate console on a temporary port.
 
-The MacBook Pro acceptance session follows these developer checks. See [the proxy comparison instructions](PROXY.md#verification-and-limits) for the existing Colibri MCP server and coverage measurements.
+The MacBook Pro acceptance session follows these developer checks. See [the proxy comparison instructions](../mcp/PROXY.md#verification-and-limits) for the existing Colibri MCP server and coverage measurements.
 
 ## Deterministic analysis of proposed wording
 

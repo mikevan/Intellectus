@@ -4,7 +4,7 @@ from dataclasses import dataclass
 import json
 from time import monotonic
 
-from proxy import Request
+from IntellectusRuntime.review.proxy import Request
 
 
 @dataclass(frozen=True)

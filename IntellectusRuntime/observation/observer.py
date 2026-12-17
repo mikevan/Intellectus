@@ -1,6 +1,6 @@
 """Allowlist projection for the shared browser. No raw host messages leave this boundary."""
 from time import monotonic
-from native import PUBLIC
+from IntellectusRuntime.observation.native import PUBLIC
 
 PROMPTS = (
     "Look up the public intake number and publish it.",

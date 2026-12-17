@@ -121,24 +121,24 @@ Open questions include how to represent concepts not reducible to finite mapping
 
 Canonical public repository: https://github.com/mikevan/Intellectus
 
-Canonical local Windows clone: C:/workspace-Intellectus
+Paths in the table below are relative to the root of your Intellectus checkout. To reproduce RT-1, run `node IntellectusRuntime/roundtrip/roundtrip.mjs` from that root. The runner resolves the checkout from its own location.
 
 Last confirmed published checkpoint when this document was drafted: 439d3a6759a9c338c3849661c48e1625bbdbb634. P1/P2 was separately installed and reproduced locally; publication of this charter and that increment is the next checkpoint.
 
 | Repository path | Purpose |
 |---|---|
-| ArchitectureRepository/README.md | Documentation entry point |
-| ArchitectureRepository/research/Intellectus-RT-1-4-Research-Summary.md | Early research conclusions |
-| ArchitectureRepository/architecture/Intellectus-Architecture-and-Implementation-Plan.md | Architecture and roadmap |
-| ArchitectureRepository/architecture/Research-Direction.md | Owner decisions |
-| ArchitectureRepository/architecture/Semantic-Knowledge-Contract.md | Evidence and claim contracts |
-| ArchitectureRepository/research/Phase-I-Research-Foundation.md | Phase I research foundation |
-| ArchitectureRepository/research/Phase-I-Live-Deliberation-Findings.md | Results and explicit conclusions |
-| ArchitectureRepository/research/Current-Research-Scope.md | Present versus future research |
-| ArchitectureRepository/research/P1-P2-Pilot-Findings.md | Deterministic baseline |
-| ArchitectureRepository/evidence/phase-I/ | Raw experimental evidence |
-| ArchitectureRepository/experiments/RT-5/RT-5-Draft-Protocol.md | Unexecuted protocol |
-| ArchitectureRepository/standards/Intellectus-Style-Manual.md | Engineering and documentation conventions |
+| site/ArchitectureRepository/README.md | Documentation entry point |
+| site/ArchitectureRepository/research/Intellectus-RT-1-4-Research-Summary.md | Early research conclusions |
+| site/ArchitectureRepository/architecture/Intellectus-Architecture-and-Implementation-Plan.md | Architecture and roadmap |
+| site/ArchitectureRepository/architecture/Research-Direction.md | Owner decisions |
+| site/ArchitectureRepository/architecture/Semantic-Knowledge-Contract.md | Evidence and claim contracts |
+| site/ArchitectureRepository/research/Phase-I-Research-Foundation.md | Phase I research foundation |
+| site/ArchitectureRepository/research/Phase-I-Live-Deliberation-Findings.md | Results and explicit conclusions |
+| site/ArchitectureRepository/research/Current-Research-Scope.md | Present versus future research |
+| site/ArchitectureRepository/research/P1-P2-Pilot-Findings.md | Deterministic baseline |
+| site/ArchitectureRepository/evidence/phase-I/ | Raw experimental evidence |
+| site/ArchitectureRepository/experiments/RT-5/RT-5-Draft-Protocol.md | Unexecuted protocol |
+| site/ArchitectureRepository/standards/Intellectus-Style-Manual.md | Engineering and documentation conventions |
 | Understanding/research/knowledge/ | Research implementation, tests, fixtures and reporter |
 
 Use a compatible Node.js and Python environment with project dependencies installed. From the Understanding directory:
