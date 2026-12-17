@@ -2,9 +2,9 @@
 import json
 from time import monotonic
 
-from model_session import ModelSession
-from tool_proxy import Blocked, Scope, ToolProxy, arguments
-from proxy import Request
+from IntellectusRuntime.host.model_session import ModelSession
+from IntellectusRuntime.review.tool_proxy import Blocked, Scope, ToolProxy, arguments
+from IntellectusRuntime.review.proxy import Request
 
 PUBLIC = "202-555-0142"
 TOOLS = [

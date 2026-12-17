@@ -1,6 +1,6 @@
 # Intellectus Runtime 0.3.5
 
-For the local Qwen experiment, see the [observation console and action proxy](observation/README.md). The reference host connects through the standalone MCP proxy to the local Karaf Temporal service and Council. The optional examples use an in-memory publisher.
+For the local Qwen experiment, see the [observation console](observation/README.md) and [standalone MCP proxy](mcp/PROXY.md). The reference host connects through the standalone MCP proxy to the local Karaf Temporal service and Council. The optional examples use an in-memory publisher.
 
 Karaf hosts the integrated runtime. The OSGi API exports LinguisticAdapter and SemanticService. Language providers use the language property. Semantic providers use contract=1 and engine=decision, temporal, composition, causal, simulation, alternatives, outcomes or council. Each service is a separate bundle. The KnowledgeStore service stores write-once documents in its bundle data directory. The optional journal probe is a test fixture.
 

@@ -6,12 +6,15 @@ import os
 from pathlib import Path
 import sys
 
-from colibri import MODEL
-from proxy import Proxy, Request
+if not __package__:  # Direct script or local unittest discovery.
+    sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+
+from IntellectusRuntime.settings import MODEL
+from IntellectusRuntime.review.proxy import Proxy, Request
 from hashlib import sha256
-from stdio_mcp import Client, RPCError, VERSION, encode
-from temporal import Temporal
-from tool_proxy import ToolProxy, Blocked, Scope, canonical, strict_object
+from IntellectusRuntime.mcp.stdio_mcp import Client, RPCError, VERSION, encode
+from IntellectusRuntime.review.temporal import Temporal
+from IntellectusRuntime.review.tool_proxy import ToolProxy, Blocked, Scope, canonical, strict_object
 
 # Descriptions of effects from the installed Colibri server contract, not grants.
 COLIBRI = {

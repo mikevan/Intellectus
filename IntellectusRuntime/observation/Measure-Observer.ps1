@@ -4,12 +4,16 @@ $root = (Resolve-Path "$PSScriptRoot/../..").Path
 $measure = Join-Path $root 'site/ArchitectureRepository/evidence/wbs-7.4/revision'
 $out = New-Item -ItemType Directory -Path (Join-Path $env:TEMP ('ix-density-' + [guid]::NewGuid()))
 $oldCoverage = $env:COVERAGE_FILE
-Push-Location $PSScriptRoot
+Push-Location $root
 try {
     $env:COVERAGE_FILE = Join-Path $out 'lines'
-    python -B -m coverage run --rcfile="$measure/coverage.ini" -m unittest
+    python -B -m coverage run --rcfile="$measure/coverage.ini" -m unittest discover -s IntellectusRuntime -t .
     if ($LASTEXITCODE) { throw 'Backend checks failed' }
-    $files = @('observer.py','native.py','console.py','proxy.py','model_api.py','model_session.py','tool_proxy.py','colibri.py','mcp_bridge.py','comparison.py')
+    $files = @(
+        'observation/observer.py','observation/native.py','observation/console.py',
+        'review/proxy.py','host/model_api.py','host/model_session.py','review/tool_proxy.py',
+        'host/colibri.py','mcp/mcp_bridge.py','observation/comparison.py'
+    ) | ForEach-Object { Join-Path IntellectusRuntime $_ }
     python -B -m coverage json --show-contexts -o "$out/coverage.json" @files
     if ($LASTEXITCODE) { throw 'Coverage export failed' }
     $scorer = Get-Content "$measure/measure.cjs" -Raw
@@ -17,9 +21,10 @@ try {
     $scorer.Replace("const file = 'policy.py';", "const file = process.argv[4];") |
         Set-Content "$out/measure.cjs" -Encoding utf8
     foreach ($file in $files) {
-        node "$out/measure.cjs" $root "$out/coverage.json" $file > "$out/$file.json"
+        $reportPath = Join-Path $out ((Split-Path -Leaf $file) + '.json')
+        node "$out/measure.cjs" $root "$out/coverage.json" $file > $reportPath
         if ($LASTEXITCODE) { throw "DeepTest failed for $file" }
-        $report = (Get-Content "$out/$file.json" -Raw | ConvertFrom-Json).summary
+        $report = (Get-Content $reportPath -Raw | ConvertFrom-Json).summary
         Write-Output "$file  $($report.coveredLines)/$($report.executableLines) lines  $($report.densityPassRate)% density  max complexity $($report.maxComplexity)"
         if ($report.coveredLines * 100 -lt 99 * $report.executableLines -or
             $report.shortLines * 10 -gt $report.scoredLines -or !$report.densityPassRateOk -or

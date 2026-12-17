@@ -5,9 +5,12 @@ import json
 from pathlib import Path
 import sys
 
-from mcp_bridge import attach
-from proxy import Proxy
-from tool_proxy import Scope
+if not __package__:  # Direct script or local unittest discovery.
+    sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+
+from IntellectusRuntime.mcp.mcp_bridge import attach
+from IntellectusRuntime.review.proxy import Proxy
+from IntellectusRuntime.review.tool_proxy import Scope
 
 
 def mapping(name, args, location):

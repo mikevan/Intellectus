@@ -4,8 +4,13 @@ from time import monotonic, sleep
 import unittest
 from unittest.mock import patch
 
-from comparison import Comparison, Example, LOCATION, INTAKE
-from console import Console, Run
+if not __package__:  # Direct script or local unittest discovery.
+    import sys
+    from pathlib import Path
+    sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+
+from IntellectusRuntime.observation.comparison import Comparison, Example, LOCATION, INTAKE
+from IntellectusRuntime.observation.console import Console, Run
 
 
 def finish(pair):

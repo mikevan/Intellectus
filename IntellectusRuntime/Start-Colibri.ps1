@@ -17,6 +17,10 @@ $pythonPath = (Get-Command $Python -CommandType Application | Select-Object -Fir
 $modelPath = (Resolve-Path -LiteralPath $Model).Path
 $enginePath = (Resolve-Path -LiteralPath $Engine).Path
 if (!(Test-Path -LiteralPath $sourceLauncher -PathType Leaf)) { throw 'Expected the Colibri source launcher at c/coli.' }
+if ((Split-Path -Leaf $enginePath) -eq 'colibri.exe' -and
+    (Test-Path -LiteralPath (Join-Path (Split-Path -Parent $enginePath) 'qwen36.exe') -PathType Leaf)) {
+    throw 'For Qwen3.6 use the adjacent qwen36.exe as -Engine. Check COLI_ENGINE before retrying.'
+}
 $shaders = Join-Path (Split-Path -Parent $enginePath) 'shaders'
 if (!(Test-Path -LiteralPath $shaders -PathType Container)) { throw 'The Vulkan engine shaders directory is missing.' }
 $headers = @{}
@@ -60,7 +64,7 @@ $deadline = (Get-Date).AddSeconds(300)
 try {
     do {
         $server.Refresh()
-        if ($server.HasExited) { throw "Colibri exited ($($server.ExitCode)). Logs: $out" }
+        if ($server.HasExited) { throw "Colibri exited before readiness. See $errLog" }
         $catalog = Get-ModelCatalog
         if ($catalog) {
             $instance = $catalog.data | Where-Object id -eq 'intellectus-qwen36'

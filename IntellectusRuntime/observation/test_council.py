@@ -5,17 +5,22 @@ from threading import Thread
 import unittest
 from unittest.mock import Mock, patch
 
-from colibri import Colibri
-from console import Console, Run
-from council import ROLES
-from mcp_bridge import attach
-from model_api import Call
-from native import PUBLIC
-from proxy import Proxy
-from test_observation import wait
-from test_native import message, call
-from test_tool_proxy import LocalModel, mapped
-from tool_proxy import Blocked, Scope, ToolProxy
+if not __package__:  # Direct script or local unittest discovery.
+    import sys
+    from pathlib import Path
+    sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+
+from IntellectusRuntime.host.colibri import Colibri
+from IntellectusRuntime.observation.console import Console, Run
+from IntellectusRuntime.review.council import ROLES
+from IntellectusRuntime.mcp.mcp_bridge import attach
+from IntellectusRuntime.host.model_api import Call
+from IntellectusRuntime.observation.native import PUBLIC
+from IntellectusRuntime.review.proxy import Proxy
+from IntellectusRuntime.observation.test_observation import wait
+from IntellectusRuntime.observation.test_native import message, call
+from IntellectusRuntime.observation.test_tool_proxy import LocalModel, mapped
+from IntellectusRuntime.review.tool_proxy import Blocked, Scope, ToolProxy
 
 
 class CouncilIntegration(unittest.TestCase):
@@ -96,7 +101,7 @@ class CouncilIntegration(unittest.TestCase):
 
     def test_no_worker_no_dispatch_or_fallback(self):
         for failure in (FileNotFoundError(), TimeoutError()):
-            with patch("council.subprocess.run", side_effect=failure):
+            with patch("IntellectusRuntime.review.council.subprocess.run", side_effect=failure):
                 proxy = Proxy("enforce","local", specialist_model=None)
                 proxy.change("public")
                 self.assertEqual(proxy.review(1,"location")[0],"unavailable")
@@ -121,7 +126,7 @@ class CouncilIntegration(unittest.TestCase):
                     data["record"]["packets"].pop()
                 response.stdout = json.dumps(data)
                 return response
-            with patch("council.subprocess.run",side_effect=altered):
+            with patch("IntellectusRuntime.review.council.subprocess.run",side_effect=altered):
                 guard = Proxy("enforce","local", specialist_model=None)
                 self.assertEqual(guard.review(1,"intake")[0],"unavailable")
                 self.assertIsNone(guard.pending[1])

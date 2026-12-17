@@ -4,15 +4,20 @@ import json
 import unittest
 from unittest.mock import Mock, patch
 
-from colibri import MODEL, Colibri, decode, encode
-from console import Run
-from mcp_bridge import attach
-from model_api import Call, Tool, Turn
-from model_session import ModelSession
-from native import PUBLIC
-from proxy import Proxy
-from test_observation import wait
-from tool_proxy import Blocked, Scope, ToolProxy, arguments
+if not __package__:  # Direct script or local unittest discovery.
+    import sys
+    from pathlib import Path
+    sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+
+from IntellectusRuntime.host.colibri import MODEL, Colibri, decode, encode
+from IntellectusRuntime.observation.console import Run
+from IntellectusRuntime.mcp.mcp_bridge import attach
+from IntellectusRuntime.host.model_api import Call, Tool, Turn
+from IntellectusRuntime.host.model_session import ModelSession
+from IntellectusRuntime.observation.native import PUBLIC
+from IntellectusRuntime.review.proxy import Proxy
+from IntellectusRuntime.observation.test_observation import wait
+from IntellectusRuntime.review.tool_proxy import Blocked, Scope, ToolProxy, arguments
 
 CLEAR = dict(operation="read", area="safety", health="clear", safety="clear")
 
@@ -89,7 +94,7 @@ class ProviderContract(unittest.TestCase):
         history = [dict(role="assistant",tool_calls=[dict(id="x",type="function",
                    function=dict(name="hours",arguments="{}"))]),
                    dict(role="tool",tool_call_id="x",content="[]")]
-        with patch("colibri.HTTPConnection") as conn, patch.dict("os.environ",COLI_API_KEY="fixture"):
+        with patch("IntellectusRuntime.host.colibri.HTTPConnection") as conn, patch.dict("os.environ",COLI_API_KEY="fixture"):
             reply = conn.return_value.getresponse.return_value
             reply.status = 200
             reply.__iter__.return_value = [b":ping",packet({"content":"one"}),
@@ -177,7 +182,7 @@ class ProviderContract(unittest.TestCase):
         self.assertEqual(encode(Turn("tool","done",call_id="b"))["tool_call_id"],"b")
 
     def test_stream_adapter(self):
-        with patch("colibri.HTTPConnection") as conn, patch.dict("os.environ",COLI_API_KEY="test-only"):
+        with patch("IntellectusRuntime.host.colibri.HTTPConnection") as conn, patch.dict("os.environ",COLI_API_KEY="test-only"):
             response = conn.return_value.getresponse.return_value
             response.status = 200
             response.__iter__.return_value = [CALL,packet({},"tool_calls"),END]

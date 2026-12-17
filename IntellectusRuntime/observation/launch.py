@@ -11,10 +11,10 @@ import sys
 from time import sleep
 import webbrowser
 
-from colibri import Colibri, MODEL
-from mcp_host import Host, endpoint
-from mcp_proxy import defaults
-from temporal import GSON
+from IntellectusRuntime.host.colibri import Colibri, MODEL
+from IntellectusRuntime.host.mcp_host import Host, endpoint
+from IntellectusRuntime.mcp.mcp_proxy import defaults
+from IntellectusRuntime.review.temporal import GSON
 
 
 def connected():
@@ -48,7 +48,14 @@ def ensure_model():
         return
     script = Path(defaults()["colibri"]["command"][-1]).with_name("coli")
     print("Starting the installed Colibri configuration",flush=True)
-    subprocess.run([sys.executable,script,"start","--background"],check=True,timeout=120)
+    try:
+        subprocess.run([sys.executable,script,"start","--background"],check=True,timeout=120)
+    except (subprocess.SubprocessError, OSError) as exc:
+        raise SystemExit(
+            f"Colibri startup failed ({exc}). Check the Colibri message above. "
+            f"Start {MODEL} on 127.0.0.1:8000 and retry. "
+            "For an existing Windows source installation see IntellectusRuntime/Start-Colibri.ps1."
+        ) from None
     for _ in range(90):
         if running():
             return
@@ -57,7 +64,7 @@ def ensure_model():
 
 
 def serve(args):
-    from console import Console
+    from IntellectusRuntime.observation.console import Console
     online = not args.offline and connected()
     print("Online" if online else "Offline", "· local Qwen only",flush=True)
     home = args.karaf or os.getenv("KARAF_HOME")

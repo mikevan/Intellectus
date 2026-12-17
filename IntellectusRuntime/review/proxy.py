@@ -1,6 +1,6 @@
 """Single-operator, in-process experiment. No external publication capability."""
 from dataclasses import dataclass
-from council import Council, Determination
+from IntellectusRuntime.review.council import Council, Determination
 from secrets import token_urlsafe
 from threading import RLock
 from time import monotonic

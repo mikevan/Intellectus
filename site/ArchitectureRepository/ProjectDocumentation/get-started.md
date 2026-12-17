@@ -8,7 +8,22 @@ Use the source checkout. Install Python 3.10 or later, Node.js 22 or later and J
 
 Extract Apache Karaf 4.4.13 locally, including its system directory and Felix 7.0.5. Set KARAF_HOME to that directory. The launcher compiles the local Java bundles in a temporary directory. It requires Gson 2.11.0 at `.intellectus-local/tools/gson-2.11.0.jar` in the checkout. The expected SHA-256 is `57928d6e5a6edeb2abd3770a8f95ba44dce45f3b23b7a9dc2b309c581552a78b`. Make sure synced files are available offline before disconnecting.
 
+From the repository root, prepare each fresh checkout while connected. The first command installs the locked Node dependencies for the structural encoder. The second fetches the Java dependencies and verifies their checksums. On macOS use npm in place of npm.cmd.
+
+~~~powershell
+npm.cmd ci --prefix Understanding --ignore-scripts --no-audit --no-fund
+python -B IntellectusRuntime/test/dependencies.py
+~~~
+
 ## Start the local system
+
+If Colibri reports that setup did not finish, the console cannot start the model from that saved configuration. For an existing Windows source installation with a Vulkan engine, set COLIBRI_HOME to the source directory containing c/coli, COLIBRI_MODEL_DIR to the Qwen weights directory and COLI_ENGINE to the Qwen engine executable with its adjacent shaders directory. For the Colibri 2.1.0 Windows bundle and Qwen3.6, select `qwen36.exe`. The generic colibri.exe in this bundle expects GLM-5.2. Run the following command from the repository root and wait for Colibri ready before starting the console.
+
+~~~powershell
+.\IntellectusRuntime\Start-Colibri.ps1
+~~~
+
+The console reuses a running server that advertises intellectus-qwen36 on port 8000.
 
 From the repository root run the following command. On systems where Python is called python3, substitute that command.
 

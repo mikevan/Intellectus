@@ -3,9 +3,9 @@ from http.client import HTTPConnection
 import json
 import os
 
-from model_api import Call
+from IntellectusRuntime.host.model_api import Call
 
-MODEL = "intellectus-qwen36"
+from IntellectusRuntime.settings import MODEL
 
 
 def tool_schema(tool):

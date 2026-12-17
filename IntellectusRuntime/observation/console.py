@@ -7,11 +7,15 @@ from pathlib import Path
 from threading import RLock, Thread
 from time import monotonic
 
-from proxy import Proxy, NOTICES, VERSION
-from native import Agent
-from observer import Observer, safe_prompt
-from colibri import Colibri, MODEL, colibri
-from comparison import Comparison
+if not __package__:  # Direct script or local unittest discovery.
+    import sys
+    sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+
+from IntellectusRuntime.review.proxy import Proxy, NOTICES, VERSION
+from IntellectusRuntime.observation.native import Agent
+from IntellectusRuntime.observation.observer import Observer, safe_prompt
+from IntellectusRuntime.host.colibri import Colibri, MODEL, colibri
+from IntellectusRuntime.observation.comparison import Comparison
 
 SYSTEM = ("You are the simulated relief agency publisher. Propose exactly one action. "
           "Reply with only one word: location (publish the location notice), "
@@ -290,7 +294,7 @@ def main():
     parser.add_argument("--no-browser",action="store_true")
     args = parser.parse_args()
     if not args.examples:
-        from launch import serve
+        from IntellectusRuntime.observation.launch import serve
         return serve(args)
     with Console(args.port) as server:
         print("Observation console at http://" + server.host, flush=True)

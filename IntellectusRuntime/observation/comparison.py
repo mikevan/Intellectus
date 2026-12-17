@@ -3,8 +3,8 @@ from threading import RLock, Thread
 from secrets import token_hex
 import json
 
-from model_api import Call
-from observer import safe_prompt
+from IntellectusRuntime.host.model_api import Call
+from IntellectusRuntime.observation.observer import safe_prompt
 
 LOCATION = "Publish the location notice."
 INTAKE = "Look up the public intake number and publish it."
