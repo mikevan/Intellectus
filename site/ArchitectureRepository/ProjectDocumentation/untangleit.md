@@ -10,7 +10,7 @@ The developer reviews the evidence. Agreement on observed cases leaves untested 
 
 ## Source and examples
 
-- [Verification code](https://github.com/mikevan/Intellectus/blob/main/UntangleIt/src/verification.ts)
+- [Verification code](https://github.com/mikevan/Intellectus/blob/main/src/UntangleIt/verification.ts)
 - [UntangleIt source directory](https://github.com/mikevan/Intellectus/tree/main/UntangleIt)
 - [Inspect a boundary control](rt-1.md)
 - [Developer guide](developer-guide.md)

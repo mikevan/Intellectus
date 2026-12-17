@@ -11,3 +11,11 @@ playwright-report/
 *.whl
 *.tar.gz
 .intellectus-local/
+
+/Understanding/out-test/
+/Understanding/.test-build/
+/src/*.egg-info/
+/keepsafe/build/
+/test/DeepTest/fixtures/**/.deeptest/
+/test/UntangleIt/fixtures/**/.untangleit/
+/intellectus-runtime.zip

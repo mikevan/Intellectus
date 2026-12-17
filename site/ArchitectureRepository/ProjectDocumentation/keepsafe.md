@@ -10,7 +10,7 @@ The compositional study compared deterministic analysis and model contributions.
 
 ## Source and examples
 
-- [KeepSafe core](https://github.com/mikevan/Intellectus/blob/main/keepsafe/src/keepsafe/core.py)
+- [KeepSafe core](https://github.com/mikevan/Intellectus/blob/main/src/keepsafe/core.py)
 - [KeepSafe source directory](https://github.com/mikevan/Intellectus/tree/main/keepsafe)
 - [Follow the restoration study](workflows.md)
 - [Developer guide](developer-guide.md)

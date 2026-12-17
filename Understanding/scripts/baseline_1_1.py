@@ -24,15 +24,15 @@ def run(*args, log=None):
 def main():
     print("Python", sys.version.split()[0], "Node", run("node", "-v").strip())
     print(run("node", "node_modules/typescript/bin/tsc", "-v").strip())
-    run("node", "node_modules/typescript/bin/tsc", "--noEmit")
+    run("node", "../tools/project.cjs", "test", "tsc", "-p", "tsconfig.test.json")
     total = 0
     for suite, count in [
-        ("dist/test/**/*.test.js", 206),
+        ("out-test/test/**/*.test.js", 206),
         ("research/knowledge/*.test.mjs", 62),
-        ("../IntellectusRuntime/test/bridge.test.mjs", 7),
+        ("../test/qualification/bridge.test.mjs", 7),
         ("research/native-semantic/test_application_council.mjs", 2),
     ]:
-        output = run("node", "--test", "--test-reporter=tap", suite, log=("core" if suite.startswith("dist/") else Path(suite).parent.name) + ".tap")
+        output = run("node", "--test", "--test-reporter=tap", suite, log=("core" if suite.startswith("out-test/") else Path(suite).parent.name) + ".tap")
         stats = dict(re.findall(r"^# (tests|pass) (\d+)$", output, re.M))
         if stats != {"tests": str(count), "pass": str(count)}:
             raise SystemExit(f"Baseline changed for {suite}\n{output}")

@@ -27,4 +27,4 @@ Intellectus combines program analysis, execution records and independent checks.
 
 ## Test applications
 
-[HelloWorlds](https://github.com/mikevan/Intellectus/tree/main/HelloWorlds) contains small example applications. [JS Framework UAT](https://github.com/mikevan/Intellectus/tree/main/JS_Framework_UAT) contains framework-specific test subjects. Refer to the [experiment catalog](experiment-runs.md) for the exact subject and setup used in a study.
+[HelloWorlds](https://github.com/mikevan/Intellectus/tree/main/test/HelloWorlds) contains small example applications. [JS Framework UAT](https://github.com/mikevan/Intellectus/tree/main/test/JS_Framework_UAT) contains framework-specific test subjects. Refer to the [experiment catalog](experiment-runs.md) for the exact subject and setup used in a study.

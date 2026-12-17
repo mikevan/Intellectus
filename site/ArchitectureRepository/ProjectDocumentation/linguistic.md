@@ -10,7 +10,7 @@ The RT-1 renderer handles integer decision trees. Unknown constructs require sep
 
 ## Source and examples
 
-- [Intermediate representation](https://github.com/mikevan/Intellectus/blob/main/Understanding/src/ir/index.ts)
-- [Linguistic adapters source directory](https://github.com/mikevan/Intellectus/tree/main/Understanding/src/adapters)
+- [Intermediate representation](https://github.com/mikevan/Intellectus/blob/main/src/Understanding/ir/index.ts)
+- [Linguistic adapters source directory](https://github.com/mikevan/Intellectus/tree/main/src/Understanding/adapters)
 - [Review the reconstruction protocol](round-trip.md)
 - [Developer guide](developer-guide.md)

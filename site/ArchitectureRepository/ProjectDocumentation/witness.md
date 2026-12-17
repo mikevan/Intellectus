@@ -10,7 +10,7 @@ A recorded path shows what ran. It leaves the purpose of the activity open to in
 
 ## Source and examples
 
-- [Temporal event definition](https://github.com/mikevan/Intellectus/blob/main/Witness/src/temporal.ts)
+- [Temporal event definition](https://github.com/mikevan/Intellectus/blob/main/src/Witness/temporal.ts)
 - [Witness source directory](https://github.com/mikevan/Intellectus/tree/main/Witness)
 - [See how observations support claims](architecture.md)
 - [Developer guide](developer-guide.md)

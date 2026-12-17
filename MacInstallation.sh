@@ -442,7 +442,7 @@ python -B \
 
 info "Testing the Intellectus runtime bridge."
 
-node --test IntellectusRuntime/test/bridge.test.mjs
+node --test test/qualification/bridge.test.mjs
 
 info "Testing round-trip reconstruction."
 

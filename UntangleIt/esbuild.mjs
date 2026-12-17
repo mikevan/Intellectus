@@ -69,6 +69,7 @@ for (const file of readdirSync(witnessHooks)) {
 const ctx = await esbuild.context({
   entryPoints: ['src/extension.ts'],
   bundle: true,
+  preserveSymlinks: true,
   platform: 'node',
   format: 'cjs',
   target: 'node20',

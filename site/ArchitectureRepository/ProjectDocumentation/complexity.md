@@ -12,7 +12,7 @@ RT-1 removes duplicate branches. The scores fall. Separate behavioral tests esta
 
 ## Source and examples
 
-- [Complexity counters](https://github.com/mikevan/Intellectus/blob/main/complexity/src/counter.ts)
+- [Complexity counters](https://github.com/mikevan/Intellectus/blob/main/src/complexity/counter.ts)
 - [Complexity source directory](https://github.com/mikevan/Intellectus/tree/main/complexity)
 - [Compare structural measures](analytics.md)
 - [Developer guide](developer-guide.md)

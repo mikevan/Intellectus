@@ -1,6 +1,7 @@
 import { defineConfig } from 'vitest/config';
 
 export default defineConfig({
+  resolve: { preserveSymlinks: true },
   test: {
     include: ['test/**/*.test.ts'],
     // The gate builds real TypeScript programs over four packages. That is

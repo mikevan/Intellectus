@@ -8,6 +8,19 @@
   <p><a href="https://mikevan.github.io/Intellectus/"><strong>Visit the Intellectus website</strong></a></p>
 </div>
 
+## Repository layout
+
+[Production source](src/) and [tests](test/README.md) have separate roots. The runtime entry point is [console.py](src/IntellectusRuntime/observation/console.py). See the [runtime guide](IntellectusRuntime/README.md) for prerequisites and the separate Karaf bundle build.
+
+To assemble the local observation console, MCP proxy, Council, host and temporal service, prepare the pinned dependencies, then create a new ZIP from the repository root.
+
+~~~powershell
+python -B test/qualification/dependencies.py
+python -B tools/package_runtime.py intellectus-runtime.zip
+~~~
+
+Extract the ZIP to an empty directory and run `python -B src/IntellectusRuntime/observation/console.py` there. The archive includes the runtime files, the Windows Colibri launcher and the pinned Gson library. Supply Python, Node.js, a JDK, Karaf, Colibri and Qwen separately. The archive excludes the development workspace, test suites and historical studies. It does not include the separate editor extensions or the full Karaf feature distribution.
+
 ## Our mission
 
 The mission of Intellectus is to develop and maintain an open-source Semantic Software Engineering Platform that enables artificial intelligence systems to understand the purpose, behavior, and methods of software systems by applying a flow-based semantic model represented through a temporal ontology.

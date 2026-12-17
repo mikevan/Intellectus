@@ -36,7 +36,7 @@
   ],
   "scripts": {
     "package": "npx @vscode/vsce package",
-    "test:governance": "vitest run"
+    "test:governance": "node ../tools/project.cjs governance vitest run"
   },
   "devDependencies": {
     "@projectrevivesolutions/witness": "file:../Witness",

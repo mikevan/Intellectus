@@ -34,13 +34,12 @@ These checks cover two local functions. They do not establish compatibility with
 
 ## Run on another machine {#replay}
 
-These are source-based developer checks. No accepted replay archive exists yet. In a checkout containing the observer, follow the local guide in IntellectusRuntime/observation/README.md. Use Python 3.10 or later, Node 22 and Playwright with Chromium. The live check requires local Colibri serving intellectus-qwen36 on port 8000. No interim Mac installation is required.
+These are source-based developer checks. No accepted replay archive exists yet. In a checkout containing the observer, follow the local guide in src/IntellectusRuntime/observation/README.md. Use Python 3.10 or later, Node 22 and Playwright with Chromium. The live check requires local Colibri serving intellectus-qwen36 on port 8000. No interim Mac installation is required.
 
 ~~~
-Set-Location IntellectusRuntime/observation
-python -B -m unittest -v
-node browser.cjs
-node browser.cjs --live
+python -B -m unittest discover -s test -t . -v
+node test/observation/browser.cjs
+node test/observation/browser.cjs --live
 ~~~
 
 The live check prints the observed turns. Compare the first differing call, revision or receipt if the result changes. Model behavior and elapsed times can vary. The browser checks expect the public notice to succeed and the reclassified location to be withheld.

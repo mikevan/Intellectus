@@ -1,17 +1,17 @@
 # Intellectus Runtime 0.3.5
 
-For the local Qwen experiment, see the [observation console](observation/README.md) and [standalone MCP proxy](mcp/PROXY.md). The reference host connects through the standalone MCP proxy to the local Karaf Temporal service and Council. The optional examples use an in-memory publisher.
+For the local Qwen experiment, see the [observation console](../src/IntellectusRuntime/observation/README.md), [Council of Experts](../src/IntellectusRuntime/council/README.md) and [standalone MCP proxy](../src/IntellectusRuntime/mcp/PROXY.md). The reference host connects through the standalone MCP proxy to the local Karaf Temporal service and Council. The optional examples use an in-memory publisher.
 
-Karaf hosts the integrated runtime. The OSGi API exports LinguisticAdapter and SemanticService. Language providers use the language property. Semantic providers use contract=1 and engine=decision, temporal, composition, causal, simulation, alternatives, outcomes or council. Each service is a separate bundle. The KnowledgeStore service stores write-once documents in its bundle data directory. The optional journal probe is a test fixture.
+Karaf hosts the integrated runtime. The OSGi API exports LinguisticAdapter and SemanticService. Language providers use the language property. Semantic providers use contract=1 and engine=decision, temporal, composition, causal, simulation, alternatives, outcomes or council. Each service is a separate bundle. The KnowledgeStore service stores write-once documents in its bundle data directory. Production bundles exclude the command and journal probes. For the interactive commands below, build a separate qualification set using `-IncludeProbes`.
 
 ## Build and install
 
 The Windows replay used JDK 17, Karaf 4.4.13, PowerShell 7, Python 3.14.2, Node 22.23.2 and npm 10.9.8. From the repository root, install the locked dependencies in a clean checkout and build the bundles.
 
 ~~~powershell
-python IntellectusRuntime/test/dependencies.py
+python test/qualification/dependencies.py
 npm.cmd ci --prefix Understanding --ignore-scripts --no-audit --no-fund
-./IntellectusRuntime/Build-KarafBundles.ps1 -OsgiJar "$env:KARAF_HOME/lib/boot/osgi.core-8.0.0.jar"
+./IntellectusRuntime/Build-KarafBundles.ps1 -IncludeProbes -OsgiJar "$env:KARAF_HOME/lib/boot/osgi.core-8.0.0.jar"
 $env:KARAF_OPTS = '"-Dintellectus.root=' + (Get-Location).Path + '"'
 & "$env:KARAF_HOME/bin/karaf.bat" client
 ~~~
@@ -66,7 +66,7 @@ Availability describes the first requested response. A blocked backup can still 
 Use a Windows checkout or extract the evidence archive, set JAVA_HOME to JDK 17.0.20.1 and install dependencies as above. The archive includes the compiled Understanding tree. Supply the original Karaf 4.4.13 binary ZIP. Run from the extracted root.
 
 ~~~powershell
-python -B IntellectusRuntime/test/karaf.py C:/path/to/apache-karaf-4.4.13.zip --measure
+python -B test/qualification/karaf.py C:/path/to/apache-karaf-4.4.13.zip --measure
 ~~~
 
 The runner prints its new temporary directory, builds fresh bundles, starts a local instance without SSH or management features and compares all requests to original WBS expectations. Direct.java uses the same class files. JaCoCo captures one trace per direct test plus one Karaf trace. Report.java verifies their union, counts branches and estimates Java depth using javac syntax trees. DeepTest scores the lines, crediting the integration trace only where no direct case hit. Java complexity and route analysis are unavailable.
