@@ -18,8 +18,15 @@ package = args.package or (ROOT / "keepsafe" if args.subject == "KeepSafe" else 
 if package is None:
     parser.error("MVS requires an explicit --package path")
 package = package.resolve(strict=True)
+if args.subject == "KeepSafe" and not args.package:
+    # Recreate the archived src-layout interface without changing the historical adapter.
+    import shutil
+    package = args.output.resolve() / "package"
 folder = args.output.resolve()
 folder.mkdir()
+if args.subject == "KeepSafe" and not args.package:
+    shutil.copytree(ROOT / "src/keepsafe", package / "src/keepsafe", ignore=shutil.ignore_patterns("__pycache__"))
+    shutil.copyfile(ROOT / "keepsafe/pyproject.toml", package / "pyproject.toml")
 subprocess.run([args.node, str(ROOT / "IntellectusRuntime/investigation/inspect-python.mjs"),
                 str(package), sys.executable, str(folder / "Structural.json")], check=True)
 

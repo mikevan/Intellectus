@@ -1,5 +1,5 @@
 [CmdletBinding()]
-param([Parameter(Mandatory=$true)][string]$OsgiJar,[string]$Java = 'java',[string]$JavaHome = $env:JAVA_HOME,[string]$OutputDirectory,[string]$GsonJar)
+param([Parameter(Mandatory=$true)][string]$OsgiJar,[string]$Java = 'java',[string]$JavaHome = $env:JAVA_HOME,[string]$OutputDirectory,[string]$GsonJar,[switch]$IncludeProbes)
 $ErrorActionPreference='Stop'
 $OsgiJar=(Resolve-Path -LiteralPath $OsgiJar).Path
 if (!$JavaHome) {
@@ -15,16 +15,19 @@ $jarPath = Join-Path $JavaHome "bin/jar$suffix"
 if (!(Test-Path -LiteralPath $javacPath -PathType Leaf) -or !(Test-Path -LiteralPath $jarPath -PathType Leaf)) {
     throw 'The selected Java installation must be a JDK containing javac and jar.'
 }
+function Uri([string]$path){[Security.SecurityElement]::Escape(([uri]$path).AbsoluteUri)}
 $root=$PSScriptRoot
+$sourceRoot=Join-Path $root '../src/IntellectusRuntime'
+$qualification=Join-Path $root '../test/qualification'
 if (!$GsonJar) { $GsonJar=Join-Path $root '../.intellectus-local/tools/gson-2.11.0.jar' }
 $GsonJar=(Resolve-Path -LiteralPath $GsonJar).Path
 if ((Get-FileHash $GsonJar).Hash -ne '57928D6E5A6EDEB2ABD3770A8F95BA44DCE45F3B23B7A9DC2B309C581552A78B') {throw 'Gson 2.11.0 checksum mismatch'}
 $build=if($OutputDirectory){[IO.Path]::GetFullPath($OutputDirectory)}else{Join-Path $root ('build-'+(Get-Date -Format 'yyyyMMdd-HHmmss'))}
 New-Item -ItemType Directory -Path $build | Out-Null
-function Compile([string]$kind,[string]$cp,[string]$source="java/$kind") {
+function Compile([string]$kind,[string]$cp,[string]$source="$sourceRoot/java/$kind") {
     $out=Join-Path $build $kind
     New-Item -ItemType Directory -Path $out | Out-Null
-    $java=@(Get-ChildItem (Join-Path $root $source) -Recurse -Filter '*.java' | ForEach-Object FullName)
+    $java=@(Get-ChildItem (Resolve-Path -LiteralPath $source) -Recurse -Filter '*.java' | ForEach-Object FullName)
     if($cp){& $javacPath --release 17 -encoding UTF-8 -cp $cp -d $out @java}else{& $javacPath --release 17 -encoding UTF-8 -d $out @java}
     if($LASTEXITCODE -ne 0){throw "javac failed: $kind"}
     return $out
@@ -41,29 +44,40 @@ $api=Compile 'api' ''
 $apiJar=Bundle 'intellectus.api' $api @('Export-Package: com.intellectus.api;version="0.3.0"')
 $cp=$api+[IO.Path]::PathSeparator+$OsgiJar
 $provider=Compile 'provider' $cp
-$probe=Compile 'probe' $cp
+if ($IncludeProbes) { $probe=Compile 'probe' $cp $qualification/java/probe }
 $python=Bundle 'intellectus.linguistic.python' $provider @('Bundle-Activator: com.intellectus.provider.Activator','Import-Package: com.intellectus.api;version="[0.3,0.4)",org.osgi.framework','Intellectus-Language: python')
 $typescript=Bundle 'intellectus.linguistic.typescript' $provider @('Bundle-Activator: com.intellectus.provider.Activator','Import-Package: com.intellectus.api;version="[0.3,0.4)",org.osgi.framework','Intellectus-Language: typescript')
-$probeJar=Bundle 'intellectus.probe' $probe @('Bundle-Activator: com.intellectus.probe.Activator','Import-Package: com.intellectus.api;version="[0.3,0.4)",org.osgi.framework')
+if ($IncludeProbes) { $probeJar=Bundle 'intellectus.probe' $probe @('Bundle-Activator: com.intellectus.probe.Activator','Import-Package: com.intellectus.api;version="[0.3,0.4)",org.osgi.framework') }
 $store=Compile 'store' $cp
 $storeJar=Bundle 'intellectus.store' $store @('Bundle-Activator: com.intellectus.store.Activator','Import-Package: com.intellectus.api;version="[0.3,0.4)",org.osgi.framework')
 $cp=$cp+[IO.Path]::PathSeparator+$GsonJar
 $semantic=Compile 'semantic' $cp
-Copy-Item "$root/java/semantic/observations.json" $semantic
-$persistence=Compile 'persistence' $cp 'persistence/java'
+Copy-Item "$sourceRoot/java/semantic/observations.json" $semantic
+$journalFeature=''
+$probeBundle=''
+if ($IncludeProbes) {
+$probeBundle="    <bundle>$(Uri $probeJar)</bundle>"
+$persistence=Compile 'persistence' $cp "$qualification/persistence/java"
 $journal=Bundle 'intellectus.persistence.probe' $persistence @('Bundle-Activator: com.intellectus.persistence.Activator','Import-Package: com.intellectus.api;version="[0.3,0.4)",org.osgi.framework,com.google.gson,com.google.gson.stream')
+$journalFeature=@"
+  <feature name="intellectus-journal-probe" version="0.3.5">
+    <feature version="0.3.5">intellectus-store</feature>
+    <feature version="0.3.5">intellectus-core</feature>
+    <bundle>$(Uri $journal)</bundle>
+  </feature>
+"@
+}
 $engines=@{}
 foreach ($engine in 'temporal','composition','council','decision','causal','simulation','alternatives','outcomes') {
     $engines[$engine]=Bundle "intellectus.$engine" $semantic @('Bundle-Activator: com.intellectus.semantic.Activator','Import-Package: com.intellectus.api;version="[0.3,0.4)",org.osgi.framework,com.google.gson,com.google.gson.stream',"Intellectus-Engine: $engine")
 }
-function Uri([string]$path){[Security.SecurityElement]::Escape(([uri]$path).AbsoluteUri)}
 $xml=@"
 <?xml version="1.0" encoding="UTF-8"?>
 <features name="intellectus-prototype" xmlns="http://karaf.apache.org/xmlns/features/v1.4.0">
   <feature name="intellectus-core" version="0.3.5">
     <bundle>$(Uri $GsonJar)</bundle>
     <bundle>$(Uri $apiJar)</bundle>
-    <bundle>$(Uri $probeJar)</bundle>
+$probeBundle
   </feature>
   <feature name="intellectus-python" version="0.3.5">
     <feature version="0.3.5">intellectus-core</feature>
@@ -112,11 +126,7 @@ $xml=@"
     <feature version="0.3.5">intellectus-core</feature>
     <bundle>$(Uri $storeJar)</bundle>
   </feature>
-  <feature name="intellectus-journal-probe" version="0.3.5">
-    <feature version="0.3.5">intellectus-store</feature>
-    <feature version="0.3.5">intellectus-core</feature>
-    <bundle>$(Uri $journal)</bundle>
-  </feature>
+$journalFeature
   <feature name="intellectus-runtime" version="0.3.5">
     <feature version="0.3.5">intellectus-store</feature>
     <feature version="0.3.5">intellectus-python</feature>

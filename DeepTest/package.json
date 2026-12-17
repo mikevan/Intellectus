@@ -354,14 +354,14 @@
     ]
   },
   "scripts": {
-    "build": "node esbuild.mjs",
-    "watch": "node esbuild.mjs --watch",
-    "compile-tests": "tsc -p tsconfig.test.json",
-    "test": "vitest run",
-    "check": "tsc -p tsconfig.json --noEmit",
+    "build": "node ../tools/project.cjs source node esbuild.mjs",
+    "watch": "node ../tools/project.cjs source node esbuild.mjs --watch",
+    "compile-tests": "node ../tools/project.cjs test tsc -p tsconfig.test.json",
+    "test": "node ../tools/project.cjs test vitest run",
+    "check": "node ../tools/project.cjs source tsc -p tsconfig.json --noEmit",
     "package": "npm run check && npm run test && npm run build",
-    "test:vscode": "npm run build && npm run compile-tests && node out/test/integration/runTests.js",
-    "test:watch": "vitest"
+    "test:vscode": "npm run build && npm run compile-tests && node ../tools/project.cjs test node out/test/integration/runTests.js",
+    "test:watch": "node ../tools/project.cjs test vitest"
   },
   "dependencies": {
     "@projectrevivesolutions/complexity": "file:../complexity",

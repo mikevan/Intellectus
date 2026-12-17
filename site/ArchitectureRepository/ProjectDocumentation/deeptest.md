@@ -12,7 +12,7 @@ Reaching a line does not establish that the test checked its result. The invento
 
 ## Source and examples
 
-- [Test runner](https://github.com/mikevan/Intellectus/blob/main/DeepTest/src/runner.ts)
+- [Test runner](https://github.com/mikevan/Intellectus/blob/main/src/DeepTest/runner.ts)
 - [DeepTest source directory](https://github.com/mikevan/Intellectus/tree/main/DeepTest)
 - [Design a state check](user-guide.md)
 - [Developer guide](developer-guide.md)

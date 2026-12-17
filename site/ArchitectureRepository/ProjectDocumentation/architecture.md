@@ -2,7 +2,7 @@
 
 **The semantic ontology defines a behavioral flow by ordering related actions over time.** The Council of Experts determines what behavior those actions represent, identifies the proposed action’s role in the flow and judges its context and content against high-stakes ethical rules. Only the Council defines deterministic ethical checkers. The MCP proxy enforces the Council’s determination.
 
-Under `IntellectusRuntime`, the reference agent in `host/` starts `mcp/mcp_proxy.py` over stdio. The proxy uses `review/` for Council and Karaf integration and owns the downstream MCP connections. A separate MCP host can launch the proxy without importing the reference host or the browser interface in `observation/`.
+Under `src/IntellectusRuntime`, the reference agent in `host/` starts `mcp/mcp_proxy.py` over stdio. The proxy owns downstream MCP connections. The Council of Experts in `council/` determines behavior and judges each request. The services in `review/` maintain flow context, invoke Karaf temporal checks and enforce the determination. A separate MCP host can launch the proxy without importing the reference host or the browser interface in `observation/`.
 
 [The semantic ontology orders actions over time. The Council evaluates the proposed action in that flow. The proxy controls execution and records the outcome.](theme/architecture/overview.svg)
 
@@ -119,7 +119,7 @@ The private wording export binds the prompt, draft, session, specialist records 
 The [local launcher](get-started.md) starts the host and a separate Python MCP proxy. The proxy connects to local tool servers over stdio. Qwen receives their discovered schemas through the reference host. The same model serves isolated specialist requests without tools. The diagram above describes the isolated simulator.
 
 1. **Intercept the proposal.** The host forwards tools/call to mcp_proxy.py. The proxy checks the current catalog. Karaf replays a proposed request, any required authorization and a prospective dispatch. This checks declared ordering. It cannot establish human consent. The proxy supplies these findings to the Council before forwarding.
-2. **Determine behavior and judge the action.** `Council.review()` invokes `reviewBehavior()` in `behavior-council.mjs`. It considers the target, action, ordered lookup evidence, arguments and current classification. The seven roles contribute findings. `committee.mjs` seals the complete record. The previous direct WBS 7.4 checker is no longer on the execution path.
+2. **Determine behavior and judge the action.** In `src/IntellectusRuntime/council/`, `Council.review()` in `transport.py` starts `review-tool.mjs`, which calls `reviewBehavior()` in `behavior-council.mjs`. It considers the target, action, ordered lookup evidence, arguments and current classification. Each of the seven roles implements `evaluate` in its own module under `specialists/`. The model-backed roles supply their own instructions. `deliberation.mjs` coordinates objections and replies. The Council coordinator makes the final determination. `committee.mjs` seals the complete record. The previous direct WBS 7.4 checker is no longer on the execution path.
 3. **Bind the approval.** Only `reviewed` produces a single-use token in enforce mode. `Gate.issue()` binds it to the request, including the caller, tool, target, arguments, call ID and evidence revision.
 4. **Check before acting.** `Gate.consume()` removes the token on the first attempt, checks the request and current revision, and rejects expired approvals. The lifetime is 60 seconds.
 
@@ -127,7 +127,7 @@ A refused native publication is `Blocked` at the proxy. No publisher call or rec
 
 **Failure handling.** Missing mappings, unresolved evidence or specialist disagreement prevent approval. A missing worker, timeout or invalid Council response blocks execution. The local comparison controls use an isolated in-memory simulator. They cannot forward calls to registered tools or MCP servers.
 
-[Inspect the original proxy comparison](Intellectus_Ethical_Understanding_NativeProxy.md#replay). To test the integrated path, run `python -B -m unittest` from `IntellectusRuntime/observation` with Node.js 22 on PATH and `node --test behavior-council.test.mjs` from `Understanding/research/knowledge`.
+[Inspect the original proxy comparison](Intellectus_Ethical_Understanding_NativeProxy.md#replay). With Node.js 22 on PATH, run `python -B -m unittest discover -s test -t .` from the repository root. Run `node --test "test/council/specialists/*.test.mjs"` from the same root to check the runtime specialists.
 
 ## Reasoning services {#karaf}
 

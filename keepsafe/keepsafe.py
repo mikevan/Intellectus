@@ -10,7 +10,7 @@ def _load_impl_package() -> None:
     if "keepsafe_impl" in sys.modules:
         return
 
-    src_root = Path(__file__).resolve().parent / "src" / "keepsafe"
+    src_root = Path(__file__).resolve().parent.parent / "src" / "keepsafe"
     spec = importlib.util.spec_from_file_location(
         "keepsafe_impl",
         src_root / "__init__.py",

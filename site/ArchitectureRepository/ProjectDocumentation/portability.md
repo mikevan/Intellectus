@@ -28,7 +28,7 @@ export INTELLECTUS_PYTHON="$(command -v python3)"
 python3 -B site/ArchitectureRepository/research/Controlled-Inventory/Control/qualify.py
 python3 -B site/ArchitectureRepository/research/P3/preflight.py
 python3 -B site/ArchitectureRepository/research/P4/preflight.py
-node --test IntellectusRuntime/test/bridge.test.mjs
+node --test test/qualification/bridge.test.mjs
 node IntellectusRuntime/roundtrip/roundtrip.mjs
 python3 -X utf8 -B site/scripts/build-site.py
 python3 -B site/scripts/check-links.py site/public
@@ -62,7 +62,7 @@ python -B IntellectusRuntime/portability/reproduce-application.py KeepSafe .inte
 Install Apache Karaf 4.4.13 and a JDK if reproducing an OSGi lifecycle. Use the OSGi API JAR from the distribution or the corresponding org.osgi:osgi.core 8.0.0 artifact. Bundle compilation uses javac and jar from JAVA_HOME or from the selected Java installation on PATH. For the current services, set JAVA_HOME to a JDK 17 installation. Verify the pinned dependencies and build the bundles from the repository root.
 
 ~~~powershell
-python -B IntellectusRuntime/test/dependencies.py
+python -B test/qualification/dependencies.py
 pwsh -NoProfile -File ./IntellectusRuntime/Build-KarafBundles.ps1 -OsgiJar <osgi-api-jar>
 ~~~
 

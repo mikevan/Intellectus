@@ -30,7 +30,7 @@ Use the [pilot runner](https://github.com/mikevan/Intellectus/blob/main/Understa
 Select a scoped issue, identify affected service contracts and add a reproducible test. Keep modules independently versioned and independently testable. Use existing PascalCase naming: Understanding, Linguistic<Language>, Lexicon<Domain> or Lexicon<Framework>. Do not invent names for reserved components.
 
 ## Karaf and OSGi services
-From the checkout root run `npm.cmd ci --prefix Understanding --ignore-scripts --no-audit --no-fund` and `npm.cmd run build --prefix Understanding`. Run `python IntellectusRuntime/test/dependencies.py` to verify or fetch pinned build inputs. Build the [integrated runtime](runtime.md#services) with `IntellectusRuntime/Build-KarafBundles.ps1`. The generated features.xml refers to the built JARs by file URI. Keep them together on the build machine. Use a clean Karaf 4.4.13 instance, set the JVM property intellectus.root to the checkout and run the following commands after substituting the printed repository URI.
+From the checkout root run `npm.cmd ci --prefix Understanding --ignore-scripts --no-audit --no-fund` and `npm.cmd run build --prefix Understanding`. Run `python test/qualification/dependencies.py` to verify or fetch pinned build inputs. Build the [integrated runtime](runtime.md#services) with `IntellectusRuntime/Build-KarafBundles.ps1`. The generated features.xml refers to the built JARs by file URI. Keep them together on the build machine. Use a clean Karaf 4.4.13 instance, set the JVM property intellectus.root to the checkout and run the following commands after substituting the printed repository URI.
 
 ```
 feature:repo-add '<printed URI>'
@@ -40,7 +40,7 @@ intellectus:engines
 intellectus:invoke council '{"candidates":[{"type":"affine-integer-v1","intercept":"7","coefficients":["3","-2"]}]}'
 ```
 
-Each provider bundle imports com.intellectus.api in the range [0.3, 0.4). Register a SemanticService with engine and contract properties. The console resolves the highest-ranked compatible service. Stop and restart the actual provider bundle when testing loss of a dependency. Run `python IntellectusRuntime/test/karaf.py C:/path/to/apache-karaf-4.4.13.zip --measure` to compare the services with the original [test fixtures](runtime.md#coverage). Keep private evaluation labels out of every provider.
+Each provider bundle imports com.intellectus.api in the range [0.3, 0.4). Register a SemanticService with engine and contract properties. The console resolves the highest-ranked compatible service. Stop and restart the actual provider bundle when testing loss of a dependency. Run `python test/qualification/karaf.py C:/path/to/apache-karaf-4.4.13.zip --measure` to compare the services with the original [test fixtures](runtime.md#coverage). Keep private evaluation labels out of every provider.
 
 ## Claims and data
 Preserve immutable evidence references; distinguish structural fingerprint from scoped semantic identity. Do not overwrite historical assertions when retracting a claim: append a revision. Keep lexical details separate from meaning unless they affect the contract.

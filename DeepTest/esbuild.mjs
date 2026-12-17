@@ -67,6 +67,7 @@ for (const file of readdirSync('vendor')) {
 const ctx = await esbuild.context({
   entryPoints: ['src/extension.ts'],
   bundle: true,
+  preserveSymlinks: true,
   platform: 'node',
   format: 'cjs',
   target: 'node20',

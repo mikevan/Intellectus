@@ -58,7 +58,7 @@ Invoke-Check 'controlled-inventory' $root $Python @('-B','site/ArchitectureRepos
 foreach ($experiment in 'P3','P4') {
     Invoke-Check "$experiment-preflight" $root $Python @('-B',"site/ArchitectureRepository/research/$experiment/preflight.py")
 }
-Invoke-Check 'runtime-bridge' $root $Node @('--test','IntellectusRuntime/test/bridge.test.mjs')
+Invoke-Check 'runtime-bridge' $root $Node @('--test','test/qualification/bridge.test.mjs')
 Invoke-Check 'research-knowledge' $root $Node @('--test','Understanding/research/knowledge/*.test.mjs')
 Invoke-Check 'roundtrip' $root $Node @('IntellectusRuntime/roundtrip/roundtrip.mjs',$root,(Join-Path $report 'roundtrip'))
 Invoke-Check 'keepsafe-reproduction' $root $Python @('-B','IntellectusRuntime/portability/reproduce-application.py','KeepSafe',(Join-Path $report 'keepsafe'), '--node',$Node)

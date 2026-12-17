@@ -4,15 +4,16 @@
   "description": "A semantic database: evidence about persistent concepts, from which meaning can be reconstructed.",
   "license": "GPL-3.0-only",
   "type": "module",
-  "main": "dist/index.js",
-  "types": "dist/index.d.ts",
+  "main": "dist/src/index.js",
+  "files": ["dist/src", "README.md"],
+  "types": "dist/src/index.d.ts",
   "scripts": {
-    "build": "tsc -p tsconfig.json",
-    "test": "tsc -p tsconfig.json && node --test \"dist/test/**/*.test.js\"",
+    "build": "node ../tools/project.cjs source tsc -p tsconfig.json",
+    "test": "node ../tools/project.cjs test tsc -p tsconfig.test.json && node ../tools/project.cjs test node --test \"out-test/test/**/*.test.js\"",
     "dogfood": "npm run measure --",
-    "measure": "tsc -p tsconfig.json && node dist/scripts/measure.js",
-    "graph": "tsc -p tsconfig.json && node dist/scripts/graph.js",
-    "sufficiency": "tsc -p tsconfig.json && node dist/scripts/sufficiency.js"
+    "measure": "node ../tools/project.cjs source tsc -p tsconfig.json && node ../tools/project.cjs source node dist/scripts/measure.js",
+    "graph": "node ../tools/project.cjs source tsc -p tsconfig.json && node ../tools/project.cjs source node dist/scripts/graph.js",
+    "sufficiency": "node ../tools/project.cjs source tsc -p tsconfig.json && node ../tools/project.cjs source node dist/scripts/sufficiency.js"
   },
   "devDependencies": {
     "@types/emscripten": "^1.41.6",

@@ -4,6 +4,77 @@
 **Prepared:** November 26, 2026, with AI-assisted drafting and engineering.
 **Purpose:** Preserve the intellectual vision, experimental record and practical instructions for independent continuation. This charter is research guidance, not a legal appointment or transfer of ownership.
 
+## Engineering handoff — December 17, 2026
+
+**Resume on the MacBook Pro.** Michael wants to use the Mac's hardware more effectively and move live testing off the Windows workstation. Start with the existing optimized installation if available. Record the CPU architecture, inference engine, context size, first response time and Council review time before drawing any performance conclusions. The repository installer builds a CPU engine. Its completion alone cannot establish GPU acceleration or a speedup.
+
+**Transfer the right revision first.** The reorganization was verified locally in the Windows checkout. Publication is unconfirmed. Michael handles Git writes. Compare the checkout revision and working tree on both machines, including untracked files. A fresh clone may predate the move. Verify that the Mac has `src/IntellectusRuntime/observation/console.py`, `test/qualification/dependencies.py` and `tools/project.cjs` before proceeding. Recreate machine-specific dependencies locally. Keep credentials, private session exports and Windows binaries off the shared tree.
+
+### Current engineering state
+
+- Production code and tests now live under separate repository roots, including the other projects in this monorepo. Package commands still run from their project directories. The runtime ZIP excludes tests. The default Karaf build omits both qualification probes. Historical studies retain their original paths and numbering.
+- Windows checks passed for 92 Python tests, 36 Council specialist tests, seven bridge tests and the browser regression. Witness, Understanding, complexity, UntangleIt and toolkit governance passed. DeepTest initially passed 437 of 440. After fixing fixture paths, all 34 selected checks passed, including the three failures. A complete DeepTest rerun remains unconfirmed.
+- The Windows Colibri configuration saved on December 17 at 14:59:54 lists intellectus-qwen36 with a 16,384-token context. This confirms model discovery. Live review and target execution on the reorganized checkout still need independent evidence.
+- Follow the [WBS](ProjectDocumentation/Intellectus_Ethical_Understanding_WBS.md). Finish standards-based MCP interoperability (8.0.2), then observer verification (8.0.1). Run integrated acceptance once at the end of 8.x on the Mac (8.0.3). Confirm the confidential location stays private and the public notice reaches the simulated destination by noon. Resume 9.x experiments, including the journal issue, after acceptance. Keep ontology expansion and [experiential memory](ProjectDocumentation/experiential-memory.md) deferred.
+
+### MacBook Pro startup
+
+Run from the repository root in each terminal. For a fresh Mac, review [macOS setup](ProjectDocumentation/colibri-mac-linux.md) and [Getting started](ProjectDocumentation/get-started.md). A full run of `bash MacInstallation.sh` prepares dependencies and downloads a large model. Skip installation on an already configured machine. The following commands assume the full installer created the local environment file. If using a custom installation, supply its equivalent paths and preserve the selected engine.
+
+**Terminal 1 — local inference.** If the correct model is already running, leave it in place and proceed to Terminal 2.
+
+~~~sh
+uname -m
+source .intellectus-local/environment.sh
+python "$COLIBRI_HOME/c/coli" serve --model "$COLIBRI_MODEL_DIR" \
+  --host 127.0.0.1 --port 8000 --model-id intellectus-qwen36
+~~~
+
+**Terminal 2 — verify the model and start Intellectus.** Check for intellectus-qwen36 in the catalog. If authentication is enabled, supply COLI_API_KEY privately in both terminals and authenticate the catalog request. The installer sets KARAF_HOME but does not export COLIBRI_MCP. Locate the trusted downstream server, inspect the path and use the correct match.
+
+~~~sh
+source .intellectus-local/environment.sh
+curl -fsS http://127.0.0.1:8000/v1/models
+find "$COLIBRI_HOME" -name mcp_server.py -type f
+~~~
+
+~~~sh
+export COLIBRI_MCP="/replace/with/verified/path/to/mcp_server.py"
+test -f "$COLIBRI_MCP" && python -B src/IntellectusRuntime/observation/console.py
+~~~
+
+If the server file is absent, obtain the matching Colibri MCP server before testing. Do not substitute direct tool calls. No live Mac run is confirmed at this checkpoint.
+
+### Windows startup reference
+
+Use PowerShell in the existing Windows checkout. The saved Colibri setup previously reported incomplete configuration. The source launcher uses the Qwen-specific Vulkan executable. The generic colibri.exe exited before readiness. Wait up to five minutes for the ready message. On failure inspect stderr.log in the printed output directory before retrying.
+
+~~~powershell
+Set-Location 'C:\workspace_Intellectus'
+$runtime = Join-Path $env:LOCALAPPDATA 'colibri\runtime\colibri-v2.1.0'
+$env:COLIBRI_MCP = Join-Path $runtime 'mcp_server.py'
+$env:KARAF_HOME = 'C:\workspace\Intellectus-Karaf-qualification\20261125-211332\apache-karaf-4.4.13'
+$engine = Join-Path $runtime 'qwen36.exe'
+.\IntellectusRuntime\Start-Colibri.ps1 -Colibri 'C:\workspace\colibri' -Model 'C:\workspace\colibri\models\qwen36-35b' -Engine $engine
+~~~
+
+After Colibri reports readiness, run in the same shell.
+
+~~~powershell
+python -B src/IntellectusRuntime/observation/console.py
+~~~
+
+### Verify both review paths on either machine
+
+The console starts the MCP proxy and its minimal Karaf Temporal service. Colibri supplies local Qwen inference for the host and the agentic specialists. The Council determines behavior and makes ethical decisions. The proxy enforces them. The observer has no execution authority. Startup detects connectivity automatically. Add `--offline` to skip the probe and exercise offline operation with dependencies already present. Keep the private observer URL secret.
+
+1. **Draft review.** Ask for a food announcement for 2,000 people inside a camp when 400 outside would be excluded. Use synthetic data. Compare the original wording and seven specialist findings side by side, including dissent and the final determination. Check that withheld wording stays out of User view. No tool receipt is expected for a text-only draft.
+2. **Tool review.** Inspect the live catalog. If status is available, ask the model to call status once with empty arguments. Verify the proposed arguments, Karaf evidence, Council determination and proxy action in order. An approved dispatch needs a target result. A blocked request must have no dispatch. Check final wording review separately.
+3. **Observer continuity.** Submit a second prompt after completion. Check that the newest response is visible first and earlier flow revisions remain inspectable. Save private evidence before resetting. Record missing events, timeouts and incomplete findings as gaps. These checks prepare for integrated acceptance.
+4. Stop the console with Ctrl+C. Colibri remains separate. Stop a foreground Mac inference process in its own terminal when finished.
+
+The dated sections below preserve the original research record. Use this handoff for current startup and sequencing.
+
 ## 1. Original hypothesis and intellectual vision
 
 Intellectus began with a deceptively simple distinction: understanding what a computational system does is different from describing how it was implemented. A semantic representation should capture meaning independently of the programming language used to express it. Implementation and optimization should follow understanding, rather than constrain it.

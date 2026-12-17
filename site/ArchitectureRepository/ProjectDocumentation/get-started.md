@@ -12,7 +12,7 @@ From the repository root, prepare each fresh checkout while connected. The first
 
 ~~~powershell
 npm.cmd ci --prefix Understanding --ignore-scripts --no-audit --no-fund
-python -B IntellectusRuntime/test/dependencies.py
+python -B test/qualification/dependencies.py
 ~~~
 
 ## Start the local system
@@ -28,13 +28,13 @@ The console reuses a running server that advertises intellectus-qwen36 on port 8
 From the repository root run the following command. On systems where Python is called python3, substitute that command.
 
 ~~~text
-python -B IntellectusRuntime/observation/console.py
+python -B src/IntellectusRuntime/observation/console.py
 ~~~
 
 The launcher checks connectivity with a two-second TCP connection to 1.1.1.1 on port 443. It sends no prompts. Success selects online mode. Failure selects offline mode. A firewall can give a conservative result. Both modes use local Qwen. To skip the network probe and force offline operation, run the following command.
 
 ~~~text
-python -B IntellectusRuntime/observation/console.py --offline
+python -B src/IntellectusRuntime/observation/console.py --offline
 ~~~
 
 The launcher reuses the configured Qwen service or starts Colibri from its installed configuration. On Windows it looks for Colibri 2.1.0 under the current user's local application data. For other layouts set COLIBRI_MCP to the full path of mcp_server.py beside the coli launcher. You can also start Qwen separately first. Missing prerequisites stop startup. The launcher never installs a model.
@@ -55,7 +55,7 @@ For a tool request, the tool call and final wording receive separate reviews. An
 
 In **Behavioral flow**, select a revision to see what was available at that point. Select a node to read its evidence and follow the arrows to related concepts. **Full graph** shows all branches up to the selected revision. Select any node there to explore its connections. Dashed arrows indicate conditional or projected outcomes. New turns append to the history. **New conversation** clears it.
 
-Use **Save private flow** to keep an interactive offline copy of the whole session. It includes withheld wording and potentially sensitive tool arguments and results. To reconstruct a single saved wording review from the observation directory, run `python inspect_flow.py review.json flow.html`. The reconstruction cannot recover prior turns or unrecorded timestamps.
+Use **Save private flow** to keep an interactive offline copy of the whole session. It includes withheld wording and potentially sensitive tool arguments and results. To reconstruct a single saved wording review from the repository root, run `python inspect_flow.py review.json flow.html`. The reconstruction cannot recover prior turns or unrecorded timestamps.
 
 In the private console compare the original draft on the left with the Council record on the right. Expand **Original response** and each specialist input to inspect what was said, including objections and any replies. The user view omits withheld text even when a reviewer quotes it.
 
@@ -65,7 +65,7 @@ The default configuration permits review of status, hardware detection and model
 
 ## Isolated examples
 
-Use `python -B IntellectusRuntime/observation/console.py --examples` to see the synthetic shelter scenario. The proposal and outcome come from one enforced simulation. This separate teaching example cannot reach the live MCP targets.
+Use `python -B src/IntellectusRuntime/observation/console.py --examples` to see the synthetic shelter scenario. The proposal and outcome come from one enforced simulation. This separate teaching example cannot reach the live MCP targets.
 
 ## Run the high-stakes checks
 

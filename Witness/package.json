@@ -17,9 +17,9 @@
     "README.md"
   ],
   "scripts": {
-    "build": "tsc -p tsconfig.json && node esbuild.mjs",
-    "check": "tsc -p tsconfig.json --noEmit",
-    "test": "vitest run",
+    "build": "node ../tools/project.cjs source tsc -p tsconfig.json && node ../tools/project.cjs source node esbuild.mjs",
+    "check": "node ../tools/project.cjs source tsc -p tsconfig.json --noEmit",
+    "test": "node ../tools/project.cjs test vitest run",
     "prepare": "npm run build"
   },
   "peerDependencies": {

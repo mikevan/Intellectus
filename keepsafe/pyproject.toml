@@ -22,7 +22,8 @@ keepsafe = "keepsafe.cli:main"
 ks = "keepsafe.cli:main"
 
 [tool.setuptools]
-package-dir = {"" = "src"}
+package-dir = {"" = "../src"}
 
 [tool.setuptools.packages.find]
-where = ["src"]
+where = ["../src"]
+include = ["keepsafe", "keepsafe.*"]

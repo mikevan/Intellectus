@@ -3,6 +3,7 @@ import { defineConfig } from 'vitest/config';
 // DeepTest's own tests. Run with `npm test`; DeepTest measures itself with
 // exactly this config plus the attribution hook.
 export default defineConfig({
+  resolve: { preserveSymlinks: true },
   test: {
     include: ['test/*.test.ts'],
     testTimeout: 120_000,

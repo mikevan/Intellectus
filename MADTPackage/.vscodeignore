@@ -2,5 +2,8 @@
 node_modules/**
 *.vsix
 scripts/**
+test/**
+**/*.test.*
+**/*.spec.*
 ROADMAP.md
 library/**

@@ -45,7 +45,7 @@ npm ci --ignore-scripts --no-audit --no-fund
 cd ..
 Use npm.cmd in Windows PowerShell. This requires the npm registry or a populated cache."""
     u = repo / "Understanding"
-    for group in ["src", "dist", "test", "corpora", "scripts", "frozen-*", "research/knowledge"]:
+    for group in ["dist", "corpora", "scripts", "frozen-*", "research/knowledge"]:
         for directory in u.glob(group):
             for f in directory.rglob("*"):
                 if f.is_file() and "__pycache__" not in f.parts and f.suffix != ".pyc" and f.name != "protocol_1_3.py":
@@ -56,7 +56,11 @@ Use npm.cmd in Windows PowerShell. This requires the npm registry or a populated
                  "research/native-semantic/fixtures/bounded-inventory.json",
                  "research/weekend-spikes/flow_experience.py", "research/weekend-spikes/test_flow_experience.py"]:
         copy(u/path, "Understanding/"+path)
-    for path in ["IntellectusRuntime/bridge.mjs", "IntellectusRuntime/test/bridge.test.mjs"]:
+    for group in ("src/Understanding", "test/Understanding"):
+        for path in (repo/group).rglob("*"):
+            if path.is_file():
+                copy(path, path.relative_to(repo))
+    for path in ["tools/project.cjs", "Understanding/tsconfig.test.json", "IntellectusRuntime/bridge.mjs", "test/qualification/bridge.test.mjs"]:
         copy(repo/path, path)
     copy(folder/"revision.json", "expected.json")
     subprocess.run(["npm.cmd" if os.name=="nt" else "npm","ci","--offline","--ignore-scripts","--no-audit","--no-fund"], cwd=work/"Understanding",check=True)

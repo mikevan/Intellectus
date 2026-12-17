@@ -1,0 +1,1 @@
+"""Intellectus council tests."""

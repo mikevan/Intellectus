@@ -211,12 +211,12 @@
     ]
   },
   "scripts": {
-    "build": "node esbuild.mjs",
-    "watch": "node esbuild.mjs --watch",
-    "check": "tsc -p tsconfig.json --noEmit",
-    "test": "vitest run",
-    "compile-tests": "tsc -p tsconfig.test.json",
-    "test:vscode": "npm run build && npm run compile-tests && node out/test/integration/runTests.js",
+    "build": "node ../tools/project.cjs source node esbuild.mjs",
+    "watch": "node ../tools/project.cjs source node esbuild.mjs --watch",
+    "check": "node ../tools/project.cjs source tsc -p tsconfig.json --noEmit",
+    "test": "node ../tools/project.cjs test vitest run",
+    "compile-tests": "node ../tools/project.cjs test tsc -p tsconfig.test.json",
+    "test:vscode": "npm run build && npm run compile-tests && node ../tools/project.cjs test node out/test/integration/runTests.js",
     "package": "npm run check && npm run test && npm run build"
   },
   "devDependencies": {

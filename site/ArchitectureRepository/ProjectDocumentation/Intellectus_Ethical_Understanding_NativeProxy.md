@@ -30,13 +30,13 @@ The current implementation trusts the host and its mappings. It controls synchro
 
 ## Run on another machine {#replay}
 
-These checks use local sources. No accepted replay archive exists yet. Follow the [observer setup](Intellectus_Ethical_Understanding_Observer.md#replay). In the observation directory, run the commands below. The last command takes the path to an existing Colibri source checkout.
+These checks use local sources. No accepted replay archive exists yet. Follow the [observer setup](Intellectus_Ethical_Understanding_Observer.md#replay). From the repository root, run the commands below. The last command takes the path to an existing Colibri source checkout.
 
 ~~~
-python -B -m unittest -v
-./Measure-Observer.ps1
-node browser.cjs --live
-python -B ../mcp/compare_mcp.py C:/workspace/colibri
+python -B -m unittest discover -s test -t . -v
+./test/observation/Measure-Observer.ps1
+node test/observation/browser.cjs --live
+python -B test/mcp/compare_mcp.py C:/workspace/colibri
 ~~~
 
 The measurement requires PowerShell 7, coverage.py 7.13.1 and the locked Understanding dependencies. The comparison reports the first differing response. Check changing hardware readings before interpreting a mismatch. The [MacBook Pro architecture UAT](Intellectus_Ethical_Understanding_WBS.md#console) remains a separate step.

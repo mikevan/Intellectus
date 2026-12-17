@@ -1,0 +1,1 @@
+"""Intellectus qualification tests."""

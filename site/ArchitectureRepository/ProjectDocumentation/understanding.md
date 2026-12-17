@@ -10,7 +10,7 @@ A fingerprint can establish structural agreement in the encoded fragment. It can
 
 ## Source and examples
 
-- [Journal implementation](https://github.com/mikevan/Intellectus/blob/main/Understanding/src/journal/index.ts)
+- [Journal implementation](https://github.com/mikevan/Intellectus/blob/main/src/Understanding/journal/index.ts)
 - [Understanding source directory](https://github.com/mikevan/Intellectus/tree/main/Understanding)
 - [Compare behavioral identities](equivalence.md)
 - [Developer guide](developer-guide.md)

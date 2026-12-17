@@ -34,6 +34,7 @@ for (const file of readdirSync('hooks')) {
 await esbuild.build({
   entryPoints: ['src/hook.ts'],
   bundle: true,
+  preserveSymlinks: true,
   platform: 'node',
   format: 'cjs',
   target: 'node22',

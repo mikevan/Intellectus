@@ -3,6 +3,7 @@ import { defineConfig } from 'vitest/config';
 // UntangleIt's own tests. Run with `npm test`. DeepTest measures this
 // project with exactly this config.
 export default defineConfig({
+  resolve: { preserveSymlinks: true },
   test: {
     include: ['test/*.test.ts'],
     testTimeout: 120_000,
