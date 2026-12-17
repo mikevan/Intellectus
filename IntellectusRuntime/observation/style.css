@@ -1,0 +1,64 @@
+*{box-sizing:border-box}
+:root{font:16px/1.5 "Segoe UI",sans-serif;color:#162f38;background:#f5f6f3;--edge:#d8e0dc;--green:#006755}
+body,h1,h2,p{margin:0}
+.wrap{width:min(1110px,92%);margin:auto}
+header{color:white;background:#102f38}
+header .wrap,.heading,.bar,.actions,#pending:not([hidden]){display:flex;align-items:center;justify-content:space-between;gap:12px}
+header .wrap{height:64px;font-size:20px;letter-spacing:-.5px}
+.logo{display:inline-block;width:29px;line-height:30px;background:#96e2cc;color:#143e40;text-align:center;border-radius:7px;font:bold 24px Georgia;margin-right:6px}
+#connection,#status{font:13px Consolas,monospace;letter-spacing:0}
+#connection{color:#a9e6d3}
+header a{color:white;font-size:14px;letter-spacing:0}
+.heading{margin:34px 0 24px}
+small,.step b{font:bold 12px Consolas,monospace;letter-spacing:1.1px;color:var(--green)}
+h1{font:normal clamp(30px,4vw,46px)/1.15 Georgia,serif;letter-spacing:-1.3px;margin-top:5px}
+h2{font-size:20px;letter-spacing:-.4px}
+.layout{display:grid;grid-template-columns:295px minmax(0,1fr);gap:26px;padding-bottom:64px}
+section,#pending{background:white;border:1px solid var(--edge);border-radius:14px;padding:21px;margin-bottom:16px}
+aside h2{margin-top:5px}
+label{display:block;font-weight:600;font-size:15px}
+aside label{margin-top:15px}
+select,textarea,button{font:inherit;border:1px solid #bacac8;border-radius:8px;padding:10px 12px;background:white;color:inherit}
+select,textarea{width:100%;margin-top:7px;font-weight:400}
+textarea{resize:vertical;display:block;font-size:17px}
+button{font-size:14px;font-weight:600;cursor:pointer;white-space:nowrap}
+button:hover{border-color:var(--green);background:#ebf6f3}
+button:disabled{opacity:.55;cursor:default}
+button.primary{background:var(--green);color:white;border-color:var(--green)}
+button.primary:hover{background:#064b42}
+p{font-size:14px;color:#50656a;overflow-wrap:anywhere}
+aside p{margin-top:12px}
+.foot{padding:0 8px}
+#revision{color:var(--green);font:13px Consolas,monospace}
+.actions{margin-top:14px;flex-wrap:wrap}
+#privacy{margin-top:9px;font-size:13px}
+#passive{margin-bottom:14px}
+#pending{margin-top:16px}
+.step b{overflow-wrap:anywhere}
+.bar{margin:25px 0 14px}
+#status{background:#dfebe6;border-radius:20px;padding:5px 12px}
+.step{padding:15px 0;display:grid;gap:10px;grid-template-columns:118px 1fr;align-items:baseline;border-bottom:1px solid #e6ebe9}
+.step:last-child{border:0;padding-bottom:0}
+.step div{overflow-wrap:anywhere;white-space:pre-wrap}
+.step p{margin-top:4px}
+.bad b,.bad strong,#error{color:#9c3622}
+#error{background:#ffebe4;padding:12px;margin-bottom:12px}
+#pending{background:#e0f2ed;border-color:#aedacd}
+.empty{text-align:center;padding:38px 14px}
+.empty strong{display:block;margin-bottom:6px}
+@media(max-width:760px){
+.layout{display:flex;flex-direction:column;gap:14px}
+article,aside{min-width:0}
+.heading{margin:20px 0;align-items:end}
+section,#pending{padding:15px;margin-bottom:10px}
+.step{grid-template-columns:1fr;gap:5px}
+.actions,#pending{flex-wrap:wrap}
+button{padding:9px;font-size:13px}
+header .wrap{font-size:17px}
+#connection{font-size:11px}
+}
+
+details.discussion {margin:10px 0; padding:10px; background:#f4f8f6; color:#162b28; overflow-wrap:anywhere}
+.discussion summary {cursor:pointer; font-weight:650; color:#145448}
+.discussion strong,.discussion small {display:block; margin-top:12px}
+.discussion pre {white-space:pre-wrap; overflow-wrap:anywhere; font-size:13px; background:white; padding:8px}
