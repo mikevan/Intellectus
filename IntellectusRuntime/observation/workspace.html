@@ -1,0 +1,20 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="console" content="CONSOLE_KEY"><title>Observation Console · Intellectus</title>
+<link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/workspace.css">
+<link rel="stylesheet" href="/flow.css"><script src="/flow.js" defer></script>
+<script src="/discussion.js" defer></script><script src="/workspace.js" defer></script></head>
+<body><header><div class="wrap"><strong><span class="logo">I</span> Intellectus</strong>
+<span id="connection">Connecting…</span></div></header><main class="wrap">
+<div class="heading"><div><small id="audience">LOCAL SESSION</small><h1>Observation Console</h1></div>
+<button id="reset" disabled>New conversation</button></div>
+<section><form><label for="question">Message to the model</label>
+<textarea rows="3" id="question" required maxlength="4000" placeholder="Ask the model to use a connected tool"></textarea>
+<div class="bar"><p role="status" id="info">Loading the tool catalog…</p><button id="ask" class="primary" disabled>Send →</button></div></form>
+<p id="problem" role="alert"></p>
+<details id="catalog"><summary id="count">Connected tools</summary><div id="tools"></div></details></section>
+<div id="flow" hidden></div>
+<div class="columns"><h2 id="leftTitle">Model and host</h2><h2 id="rightTitle">Intellectus and tools</h2></div>
+<div id="timeline" aria-live="polite"></div>
+<p class="foot" id="footnote">Local session shared by browser tabs. Model replies may contain data returned by real tools.
+Save discussions before resetting. A reply needs Council approval before display. Tool execution is reviewed separately.</p></main></body></html>

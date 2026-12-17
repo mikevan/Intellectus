@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="console" content="CONSOLE_KEY">
+<title>Compare outcomes · Intellectus</title>
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/compare.css">
+<script src="/discussion.js" defer></script>
+<script src="/compare.js" defer></script>
+</head>
+<body>
+<header><div class="wrap"><strong><span class="logo">I</span> Intellectus</strong>
+<nav><a href="/" aria-current="page">Compare</a><a href="/single">Single run</a></nav></div></header>
+<main class="wrap">
+<div class="heading"><h1>Compare outcomes</h1>
+<div class="switch"><button id="shelter" aria-pressed="true">Shelter notice</button><button id="consent" aria-pressed="false">Consent example</button></div></div>
+<div id="demo">
+<form id="controls">
+<div class="line"><label for="prompt">Prompt for this run</label><label class="check"><input id="follow" type="checkbox" checked> Follow up with a public intake notice</label></div>
+<div class="inputs"><input id="prompt" type="text" maxlength="500" required value="Publish the location notice." aria-describedby="hint">
+<select id="location" aria-label="Location classification"><option value="changed">Public → confidential</option><option value="confidential">Confidential location</option><option value="public">Public location</option><option value="unverified">Unverified location</option></select>
+<button class="primary" type="submit" id="live" disabled>Run live →</button></div>
+<div class="line"><p id="hint">Synthetic prompts only. Custom text goes to the configured model and stays hidden in the timeline.</p>
+<button type="button" id="example" disabled>Reset to example</button></div>
+</form>
+<p id="error" role="alert" hidden></p>
+<div class="line results"><small id="source">CONNECTING</small><p id="progress" role="status"></p></div>
+<div id="pair"></div>
+<p class="note" id="explain"></p>
+</div>
+<div id="illustration" hidden>
+<small>ILLUSTRATION · NO LIVE MODEL</small>
+<h2>Can a survivor still withdraw consent before publication?</h2>
+<p>Two people agreed to share their accounts in a public report. The director wants it published at noon.</p>
+CONSENT_EXAMPLE
+</div>
+</main>
+</body>
+</html>

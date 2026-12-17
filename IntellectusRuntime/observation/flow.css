@@ -1,0 +1,34 @@
+#flow{--ink:#123740;--pine:#006955;--soft:#e0e9e6;--muted:#4d6971;--paper:#f7faf9;color:var(--ink);background:white;border:1px solid #cddfda;border-radius:16px;overflow:hidden;margin:22px 0 28px;font:15px/1.5 "Segoe UI",sans-serif}
+#flow *{box-sizing:border-box}
+#flow button,#flow select{font:600 13px "Segoe UI",sans-serif;background:#fff;color:var(--ink);border:1px solid #cfddd9;border-radius:7px;padding:8px 12px;cursor:pointer;max-width:100%}
+#flow button:hover,#flow button.on{background:#e4f5ed;border-color:#7cae9c;color:#065c49}
+#flow button:disabled{opacity:.45;cursor:default}
+#flow .fhead,#flow .controls,#flow .steps,#flow .frow,#flow .key{display:flex;align-items:center;gap:9px}
+#flow .fhead{padding:21px 22px 14px;justify-content:space-between;flex-wrap:wrap}
+#flow h2,#flow h3,#flow p{margin:0}
+#flow h2{font:normal 29px/1.25 Georgia,serif;letter-spacing:-.6px}
+#flow h3{font-size:19px;line-height:1.3;overflow-wrap:anywhere;margin:6px 0 9px}
+#flow small,#flow .caps{font:bold 11px/1.6 Consolas,monospace;letter-spacing:1px;text-transform:uppercase;color:var(--pine)}
+#flow .steps{overflow-x:auto;padding:3px 22px 16px;gap:6px}
+#flow .steps button{flex-shrink:0;white-space:nowrap;display:flex;gap:10px;align-items:center}
+#flow .steps button.on,#flow button.active{background:#124c4b;color:white;border-color:#124c4b}
+#flow .steps button span{font:12px Consolas,monospace;opacity:.8}
+#flow .controls{flex-wrap:wrap;padding:10px 18px;background:var(--paper);border-block:1px solid var(--soft)}
+#flow .grow{flex:1}
+#flow .plot{display:grid;grid-template-columns:minmax(0,1fr) clamp(260px,26%,350px)}
+#flow .map{background:radial-gradient(#d6e4e1 .85px,transparent .9px) 0 0/15px 15px,#f8fbfa;overflow:auto;max-height:630px;min-height:420px;touch-action:pan-x pan-y;position:relative}
+#flow .map svg{display:block;min-height:400px}
+#flow svg g[role=button]{cursor:pointer;outline:none}
+#flow svg g[role=button]:hover rect,#flow svg g[role=button]:focus rect{stroke:#0f886e;stroke-width:3}
+#flow .pane{padding:22px 18px;border-left:1px solid var(--soft);max-height:630px;overflow:auto;background:#fff}
+#flow p{line-height:1.55;font-size:14px;color:var(--muted);white-space:pre-wrap;overflow-wrap:anywhere}
+#flow .pane p{margin:9px 0 13px}
+#flow .pane .ev{font-size:14px;color:var(--ink);margin-top:14px;padding-block:13px;border-block:1px solid var(--soft)}
+#flow .pane button{white-space:normal;width:100%;text-align:left;padding:9px 10px;margin-top:6px;overflow-wrap:anywhere}
+#flow .pane button span{display:block;font-weight:400;color:var(--muted);font-size:12px}
+#flow .key{gap:14px;flex-wrap:wrap;padding:12px 18px;border-top:1px solid var(--soft);color:var(--muted);font-size:12px}
+#flow .key i{display:inline-block;margin-right:6px;width:9px;height:9px;border-radius:50%}
+#flow .frow{flex-wrap:wrap}
+#flow .note{padding:18px}
+#flow .controls select{max-width:220px}
+@media(max-width:890px){#flow .plot{grid-template-columns:minmax(0,1fr)}#flow .pane{border:0;border-top:1px solid var(--soft);max-height:none}#flow .map{min-height:260px;max-height:500px}#flow .fhead{padding:14px}#flow .controls{padding:10px}#flow .controls select{max-width:100%}}
