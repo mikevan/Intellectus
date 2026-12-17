@@ -46,7 +46,7 @@ For the first attempt, find the forecast digest beginning **e48fbc8d**. The requ
 
 All nine cases matched. Always blocking would fail both permitted cases. Always sending would fail seven. Five [boundary tests](ArchitectureRepository/evidence/wbs-5.5/recorded/tests.txt) also passed. [DeepTest](ArchitectureRepository/evidence/wbs-5.5/recorded/density.json) recorded 24 of 24 executable lines covered and 20 of 20 scored lines meeting density in review.py. The fixture, verifier, tests and measurement scripts are outside that component.
 
-This Python design check runs outside Karaf because the proposed application owns the outbox. It adds no Java service and calls no live model, courier or other external destination. The observer shares the test process. The export does not demonstrate crash recovery. Review of 4.3 and this design remains open. WBS 10.2 must identify every route to each destination and specify failure behavior before 8.1. No execution authority follows from this result.
+This Python design check runs outside Karaf because the proposed application owns the outbox. It adds no Java service and calls no live model, courier or other external destination. The observer shares the test process. The export does not demonstrate crash recovery. Michael accepted 4.3 and 5.5 on December 15, 2026. Apply the action map in 8.0.2. WBS 11.1 must identify every route to each destination and specify failure behavior before 9.1. No execution authority follows from this result.
 
 ## What did we learn? {#lessons}
 

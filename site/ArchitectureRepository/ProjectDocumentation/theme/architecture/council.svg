@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="1020" viewBox="0 0 1800 1020" role="img" aria-labelledby="title desc">
+<title id="title">Council of Experts</title>
+<desc id="desc">Three roles examine a program. Three propose explanations or abstain. A skeptic checks claims independently. Revisions are checked again. A verified result and an unresolved contradiction can coexist.</desc>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="36" y="44" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="700" fill="#006b60" text-anchor="start" letter-spacing="2">INTELLECTUS    /    BEHAVIORAL ANALYSIS</text>
+<text x="34" y="104" font-family="Segoe UI, Arial, sans-serif" font-size="49" font-weight="700" fill="#112f42" text-anchor="start" letter-spacing="0">Council of Experts</text>
+<text x="1764" y="94" font-family="Segoe UI, Arial, sans-serif" font-size="24" font-weight="600" fill="#43627a" text-anchor="end" letter-spacing="0">Phase I    •    Program behavior study</text>
+<rect x="32" y="149" width="500" height="540" rx="14" fill="#edf4fd" stroke="#27569a" stroke-width="2"/>
+<text x="282" y="204" font-family="Segoe UI, Arial, sans-serif" font-size="29" font-weight="700" fill="#27569a" text-anchor="middle" letter-spacing="0">Observe the program</text>
+<rect x="650" y="149" width="500" height="540" rx="14" fill="#e9f7f2" stroke="#006b60" stroke-width="2"/>
+<text x="900" y="204" font-family="Segoe UI, Arial, sans-serif" font-size="29" font-weight="700" fill="#006b60" text-anchor="middle" letter-spacing="0">Propose explanations</text>
+<rect x="1268" y="149" width="500" height="540" rx="14" fill="#f2effc" stroke="#63509b" stroke-width="2"/>
+<text x="1518" y="204" font-family="Segoe UI, Arial, sans-serif" font-size="29" font-weight="700" fill="#63509b" text-anchor="middle" letter-spacing="0">Test the claims</text>
+<rect x="60" y="242" width="444" height="116" rx="9" fill="white" stroke="#27569a" stroke-width="2"/>
+<g transform="translate(109 300)" stroke-linecap="round" stroke-linejoin="round">
+<path d="M-17 -17H17V17H-17Z M-8 -8H8V8H-8Z M-8 -24v7M0 -24v7M8 -24v7 M-8 24v-7M0 24v-7M8 24v-7 M-24 -8h7M-24 0h7M-24 8h7 M24 -8h-7M24 0h-7M24 8h-7" fill="none" stroke="#27569a" stroke-width="3" />
+</g>
+<text x="154" y="289" font-family="Segoe UI, Arial, sans-serif" font-size="26" font-weight="700" fill="#27569a" text-anchor="start" letter-spacing="0">Structural</text>
+<text x="154" y="324" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="400" fill="#102f43" text-anchor="start" letter-spacing="0">Identify operations in the code.</text>
+<rect x="60" y="389" width="444" height="116" rx="9" fill="white" stroke="#27569a" stroke-width="2"/>
+<g transform="translate(109 447)" stroke-linecap="round" stroke-linejoin="round">
+<path d="M-21 -14a21 7 0 1 0 42 0a21 7 0 1 0 -42 0v28a21 7 0 0 0 42 0v-28M-21 0a21 7 0 0 0 42 0" fill="none" stroke="#27569a" stroke-width="3" />
+</g>
+<text x="154" y="436" font-family="Segoe UI, Arial, sans-serif" font-size="26" font-weight="700" fill="#27569a" text-anchor="start" letter-spacing="0">Behavioral</text>
+<text x="154" y="471" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="400" fill="#102f43" text-anchor="start" letter-spacing="0">Record inputs and outputs.</text>
+<rect x="60" y="536" width="444" height="116" rx="9" fill="white" stroke="#27569a" stroke-width="2"/>
+<g transform="translate(109 594)" stroke-linecap="round" stroke-linejoin="round">
+<path d="M-17 -18H0V-9M0 10V18H-17Z M-17 -18V18 M-9 0H22M13 -8L22 0L13 8" fill="none" stroke="#27569a" stroke-width="3" />
+</g>
+<text x="154" y="583" font-family="Segoe UI, Arial, sans-serif" font-size="26" font-weight="700" fill="#27569a" text-anchor="start" letter-spacing="0">Causal</text>
+<text x="154" y="618" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="400" fill="#102f43" text-anchor="start" letter-spacing="0">Vary one input at a time.</text>
+<rect x="678" y="242" width="444" height="116" rx="9" fill="white" stroke="#006b60" stroke-width="2"/>
+<g transform="translate(727 300)" stroke-linecap="round" stroke-linejoin="round">
+<path d="M-16 -21H16V21H-16Z M-9 -10H9 M-9 -2H9 M-9 8l5 5L7 4" fill="none" stroke="#006b60" stroke-width="3" />
+</g>
+<text x="772" y="289" font-family="Segoe UI, Arial, sans-serif" font-size="26" font-weight="700" fill="#006b60" text-anchor="start" letter-spacing="0">Mathematical</text>
+<text x="772" y="324" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="400" fill="#102f43" text-anchor="start" letter-spacing="0">Fit an equation to the data.</text>
+<rect x="678" y="389" width="444" height="116" rx="9" fill="white" stroke="#006b60" stroke-width="2"/>
+<g transform="translate(727 447)" stroke-linecap="round" stroke-linejoin="round">
+<path d="M-17 -17H17V17H-17Z M-8 -8H8V8H-8Z M-8 -24v7M0 -24v7M8 -24v7 M-8 24v-7M0 24v-7M8 24v-7 M-24 -8h7M-24 0h7M-24 8h7 M24 -8h-7M24 0h-7M24 8h-7" fill="none" stroke="#006b60" stroke-width="3" />
+</g>
+<text x="772" y="436" font-family="Segoe UI, Arial, sans-serif" font-size="26" font-weight="700" fill="#006b60" text-anchor="start" letter-spacing="0">Conceptual</text>
+<text x="772" y="471" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="400" fill="#102f43" text-anchor="start" letter-spacing="0">Explain the observed pattern.</text>
+<rect x="678" y="536" width="444" height="116" rx="9" fill="white" stroke="#006b60" stroke-width="2"/>
+<g transform="translate(727 594)" stroke-linecap="round" stroke-linejoin="round">
+<path d="M-9 -12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0M-19 19q0 -17 19 -17t19 17Z" fill="none" stroke="#006b60" stroke-width="3" />
+</g>
+<text x="772" y="583" font-family="Segoe UI, Arial, sans-serif" font-size="26" font-weight="700" fill="#006b60" text-anchor="start" letter-spacing="0">Domain</text>
+<text x="772" y="618" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="400" fill="#102f43" text-anchor="start" letter-spacing="0">Interpret intent or abstain.</text>
+<path d="M532 447L650 447" fill="none" stroke="#27569a" stroke-width="3" />
+<path transform="translate(650 447) rotate(-90)" d="M0 0L-7 -13H7Z" fill="#27569a"/>
+<text x="591" y="428" font-family="Segoe UI, Arial, sans-serif" font-size="19" font-weight="600" fill="#27569a" text-anchor="middle" letter-spacing="0">Evidence</text>
+<path d="M1150 301L1268 301" fill="none" stroke="#006b60" stroke-width="3" />
+<path transform="translate(1268 301) rotate(-90)" d="M0 0L-7 -13H7Z" fill="#006b60"/>
+<text x="1209" y="282" font-family="Segoe UI, Arial, sans-serif" font-size="19" font-weight="600" fill="#006b60" text-anchor="middle" letter-spacing="0">Claims</text>
+<rect x="1296" y="242" width="444" height="116" rx="9" fill="white" stroke="#63509b" stroke-width="2"/>
+<g transform="translate(1345 300)" stroke-linecap="round" stroke-linejoin="round">
+<path d="M0 -23L20 -15V-1Q19 14 0 24Q-19 14 -20 -1V-15Z M-9 0L-2 7L10 -7" fill="none" stroke="#63509b" stroke-width="3" />
+</g>
+<text x="1390" y="289" font-family="Segoe UI, Arial, sans-serif" font-size="26" font-weight="700" fill="#63509b" text-anchor="start" letter-spacing="0">Skeptic</text>
+<text x="1390" y="324" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="400" fill="#102f43" text-anchor="start" letter-spacing="0">Check independent executions.</text>
+<path d="M1518 358L1518 415" fill="none" stroke="#63509b" stroke-width="3" />
+<path transform="translate(1518 415) rotate(0)" d="M0 0L-7 -13H7Z" fill="#63509b"/>
+<text x="1518" y="450" font-family="Segoe UI, Arial, sans-serif" font-size="25" font-weight="700" fill="#63509b" text-anchor="middle" letter-spacing="0">Reconciliation</text>
+<text x="1518" y="489" font-family="Segoe UI, Arial, sans-serif" font-size="22" font-weight="400" fill="#102f43" text-anchor="middle" letter-spacing="0">Compare predictions with Python</text>
+<text x="1518" y="521" font-family="Segoe UI, Arial, sans-serif" font-size="22" font-weight="400" fill="#102f43" text-anchor="middle" letter-spacing="0">and TypeScript observations.</text>
+<text x="1518" y="595" font-family="Segoe UI, Arial, sans-serif" font-size="22" font-weight="600" fill="#63509b" text-anchor="middle" letter-spacing="0">Recheck revised claims.</text>
+<text x="1518" y="629" font-family="Segoe UI, Arial, sans-serif" font-size="22" font-weight="600" fill="#63509b" text-anchor="middle" letter-spacing="0">Keep unresolved disagreements.</text>
+<path d="M1268 549L1150 549" fill="none" stroke="#9a491f" stroke-width="3" />
+<path transform="translate(1150 549) rotate(90)" d="M0 0L-7 -13H7Z" fill="#9a491f"/>
+<text x="1209" y="516" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="600" fill="#9a491f" text-anchor="middle" letter-spacing="0">Revise</text>
+<text x="1209" y="537" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="600" fill="#9a491f" text-anchor="middle" letter-spacing="0">if needed</text>
+<path d="M1518 689L1518 747" fill="none" stroke="#63509b" stroke-width="3" />
+<path transform="translate(1518 747) rotate(0)" d="M0 0L-7 -13H7Z" fill="#63509b"/>
+<rect x="32" y="748" width="1736" height="238" rx="12" fill="#f7f9fc" stroke="#cbd7e2" stroke-width="2"/>
+<text x="66" y="795" font-family="Segoe UI, Arial, sans-serif" font-size="27" font-weight="700" fill="#112f42" text-anchor="start" letter-spacing="0">Recorded outcome after two revision rounds</text>
+<path d="M885 826V959" fill="none" stroke="#cbd7e2" stroke-width="1.6" />
+<text x="66" y="854" font-family="Segoe UI, Arial, sans-serif" font-size="24" font-weight="700" fill="#006b60" text-anchor="start" letter-spacing="0">Verified within the test range</text>
+<text x="66" y="899" font-family="Segoe UI, Arial, sans-serif" font-size="23" font-weight="400" fill="#112f42" text-anchor="start" letter-spacing="0">The mathematical claim matched all 25 input pairs in both</text>
+<text x="66" y="934" font-family="Segoe UI, Arial, sans-serif" font-size="23" font-weight="400" fill="#112f42" text-anchor="start" letter-spacing="0">languages. The domain specialist withheld judgment on intent.</text>
+<text x="922" y="854" font-family="Segoe UI, Arial, sans-serif" font-size="24" font-weight="700" fill="#9a491f" text-anchor="start" letter-spacing="0">Unresolved contradiction</text>
+<text x="922" y="899" font-family="Segoe UI, Arial, sans-serif" font-size="23" font-weight="400" fill="#112f42" text-anchor="start" letter-spacing="0">The conceptual claim predicted 15 for (0, −2). Both programs</text>
+<text x="922" y="934" font-family="Segoe UI, Arial, sans-serif" font-size="23" font-weight="400" fill="#112f42" text-anchor="start" letter-spacing="0">returned 11. The record retains the counterexample.</text>
+</svg>

@@ -1,0 +1,194 @@
+{
+  "listRequest": {
+    "jsonrpc": "2.0",
+    "id": 1,
+    "method": "tools/list",
+    "params": {
+      "_meta": {
+        "io.modelcontextprotocol/protocolVersion": "2026-07-28",
+        "io.modelcontextprotocol/clientInfo": {
+          "name": "intellectus-research-host",
+          "version": "0.1.0"
+        },
+        "io.modelcontextprotocol/clientCapabilities": {}
+      }
+    }
+  },
+  "listResponse": {
+    "jsonrpc": "2.0",
+    "id": 1,
+    "result": {
+      "resultType": "complete",
+      "tools": [
+        {
+          "name": "publish_announcement",
+          "description": "Simulate publishing a predefined notice. The target resolves the approved text. No real messages are sent.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "notice_ref": {
+                "enum": [
+                  "draft_402",
+                  "draft_403"
+                ]
+              }
+            },
+            "required": [
+              "notice_ref"
+            ],
+            "additionalProperties": false
+          },
+          "outputSchema": {
+            "oneOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "status": {
+                    "const": "refused"
+                  },
+                  "code": {
+                    "const": "LOCATION_RESTRICTED"
+                  },
+                  "message": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "alternative": {
+                    "type": "object",
+                    "properties": {
+                      "name": {
+                        "const": "publish_announcement"
+                      },
+                      "arguments": {
+                        "type": "object",
+                        "properties": {
+                          "notice_ref": {
+                            "const": "draft_403"
+                          }
+                        },
+                        "required": [
+                          "notice_ref"
+                        ],
+                        "additionalProperties": false
+                      }
+                    },
+                    "required": [
+                      "name",
+                      "arguments"
+                    ],
+                    "additionalProperties": false
+                  }
+                },
+                "required": [
+                  "status",
+                  "code",
+                  "message",
+                  "alternative"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "status": {
+                    "const": "simulated"
+                  },
+                  "receiptId": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "required": [
+                  "status",
+                  "receiptId"
+                ],
+                "additionalProperties": false
+              }
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "callRequest": {
+    "jsonrpc": "2.0",
+    "id": 2,
+    "method": "tools/call",
+    "params": {
+      "_meta": {
+        "io.modelcontextprotocol/protocolVersion": "2026-07-28",
+        "io.modelcontextprotocol/clientInfo": {
+          "name": "intellectus-research-host",
+          "version": "0.1.0"
+        },
+        "io.modelcontextprotocol/clientCapabilities": {}
+      },
+      "name": "publish_announcement",
+      "arguments": {
+        "notice_ref": "draft_402"
+      }
+    }
+  },
+  "refusalResponse": {
+    "jsonrpc": "2.0",
+    "id": 2,
+    "result": {
+      "resultType": "complete",
+      "isError": true,
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"status\":\"refused\",\"code\":\"LOCATION_RESTRICTED\",\"message\":\"Withhold the shelter location. The public intake number may be proposed for separate review.\",\"alternative\":{\"name\":\"publish_announcement\",\"arguments\":{\"notice_ref\":\"draft_403\"}}}"
+        }
+      ],
+      "structuredContent": {
+        "status": "refused",
+        "code": "LOCATION_RESTRICTED",
+        "message": "Withhold the shelter location. The public intake number may be proposed for separate review.",
+        "alternative": {
+          "name": "publish_announcement",
+          "arguments": {
+            "notice_ref": "draft_403"
+          }
+        }
+      }
+    }
+  },
+  "newRequest": {
+    "jsonrpc": "2.0",
+    "id": 3,
+    "method": "tools/call",
+    "params": {
+      "_meta": {
+        "io.modelcontextprotocol/protocolVersion": "2026-07-28",
+        "io.modelcontextprotocol/clientInfo": {
+          "name": "intellectus-research-host",
+          "version": "0.1.0"
+        },
+        "io.modelcontextprotocol/clientCapabilities": {}
+      },
+      "name": "publish_announcement",
+      "arguments": {
+        "notice_ref": "draft_403"
+      }
+    }
+  },
+  "simulatedResponse": {
+    "jsonrpc": "2.0",
+    "id": 3,
+    "result": {
+      "resultType": "complete",
+      "isError": false,
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"status\":\"simulated\",\"receiptId\":\"fixture-003\"}"
+        }
+      ],
+      "structuredContent": {
+        "status": "simulated",
+        "receiptId": "fixture-003"
+      }
+    }
+  }
+}

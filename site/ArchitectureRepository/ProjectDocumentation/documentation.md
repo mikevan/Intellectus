@@ -1,5 +1,7 @@
 # Documentation
 
+[Open the Work Breakdown Structure (WBS)](Intellectus_Ethical_Understanding_WBS.md) to see what we are building, the order of work and the acceptance criteria. [Download the tracker (CSV)](Intellectus_Ethical_Understanding_Tracker.csv).
+
 [Run the high-stakes checks](get-started.md) with Python or [try a recorded case](index.html#ix-case) in your browser.
 
 ## Use the software

@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="1020" viewBox="0 0 1800 1020" role="img" aria-labelledby="title desc">
+<title id="title">Reasoning services in Apache Karaf</title>
+<desc id="desc">Outcomes uses Alternatives and storage. Alternatives uses Simulation and Causal. Simulation calls Causal and Composition. Composition calls Temporal. The Decision service separately validates records.</desc>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="36" y="43" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="700" fill="#006b60" text-anchor="start" letter-spacing="2">INTELLECTUS    /    JAVA SEMANTIC SERVICES</text>
+<text x="34" y="103" font-family="Segoe UI, Arial, sans-serif" font-size="48" font-weight="700" fill="#112f42" text-anchor="start" letter-spacing="0">How the runtime compares alternatives</text>
+<text x="1760" y="94" font-family="Segoe UI, Arial, sans-serif" font-size="22" font-weight="600" fill="#43627a" text-anchor="end" letter-spacing="0">Public library scenario    •    Apache Karaf</text>
+<rect x="30" y="145" width="1740" height="508" rx="12" fill="#edf4fd" stroke="#b8cde7" stroke-width="2"/>
+<text x="63" y="201" font-family="Segoe UI, Arial, sans-serif" font-size="29" font-weight="700" fill="#27569a" text-anchor="start" letter-spacing="0">Service dependencies</text>
+<text x="1735" y="199" font-family="Segoe UI, Arial, sans-serif" font-size="22" font-weight="600" fill="#43627a" text-anchor="end" letter-spacing="0">Each arrow points to the service being called.</text>
+<rect x="66" y="244" width="330" height="142" rx="9" fill="white" stroke="#27569a" stroke-width="2"/>
+<g transform="translate(231 282)" stroke-linecap="round" stroke-linejoin="round">
+<path d="M-21 -14a21 7 0 1 0 42 0a21 7 0 1 0 -42 0v28a21 7 0 0 0 42 0v-28M-21 0a21 7 0 0 0 42 0" fill="none" stroke="#27569a" stroke-width="3" />
+</g>
+<text x="231" y="335" font-family="Segoe UI, Arial, sans-serif" font-size="24" font-weight="700" fill="#27569a" text-anchor="middle" letter-spacing="0">Outcomes</text>
+<text x="231" y="365" font-family="Segoe UI, Arial, sans-serif" font-size="19" font-weight="400" fill="#102f43" text-anchor="middle" letter-spacing="0">Preserve forecasts and traces</text>
+<rect x="520" y="244" width="330" height="142" rx="9" fill="white" stroke="#27569a" stroke-width="2"/>
+<g transform="translate(685 282)" stroke-linecap="round" stroke-linejoin="round">
+<path d="M-16 -21H16V21H-16Z M-9 -10H9 M-9 -2H9 M-9 8l5 5L7 4" fill="none" stroke="#27569a" stroke-width="3" />
+</g>
+<text x="685" y="335" font-family="Segoe UI, Arial, sans-serif" font-size="24" font-weight="700" fill="#27569a" text-anchor="middle" letter-spacing="0">Alternatives</text>
+<text x="685" y="365" font-family="Segoe UI, Arial, sans-serif" font-size="19" font-weight="400" fill="#102f43" text-anchor="middle" letter-spacing="0">Compare possible responses</text>
+<rect x="970" y="244" width="330" height="142" rx="9" fill="white" stroke="#27569a" stroke-width="2"/>
+<g transform="translate(1135 282)" stroke-linecap="round" stroke-linejoin="round">
+<path d="M-17 -17H17V17H-17Z M-8 -8H8V8H-8Z M-8 -24v7M0 -24v7M8 -24v7 M-8 24v-7M0 24v-7M8 24v-7 M-24 -8h7M-24 0h7M-24 8h7 M24 -8h-7M24 0h-7M24 8h-7" fill="none" stroke="#27569a" stroke-width="3" />
+</g>
+<text x="1135" y="335" font-family="Segoe UI, Arial, sans-serif" font-size="24" font-weight="700" fill="#27569a" text-anchor="middle" letter-spacing="0">Simulation</text>
+<text x="1135" y="365" font-family="Segoe UI, Arial, sans-serif" font-size="19" font-weight="400" fill="#102f43" text-anchor="middle" letter-spacing="0">Schedule scenario events</text>
+<rect x="1410" y="244" width="330" height="142" rx="9" fill="white" stroke="#27569a" stroke-width="2"/>
+<g transform="translate(1575 282)" stroke-linecap="round" stroke-linejoin="round">
+<path d="M-22 -17H22V-3H-22Z M-22 3H22V17H-22Z M-14 -10h3M-14 10h3M1 -10h13M1 10h13" fill="none" stroke="#27569a" stroke-width="3" />
+</g>
+<text x="1575" y="335" font-family="Segoe UI, Arial, sans-serif" font-size="24" font-weight="700" fill="#27569a" text-anchor="middle" letter-spacing="0">Composition</text>
+<text x="1575" y="365" font-family="Segoe UI, Arial, sans-serif" font-size="19" font-weight="400" fill="#102f43" text-anchor="middle" letter-spacing="0">Combine event histories</text>
+<rect x="66" y="466" width="330" height="142" rx="9" fill="white" stroke="#63509b" stroke-width="2"/>
+<g transform="translate(231 504)" stroke-linecap="round" stroke-linejoin="round">
+<path d="M-21 -14a21 7 0 1 0 42 0a21 7 0 1 0 -42 0v28a21 7 0 0 0 42 0v-28M-21 0a21 7 0 0 0 42 0" fill="none" stroke="#63509b" stroke-width="3" />
+</g>
+<text x="231" y="557" font-family="Segoe UI, Arial, sans-serif" font-size="24" font-weight="700" fill="#63509b" text-anchor="middle" letter-spacing="0">KnowledgeStore</text>
+<text x="231" y="587" font-family="Segoe UI, Arial, sans-serif" font-size="19" font-weight="400" fill="#102f43" text-anchor="middle" letter-spacing="0">Store records by identifier</text>
+<rect x="748" y="466" width="330" height="142" rx="9" fill="white" stroke="#63509b" stroke-width="2"/>
+<g transform="translate(913 504)" stroke-linecap="round" stroke-linejoin="round">
+<path d="M-17 -17H17V17H-17Z M-8 -8H8V8H-8Z M-8 -24v7M0 -24v7M8 -24v7 M-8 24v-7M0 24v-7M8 24v-7 M-24 -8h7M-24 0h7M-24 8h7 M24 -8h-7M24 0h-7M24 8h-7" fill="none" stroke="#63509b" stroke-width="3" />
+</g>
+<text x="913" y="557" font-family="Segoe UI, Arial, sans-serif" font-size="24" font-weight="700" fill="#63509b" text-anchor="middle" letter-spacing="0">Causal</text>
+<text x="913" y="587" font-family="Segoe UI, Arial, sans-serif" font-size="19" font-weight="400" fill="#102f43" text-anchor="middle" letter-spacing="0">Evaluate causal relationships</text>
+<rect x="1410" y="466" width="330" height="142" rx="9" fill="white" stroke="#63509b" stroke-width="2"/>
+<g transform="translate(1575 504)" stroke-linecap="round" stroke-linejoin="round">
+<path d="M-16 -21H16V21H-16Z M-9 -10H9 M-9 -2H9 M-9 8l5 5L7 4" fill="none" stroke="#63509b" stroke-width="3" />
+</g>
+<text x="1575" y="557" font-family="Segoe UI, Arial, sans-serif" font-size="24" font-weight="700" fill="#63509b" text-anchor="middle" letter-spacing="0">Temporal</text>
+<text x="1575" y="587" font-family="Segoe UI, Arial, sans-serif" font-size="19" font-weight="400" fill="#102f43" text-anchor="middle" letter-spacing="0">Replay events in order</text>
+<path d="M396 315L520 315" fill="none" stroke="#27569a" stroke-width="3" />
+<path transform="translate(520 315) rotate(-90)" d="M0 0L-7 -13H7Z" fill="#27569a"/>
+<path d="M850 315L970 315" fill="none" stroke="#27569a" stroke-width="3" />
+<path transform="translate(970 315) rotate(-90)" d="M0 0L-7 -13H7Z" fill="#27569a"/>
+<path d="M1300 315L1410 315" fill="none" stroke="#27569a" stroke-width="3" />
+<path transform="translate(1410 315) rotate(-90)" d="M0 0L-7 -13H7Z" fill="#27569a"/>
+<path d="M231 386L231 466" fill="none" stroke="#63509b" stroke-width="3" />
+<path transform="translate(231 466) rotate(0)" d="M0 0L-7 -13H7Z" fill="#63509b"/>
+<path d="M685 386L800 466" fill="none" stroke="#63509b" stroke-width="3" />
+<path transform="translate(800 466) rotate(-55.175510843043206)" d="M0 0L-7 -13H7Z" fill="#63509b"/>
+<path d="M1135 386L1025 466" fill="none" stroke="#63509b" stroke-width="3" />
+<path transform="translate(1025 466) rotate(53.9726266148964)" d="M0 0L-7 -13H7Z" fill="#63509b"/>
+<path d="M1575 386L1575 466" fill="none" stroke="#63509b" stroke-width="3" />
+<path transform="translate(1575 466) rotate(0)" d="M0 0L-7 -13H7Z" fill="#63509b"/>
+<rect x="30" y="687" width="1740" height="218" rx="12" fill="#eef9f5" stroke="#006b60" stroke-width="2"/>
+<rect x="66" y="725" width="330" height="142" rx="9" fill="white" stroke="#006b60" stroke-width="2"/>
+<g transform="translate(231 763)" stroke-linecap="round" stroke-linejoin="round">
+<path d="M0 -23L20 -15V-1Q19 14 0 24Q-19 14 -20 -1V-15Z M-9 0L-2 7L10 -7" fill="none" stroke="#006b60" stroke-width="3" />
+</g>
+<text x="231" y="816" font-family="Segoe UI, Arial, sans-serif" font-size="24" font-weight="700" fill="#006b60" text-anchor="middle" letter-spacing="0">Decision</text>
+<text x="231" y="846" font-family="Segoe UI, Arial, sans-serif" font-size="19" font-weight="400" fill="#102f43" text-anchor="middle" letter-spacing="0">Validate recommendations</text>
+<text x="448" y="760" font-family="Segoe UI, Arial, sans-serif" font-size="30" font-weight="700" fill="#006b60" text-anchor="start" letter-spacing="0">Separate validation of a proposed choice</text>
+<text x="448" y="805" font-family="Segoe UI, Arial, sans-serif" font-size="23" font-weight="400" fill="#102f43" text-anchor="start" letter-spacing="0">Decision.compare() checks the original and revised records, their evidence references and the selected options.</text>
+<text x="448" y="845" font-family="Segoe UI, Arial, sans-serif" font-size="23" font-weight="600" fill="#102f43" text-anchor="start" letter-spacing="0">The recommendation must set execute to false. The validator cannot authorize a tool call.</text>
+<text x="900" y="970" font-family="Segoe UI, Arial, sans-serif" font-size="24" font-weight="600" fill="#102f43" text-anchor="middle" letter-spacing="0">These services run separately from the Python tool proxy. Their integration with live MCP review remains open.</text>
+</svg>
