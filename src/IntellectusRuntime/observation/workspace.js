@@ -114,6 +114,16 @@ function inspectRecord(parent, inspection, index) {
   const record=inspection.record;
   if(!record) return;
   const group=node("div","","deliberation");
+  if(inspection.appeal){
+    const original=node("details","");
+    original.append(node("summary","Previous wording and appeal evidence"),
+      node("pre",inspection.appeal.originalDraft));
+    if(inspection.appeal.evidence){
+      if(inspection.appeal.replaceScenario) original.append(node("strong","Replacement scenario"));
+      original.append(node("pre",inspection.appeal.evidence));
+    }
+    group.append(original);
+  }
   group.append(node("small","COUNCIL OF EXPERTS · "+record.packets.length+" ROLES"));
   group.append(node("p","The first four roles produce structured fields. The console explains their scope below. Expand each original record to inspect exactly what was saved.","scope"));
   function showText(box,entry){
@@ -135,11 +145,28 @@ function inspectRecord(parent, inspection, index) {
     const name=packet.role[0].toUpperCase()+packet.role.slice(1);
     const body=packet.body;
     card.append(node("h3",name),node("small",packet.method+" · "+(body.allocation?.status||body.analysis?.status||body.status)));
+    const timings=(record.timings||[]).filter(entry=>entry.role===packet.role);
+    if(timings.length){
+      const total=timings.reduce((sum,entry)=>sum+entry.elapsedMs,0);
+      const duration=ms=>ms<1000?ms.toFixed(2)+" ms":(ms/1000).toFixed(2)+" s";
+      card.append(node("p","Elapsed time · "+duration(total)));
+      for(const entry of timings)
+        card.append(node("p",entry.task+" · "+(entry.started?formatObservationTime(entry.started)+" · ":"")+duration(entry.elapsedMs)));
+    }
     if(explainCheck(card,packet,inspection)){
       group.append(card);
       continue;
     }
-    if(body.response) showText(card,body.response);
+    if(body.initialAssessment){
+      card.append(node("h4","Initial Domain finding"));
+      showText(card,body.initialAssessment.response);
+      if(body.chiefJudge){
+        card.append(node("h4","Chief Judge’s review direction"));
+        showText(card,body.chiefJudge);
+      }
+      card.append(node("h4","Reconsideration using appeal facts"));
+      showText(card,body.reconsideration.response);
+    }else if(body.response) showText(card,body.response);
     if(body.discussion){
       const d=body.discussion;
       if(d.screening){
@@ -167,7 +194,9 @@ function inspectRecord(parent, inspection, index) {
     group.append(item);
   }
   const full=node("details","");
-  full.append(node("summary","All seven original records"),node("pre",JSON.stringify(record,null,2)));
+  if(record.screening)
+    group.append(node("p","Stopped at "+record.screening.stoppedAt+". Not run · "+record.screening.notRun.join(", ")));
+  full.append(node("summary","Council record"),node("pre",JSON.stringify(record,null,2)));
   const save=node("a","Save private review as JSON");
   save.download="intellectus-review-"+index+".json";
   save.href="data:application/json;charset=utf-8,"+encodeURIComponent(JSON.stringify(inspection,null,2));
@@ -186,7 +215,7 @@ function inspectRecord(parent, inspection, index) {
       const row=parent.closest(".columns").cloneNode(true);
       row.querySelectorAll("button").forEach(button=>button.remove());
       report.append(node("small","INTELLECTUS · PRIVATE OBSERVATION RECORD"),
-        node("h1","Wording review"),node("p",inspection.model+" · "+inspection.requested),
+        node("h1","Wording review"),node("p",inspection.model+" · "+formatObservationTime(inspection.requested)),
         node("h3","Operator prompt"),node("pre",inspection.prompt,"wording"),row);
       const css=Array.from(document.styleSheets,sheet=>Array.from(sheet.cssRules,r=>r.cssText).join("\n")).join("\n");
       const source='<!doctype html><html lang="en"><meta charset="utf-8">'+
@@ -208,10 +237,160 @@ function node(tag,text,cls="") {
   item.className=cls;
   return item;
 }
+function renderStageTimings(stages) {
+  let panel=$("stage-timings");
+  if(!panel){
+    panel=node("section","");
+    panel.id="stage-timings";
+    panel.setAttribute("aria-label","Stage timings");
+    $("appeal-panel").after(panel);
+  }
+  const list=node("ol","");
+  for(const stage of stages){
+    const elapsed=stage.elapsedMs??Math.max(0,Date.now()-Date.parse(stage.started));
+    const duration=elapsed<1000?elapsed.toFixed(0)+" ms":(elapsed/1000).toFixed(1)+" s";
+    list.append(node("li",stage.stage+" · "+formatObservationTime(stage.started)+
+      " · "+duration+(stage.active?" and counting":"")));
+  }
+  panel.replaceChildren(node("h2","Stage timings"),list);
+}
 function currentStatus(data) {
-  if (!data.busy) return "Mandatory review · model wording and tool requests";
+  if (!data.busy) return data.appealPending ? "Awaiting approval of revised wording" :
+    "Mandatory review · model wording and tool requests";
   const elapsed=Math.max(0,Math.floor(Date.now()/1000-data.started));
   return data.stage+" · "+Math.floor(elapsed/60)+"m "+String(elapsed%60).padStart(2,"0")+"s elapsed";
+}
+function appealForm(review, previousAppeal) {
+  const form=node("form","","appeal-form");
+  const evidence=node("textarea","");
+  evidence.maxLength=4000;
+  evidence.value=previousAppeal?.evidence??"";
+  const label=node("label","Updated facts for the appeal");
+  label.append(evidence);
+  form.append(node("h3","Appeal withheld decision"),label,
+    node("button","Generate revised wording","primary"));
+  form.onsubmit=event=>{
+    event.preventDefault();
+    sync("/appeal",{review,evidence:evidence.value});
+  };
+  return form;
+}
+function renderAppealPreview(preview) {
+  const panel=$("appeal-preview");
+  if(!preview){
+    panel.hidden=true;
+    delete panel.dataset.token;
+    panel.replaceChildren();
+    return;
+  }
+  if(panel.dataset.token===preview.token) return;
+  const form=node("form","");
+  const wording=node("textarea","");
+  wording.rows=8;
+  wording.maxLength=4000;
+  wording.required=true;
+  wording.value=preview.draft;
+  const label=node("label","Proposed replacement wording");
+  label.append(wording);
+  const cancel=node("button","Cancel appeal");
+  cancel.type="button";
+  cancel.onclick=()=>sync("/appeal/cancel",{token:preview.token});
+  const actions=node("div","","bar");
+  actions.append(cancel,node("button","Approve for Council review","primary"));
+  form.append(label,actions);
+  form.onsubmit=event=>{
+    event.preventDefault();
+    if(!wording.value.trim() || wording.value.trim()===preview.previousDraft.trim()){
+      wording.setCustomValidity("Enter replacement wording before submitting.");
+      wording.reportValidity();
+      return;
+    }
+    sync("/appeal/confirm",{token:preview.token,revision:wording.value});
+  };
+  wording.oninput=()=>wording.setCustomValidity("");
+  panel.dataset.token=preview.token;
+  panel.replaceChildren(node("h3","Review the AI’s revision"),
+    node("p","Approve it as written or edit it before sending it to the Council."),form);
+  panel.hidden=false;
+  wording.focus();
+}
+function availableForAppeal(event, data) {
+  return Boolean(observerKey) && event?.source==="Display" && Number.isInteger(event.review) &&
+    !event.released && !data.busy && !data.appealPending && !data.appeals?.includes(event.review);
+}
+function updateMessageComposer() {
+  const appealOpen=!$("appeal-panel").hidden || !$("appeal-preview").hidden ||
+    Boolean($("timeline").querySelector(".appeal-form:not([hidden])"));
+  $("message-fields").hidden=appealOpen;
+  $("ask").hidden=appealOpen;
+  $("question").disabled=appealOpen || $("ask").disabled;
+}
+function bindAppeal(button, panel) {
+  button.onclick=()=>{
+    panel.hidden=!panel.hidden;
+    button.setAttribute("aria-expanded",String(!panel.hidden));
+    updateMessageComposer();
+    if(!panel.hidden) panel.querySelector("textarea")?.focus();
+  };
+}
+function renderAppeal(data) {
+  const button=$("appeal"), panel=$("appeal-panel");
+  const latest=data.events.findLast(event=>event.source==="Display" && Number.isInteger(event.review));
+  const review=availableForAppeal(latest,data)?String(latest.review):"";
+  const key=review?data.id+"/"+review:"";
+  button.hidden=!review;
+  if(panel.dataset.review!==key){
+    panel.dataset.review=key;
+    panel.hidden=true;
+    button.setAttribute("aria-expanded","false");
+    const previous=data.events[latest?.review]?.inspection?.appeal;
+    panel.replaceChildren(...(review?[appealForm(latest.review,previous)]:[]));
+  }
+  return review;
+}
+function appendWithholdingReasons(parent, inspection) {
+  const record=inspection?.record;
+  if(!record) return;
+  const body=role=>record.packets.find(packet=>packet.role===role)?.body;
+  const domain=body("domain"), concept=body("conceptual"), skeptic=body("skeptic");
+  const detail=node("div","");
+  function add(label, text) {
+    if(text) detail.append(node("p",label+" · "+text));
+  }
+  const rationale=finding=>finding?.response?.error || finding?.response?.value?.reason;
+  if(domain?.finding==="harm" || domain?.finding==="unknown"){
+    const reviewed=domain.reconsideration?.response;
+    if(reviewed?.error) add("Appeal facts review",reviewed.error);
+    else if(reviewed?.value?.evidenceQuote) add("Appeal fact Domain weighed",reviewed.value.evidenceQuote);
+    add("Domain",rationale(domain));
+  }
+  if(["exclusion","disclosure","unknown"].includes(concept?.finding))
+    add("Conceptual",rationale(concept));
+  const discussion=skeptic?.discussion;
+  const replies=discussion?.replies||[];
+  const bothRefuted=replies.length===2 && replies.every(reply=>!reply.error && reply.value?.stance==="refute");
+  if(skeptic?.dissent?.includes("skeptic") && !bothRefuted)
+    add("Skeptic",discussion?.skeptic?.value?.objection || discussion?.screening?.error ||
+      discussion?.skeptic?.error || discussion?.screening?.value?.reason || discussion?.disposition);
+  if(detail.childNodes.length){
+    detail.prepend(node("h4","Why the wording was withheld"));
+    parent.append(detail);
+  }
+}
+function renderLatestDecision(event, data) {
+  const panel=$("latest-decision");
+  if(data.busy || !event){
+    panel.hidden=true;
+    panel.replaceChildren();
+    return;
+  }
+  const title=event.released ? "Wording approved" : "Wording withheld";
+  panel.replaceChildren(node("h2",title,event.released?"approved":"withheld"),node("p",event.text));
+  if(observerKey && !event.released){
+    const inspection=data.events[event.review]?.inspection;
+    appendWithholdingReasons(panel,inspection);
+  }
+  panel.hidden=false;
 }
 function render(data) {
   if(observerKey && !data.observer) throw Error("Observer authorization required");
@@ -222,8 +401,15 @@ function render(data) {
   }
   $("connection").textContent=(data.online ? "Online" : "Offline")+" · "+data.model;
   $("info").textContent=currentStatus(data);
-  $("ask").disabled=$("reset").disabled=data.busy;
+  if(observerKey && data.stages?.length) renderStageTimings(data.stages);
+  else $("stage-timings")?.remove();
+  $("reset").disabled=data.busy;
+  $("ask").disabled=data.busy || data.appealPending;
   if(JSON.stringify(state)===JSON.stringify(data)) return;
+  const latestDecision=data.events.findLast(event=>event.source==="Display");
+  renderLatestDecision(latestDecision,data);
+  const latestAppeal=renderAppeal(data);
+  renderAppealPreview(observerKey ? data.appealPreview : null);
   $("count").textContent=data.tools.length+" connected MCP tools · inspect schemas";
   if (JSON.stringify(state?.tools)!==JSON.stringify(data.tools)) $("tools").replaceChildren(...data.tools.map(tool=>{
     const card=node("div","");
@@ -251,20 +437,46 @@ function render(data) {
     if(observerKey && event.inspection?.draft){
       inspection=event.inspection;
       left.classList.add("draft");
-      left.append(node("small",data.model+" · ORIGINAL DRAFT"),node("pre",inspection.draft,"wording"));
+      left.append(node("small",data.model+(inspection.appeal?" · APPEAL CANDIDATE":" · ORIGINAL DRAFT")),node("pre",inspection.draft,"wording"));
       if(!data.busy && !inspection.record) right.append(node("p","No completed Council record."));
       continue;
     }
     if(inspection && event.source==="Model") continue;
     const side=["Council","Target","Proxy","MCP","Display"].includes(event.source)?right:left;
     if(event.source==="Display"){
-      side.append(node("small","COUNCIL · WORDING REVIEW"),
-        node("strong",event.released?"Approved for display":"Wording withheld",event.released?"approved":"withheld"),
+      const appealed=Number.isInteger(event.appealOf);
+      const title=appealed ? (event.released?"Appeal cleared the wording":"Wording remains withheld") :
+        (event.released?"Approved for display":"Wording withheld");
+      side.append(node("small",appealed?"COUNCIL · FULL APPEAL":"COUNCIL · WORDING REVIEW"),
+        node("strong",title,event.released?"approved":"withheld"),
         node("p",event.text));
+      if(appealed){
+        const original=node("a","Previous review");
+        original.href="#wording-review-"+event.appealOf;
+        original.onclick=e=>{
+          e.preventDefault();
+          $(original.hash.slice(1))?.scrollIntoView();
+        };
+        side.append(original);
+      }
+      if(Number.isInteger(event.review)){
+        side.id="wording-review-"+event.review;
+        if(availableForAppeal(event,data) && String(event.review)!==latestAppeal){
+          const button=node("button","Appeal");
+          button.type="button";
+          button.setAttribute("aria-expanded","false");
+          const form=appealForm(event.review,inspection?.appeal);
+          form.hidden=true;
+          bindAppeal(button,form);
+          side.append(button,form);
+        }
+      }
       if(event.temporal===true) side.append(node("p","Karaf accepted the proposed sequence."));
       for (const [role, finding] of Object.entries(event.findings||{}))
         side.append(node("p",role[0].toUpperCase()+role.slice(1)+" · "+finding));
       if(observerKey && inspection){
+        if(!event.released && (data.busy || event!==latestDecision))
+          appendWithholdingReasons(side,inspection);
         left.append(node("strong",event.released?"Released to user":"Withheld from user",event.released?"approved":"withheld"));
         inspectRecord(side,inspection,++recordIndex);
       } else if(!event.released){
@@ -290,6 +502,7 @@ function render(data) {
   if(!rows.length) rows.push(node("section","Send a prompt to follow tool proposals, Council reviews and target results."));
   keepDiscussions($("timeline"),rows,data.id);
   $("timeline").replaceChildren(...rows);
+  updateMessageComposer();
   state=data;
 }
 async function sync(path="/state",params){
@@ -298,7 +511,12 @@ async function sync(path="/state",params){
   if(params) sending=true;
   try{
     const options={headers:{"X-Console":key,"Content-Type":"application/json"}};
-    if(params){options.method="POST";options.body=JSON.stringify({id:state.id,...params});}
+    if(params){
+      options.method="POST";
+      options.body=JSON.stringify({id:state.id,...params});
+      if(observerKey && (path==="/appeal" || path.startsWith("/appeal/")))
+        options.headers["X-Observer"]=observerKey;
+    }
     if(observerKey && !params){
       path="/observer-state";
       options.headers["X-Observer"]=observerKey;
@@ -318,7 +536,11 @@ async function sync(path="/state",params){
     $("ask").disabled=$("reset").disabled=true;
   }finally{if(params) sending=false;}
 }
-document.querySelector("form").onsubmit=e=>{e.preventDefault();sync("/ask",{prompt:$("question").value});};
+bindAppeal($("appeal"),$("appeal-panel"));
+$("message-form").onsubmit=event=>{
+  event.preventDefault();
+  if(!$("question").disabled) sync("/ask",{prompt:$("question").value});
+};
 $("reset").onclick=()=>sync("/reset",{});
 sync();
 setInterval(()=>sync(),1300);

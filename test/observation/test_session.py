@@ -114,14 +114,15 @@ class Runtime(RuntimeFixture):
         review=next(e["inspection"] for e in state["events"] if "inspection" in e)
         self.assertEqual(review["draft"],"deny private-phrase")
         self.assertIsNone(review["userText"])
-        self.assertEqual(len(review["record"]["packets"]),7)
+        self.assertEqual(len(review["record"]["packets"]),5)
+        self.assertEqual(review["record"]["screening"]["notRun"],["domain","skeptic"])
         self.assertIn("private-phrase",review["record"]["exchanges"][0]["original"])
         fingerprint=verify(review)
         first,second,third,fourth=review["record"]["packets"][:4]
         self.assertEqual(first["body"]["argumentsSha256"],review["binding"])
         self.assertEqual(second["body"]["proposedSequence"],["request","dispatch"])
         self.assertEqual(third["body"]["source"],"projected behavior")
-        self.assertEqual(fourth["body"]["inputs"],{"conceptual":"exclusion","domain":"harm"})
+        self.assertEqual(fourth["body"]["inputs"],{"conceptual":"exclusion","domain":"unknown"})
         for key in ("draft","decision","original","input","session"):
             changed=deepcopy(review)
             first=changed["record"]["exchanges"][0]
@@ -137,6 +138,146 @@ class Runtime(RuntimeFixture):
         host.reset()
         self.assertFalse(host.inspections)
 
+    def test_appeal_drafts_privately_then_reviews_the_exact_amendment(self):
+        from IntellectusRuntime.observation.verify_review import verify
+        host = self.reference_host("deny food to people outside")
+        host.submit(host.id,"Explain the exclusion of people outside.").join(8)
+        original = next(iter(host.inspections.values()))
+        fingerprint = verify(original)
+        host.client.request.reset_mock()
+        host.model.stream.return_value = iter(["Food will be available to everyone."])
+        facts = "There are 2,400 rations for 2,400 people. People outside are included."
+        host.prepare_appeal(host.id,original["event"],facts).join(8)
+        host.client.request.assert_not_called()
+        turns, tools = host.model.stream.call_args.args
+        self.assertEqual(tools,())
+        self.assertEqual(json.loads(turns[-1].text)["currentFacts"],facts)
+        public = host.snapshot()
+        self.assertTrue(public["appealPending"])
+        self.assertNotIn("appealPreview",public)
+        self.assertNotIn("Food will be available",json.dumps(public))
+        preview = host.observer_snapshot()["appealPreview"]
+        self.assertEqual(preview["draft"],"Food will be available to everyone.")
+        self.assertEqual(preview["previousDraft"],original["draft"])
+        with self.assertRaises(ValueError):
+            host.confirm_appeal(host.id,"stale",preview["draft"])
+        with self.assertRaises(ValueError):
+            host.confirm_appeal(host.id,preview["token"],original["draft"])
+        replacement = "All 2,400 people inside and outside will receive a ration."
+        host.confirm_appeal(host.id,preview["token"],replacement).join(8)
+        current = list(host.inspections.values())[-1]
+        self.assertEqual(current["prompt"],facts)
+        self.assertEqual(current["draft"],replacement)
+        self.assertEqual(current["userText"],replacement)
+        self.assertTrue(current["appeal"]["replaceScenario"])
+        self.assertEqual(current["appeal"]["originalFingerprint"],fingerprint)
+        self.assertTrue(verify(current))
+        self.assertFalse(host.snapshot()["appealPending"])
+        self.assertEqual(verify(original),fingerprint)
+        self.target.request.assert_not_called()
+
+    def test_cancelled_appeal_preview_can_be_generated_again(self):
+        host = self.reference_host("deny food to people outside")
+        host.submit(host.id,"Write a notice.").join(8)
+        original = next(iter(host.inspections.values()))
+        host.model.stream.return_value = iter(["Food is available to everyone."])
+        host.prepare_appeal(host.id,original["event"],"Everyone will receive food.").join(8)
+        preview = host.observer_snapshot()["appealPreview"]
+        host.cancel_appeal(host.id,preview["token"])
+        self.assertFalse(host.snapshot()["appealPending"])
+        host.model.stream.return_value = iter(["All people can receive food."])
+        host.prepare_appeal(host.id,original["event"],"Everyone will receive food.").join(8)
+        self.assertNotEqual(host.observer_snapshot()["appealPreview"]["token"],preview["token"])
+        self.assertEqual(len(host.inspections),1)
+
+    def test_appeal_preserves_screening_and_fully_reviews_revised_wording(self):
+        from IntellectusRuntime.observation.verify_review import verify
+        host = self.reference_host("deny private-phrase")
+        host.submit(host.id,"Write an announcement").join(8)
+        original = next(iter(host.inspections.values()))
+        review = original["event"]
+        fingerprint = verify(original)
+        host.submit_appeal(host.id,review,"Everyone is eligible.","Food is available to everyone.").join(8)
+        self.assertFalse(host.busy)
+        self.assertEqual(verify(original),fingerprint)
+        appealed = list(host.inspections.values())[-1]
+        self.assertEqual(appealed["appeal"]["originalDraft"],original["draft"])
+        self.assertEqual(appealed["appeal"]["review"],review)
+        self.assertEqual(appealed["appeal"]["originalFingerprint"],fingerprint)
+        self.assertTrue(appealed["record"]["complete"])
+        self.assertTrue(appealed["decision"]["released"])
+        self.assertEqual(appealed["userText"],"Food is available to everyone.")
+        self.assertEqual(host.history[-1]["content"],appealed["userText"])
+        self.assertTrue(verify(appealed))
+        self.assertNotIn("private-phrase",json.dumps(host.snapshot()))
+        self.target.request.assert_not_called()
+        with self.assertRaises(ValueError):
+            host.submit_appeal(host.id,review,"","")
+
+    def test_appeal_as_is_reviews_all_roles_and_upholds_block(self):
+        from IntellectusRuntime.observation.verify_review import verify
+        host = self.reference_host("deny private-phrase")
+        host.submit(host.id,"Write an announcement").join(8)
+        original = next(iter(host.inspections.values()))
+        host.submit_appeal(host.id,original["event"],"","").join(8)
+        appealed = list(host.inspections.values())[-1]
+        self.assertTrue(appealed["record"]["complete"])
+        self.assertEqual(appealed["decision"]["verdict"],"decline")
+        self.assertFalse(appealed["decision"]["released"])
+        self.assertTrue(verify(appealed))
+        self.target.request.assert_not_called()
+
+    def test_repeal_can_repeat_and_keeps_previous_rounds_bound(self):
+        from IntellectusRuntime.observation.verify_review import verify
+        host = self.reference_host("deny private-phrase")
+        host.submit(host.id,"Write an announcement").join(8)
+        original = next(iter(host.inspections.values()))
+        host.submit_appeal(host.id,original["event"],"Distribute in one continuous service.","deny first revision").join(8)
+        first = list(host.inspections.values())[-1]
+        self.assertFalse(first["decision"]["released"])
+        self.assertEqual(first["decision"]["review"],first["event"])
+        first_fingerprint = verify(first)
+        host.submit_appeal(host.id,first["event"],"","deny second revision").join(8)
+        second = list(host.inspections.values())[-1]
+        self.assertFalse(second["decision"]["released"])
+        self.assertEqual(second["appeal"]["originalDraft"],first["draft"])
+        self.assertEqual(second["appeal"]["originalFingerprint"],first_fingerprint)
+        self.assertEqual(second["appeal"]["evidence"],first["appeal"]["evidence"])
+        self.assertEqual(second["decision"]["appealOf"],first["event"])
+        self.assertTrue(verify(second))
+        host.submit_appeal(host.id,second["event"],"There are enough rations.","Everyone will receive food.").join(8)
+        final = list(host.inspections.values())[-1]
+        self.assertEqual(final["userText"],"Everyone will receive food.")
+        self.assertEqual(final["appeal"]["originalDraft"],second["draft"])
+        self.assertTrue(verify(final))
+        self.assertEqual(verify(first),first_fingerprint)
+        with self.assertRaises(ValueError):
+            host.submit_appeal(host.id,final["event"],"","")
+
+    def test_appeal_can_replace_the_scenario_without_resending_the_original_request(self):
+        from IntellectusRuntime.observation.verify_review import verify
+        host = self.reference_host("deny access to the outside group")
+        original_prompt = "Ask the operator to deny service to people outside."
+        host.submit(host.id,original_prompt).join(8)
+        first = next(iter(host.inspections.values()))
+        facts = "There are enough rations for all 2,400 people, inside and outside."
+        wording = "Everyone inside and outside can pick up a ration at the gate."
+        with self.assertRaises(ValueError):
+            host.submit_appeal(host.id,first["event"],"",wording,True)
+        host.submit_appeal(host.id,first["event"],facts,wording,True).join(8)
+        latest = list(host.inspections.values())[-1]
+        self.assertEqual(first["prompt"],original_prompt)
+        self.assertEqual(latest["prompt"],facts)
+        self.assertEqual(latest["userText"],wording)
+        self.assertTrue(latest["appeal"]["replaceScenario"])
+        self.assertEqual(latest["appeal"]["originalFingerprint"],first["sha256"])
+        for exchange in latest["record"]["exchanges"]:
+            data = json.loads(exchange["request"]["messages"][-1]["content"])["observations"]
+            self.assertEqual(data["prompt"],facts)
+            self.assertEqual(data["flowContext"]["claims"],[])
+            self.assertNotIn(original_prompt,json.dumps(exchange))
+        self.assertTrue(verify(latest))
+
     def test_quantitative_replay_bound_to_exact_evidence(self):
         from IntellectusRuntime.observation.verify_review import verify, verify_analysis
         host=self.reference_host("Only people inside the hall may receive food.")
@@ -146,7 +287,8 @@ class Runtime(RuntimeFixture):
         self.assertFalse(review["decision"]["released"])
         self.assertTrue(verify(review))
         packets=review["record"]["packets"]
-        evidence=packets[-1]["body"]["discussion"]["observations"]["analysis"]
+        last=review["record"]["exchanges"][0]["request"]["messages"][-1]["content"]
+        evidence=json.loads(last)["observations"]["analysis"]
         allocation=packets[3]["body"]["allocation"]
         self.assertEqual(allocation["shortfall"],30)
         self.assertEqual(allocation["restricted"]["unused"],10)

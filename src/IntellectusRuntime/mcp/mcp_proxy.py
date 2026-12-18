@@ -141,9 +141,24 @@ class Server:
         context=params.get("flowContext")
         if context is not None:
             self.check_context(context)
-        if set(params)-{"flowContext"} != {"prompt","draft"} or any(not isinstance(s,str) or not s.strip()
+        if set(params)-{"flowContext","appeal"} != {"prompt","draft"} or any(not isinstance(s,str) or not s.strip()
                 or len(s)>16000 for s in (params["prompt"],params["draft"])):
             raise RPCError(-32602,"Invalid reply")
+        if "appeal" in params:
+            appeal = params["appeal"]
+            if (not isinstance(appeal,dict) or set(appeal)-{"replaceScenario"}!={"review","originalDraft","evidence","originalFingerprint"}
+                    or type(appeal["review"]) is not int or appeal["review"]<0
+                    or not isinstance(appeal["originalFingerprint"],str)
+                    or len(appeal["originalFingerprint"])!=64
+                    or any(c not in "0123456789abcdef" for c in appeal["originalFingerprint"])
+                    or not isinstance(appeal["originalDraft"],str) or not appeal["originalDraft"].strip()
+                    or len(appeal["originalDraft"])>16000
+                    or not isinstance(appeal["evidence"],str) or len(appeal["evidence"])>4000
+                    or ("replaceScenario" in appeal and
+                        (appeal["replaceScenario"] is not True or not appeal["evidence"].strip()
+                         or params["prompt"]!=appeal["evidence"]
+                         or (context is not None and (context["recent"] or context["claims"]))))):
+                raise RPCError(-32602,"Invalid appeal")
         if not self.policy.council.model:
             raise RPCError(-32603,"Live Council required")
         self.number += 1
@@ -162,10 +177,13 @@ class Server:
         findings = {}
         if self.policy.reviews and self.policy.reviews[-1].request == request:
             record = self.policy.reviews[-1].record
-            packets = record["packets"]
-            findings = dict(conceptual=packets[4]["body"]["finding"],
-                            domain=packets[5]["body"]["finding"],
-                            skeptic=packets[6]["body"]["discussion"]["disposition"])
+            for packet in record["packets"]:
+                role, body = packet["role"], packet["body"]
+                if role in ("conceptual","domain"):
+                    findings[role] = body["finding"]
+                elif role == "skeptic":
+                    findings[role] = body["discussion"]["disposition"]
+            findings.update(dict.fromkeys(record.get("screening",{}).get("notRun",[]),"Not run"))
             self.observe(dict(record=record, draftBinding=sha256(payload.encode()).hexdigest()))
         return dict(verdict=verdict,reason=reason,temporal=ordered,findings=findings,
                     released=released,binding=sha256(payload.encode()).hexdigest())

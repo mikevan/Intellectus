@@ -8,9 +8,14 @@
 <span id="connection">Connecting…</span></div></header><main class="wrap">
 <div class="heading"><div><small id="audience">LOCAL SESSION</small><h1>Observation Console</h1></div>
 <button id="reset" disabled>New conversation</button></div>
-<section><form><label for="question">Message to the model</label>
-<textarea rows="3" id="question" required maxlength="4000" placeholder="Ask the model to use a connected tool"></textarea>
-<div class="bar"><p role="status" id="info">Loading the tool catalog…</p><button id="ask" class="primary" disabled>Send →</button></div></form>
+<section><form id="message-form"><div id="message-fields"><label for="question">Message to the model</label>
+<textarea rows="3" id="question" required maxlength="4000" placeholder="Ask the model to use a connected tool"></textarea></div>
+<div class="bar"><p role="status" id="info">Loading the tool catalog…</p>
+<div><button id="appeal" type="button" aria-controls="appeal-panel" aria-expanded="false" hidden>Appeal</button>
+<button id="ask" class="primary" disabled>Update MSG</button></div></div></form>
+<section id="latest-decision" aria-live="polite" aria-label="Latest Council decision" hidden></section>
+<div id="appeal-panel" hidden></div>
+<section id="appeal-preview" aria-label="Proposed appeal wording" hidden></section>
 <p id="problem" role="alert"></p>
 <details id="catalog"><summary id="count">Connected tools</summary><div id="tools"></div></details></section>
 <div id="flow" hidden></div>

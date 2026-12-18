@@ -1,4 +1,13 @@
 "use strict";
+const observationTimeFormat = new Intl.DateTimeFormat("en-US", {
+  year:"numeric", month:"short", day:"numeric",
+  hour:"numeric", minute:"2-digit", second:"2-digit", timeZoneName:"short",
+});
+function formatObservationTime(value) {
+  if(!value) return "";
+  const date=new Date(value);
+  return Number.isNaN(date.getTime()) ? value : observationTimeFormat.format(date);
+}
 function flowViewer(root,graph,session,archive=false) {
   const el=(tag,text,cls)=>{
     const x=document.createElement(tag);
@@ -65,7 +74,7 @@ function flowViewer(root,graph,session,archive=false) {
       if(i)steps.append(el("span","→"));
       const b=button(graph.nodes[s.node].label,()=>move(i+1),revision===i+1?"on":"");
       b.prepend(el("span","T"+s.turn+" · "+String(i+1).padStart(2,"0")));
-      b.title=s.at;b.setAttribute("aria-pressed",revision===i+1);
+      b.title=formatObservationTime(s.at);b.setAttribute("aria-pressed",revision===i+1);
       steps.append(b);
     });
     const nodes=graph.nodes.filter(n=>n.revision<=revision);
@@ -167,7 +176,7 @@ function flowViewer(root,graph,session,archive=false) {
     map.scrollLeft=center.x*factor-map.clientWidth/2;
     map.scrollTop=center.y*factor-map.clientHeight/2;
     const status=el("small",n.kind+"  /  "+n.status);status.style.color=color(n)[1];
-    pane.append(status,el("h3",n.label),el("p","Turn "+n.turn+" · Revision "+n.revision+"\n"+graph.steps[n.revision-1].at),
+    pane.append(status,el("h3",n.label),el("p","Turn "+n.turn+" · Revision "+n.revision+"\n"+formatObservationTime(graph.steps[n.revision-1].at)),
       el("p",n.detail,"ev"),el("small","Connected nodes · "+(incoming.length+outgoing.length)));
     for(const e of [...incoming,...outgoing]){
       const up=e.target===selected,other=nodes[up?e.source:e.target];

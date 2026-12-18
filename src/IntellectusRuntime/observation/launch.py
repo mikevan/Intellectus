@@ -8,7 +8,8 @@ import shutil
 import socket
 import subprocess
 import sys
-from time import sleep
+from threading import Event, Thread
+from time import sleep, time
 import webbrowser
 
 from IntellectusRuntime.host.colibri import Colibri, MODEL
@@ -63,6 +64,16 @@ def ensure_model():
     raise RuntimeError("Local Qwen did not become ready")
 
 
+def report_progress(host, stop):
+    while not stop.wait(5):
+        with host.lock:
+            if not host.busy or host.started is None:
+                continue
+            minutes, seconds = divmod(int(max(0, time() - host.started)), 60)
+            stage = host.stage or "Finishing"
+        print(f"{minutes:02d}:{seconds:02d} elapsed · {stage}", flush=True)
+
+
 def serve(args):
     from IntellectusRuntime.observation.console import Console
     online = not args.offline and connected()
@@ -89,7 +100,13 @@ def serve(args):
             print("Private observation console · do not share this link · "+observer,flush=True)
             if not args.no_browser:
                 webbrowser.open(observer)
+            stop = Event()
+            timer = Thread(target=report_progress, args=(host, stop))
+            timer.start()
             try:
                 server.serve_forever()
             except KeyboardInterrupt:
                 pass
+            finally:
+                stop.set()
+                timer.join()
