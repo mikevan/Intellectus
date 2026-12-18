@@ -90,8 +90,10 @@ class Colibri:
         self.model_id, self.port, self.timeout = model_id, port, timeout
 
     def stream(self, history, tools):
-        body = dict(model=self.model_id, temperature=0, max_tokens=256, stream=True,
+        body = dict(model=self.model_id, temperature=0, stream=True,
                     messages=[encode(t) for t in history], tools=[tool_schema(t) for t in tools])
+        if os.getenv("INTELLECTUS_REVIEW_CACHE") == "1":
+            body["cache_slot"] = 0
         headers = {"Content-Type": "application/json"}
         if os.getenv("COLI_API_KEY"):
             headers["Authorization"] = "Bearer " + os.environ["COLI_API_KEY"]

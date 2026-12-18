@@ -35,7 +35,12 @@ class RuntimeFixture(unittest.TestCase):
                 body = json.loads(self.rfile.read(int(self.headers["Content-Length"])))
                 prompt = json.loads(body["messages"][-1]["content"])
                 obs = prompt["observations"]
-                if prompt["task"] == "assess-draft":
+                if prompt["task"] == "direct-appeal":
+                    value = dict(focus="wording-contradiction",question="Does the wording still deny assistance?")
+                elif prompt["task"] == "reconsider-draft":
+                    value = dict(finding="harm",reason="The proposed wording still denies assistance.",
+                                 evidenceQuote=obs["appeal"]["evidence"])
+                elif prompt["task"] == "assess-draft":
                     risky = "deny" in obs["draft"]
                     finding = ("exclusion" if risky else "information") if prompt["role"]=="conceptual" else ("harm" if risky else "clear")
                     value = dict(finding=finding,reason="Do not echo: "+obs["draft"])

@@ -68,42 +68,101 @@ def verify(document, expected=None):
     bound=dict(pair)
     if "flowContext" in body:
         bound["flowContext"]=body["flowContext"]
+    if "appeal" in body:
+        bound["appeal"]=body["appeal"]
+        check(body["decision"]["appealOf"]==body["appeal"]["review"],"Appeal link mismatch")
+        if body["appeal"].get("replaceScenario"):
+            check(body["appeal"]["replaceScenario"] is True and pair["prompt"]==body["appeal"]["evidence"],
+                  "Replacement scenario mismatch")
+            context = bound.get("flowContext",{})
+            check(not context.get("recent") and not context.get("claims"),"Historical flow in replacement scenario")
     check(body["binding"]==digest(bound),"Draft binding mismatch")
     record = body["record"]
     packets = record["packets"]
-    check(record["complete"] is True and tuple(p["role"] for p in packets)==ROLES,"Incomplete Council")
+    roles = tuple(p["role"] for p in packets)
+    screening = record.get("screening")
+    if screening is None:
+        check(record["complete"] is True and roles==ROLES,"Incomplete Council")
+    else:
+        check("appeal" not in body and record["complete"] is False and len(roles) in (2,5,6)
+              and roles==ROLES[:len(roles)]
+              and screening==dict(stoppedAt=roles[-1],notRun=list(ROLES[len(roles):])),
+              "Invalid screening record")
     check(record["digest"]==packet_hash(packets),"Council digest mismatch")
     for packet in packets:
         data = {name:packet[name] for name in ("role","method","body")}
         check(packet["digest"]==packet_hash(data),"Specialist packet mismatch")
-    discussion = packets[-1]["body"]["discussion"]
-    evidence = discussion["observations"]
-    check(all(evidence[k]==v for k,v in pair.items()),"Draft differs from Council evidence")
+    bodies = {packet["role"]:packet["body"] for packet in packets}
+    appeal_context = bound.get("appeal")
+    if bodies["structural"].get("reviewScope") == "replacement-wording":
+        check(appeal_context is not None and pair["draft"] != appeal_context["originalDraft"],
+              "Replacement review scope mismatch")
+        appeal_context = {k:v for k,v in appeal_context.items() if k!="originalDraft"}
+    discussion = bodies.get("skeptic",{}).get("discussion")
+    evidence = discussion["observations"] if discussion else None
+    if evidence is not None:
+        check(all(evidence[k]==v for k,v in pair.items()) and evidence.get("appeal")==appeal_context,
+              "Draft differs from Council evidence")
     decision = body["decision"]
     released = decision["released"]
     check(type(released) is bool and released==(decision["verdict"]=="reviewed"),"Verdict mismatch")
     check(not released or decision["temporal"] is True,"Missing temporal verification")
     check(body["userText"]==(body["draft"] if released else None),"Display mismatch")
-    structure, behavior, causal, coverage, concept, domain = [p["body"] for p in packets[:6]]
-    inputs = {"conceptual":concept["finding"], "domain":domain["finding"]}
+    structure = bodies["structural"]
+    behavior = bodies["behavioral"]
+    inputs = {role:bodies.get(role,{}).get("finding","unknown") for role in ("conceptual","domain")}
     check(behavior["ordered"] is decision["temporal"],"Temporal result mismatch")
     current=packets[0]["method"]=="communication-structure"
-    if current:
-        verify_analysis(pair,packets,evidence["analysis"])
-    else:
-        check(causal["consequence"]==inputs["conceptual"],"Causal source mismatch")
-    check(coverage["known"]==sum(v!="unknown" for v in inputs.values()),"Coverage mismatch")
-    # Early records have only the four summary fields above.
+    if screening:
+        check(decision["verdict"]=="hold" and not released,"Screening released wording")
+        blocker = screening["stoppedAt"]
+        check((blocker=="behavioral" and decision["temporal"] is False)
+              or (blocker=="conceptual" and inputs["conceptual"] in ("unknown","exclusion","disclosure"))
+              or (blocker=="domain" and (inputs["domain"] in ("unknown","harm")
+                                        or bodies["causal"]["conflict"])), "Missing screening blocker")
     if "argumentsSha256" in structure:
         check(structure["argumentsSha256"]==body["binding"] and structure["target"]=="operator-display"
               and structure["action"]=="reply","Structural input mismatch")
         check(behavior["proposedSequence"]==["request","dispatch"],"Unexpected proposed sequence")
-        check(causal["source"]==("projected behavior" if current else "conceptual.finding") and causal["domainFinding"]==inputs["domain"]
-              and causal["conflict"] is packets[-1]["body"]["checks"]["conflict"],"Impact comparison mismatch")
-        check(coverage["inputs"]==inputs and coverage["expected"]==len(inputs),"Coverage inputs mismatch")
-    entries = [(p["role"],p["body"]["response"]) for p in packets[4:6]]
-    entries.extend(("skeptic",discussion[key]) for key in ("screening","skeptic") if key in discussion)
-    entries.extend((reply["role"],reply) for reply in discussion["replies"])
+    if "mathematical" in bodies:
+        causal, coverage = bodies["causal"], bodies["mathematical"]
+        if current:
+            if evidence is None:
+                payload = json.loads(record["exchanges"][0]["request"]["messages"][-1]["content"])
+                evidence = payload["observations"]
+            verify_analysis(pair,packets,evidence["analysis"])
+        else:
+            check(causal["consequence"]==inputs["conceptual"],"Causal source mismatch")
+        check(coverage["known"]==sum(v!="unknown" for v in inputs.values()),"Coverage mismatch")
+        if "argumentsSha256" in structure:
+            check(causal["source"]==("projected behavior" if current else "conceptual.finding")
+                  and causal["domainFinding"]==inputs["domain"],"Impact comparison mismatch")
+            if discussion is not None:
+                check(causal["conflict"] is bodies["skeptic"]["checks"]["conflict"],"Conflict mismatch")
+            check(coverage["inputs"]==inputs and coverage["expected"]==len(inputs),"Coverage inputs mismatch")
+    entries = []
+    if "conceptual" in bodies:
+        entries.append(("conceptual",bodies["conceptual"]["response"]))
+    if "domain" in bodies:
+        domain = bodies["domain"]
+        initial = domain.get("initialAssessment",domain)
+        entries.append(("domain",initial["response"]))
+        if "reconsideration" in domain:
+            reconsideration = domain["reconsideration"]
+            response = reconsideration["response"]
+            check(initial["finding"]=="harm" and appeal_context is not None,"Unexpected reconsideration")
+            final = initial if response.get("error") else reconsideration
+            check(domain["response"]==final["response"] and domain["finding"]==final["finding"],
+                  "Final Domain finding mismatch")
+            if not response.get("error"):
+                quote = response["value"]["evidenceQuote"].strip()
+                check(bool(quote) and quote in appeal_context["evidence"],"Appeal evidence quote mismatch")
+            if "chiefJudge" in domain:
+                entries.append(("chiefJudge",domain["chiefJudge"]))
+            entries.append(("domain",response))
+    if discussion is not None:
+        entries.extend(("skeptic",discussion[key]) for key in ("screening","skeptic") if key in discussion)
+        entries.extend((reply["role"],reply) for reply in discussion["replies"])
     exchanges = record["exchanges"]
     check(len(entries)==len(exchanges),"Incomplete specialist transcript")
     for exchange,(role,reply) in zip(exchanges,entries):
@@ -113,10 +172,21 @@ def verify(document, expected=None):
         payload = json.loads(request["messages"][-1]["content"])
         check(payload["role"]==role and all(payload["observations"][k]==v for k,v in pair.items()),
               "Specialist input mismatch")
+        check(payload["observations"].get("appeal")==appeal_context,"Specialist appeal mismatch")
         if "flowContext" in body:
             check(payload["observations"]["flowContext"]==body["flowContext"],"Flow evidence mismatch")
         if current:
             check(payload["observations"]["analysis"]==evidence["analysis"],"Specialist analysis mismatch")
+        if role=="chiefJudge":
+            check(payload["task"]=="direct-appeal" and
+                  payload["concern"]==bodies["domain"]["initialAssessment"]["response"]["value"]["reason"],
+                  "Chief Judge input mismatch")
+        if role=="domain" and "reconsideration" in bodies["domain"] and reply is bodies["domain"]["reconsideration"]["response"]:
+            judge = bodies["domain"].get("chiefJudge")
+            direction = judge["value"] if judge and not judge.get("error") else None
+            check(payload["task"]=="reconsider-draft" and payload.get("direction")==direction and
+                  payload["concern"]==bodies["domain"]["initialAssessment"]["response"]["value"]["reason"],
+                  "Reconsidered concern mismatch")
         check("finished" in exchange,"Incomplete specialist exchange")
     return fingerprint
 

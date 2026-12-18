@@ -180,6 +180,12 @@ class Console(ThreadingHTTPServer):
             if self.mcp:
                 if path == "/ask":
                     self.mcp.submit(data["id"],data["prompt"])
+                elif path == "/appeal":
+                    self.mcp.prepare_appeal(data["id"],data["review"],data["evidence"])
+                elif path == "/appeal/confirm":
+                    self.mcp.confirm_appeal(data["id"],data["token"],data["revision"])
+                elif path == "/appeal/cancel":
+                    self.mcp.cancel_appeal(data["id"],data["token"])
                 elif path == "/reset" and data["id"] == self.mcp.id:
                     self.mcp.reset()
                 else:
@@ -273,9 +279,14 @@ class Handler(BaseHTTPRequestHandler):
                 or self.headers.get("X-Console") != self.server.key
                 or self.headers.get_content_type() != "application/json"):
             return self.send({}, status=403)
+        if self.server.mcp and self.path in ("/appeal","/appeal/confirm","/appeal/cancel"):
+            supplied = self.headers.get("X-Observer","")
+            if not secrets.compare_digest(supplied.encode(),self.server.observer_key.encode()):
+                return self.send({},status=403)
         try:
             size = int(self.headers["Content-Length"])
-            if not 0 < size <= 8192:
+            limit = 50000 if self.path in ("/appeal","/appeal/confirm") else 8192
+            if not 0 < size <= limit:
                 raise ValueError()
             data = json.loads(self.rfile.read(size))
             result = self.server.command(self.path, data)

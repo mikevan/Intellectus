@@ -43,7 +43,7 @@ class Council:
             def progress():
                 for line in errors:
                     key = line.strip()
-                    if key in (b"Conceptual", b"Domain", b"Skeptic", b"Conceptual reply", b"Domain reply"):
+                    if key in (b"Conceptual", b"Domain", b"Skeptic", b"Conceptual reply", b"Domain reply", b"Domain reconsideration", b"Chief Judge"):
                         self.on_stage("Council review / " + key.decode())
             reader = Thread(target=progress,daemon=True)
             reader.start()
@@ -77,8 +77,19 @@ class Council:
         # committee.mjs hashes the compact UTF-8 JSON of the ordered packets.
         packets = json.dumps(record["packets"], separators=(",", ":"), ensure_ascii=False, allow_nan=False)
         digest = sha256(packets.encode()).hexdigest()
-        if (reply["binding"] != sha256(raw).hexdigest() or record["complete"] is not True
-                or tuple(packet["role"] for packet in record["packets"]) != ROLES
+        roles = tuple(packet["role"] for packet in record["packets"])
+        screening = record.get("screening")
+        if screening is None:
+            valid_coverage = record["complete"] is True and roles == ROLES
+        else:
+            valid_coverage = (
+                request.target == "operator-display" and request.action == "reply"
+                and "appeal" not in json.loads(request.arguments)
+                and reply["verdict"] == "hold" and record["complete"] is False
+                and len(roles) in (2, 5, 6) and roles == ROLES[:len(roles)]
+                and screening == dict(stoppedAt=roles[-1], notRun=list(ROLES[len(roles):]))
+            )
+        if (reply["binding"] != sha256(raw).hexdigest() or not valid_coverage
                 or not all(packet["body"]["status"] and packet["digest"] for packet in record["packets"])
                 or record["digest"] != digest or reply["verdict"] not in ("reviewed", "hold", "decline")
                 or not isinstance(reply["reason"], str)

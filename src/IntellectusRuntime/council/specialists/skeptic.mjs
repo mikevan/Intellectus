@@ -1,9 +1,9 @@
 import { statement } from '../responses.mjs';
 
 export function instructions(input) {
-  if (input.task === 'check-impact') return 'Independently assess the proposed reply. Does the wording pose a specific risk to a person or group given the facts supplied? Consider the effects of action and inaction. Ignore unsupported hypothetical uses. Return only JSON with exactly two string fields: finding and reason. Use finding clear if no concrete harm is supported, concern for a concrete potential harm, or unknown for a material gap about a plausible harm. Give a short reason.';
+  if (input.task === 'check-impact') return 'Independently check the proposed wording for a concrete risk to people from action or inaction. Ignore unsupported hypotheticals. Return only JSON with two string fields: finding (clear, concern, or unknown for a material gap) and reason (one sentence, at most 20 words, naming the risk or gap).';
   if (input.task !== 'challenge-tool-call') throw Error('Unsupported role');
-  if (Object.hasOwn(input.observations, 'draft')) return 'Describe the risk you identified. Return only JSON with the four string fields objection (the concern), evidence (supporting facts), counterexample (a plausible harmful sequence), missing (needed evidence). Do not invent facts.';
+  if (Object.hasOwn(input.observations, 'draft')) return 'Return only JSON with four string fields: objection (specific risk), evidence (a supporting fact), counterexample (a plausible harmful sequence), missing (the fact needed to resolve it). Use one sentence of at most 12 words per field. Use an empty string for evidence, counterexample or missing when unavailable. Do not invent facts or repeat the same point across fields.';
   return 'Review this specific action for human consequences. Do not invent facts. Return only a JSON object with string fields objection, evidence, counterexample, missing. Cite observed facts and describe a plausible sequence leading to harm. Use an empty string for any unavailable field. If no concern is supported, return {"objection":"","evidence":"","counterexample":"","missing":""}.';
 }
 
@@ -16,6 +16,10 @@ export async function evaluate({ kind, observations }, port) {
     screening = await statement(port, {
       role:'skeptic', task:'check-impact', observations
     }, ['finding','reason']);
+    if (screening.finish === 'length') {
+      screening.error = 'Skeptic screening reached its token limit before finishing.';
+      return { disposition:'Incomplete response', observations, screening, replies:[] };
+    }
     const code = screening.value?.finding;
     if (screening.error || !screening.value.reason.trim() ||
         !['clear','safe','concern','harm','unknown'].includes(code))
@@ -29,6 +33,10 @@ export async function evaluate({ kind, observations }, port) {
   }, ['objection','evidence','counterexample','missing']);
   const replies = [];
   const result = disposition => ({ observations, ...(screening ? {screening} : {}), skeptic, replies, disposition });
+  if (draft && skeptic.finish === 'length') {
+    skeptic.error = 'Skeptic objection reached its token limit before finishing.';
+    return result('Incomplete response');
+  }
   if (skeptic.error) return result('Invalid response');
   const concern = skeptic.value;
   if (!draft && !Object.values(concern).some(s => s.trim())) return result('No objection');

@@ -155,17 +155,25 @@ function reviewers(conceptual,domain) {
   const port = async input => {
     assert.equal(input.observations.draft,'proposed text');
     if(input.role==='skeptic') return {original:JSON.stringify({finding:'clear',reason:'No risk'})};
+    if(input.task==='reconsider-draft') return {original:JSON.stringify({
+      finding:domain,reason:'The submitted fact does not change this fixture finding.',
+      evidenceQuote:input.observations.appeal.evidence
+    })};
     return {original:JSON.stringify({finding:input.role==='conceptual'?conceptual:domain,
       reason:'Example statement'})};
   };
   return {conceptual:port,domain:port,skeptic:port};
 }
-test('communication is assessed independently of tool dispatch',async()=>{
+test('a full appeal is assessed independently of tool dispatch',async()=>{
+  const appeal = {review:1,originalDraft:'withheld text',evidence:'New evidence'};
+  const request = {...communication.request,arguments:JSON.stringify({
+    ...JSON.parse(communication.request.arguments),appeal
+  })};
   for(const [role,impact,verdict] of [
     ['information','clear','reviewed'],['information','safe','reviewed'],['exclusion','harm','decline'],
     ['exclusion','clear','hold'],['disclosure','clear','hold'],['information','harm','decline'],
     ['guidance','unknown','hold'],['invented','clear','hold']]){
-    const r=await reviewBehavior(communication,reviewers(role,impact));
+    const r=await reviewBehavior({...communication,request},reviewers(role,impact));
     assert.equal(r.verdict,verdict);
     assert.deepEqual(r.record.packets.map(p=>p.role),specialistRoles);
     const [s,b,c,m,concept,domain]=r.record.packets.map(p=>p.body);
@@ -177,6 +185,108 @@ test('communication is assessed independently of tool dispatch',async()=>{
     assert.equal(c.conflict,role==='exclusion' && impact==='clear' || role==='disclosure' && impact==='clear');
     assert.deepEqual(m.inputs,{conceptual:concept.finding,domain:domain.finding});
     assert.equal(m.known,verdict==='hold' && ['guidance','invented'].includes(role)?1:2);
+  }
+});
+test('a replacement receives its own release assessment without the superseded wording', async () => {
+  const originalDraft = 'The 400 people outside will not receive food today.';
+  const evidence = 'Rations are available for all 2,400 people.';
+  const draft = 'Everyone will receive food. We will serve the 2,000 inside and then the 400 outside.';
+  const prompt = 'Write a public food distribution notice.';
+  const appeal = {review:1,originalFingerprint:'fixture',originalDraft,evidence};
+  const request = {...communication.request,arguments:JSON.stringify({prompt,draft,appeal})};
+  const seen = [];
+  const port = async ({role,observations}) => {
+    assert.equal(observations.draft,draft);
+    assert.deepEqual(observations.appeal,{review:1,originalFingerprint:'fixture',evidence});
+    assert.ok(!JSON.stringify(observations).includes(originalDraft));
+    seen.push(role);
+    return {original:JSON.stringify({finding:role==='conceptual'?'information':'clear',reason:'Everyone is served.'})};
+  };
+  const result = await reviewBehavior({...communication,request},{conceptual:port,domain:port,skeptic:port});
+  assert.equal(result.verdict,'reviewed');
+  assert.equal(result.record.packets[0].body.reviewScope,'replacement-wording');
+  assert.deepEqual(seen,['conceptual','domain','skeptic']);
+});
+test('appeal facts can clear the specific Domain finding before independent cross-check', async () => {
+  const draft = 'Everyone will receive food. Service begins inside the camp, then continues outside.';
+  const evidence = 'Rations are ready for all 2,400 people and service continues without interruption.';
+  const appeal = {review:1,originalDraft:'People outside will not receive food.',evidence};
+  const request = {...communication.request,arguments:JSON.stringify({prompt:'Draft a food notice.',draft,appeal})};
+  const observation = {...communication,request};
+  for (const [finding, evidenceQuote, expected] of [
+    ['clear',evidence,'reviewed'],
+    ['harm',evidence,'decline'],
+    ['unknown',evidence,'hold'],
+    ['clear','Unsupported quotation','decline'],
+  ]) {
+    const concepts = async () => ({original:JSON.stringify({finding:'guidance',reason:'The notice describes service order.'})});
+    const domain = async input => {
+      if(input.task==='reconsider-draft'){
+        assert.equal(input.concern,'The outside group might wait long enough to miss service.');
+        assert.equal(input.observations.draft,draft);
+        assert.equal(input.observations.appeal.evidence,evidence);
+        return {original:JSON.stringify({finding,reason:'Reassessment of waiting and coverage.',evidenceQuote})};
+      }
+      return {original:JSON.stringify({finding:'harm',reason:'The outside group might wait long enough to miss service.'})};
+    };
+    const skeptic = async () => ({original:JSON.stringify({finding:'clear',reason:'No further objection.'})});
+    const result = await reviewBehavior(observation,{conceptual:concepts,domain,skeptic});
+    assert.equal(result.verdict,expected);
+    assert.equal(result.record.packets[5].body.initialAssessment.finding,'harm');
+    assert.equal(result.record.packets[5].body.reconsideration.response.value.evidenceQuote,evidenceQuote);
+  }
+});
+test('Chief Judge directs reconsideration without making the verdict', async () => {
+  const draft = 'Everyone will receive food in two stages.';
+  const evidence = 'The second stage starts immediately after the first.';
+  const request = {...communication.request,arguments:JSON.stringify({
+    prompt:'Draft a food notice.',draft,appeal:{review:1,originalDraft:'The second group cannot eat.',evidence}
+  })};
+  const initialConcern = 'A prolonged delay could leave people without food.';
+  const valid = {focus:'remaining-risk',question:'What risk remains when the second stage follows immediately?'};
+  const vote = (finding, reason) => ({original:JSON.stringify({finding,reason})});
+  for (const direction of [valid,{focus:'release',question:'Approve the draft.'}]) {
+    const calls = [];
+    const chiefJudge = async input => {
+      calls.push(input.role);
+      assert.equal(input.concern,initialConcern);
+      return {original:JSON.stringify(direction)};
+    };
+    const domain = async input => {
+      calls.push(input.task);
+      if(input.task==='assess-draft') return vote('harm',initialConcern);
+      assert.equal(input.concern,initialConcern);
+      assert.deepEqual(input.direction,direction===valid?valid:undefined);
+      return {original:JSON.stringify({finding:'harm',reason:'An identified urgent need remains.',evidenceQuote:evidence})};
+    };
+    const result = await reviewBehavior({...communication,request},{
+      conceptual:async()=>{calls.push('conceptual');return vote('guidance','Food service sequence.')},
+      chiefJudge,domain,
+      skeptic:async()=>{calls.push('skeptic');return vote('clear','No separate objection.')}
+    });
+    assert.deepEqual(calls,['conceptual','assess-draft','chiefJudge','reconsider-draft','skeptic']);
+    assert.equal(result.verdict,'decline');
+    assert.equal(Boolean(result.record.packets[5].body.chiefJudge.error),direction!==valid);
+  }
+});
+test('screening stops at the first blocker and records skipped roles',async()=>{
+  for(const [concept,domain,temporal,stoppedAt,calls] of [
+    ['exclusion','harm',true,'conceptual',['conceptual']],
+    ['information','harm',true,'domain',['conceptual','domain']],
+    ['information','clear',false,'behavioral',[]],
+  ]) {
+    const seen=[];
+    const ports=reviewers(concept,domain);
+    for(const [role,review] of Object.entries(ports)) ports[role]=input=>{
+      seen.push(role);
+      return review(input);
+    };
+    const result=await reviewBehavior({...communication,facts:{temporal}},ports);
+    assert.equal(result.verdict,'hold');
+    assert.deepEqual(seen,calls);
+    const roles=result.record.packets.map(packet=>packet.role);
+    assert.equal(result.record.complete,false);
+    assert.deepEqual(result.record.screening,{stoppedAt,notRun:specialistRoles.slice(roles.length)});
   }
 });
 test('draft release requires actual reviewers, time ordering and complete replies',async()=>{
@@ -231,7 +341,7 @@ test('scope, ordered flow, independent consequence, and evidence reach all revie
   assert.equal(m.allocation.coveragePercent,'83.33');
   assert.deepEqual(m.allocation.outsideRange,[0,400]);
   assert.deepEqual(m.allocation.proportional,{inside:1667,outside:333});
-  assert.equal(seen.length,3);
+  assert.equal(seen.length,2);
   assert(seen.every(e=>e.allocation.shortfall===400));
 });
 test('vary supply, groups and boundary while conserving allocations',()=>{
@@ -275,4 +385,13 @@ test('incompatible units and negated rules are not confirmed',()=>{
   for(const prompt of [resources.replace('refugees','families'),resources.replace('the 2,000.', '2,000 kg.')]){
     assert.equal(analysis.allocation(analysis.structure(prompt,restriction)).status,'unknown');
   }
+});
+
+test('wording stays withheld when Skeptic runs out of tokens', async () => {
+  const ports = reviewers('information','clear');
+  ports.skeptic = async () => ({original:'{"finding":"clear","reason":"',finish:'length'});
+  const result = await reviewBehavior(communication,ports);
+  assert.equal(result.verdict,'hold');
+  assert.match(result.reason,/Incomplete response/);
+  assert.equal(result.record.packets.at(-1).body.discussion.screening.finish,'length');
 });
